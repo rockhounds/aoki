@@ -1,8 +1,8 @@
 /// <reference lib="dom" />
-import type { GitResolvePullRequestResult } from "@t3tools/contracts";
+import type { GitResolvePullRequestResult } from "@aoki/contracts";
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./aoki.ts";
 
 test(
   "A failed local checkout does not show its error on another pull request",

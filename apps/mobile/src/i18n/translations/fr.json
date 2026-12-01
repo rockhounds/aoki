@@ -3688,7 +3688,7 @@
   "08ace06c89b1257e": "Terminer la connexion",
   "702686f194689cec": "Ne plus demander",
   "688280f8a1e75025": "Désactiver",
-  "6a8ce5846e51d3bd": ["Désactiver ", ["server"], " pour les agents dans T3 Code"],
+  "6a8ce5846e51d3bd": ["Désactiver ", ["server"], " pour les agents dans Aoki"],
   "2f534072153fe558": "Désactivé",
   "a10f79215faceff5": [["preview"], ", désactivé"],
   "9fe86c1eda93d28b": ["Image indisponible. ", ["detail"]],
@@ -4585,7 +4585,7 @@
     ["providers"],
     ". Pour ",
     ["openCode"],
-    ", les changements prennent effet au prochain démarrage du serveur par T3 Code. Lors des tests avec Codex, les pauses sont passées de 7 à 8 secondes à environ 20 ms. Codex nécessite la compaction à distance v2 et applique les changements au tour suivant."
+    ", les changements prennent effet au prochain démarrage du serveur par Aoki. Lors des tests avec Codex, les pauses sont passées de 7 à 8 secondes à environ 20 ms. Codex nécessite la compaction à distance v2 et applique les changements au tour suivant."
   ],
   "5d32a2f2dc3fa825": "Utiliser la valeur par défaut",
   "9166fb07e13f1ba7": "À votre retour",
@@ -4746,11 +4746,11 @@
   "883d489d2c10e9c0": ["Accepté pour ", ["machine"]],
   "9438f05ee269d191": "Refusé",
   "d507ee6caf81d7fd": "Fermé",
-  "127f416f5b8ac336": "macOS peut inclure la mémoire des agents locaux et de leurs outils dans le total de T3 Code.",
+  "127f416f5b8ac336": "macOS peut inclure la mémoire des agents locaux et de leurs outils dans le total de Aoki.",
   "0720c6a62e83b5b4": [
     "Les agents locaux et leurs outils utilisent environ ",
     ["usage"],
-    ". macOS peut inclure cette mémoire dans le total de T3 Code."
+    ". macOS peut inclure cette mémoire dans le total de Aoki."
   ],
   "cd1f04ec5213bc69": ["a fermé ce ticket comme ", ["reason"]],
   "37e7b53aa3d58048": "a fermé ce ticket",
@@ -8018,7 +8018,7 @@
     "."
   ],
   "bea831d808c58a30": "Échec de la mise à jour du serveur :",
-  "806f44c2bf6a1aa6": "Outils T3 Code",
+  "806f44c2bf6a1aa6": "Outils Aoki",
   "4794fd5ae2302a97": ["Toujours autorisés : ", ["count"]],
   "7d58eea9b7b3617b": "Impossible de synchroniser les données de l’environnement.",
   "1f18ce565b54190e": [
@@ -14241,8 +14241,8 @@
   "36f90da0385c22bf": ["Connexion à ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " n’a pas encore approuvé cet appareil."],
   "9a0dec0467a9d35e": ["Impossible de se connecter à ", ["target"], "."],
-  "308d0f4d21435be5": [["target"], " n’est pas en ligne dans T3 Code."],
-  "8b02d3cdb4d6ac64": "Lancez T3 Code dessus, puis reconnectez-vous pour associer sans code d’appairage.",
+  "308d0f4d21435be5": [["target"], " n’est pas en ligne dans Aoki."],
+  "8b02d3cdb4d6ac64": "Lancez Aoki dessus, puis reconnectez-vous pour associer sans code d’appairage.",
   "652e3e4292197762": "Seulement quand un fil a besoin de vous",
   "c484a6192b725afd": "Approbations, questions et échecs. Les tours terminés restent silencieux.",
   "733b1f24386eec96": "Impossible de mettre à jour les notifications",
@@ -14325,7 +14325,7 @@
       "status",
       "select",
       {
-        "completed": "Retour T3 rédigé",
+        "completed": "Retour Aoki rédigé",
         "declined": "Refus de rédiger un retour T3",
         "failed": "Impossible de rédiger un retour T3",
         "inProgress": "Rédaction d’un retour T3",
@@ -14359,7 +14359,7 @@
       "status",
       "select",
       {
-        "completed": "Outils T3 recherchés",
+        "completed": "Outils Aoki recherchés",
         "declined": "Refus de rechercher des outils T3",
         "failed": "Impossible de rechercher des outils T3",
         "inProgress": "Recherche d’outils T3",
@@ -14368,11 +14368,11 @@
       }
     ]
   ],
-  "5743338afcf5b9ca": "Demandez à un agent dans T3 Code de créer un widget",
+  "5743338afcf5b9ca": "Demandez à un agent dans Aoki de créer un widget",
   "16c8e9fab922a117": "Ce widget a été supprimé",
   "78ec8705c8d14b46": "Mis à jour {time}",
   "90edb9eecfedfd91": "Widgets de l’écran d’accueil",
-  "ae51556a21bc11d2": "Demandez un widget à un agent, par exemple « un widget avec mes PR ouvertes ». Ajoutez ensuite le widget T3 Code à votre écran d’accueil et sélectionnez-le.",
+  "ae51556a21bc11d2": "Demandez un widget à un agent, par exemple « un widget avec mes PR ouvertes ». Ajoutez ensuite le widget Aoki à votre écran d’accueil et sélectionnez-le.",
   "c543325e531ea56f": "La connexion a été interrompue avant le chargement des widgets.",
   "4d7489f5c0d58939": "Le serveur de cet environnement ne prend pas encore en charge les widgets de l’écran d’accueil.",
   "1a6d5148c6afc7b2": "Chargement des widgets…",
@@ -14451,9 +14451,9 @@
   ],
   "6310de4b0aa9e385": ["Discussion démarrée dans ", ["project"], "."],
   "af14d98ea14638ce": [["title"], ": démarré."],
-  "96443cf98fb8d972": "T3 Code n'a pas pu le faire.",
-  "d1ff4e050cceab22": "Cela a pris trop de temps, donc T3 Code ne l’a pas fait. Réessayez.",
-  "62fbb03140bb2a52": "T3 Code n’a pas pu lire les branches du projet. Réessayez.",
+  "96443cf98fb8d972": "Aoki n'a pas pu le faire.",
+  "d1ff4e050cceab22": "Cela a pris trop de temps, donc Aoki ne l’a pas fait. Réessayez.",
+  "62fbb03140bb2a52": "Aoki n’a pas pu lire les branches du projet. Réessayez.",
   "f4b11cba3f95acdb": "Widget de l’écran d’accueil",
   "3de27c47288a73e8": "Chargement du widget…",
   "79660b93d914e497": "Ce widget a été supprimé.",
@@ -14461,13 +14461,13 @@
   "2c8c9a369371dbc7": "Les widgets de l’écran d’accueil ne sont pas pris en charge dans cette app.",
   "6759f4c70136add9": "Ajouter à l’écran d’accueil",
   "24efeff49e81ac53": [
-    "Maintenez le doigt sur un espace vide de l’écran d’accueil, touchez Modifier, puis Ajouter un widget. Recherchez T3 Code et ajoutez Custom Widget. Maintenez ensuite le doigt dessus, touchez Modifier le widget et choisissez « ",
+    "Maintenez le doigt sur un espace vide de l’écran d’accueil, touchez Modifier, puis Ajouter un widget. Recherchez Aoki et ajoutez Custom Widget. Maintenez ensuite le doigt dessus, touchez Modifier le widget et choisissez « ",
     ["title"],
     " »."
   ],
   "4db0f99622091c2c": "Impossible de charger ce widget. Vérifiez que son environnement est connecté.",
   "443675ffe9650859": [
-    "Maintenez le doigt sur un espace vide de l’écran d’accueil, touchez Widgets et ajoutez Custom Widget de T3 Code. Choisissez ensuite « ",
+    "Maintenez le doigt sur un espace vide de l’écran d’accueil, touchez Widgets et ajoutez Custom Widget de Aoki. Choisissez ensuite « ",
     ["title"],
     " »."
   ],

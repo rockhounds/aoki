@@ -3641,7 +3641,7 @@
   "08ace06c89b1257e": "Slutför inloggningen",
   "702686f194689cec": "Fråga inte igen",
   "688280f8a1e75025": "Stäng av",
-  "6a8ce5846e51d3bd": ["Stäng av ", ["server"], " för agenter i T3 Code"],
+  "6a8ce5846e51d3bd": ["Stäng av ", ["server"], " för agenter i Aoki"],
   "2f534072153fe558": "Avstängd",
   "a10f79215faceff5": [["preview"], ", avstängd"],
   "9fe86c1eda93d28b": ["Bilden är inte tillgänglig. ", ["detail"]],
@@ -4521,7 +4521,7 @@
     ["providers"],
     ". För ",
     ["openCode"],
-    " börjar ändringarna gälla nästa gång T3 Code startar servern. I Codex-tester minskade pauserna från 7–8 sekunder till cirka 20 ms. Codex kräver fjärrkomprimering v2 och tillämpar ändringar nästa tur."
+    " börjar ändringarna gälla nästa gång Aoki startar servern. I Codex-tester minskade pauserna från 7–8 sekunder till cirka 20 ms. Codex kräver fjärrkomprimering v2 och tillämpar ändringar nästa tur."
   ],
   "5d32a2f2dc3fa825": "Använd standard",
   "9166fb07e13f1ba7": "När du kommer tillbaka",
@@ -4682,11 +4682,11 @@
   "883d489d2c10e9c0": ["Godkänd för ", ["machine"]],
   "9438f05ee269d191": "Avböjd",
   "d507ee6caf81d7fd": "Stängd",
-  "127f416f5b8ac336": "macOS kan räkna in lokala agenter och deras verktyg i minnesanvändningen för T3 Code.",
+  "127f416f5b8ac336": "macOS kan räkna in lokala agenter och deras verktyg i minnesanvändningen för Aoki.",
   "0720c6a62e83b5b4": [
     "Lokala agenter och deras verktyg använder cirka ",
     ["usage"],
-    ". macOS kan räkna in detta i minnesanvändningen för T3 Code."
+    ". macOS kan räkna in detta i minnesanvändningen för Aoki."
   ],
   "cd1f04ec5213bc69": ["stängde det här som ", ["reason"]],
   "37e7b53aa3d58048": "stängde det här",
@@ -7904,7 +7904,7 @@
     " igen."
   ],
   "bea831d808c58a30": "Serveruppdateringen misslyckades:",
-  "806f44c2bf6a1aa6": "T3 Code-verktyg",
+  "806f44c2bf6a1aa6": "Aoki-verktyg",
   "4794fd5ae2302a97": ["Alltid tillåtna: ", ["count"]],
   "7d58eea9b7b3617b": "Kunde inte synkronisera miljöns data.",
   "1f18ce565b54190e": [
@@ -14057,8 +14057,8 @@
   "36f90da0385c22bf": ["Ansluter till ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " har inte godkänt den här enheten än."],
   "9a0dec0467a9d35e": ["Kunde inte ansluta till ", ["target"], "."],
-  "308d0f4d21435be5": [["target"], " är inte online i T3 Code."],
-  "8b02d3cdb4d6ac64": "Starta T3 Code där och återanslut sedan för att länka utan parkopplingskod.",
+  "308d0f4d21435be5": [["target"], " är inte online i Aoki."],
+  "8b02d3cdb4d6ac64": "Starta Aoki där och återanslut sedan för att länka utan parkopplingskod.",
   "652e3e4292197762": "Bara när en tråd behöver dig",
   "c484a6192b725afd": "Godkännanden, frågor och fel. Avslutade turer förblir tysta.",
   "733b1f24386eec96": "Det gick inte att uppdatera aviseringar",
@@ -14137,12 +14137,12 @@
       "status",
       "select",
       {
-        "completed": "Skrev T3-feedback",
-        "declined": "Avböjde att skriva T3-feedback",
-        "failed": "Kunde inte skriva T3-feedback",
-        "inProgress": "Skriver T3-feedback",
-        "other": "Skriver T3-feedback",
-        "stopped": "Slutade skriva T3-feedback"
+        "completed": "Skrev Aoki-feedback",
+        "declined": "Avböjde att skriva Aoki-feedback",
+        "failed": "Kunde inte skriva Aoki-feedback",
+        "inProgress": "Skriver Aoki-feedback",
+        "other": "Skriver Aoki-feedback",
+        "stopped": "Slutade skriva Aoki-feedback"
       }
     ]
   ],
@@ -14180,11 +14180,11 @@
       }
     ]
   ],
-  "5743338afcf5b9ca": "Be en agent i T3 Code att skapa en widget",
+  "5743338afcf5b9ca": "Be en agent i Aoki att skapa en widget",
   "16c8e9fab922a117": "Den här widgeten har tagits bort",
   "78ec8705c8d14b46": "Uppdaterad {time}",
   "90edb9eecfedfd91": "Widgetar på hemskärmen",
-  "ae51556a21bc11d2": "Be en agent om en widget, till exempel ”en widget med mina öppna PR:er”. Lägg sedan till T3 Code-widgeten på hemskärmen och välj den.",
+  "ae51556a21bc11d2": "Be en agent om en widget, till exempel ”en widget med mina öppna PR:er”. Lägg sedan till Aoki-widgeten på hemskärmen och välj den.",
   "c543325e531ea56f": "Anslutningen bröts innan widgetarna lästes in.",
   "4d7489f5c0d58939": "Servern i den här miljön har inte stöd för widgetar på hemskärmen än.",
   "1a6d5148c6afc7b2": "Läser in widgetar…",
@@ -14259,9 +14259,9 @@
   "bde35a67a94a3e42": ["Chatt sparad i ", ["project"], ". Den startar när miljön ansluter."],
   "6310de4b0aa9e385": ["Chatt startad i ", ["project"], "."],
   "af14d98ea14638ce": ["Startade ", ["title"], "."],
-  "96443cf98fb8d972": "T3 Code kunde inte göra det.",
-  "d1ff4e050cceab22": "Det tog för lång tid, så T3 Code gjorde det inte. Försök igen.",
-  "62fbb03140bb2a52": "T3 Code kunde inte läsa projektets brancher. Försök igen.",
+  "96443cf98fb8d972": "Aoki kunde inte göra det.",
+  "d1ff4e050cceab22": "Det tog för lång tid, så Aoki gjorde det inte. Försök igen.",
+  "62fbb03140bb2a52": "Aoki kunde inte läsa projektets brancher. Försök igen.",
   "f4b11cba3f95acdb": "Hemskärmswidget",
   "3de27c47288a73e8": "Läser in widget…",
   "79660b93d914e497": "Den här widgeten har tagits bort.",
@@ -14269,13 +14269,13 @@
   "2c8c9a369371dbc7": "Hemskärmswidgetar stöds inte i den här appen.",
   "6759f4c70136add9": "Lägg till på hemskärmen",
   "24efeff49e81ac53": [
-    "Håll fingret på en tom plats på hemskärmen, tryck på Redigera och sedan Lägg till widget. Sök efter T3 Code och lägg till Custom Widget. Håll sedan fingret på den, tryck på Redigera widget och välj ”",
+    "Håll fingret på en tom plats på hemskärmen, tryck på Redigera och sedan Lägg till widget. Sök efter Aoki och lägg till Custom Widget. Håll sedan fingret på den, tryck på Redigera widget och välj ”",
     ["title"],
     "”."
   ],
   "4db0f99622091c2c": "Den här widgeten kunde inte läsas in. Kontrollera att dess miljö är ansluten.",
   "443675ffe9650859": [
-    "Håll fingret på en tom plats på hemskärmen, tryck på Widgetar och lägg till Custom Widget från T3 Code. Välj sedan ”",
+    "Håll fingret på en tom plats på hemskärmen, tryck på Widgetar och lägg till Custom Widget från Aoki. Välj sedan ”",
     ["title"],
     "”."
   ],

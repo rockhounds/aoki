@@ -18,7 +18,7 @@ import {
   ThreadId,
   type OrchestrationV2Subagent,
   DEFAULT_CLIENT_SETTINGS,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { type LegendListRef } from "@legendapp/list/react";
 import {
   createRef,
@@ -58,7 +58,7 @@ import { TimelineRowCtx } from "./timelineRowContext";
 import { collectThreadFindRanges } from "./threadFindHighlights";
 import { __setClientSettingsForTests } from "../../hooks/useSettings";
 import { rememberTimelinePosition } from "./timelineScrollAnchoring";
-import { formatComposerContextReference } from "@t3tools/shared/composerContextReferences";
+import { formatComposerContextReference } from "@aoki/shared/composerContextReferences";
 
 const environmentQuery = vi.hoisted(() => ({
   error: "Pull request not found" as string | null,
@@ -954,7 +954,7 @@ describe("MessagesTimeline work rows", () => {
         optimisticMessages: [],
       }),
     );
-    const toggle = screen.getByRole("button", { name: /Feedback for the T3 team/ });
+    const toggle = screen.getByRole("button", { name: /Feedback for the Aoki team/ });
     toggle.element().focus();
     await userEvent.keyboard("{Enter}");
     await expect.element(toggle).toHaveAttribute("aria-expanded", "true");
@@ -2373,7 +2373,7 @@ it("shows an approval's characters that a screen would not draw, and the beginni
   expect(cut!.textContent).not.toContain("Scroll to read");
 });
 
-it("shows T3 Code's push hooks approval as its own question and another server's as before", async () => {
+it("shows Aoki's push hooks approval as its own question and another server's as before", async () => {
   setup();
   const fixture = makeStreamingTimelineFixture();
   const sentence =

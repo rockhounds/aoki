@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./aoki.ts";
 
 test(
   "A notebook stream erases the old status when the erase sequence contains NUL padding",

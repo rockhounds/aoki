@@ -151,7 +151,7 @@ await Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const requestFile = path.join(
-    yield* fs.makeTempDirectoryScoped({ prefix: "t3-cached-tests-" }),
+    yield* fs.makeTempDirectoryScoped({ prefix: "aoki-cached-tests-" }),
     "request.json",
   );
   yield* fs.writeFileString(requestFile, request);

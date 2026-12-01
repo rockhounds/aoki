@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { IOS, test } from "./t3-mobile.ts";
+import { IOS, test } from "./aoki-mobile.ts";
 
 test(
   "The terminal font size uses the German decimal separator",
@@ -14,7 +14,9 @@ test(
     await screen.getByText("Terminal work", { exact: false }).first().waitFor({ timeout: 120_000 });
 
     const openSettings = async (page: string) => {
-      await device.openLink(`t3code-dev://settings/${page}`, { app: "com.t3tools.t3code.dev" });
+      await device.openLink(`aoki-dev://settings/${page}`, {
+        app: "io.github.rockhounds.t3code.dev",
+      });
       await device.alert("accept").catch(() => {});
     };
     await openSettings("language");

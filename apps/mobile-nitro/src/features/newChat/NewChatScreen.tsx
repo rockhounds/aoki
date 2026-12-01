@@ -1,17 +1,17 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+} from "@aoki/client-runtime/state/runtime";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
 import {
   AuthFilesystemReadScope,
   type OrchestrationMessageContext,
   resolveEnvironmentMachineKind,
-} from "@t3tools/contracts";
-import { truncate } from "@t3tools/shared/String";
+} from "@aoki/contracts";
+import { truncate } from "@aoki/shared/String";
 import { msg, part, select } from "gt-i18n";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Platform } from "nitro-ui-core";

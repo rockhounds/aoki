@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentPresentation } from "@t3tools/client-runtime/connection";
+import type { EnvironmentPresentation } from "@aoki/client-runtime/connection";
 import {
   createEnvironmentPresentationAtoms,
   createEnvironmentSummaryAtoms,
-} from "@t3tools/client-runtime/state/presentation";
-import type { EnvironmentId, HostPressure, ServerConfig } from "@t3tools/contracts";
-import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
+} from "@aoki/client-runtime/state/presentation";
+import type { EnvironmentId, HostPressure, ServerConfig } from "@aoki/contracts";
+import { isAgentMcpServerOff } from "@aoki/shared/agentTools";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 import { shallow } from "zustand/shallow";

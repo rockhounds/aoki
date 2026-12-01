@@ -1,11 +1,11 @@
-import { changeRequestReferenceAutolinker } from "@t3tools/client-runtime/pull-request-references";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { changeRequestReferenceAutolinker } from "@aoki/client-runtime/pull-request-references";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
 import type { Nodes } from "hast";
 
 import {
   splitPullRequestBody as splitBody,
   type PullRequestBodySegment as BodySegment,
-} from "@t3tools/client-runtime/pull-request-markdown";
+} from "@aoki/client-runtime/pull-request-markdown";
 import {
   markdownFootnoteCitations,
   markdownFootnoteLabels,

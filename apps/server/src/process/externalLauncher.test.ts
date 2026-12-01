@@ -15,10 +15,10 @@ import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import { EDITORS } from "@t3tools/contracts";
-import { resolveEditorCommand } from "@t3tools/shared/editor";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
+import { EDITORS } from "@aoki/contracts";
+import { resolveEditorCommand } from "@aoki/shared/editor";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { SpawnExecutableResolution } from "@aoki/shared/shell";
 import * as ExternalLauncher from "./externalLauncher.ts";
 import * as DesktopTelemetryReceiver from "../resourceTelemetry/DesktopTelemetryReceiver.ts";
 import { WindowsVerbatimSpawn } from "./windowsVerbatimSpawn.ts";
@@ -226,10 +226,10 @@ it.effect.skipIf(windowsHost)(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const bin = yield* fs.makeTempDirectoryScoped({ prefix: "t3-app-open-" });
+      const bin = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-app-open-" });
       yield* fs.writeFileString(path.join(bin, "open"), "#!/bin/sh\n");
       yield* fs.chmod(path.join(bin, "open"), 0o755);
-      const repo = yield* fs.makeTempDirectoryScoped({ prefix: "t3-repo-" });
+      const repo = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-repo-" });
       yield* fs.writeFileString(path.join(repo, "main.js"), "");
       yield* fs.makeDirectory(path.join(repo, "build"));
       yield* fs.makeDirectory(path.join(repo, "build:2026"));
@@ -308,7 +308,7 @@ it.effect.skipIf(windowsHost)(
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const binDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-editors-" });
+      const binDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-editors-" });
       const codePath = path.join(binDir, "code");
       yield* fileSystem.writeFileString(codePath, "#!/bin/sh\n");
       yield* fileSystem.chmod(codePath, 0o755);
@@ -361,7 +361,7 @@ it.effect.skipIf(windowsHost)(
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const binDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-editors-" });
+      const binDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-editors-" });
       for (const name of ["xdg-open", "xdg-mime"]) {
         const filePath = path.join(binDir, name);
         yield* fileSystem.writeFileString(filePath, "#!/bin/sh\n");
@@ -721,7 +721,7 @@ it.effect.skipIf(windowsHost)(
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const binDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-editors-" });
+      const binDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-editors-" });
       for (const name of ["explorer.exe", "powershell.exe", "wslpath"]) {
         const filePath = path.join(binDir, name);
         yield* fileSystem.writeFileString(filePath, "#!/bin/sh\n");
@@ -1085,7 +1085,7 @@ it.effect.skipIf(windowsHost)(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-cursor-wsl-" });
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-cursor-wsl-" });
       // Under WSL even `cursor --version` makes Cursor's Remote WSL scripts download its server.
       const binDir = path.join(home, "AppData/Local/Programs/cursor/resources/app/bin");
       const runs = path.join(home, "runs.log");
@@ -1117,7 +1117,7 @@ it.effect.skipIf(windowsHost)(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-cursor-wsl-link-" });
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-cursor-wsl-link-" });
       const runs = path.join(home, "runs.log");
       const agentBin = path.join(home, "agent/bin");
       const ideBin = path.join(home, "Cursor/resources/app/bin");
@@ -1214,7 +1214,7 @@ it.effect.skipIf(windowsHost)("opens the macOS Kiro launcher on PATH without ide
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-editor-kiro-" });
+    const home = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-editor-kiro-" });
     const bin = path.join(home, "Applications/Kiro.app/Contents/Resources/app/bin");
     const [bundled, cli, router] = [path.join(bin, "kiro"), `${home}/cli/kiro`, `${home}/r/kiro`];
     // Homebrew links its kiro command to the bundle's `code` shim.
@@ -1263,7 +1263,7 @@ it.effect.skipIf(windowsHost)(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-idea-sh-" });
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-idea-sh-" });
       const bin = path.join(home, "IntelliJ IDEA 2023.3/bin");
       yield* fs.makeDirectory(bin, { recursive: true });
       yield* fs.writeFileString(path.join(bin, "idea.sh"), "#!/bin/sh\n");
@@ -1432,7 +1432,7 @@ it.effect.each([{ platform: "win32", install: "Programs/Devin/bin/devin-desktop.
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-devin-editor-" });
+      const home = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-devin-editor-" });
       const executable = path.join(home, install);
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.writeFileString(executable, "#!/bin/sh\n");
@@ -1475,7 +1475,7 @@ it.effect("opens JetBrains IDEs on Windows through idea64.exe when bin is on PAT
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-idea-win-" });
+    const home = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-idea-win-" });
     const bin = path.join(home, "Programs", "IntelliJ IDEA 2025.3.1.1", "bin");
     yield* fs.makeDirectory(bin, { recursive: true });
     yield* fs.writeFileString(path.join(bin, "idea.bat"), "@echo off\r\n");

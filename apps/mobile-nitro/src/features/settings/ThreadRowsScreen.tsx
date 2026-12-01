@@ -5,10 +5,10 @@ import {
   hasDefaultThreadSwipes,
   DEFAULT_THREAD_SWIPES,
   THREAD_SWIPE_ACTIONS,
-} from "@t3tools/client-runtime/state/thread-list";
-import type { ThreadListProvider } from "@t3tools/client-runtime/state/thread-list-environments";
-import { resolveThreadProviderInstance } from "@t3tools/client-runtime/state/thread-provider-instance";
-import { resolveThreadActivityTimestamp } from "@t3tools/client-runtime/state/thread-sort";
+} from "@aoki/client-runtime/state/thread-list";
+import type { ThreadListProvider } from "@aoki/client-runtime/state/thread-list-environments";
+import { resolveThreadProviderInstance } from "@aoki/client-runtime/state/thread-provider-instance";
+import { resolveThreadActivityTimestamp } from "@aoki/client-runtime/state/thread-sort";
 import {
   findSidebarRowToken,
   insertSidebarRowSpacer,
@@ -27,12 +27,12 @@ import {
   type SidebarRowLayout,
   type SidebarRowLine,
   type SidebarRowToken,
-} from "@t3tools/client-runtime/thread-row-layout";
+} from "@aoki/client-runtime/thread-row-layout";
 import {
   previewThreads,
   seededPreviewRandom,
-} from "@t3tools/client-runtime/thread-row-preview-threads";
-import { EnvironmentId, ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts";
+} from "@aoki/client-runtime/thread-row-preview-threads";
+import { EnvironmentId, ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts";
 import { msg } from "gt-i18n";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { Text, View } from "nitro-ui-renderer";

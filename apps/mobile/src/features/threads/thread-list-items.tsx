@@ -1,4 +1,4 @@
-import type { ThreadGroupRow } from "@t3tools/client-runtime/state/thread-groups";
+import type { ThreadGroupRow } from "@aoki/client-runtime/state/thread-groups";
 import { useAtomValue } from "@effect/atom-react";
 import * as Dialog from "../../components/ui/Dialog";
 import type { ThreadRowProviderInstance } from "./thread-provider-instance";
@@ -22,27 +22,20 @@ import { staleThreadRowEnvironmentIdsAtom, threadEnvironment } from "../../state
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useVisibleSecondClock } from "./use-visible-second-clock";
 import type { ThreadMoveDestination } from "./threadOrder";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentThreadSearchMatch } from "@t3tools/client-runtime/state/thread-search";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
+import type { EnvironmentThreadSearchMatch } from "@aoki/client-runtime/state/thread-search";
 import {
   formatWorkingDurationLabel,
   resolveThreadWorkingStartedAt,
   workingDurationShownMs,
-} from "@t3tools/client-runtime/state/models";
-import {
-  type EnvironmentId,
-  type EnvironmentMachineKind,
-  type ThreadGroup,
-} from "@t3tools/contracts";
-import { toServerClock } from "@t3tools/client-runtime/clock";
-import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
-import { canMarkThreadUnread } from "@t3tools/client-runtime/state/thread-selection";
-import { canSnooze, type SnoozePreset } from "@t3tools/client-runtime/state/thread-settled";
-import { shouldRecedeThreadListRow } from "@t3tools/client-runtime/state/thread-status";
-import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
+} from "@aoki/client-runtime/state/models";
+import { type EnvironmentId, type EnvironmentMachineKind, type ThreadGroup } from "@aoki/contracts";
+import { toServerClock } from "@aoki/client-runtime/clock";
+import type { SnoozePresetSetting } from "@aoki/contracts/settings";
+import { canMarkThreadUnread } from "@aoki/client-runtime/state/thread-selection";
+import { canSnooze, type SnoozePreset } from "@aoki/client-runtime/state/thread-settled";
+import { shouldRecedeThreadListRow } from "@aoki/client-runtime/state/thread-status";
+import { threadChipCopyTarget } from "@aoki/client-runtime/thread-reference";
 import type { MenuAction } from "@react-native-menu/menu";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import {
@@ -82,14 +75,14 @@ import { AppText as Text } from "../../components/ui/AppText";
 import { Menu } from "../../components/ui/Menu";
 import { EnvironmentMachineSymbol } from "../../components/EnvironmentMachineSymbol";
 import { ProjectFavicon } from "../../components/ProjectFavicon";
-import { groupIconFallbacks } from "@t3tools/client-runtime/state/project-grouping";
+import { groupIconFallbacks } from "@aoki/client-runtime/state/project-grouping";
 import type {
   ProjectFolderDot,
   ThreadListGroupHeading,
   ThreadListProjectFolderListItem,
   ThreadListProjectFolderMoreListItem,
   ThreadListVariant,
-} from "@t3tools/client-runtime/state/thread-list";
+} from "@aoki/client-runtime/state/thread-list";
 import type { HomeProjectScope } from "../home/homeThreadList";
 import {
   ProviderIcon,
@@ -132,9 +125,9 @@ import {
   resolveThreadListSwipeActions,
   resolveThreadSwipeButtons,
   type ThreadSwipePreferences,
-} from "@t3tools/client-runtime/state/thread-list";
+} from "@aoki/client-runtime/state/thread-list";
 import { threadCanArchive } from "../home/threadArchive";
-import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
+import { threadCanStartHandoff } from "@aoki/client-runtime/state/peerLinks";
 import {
   THREAD_LIST_SETTLED_PAGE_COUNT,
   threadListShowMoreAccessibilityLabel,
@@ -164,7 +157,7 @@ import {
   resolveSidebarRowLines,
   type SidebarRowLayout,
   type SidebarRowToken,
-} from "@t3tools/client-runtime/thread-row-layout";
+} from "@aoki/client-runtime/thread-row-layout";
 
 interface StatusLabel {
   // Null when the icon and timer carry the status on their own.
@@ -343,7 +336,7 @@ export function ThreadRowStatus(props: {
         />
         <Text
           className={cn(
-            "text-xs font-t3-bold",
+            "text-xs font-aoki-bold",
             selected ? selectedThreadRowColors.foregroundClassName : "text-adaptive-sky-600-400",
           )}
         >
@@ -366,7 +359,7 @@ export function ThreadRowStatus(props: {
       />
       <Text
         className={cn(
-          "text-xs font-t3-bold",
+          "text-xs font-aoki-bold",
           selected ? selectedThreadRowColors.foregroundClassName : label.className,
         )}
       >
@@ -445,7 +438,7 @@ function ThreadListSection(props: {
     >
       <Text
         className={cn(
-          "text-xs font-t3-medium",
+          "text-xs font-aoki-medium",
           sidebarPane ? "text-drawer-foreground-muted" : "text-foreground-tertiary",
         )}
       >
@@ -537,7 +530,7 @@ function ThreadListShelfHeader(
       style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
     >
       <Text
-        className={cn("min-w-0 flex-1 text-xs font-t3-medium", textToneClassName)}
+        className={cn("min-w-0 flex-1 text-xs font-aoki-medium", textToneClassName)}
         numberOfLines={1}
       >
         {m(copy.label)}
@@ -630,7 +623,7 @@ const ThreadListProjectFolderHeader = memo(function ThreadListProjectFolderHeade
         />
         <Text
           className={cn(
-            "min-w-0 flex-1 text-base font-t3-medium",
+            "min-w-0 flex-1 text-base font-aoki-medium",
             sidebarPane ? "text-drawer-foreground" : "text-foreground",
           )}
           numberOfLines={1}
@@ -839,7 +832,7 @@ export const ThreadListGroupHeader = memo(function ThreadListGroupHeader(props: 
           </View>
           <Text
             className={cn(
-              "min-w-0 flex-1 text-sm font-t3-medium",
+              "min-w-0 flex-1 text-sm font-aoki-medium",
               heading.active && (sidebarPane ? "text-drawer-foreground" : "text-foreground"),
             )}
             style={heading.active ? undefined : { color: inactiveNameColor }}
@@ -1137,7 +1130,7 @@ export const ThreadListPendingRow = memo(function ThreadListPendingRow(props: {
     environmentId: pendingTask.environmentId,
     title: pendingTask.title,
     titleClassName: cn(
-      "text-base font-t3-medium",
+      "text-base font-aoki-medium",
       selected ? selectedThreadRowColors.foregroundClassName : rowAppearance.foregroundClassName,
     ),
     project: props.project,
@@ -1179,7 +1172,7 @@ export const ThreadListPendingRow = memo(function ThreadListPendingRow(props: {
       />
       <Text
         className={cn(
-          "text-xs font-t3-bold",
+          "text-xs font-aoki-bold",
           selected ? selectedThreadRowColors.foregroundClassName : "text-adaptive-amber-700-300",
         )}
       >
@@ -2155,7 +2148,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
     title: thread.title,
     titleClassName: cn(
       "text-base",
-      !recede && "font-t3-medium",
+      !recede && "font-aoki-medium",
       titleColor,
       isRegeneratingTitle && "opacity-55",
     ),
@@ -2532,7 +2525,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
             <Text
               className={cn(
                 "text-base",
-                inFolder && !recede && "font-t3-medium",
+                inFolder && !recede && "font-aoki-medium",
                 inFolder || selected ? titleColor : rowAppearance.mutedForegroundClassName,
                 (isRegeneratingTitle || (inFolder && fadeCard)) && "opacity-55",
               )}

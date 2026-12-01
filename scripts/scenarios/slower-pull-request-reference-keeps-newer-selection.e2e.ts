@@ -5,14 +5,14 @@ import {
   type PullRequestPreview,
   ProjectSnapshot,
   SourceControlProviderKind,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import { T3_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { environmentId, makeState, runPromise, test, WEB } from "./t3.ts";
+import { environmentId, makeState, runPromise, test, WEB } from "./aoki.ts";
 
 test(
   "An earlier pull request lookup leaves the newer link selected",

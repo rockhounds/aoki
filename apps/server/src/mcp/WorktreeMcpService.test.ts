@@ -12,8 +12,8 @@ import {
   ProviderInstanceId,
   ThreadId,
   WorktreeMcpHandoffInput,
-} from "@t3tools/contracts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@aoki/contracts";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -169,7 +169,7 @@ const makeHarness = (options: HarnessOptions = {}) => {
 
   const layerDatabase = SqlitePersistence.layerMemory.pipe(Layer.provide(NodeServices.layer));
   const layerConfig = ServerConfig.layerTest(process.cwd(), {
-    prefix: "t3-worktree-mcp-test-",
+    prefix: "aoki-worktree-mcp-test-",
   }).pipe(Layer.provide(NodeServices.layer));
   const layerSettings = ServerSettings.layerTest({
     newWorktreesStartFromOrigin: false,

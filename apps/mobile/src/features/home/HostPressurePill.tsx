@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
 import {
   canHideHostPressureUntilClear,
   type HostPressureHide,
@@ -9,8 +9,8 @@ import {
   hostPressureTitle,
   macOSMemoryMessage,
   shownHostPressureKinds,
-} from "@t3tools/client-runtime/host-pressure-dismissals";
-import { isAtomCommandInterrupted } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/host-pressure-dismissals";
+import { isAtomCommandInterrupted } from "@aoki/client-runtime/state/runtime";
 import {
   type EnvironmentId,
   HOST_PRESSURE_KINDS,
@@ -19,8 +19,8 @@ import {
   type HostPressureKind,
   type RunId,
   hostPressureRanking,
-} from "@t3tools/contracts";
-import { formatBytes } from "@t3tools/shared/formatBytes";
+} from "@aoki/contracts";
+import { formatBytes } from "@aoki/shared/formatBytes";
 import { AsyncResult } from "effect/reactivity";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
@@ -183,7 +183,7 @@ function HideOption(props: { readonly label: string; readonly onPress: () => voi
       onPress={props.onPress}
       className="active:opacity-70"
     >
-      <AppText textRole="footnote" className="font-t3-medium text-primary-text">
+      <AppText textRole="footnote" className="font-aoki-medium text-primary-text">
         {props.label}
       </AppText>
     </Pressable>
@@ -202,7 +202,7 @@ function SingleMachineDetails(props: {
       {props.entry.kinds.map((kind) => (
         <View key={kind} className="gap-1">
           {props.entry.kinds.length > 1 ? (
-            <AppText textRole="footnote" className="font-t3-medium text-foreground">
+            <AppText textRole="footnote" className="font-aoki-medium text-foreground">
               {m(hostPressureTitle(kind, props.machineName))}
             </AppText>
           ) : null}
@@ -242,7 +242,7 @@ function MachinesDetails(props: {
       {props.strained.map((entry) => (
         <View key={entry.environmentId} className="gap-2 border-t border-border pt-2">
           <View className="gap-0.5">
-            <AppText textRole="footnote" className="font-t3-medium text-foreground">
+            <AppText textRole="footnote" className="font-aoki-medium text-foreground">
               {entry.label}
             </AppText>
             {kinds.length > 1 ? (
@@ -353,7 +353,7 @@ function HostPressureAgentRow(props: {
           }}
           className={`active:opacity-70 ${stopping ? "opacity-50" : ""}`}
         >
-          <AppText textRole="footnote" className="font-t3-medium text-danger-foreground">
+          <AppText textRole="footnote" className="font-aoki-medium text-danger-foreground">
             {stopping ? gt`Stopping...` : gt`Force stop`}
           </AppText>
         </Pressable>

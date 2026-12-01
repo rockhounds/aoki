@@ -4,11 +4,11 @@ import {
   type ComposerContextRecord,
   OrchestrationMessageContext,
   type RunId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import {
   collectComposerContextReferences,
   replaceComposerContextReferences,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aoki/shared/composerContextReferences";
 import { Atom } from "effect/reactivity";
 import * as Schema from "effect/Schema";
 

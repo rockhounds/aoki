@@ -1,5 +1,5 @@
-import { fileLinkLabel } from "@t3tools/shared/fileLinks";
-import { resolveMarkdownFileIcon } from "@t3tools/shared/markdownFileIcon";
+import { fileLinkLabel } from "@aoki/shared/fileLinks";
+import { resolveMarkdownFileIcon } from "@aoki/shared/markdownFileIcon";
 import {
   decodeMarkdownString,
   extractInlineCodeSpans,
@@ -11,7 +11,7 @@ import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
   visitMarkdownLines,
-} from "@t3tools/shared/markdownLinks";
+} from "@aoki/shared/markdownLinks";
 
 // apps/mobile's useEnrichedLinkVariants pill geometry.
 const PILL = { radius: 6, paddingHorizontal: 5, paddingVertical: 2 };
@@ -911,7 +911,7 @@ export function inlineVideoLinks<T extends { readonly name: string }>(
     if (shared || targets.has(encoded)) {
       let suffix = 0;
       do {
-        destination = `${encoded}#t3-video-${suffix++}`;
+        destination = `${encoded}#aoki-video-${suffix++}`;
       } while (rendered.includes(destination) || targets.has(destination));
     }
     if (destination !== href) aliases.push(destination);

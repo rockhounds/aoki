@@ -1,12 +1,12 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { writeAgentMcpServerOff } from "@aoki/client-runtime/state/server";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import {
   AuthSettingsWriteScope,
   type EnvironmentId,
@@ -14,8 +14,8 @@ import {
   type ProviderThreadId,
   type ServerSettings,
   type ThreadId,
-} from "@t3tools/contracts";
-import { isAgentMcpServerOff, isT3McpServer } from "@t3tools/shared/agentTools";
+} from "@aoki/contracts";
+import { isAgentMcpServerOff, isAokiMcpServer } from "@aoki/shared/agentTools";
 import { T3UIKit } from "app-t3uikit";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-i18n";
@@ -146,7 +146,7 @@ function McpSignIn(props: {
   // Codex config overrides split keys on every dot, so a dotted name cannot be turned off there.
   const ownServer =
     settings != null &&
-    !isT3McpServer(settings, props.target.server) &&
+    !isAokiMcpServer(settings, props.target.server) &&
     !props.target.server.includes(".");
   const [url, setUrl] = useState<string | null>(null);
   const callbackUrl = useRef("");

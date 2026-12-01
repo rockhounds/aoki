@@ -30,8 +30,8 @@ import org.json.JSONObject
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/** One row of a [T3Menu]. A row with [children] opens them as a submenu in place. */
-internal data class T3MenuItem(
+/** One row of a [AokiMenu]. A row with [children] opens them as a submenu in place. */
+internal data class AokiMenuItem(
   val id: String,
   val title: String,
   val subtitle: String? = null,
@@ -42,18 +42,18 @@ internal data class T3MenuItem(
   val checked: Boolean = false,
   /** Toggles its check in place and leaves the menu open. */
   val keepsOpen: Boolean = false,
-  val children: List<T3MenuSection> = emptyList(),
+  val children: List<AokiMenuSection> = emptyList(),
 )
 
 /** Rows drawn together, with an optional heading and a divider from the section above. */
-internal data class T3MenuSection(val title: String? = null, val items: List<T3MenuItem>)
+internal data class AokiMenuSection(val title: String? = null, val items: List<AokiMenuItem>)
 
 /**
  * The app's popup menu, themed from the chrome config like the rest of the native chrome: a
  * rounded card in the theme's grouped-card color, the checked row as an accent pill, the app
  * font, and submenus that slide in over their parent with a row back.
  */
-internal class T3Menu private constructor(
+internal class AokiMenu private constructor(
   private val anchor: View,
   private val title: String?,
   private val gravity: Int,
@@ -61,7 +61,7 @@ internal class T3Menu private constructor(
   private val onDismiss: (() -> Unit)?,
 ) {
   private val context: Context = anchor.context
-  private val style = T3MenuStyle.resolve(context)
+  private val style = AokiMenuStyle.resolve(context)
   private val density = context.resources.displayMetrics.density
   private fun dp(value: Float) = (value * density).roundToInt()
 
@@ -83,7 +83,7 @@ internal class T3Menu private constructor(
   private var dismissing = false
   private var heightAnimator: ValueAnimator? = null
 
-  private fun show(sections: List<T3MenuSection>) {
+  private fun show(sections: List<AokiMenuSection>) {
     val display = Rect()
     anchor.getWindowVisibleDisplayFrame(display)
     val location = IntArray(2)
@@ -96,7 +96,7 @@ internal class T3Menu private constructor(
     // Every level is measured up front so the window can hold the largest one: first at its natural
     // width, so the card wraps its rows, then for its height at the width they share.
     val all = ArrayList<View>()
-    fun collect(level: View, entries: List<T3MenuSection>) {
+    fun collect(level: View, entries: List<AokiMenuSection>) {
       all += level
       for (item in entries.flatMap { it.items }) {
         if (item.children.isNotEmpty()) collect(buildLevel(item.children, item.title, submenu = true), item.children)
@@ -179,7 +179,7 @@ internal class T3Menu private constructor(
       .start()
   }
 
-  private fun select(item: T3MenuItem) {
+  private fun select(item: AokiMenuItem) {
     dismiss()
     onSelect(item.id)
   }
@@ -240,7 +240,7 @@ internal class T3Menu private constructor(
     }
   }
 
-  private fun buildLevel(sections: List<T3MenuSection>, header: String?, submenu: Boolean): View {
+  private fun buildLevel(sections: List<AokiMenuSection>, header: String?, submenu: Boolean): View {
     val list = LinearLayout(context).apply {
       orientation = LinearLayout.VERTICAL
       setPadding(dp(6f), dp(6f), dp(6f), dp(6f))
@@ -269,7 +269,7 @@ internal class T3Menu private constructor(
     }
   }
 
-  private fun row(item: T3MenuItem, showIcon: Boolean): View {
+  private fun row(item: AokiMenuItem, showIcon: Boolean): View {
     var checked = item.checked
     val pill = !item.keepsOpen
     val row = LinearLayout(context).apply {
@@ -438,14 +438,14 @@ internal class T3Menu private constructor(
     /** Opens [sections] under [anchor], or over it when there is more room above. */
     fun show(
       anchor: View,
-      sections: List<T3MenuSection>,
+      sections: List<AokiMenuSection>,
       title: String? = null,
       gravity: Int = Gravity.START,
       onDismiss: (() -> Unit)? = null,
       onSelect: (String) -> Unit,
-    ): T3Menu? {
+    ): AokiMenu? {
       if (sections.all { it.items.isEmpty() } || anchor.windowToken == null) return null
-      val menu = T3Menu(anchor, title?.takeIf { it.isNotEmpty() }, gravity, onSelect, onDismiss)
+      val menu = AokiMenu(anchor, title?.takeIf { it.isNotEmpty() }, gravity, onSelect, onDismiss)
       menu.show(sections)
       return menu
     }
@@ -455,12 +455,12 @@ internal class T3Menu private constructor(
       rows: List<T>,
       section: (T) -> String,
       titled: Boolean,
-      item: (T) -> T3MenuItem,
-    ): List<T3MenuSection> {
-      val order = LinkedHashMap<String, MutableList<T3MenuItem>>()
+      item: (T) -> AokiMenuItem,
+    ): List<AokiMenuSection> {
+      val order = LinkedHashMap<String, MutableList<AokiMenuItem>>()
       for (row in rows) order.getOrPut(section(row)) { ArrayList() } += item(row)
       return order.map { (name, items) ->
-        T3MenuSection(if (titled && order.size > 1 && name.isNotEmpty()) name else null, items)
+        AokiMenuSection(if (titled && order.size > 1 && name.isNotEmpty()) name else null, items)
       }
     }
 
@@ -469,14 +469,14 @@ internal class T3Menu private constructor(
       rows: List<T>,
       id: (T) -> String,
       parent: (T) -> String,
-      item: (T, List<T3MenuSection>) -> T3MenuItem,
-    ): List<T3MenuSection> {
+      item: (T, List<AokiMenuSection>) -> AokiMenuItem,
+    ): List<AokiMenuSection> {
       val byParent = rows.groupBy(parent)
-      fun level(parentId: String): List<T3MenuSection> {
+      fun level(parentId: String): List<AokiMenuSection> {
         val children = byParent[parentId].orEmpty().filter { id(it) != parentId }
         if (children.isEmpty()) return emptyList()
         return listOf(
-          T3MenuSection(
+          AokiMenuSection(
             items = children.map { row ->
               val key = id(row)
               item(row, if (key.isEmpty()) emptyList() else level(key))
@@ -496,7 +496,7 @@ internal class T3Menu private constructor(
 }
 
 /** Menu colors and fonts from the theme's chrome config, with the navigation palette as fallback. */
-internal object T3MenuStyle {
+internal object AokiMenuStyle {
   class Resolved(
     val dark: Boolean,
     val background: Int,
@@ -559,9 +559,9 @@ internal object T3MenuStyle {
 }
 
 /** A filter menu's rows: those sharing a `group` form one section, titled when there are several. */
-internal fun filterMenuSections(filters: List<NavigationFilter>): List<T3MenuSection> =
-  T3Menu.sectioned(filters, { it.group }, titled = true) { filter ->
-    T3MenuItem(
+internal fun filterMenuSections(filters: List<NavigationFilter>): List<AokiMenuSection> =
+  AokiMenu.sectioned(filters, { it.group }, titled = true) { filter ->
+    AokiMenuItem(
       id = filter.id,
       title = filter.title,
       subtitle = filter.subtitle,
@@ -574,9 +574,9 @@ internal fun filterMenuSections(filters: List<NavigationFilter>): List<T3MenuSec
   }
 
 /** ContextMenuView's rows: an item that others name as `parent` opens them as a submenu. */
-internal fun contextMenuSections(entries: List<MenuItem>): List<T3MenuSection> =
-  T3Menu.tree(entries, { it.id }, { it.parent }) { entry, children ->
-    T3MenuItem(
+internal fun contextMenuSections(entries: List<MenuItem>): List<AokiMenuSection> =
+  AokiMenu.tree(entries, { it.id }, { it.parent }) { entry, children ->
+    AokiMenuItem(
       id = entry.id,
       title = entry.title,
       subtitle = entry.subtitle,

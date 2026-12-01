@@ -46,7 +46,7 @@ import com.clerk.ui.userprofile.custom.UserProfileCustomRow
 import com.clerk.ui.userprofile.custom.UserProfileRowIcon
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.margelo.nitro.app.t3uikit.T3MenuStyle
+import com.margelo.nitro.app.t3uikit.AokiMenuStyle
 import com.margelo.nitro.core.Callback
 import com.margelo.nitro.core.Promise
 import com.margelo.nitro.core.callAndForget
@@ -227,7 +227,7 @@ class HybridT3Clerk : HybridT3ClerkSpec() {
       // Clerk paints `muted` behind whole profile sections and `neutral` behind rows, so they stay a
       // hair off the page like apps/mobile's clerk-theme.json; inputs keep the stronger fill.
       val surface = lift(if (palette.dark) 0.04f else 0.03f)
-      val card = Color(T3MenuStyle.resolve(AndroidHost.context).background)
+      val card = Color(AokiMenuStyle.resolve(AndroidHost.context).background)
       val colors = ClerkColors(
         primary = color(palette.actionBg),
         primaryForeground = color(palette.actionFg),

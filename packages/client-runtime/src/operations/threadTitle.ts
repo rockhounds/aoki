@@ -1,11 +1,11 @@
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
-import type { ChatAttachment } from "@t3tools/contracts";
-import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@t3tools/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@t3tools/shared/composerInlineTokens";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { truncate } from "@t3tools/shared/String";
+import type { ChatAttachment } from "@aoki/contracts";
+import { assistantCitationsToPlainText } from "@aoki/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@aoki/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@aoki/shared/composerInlineTokens";
+import { voiceMessageDuration } from "@aoki/shared/speech";
+import { truncate } from "@aoki/shared/String";
 
 import { collectComposerModelMentions } from "../composerModelMentions.ts";
 

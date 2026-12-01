@@ -11,8 +11,8 @@ import {
   ThreadId,
   type OrchestrationV2DomainEvent,
   type ServerSettings,
-} from "@t3tools/contracts";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+} from "@aoki/contracts";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -108,7 +108,7 @@ const layerEnvironment = (
   } = {},
 ) => {
   const layerBase = McpToolkitSupport.makeMcpTestBaseLayer({
-    prefix: "t3-mcp-environment-",
+    prefix: "aoki-mcp-environment-",
     name: "mcp-environment",
     environmentDescriptor: {
       environmentId,

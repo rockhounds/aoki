@@ -1,14 +1,14 @@
-import { threadErrorText } from "@t3tools/client-runtime/state/threads";
+import { threadErrorText } from "@aoki/client-runtime/state/threads";
 import { useAtomValue } from "@effect/atom-react";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
+import { scopedThreadKey } from "@aoki/client-runtime/environment";
+import { formatAttachmentSize } from "@aoki/client-runtime/state/attachments";
+import { voiceMessageDuration } from "@aoki/shared/speech";
+import { filePreviewDelimiter, parseDelimitedPreview } from "@aoki/shared/delimitedPreview";
 import {
   decodeFilePreviewText,
   FILE_TEXT_PREVIEW_MAX_BYTES,
   filePreviewKind,
-} from "@t3tools/shared/filePreview";
+} from "@aoki/shared/filePreview";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
