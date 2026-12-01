@@ -1,4 +1,4 @@
-import { presentThreadShell, type EnvironmentProject } from "@t3tools/client-runtime/state/models";
+import { presentThreadShell, type EnvironmentProject } from "@aoki/client-runtime/state/models";
 import {
   type EnvironmentId,
   IssueTrackerKind,
@@ -8,7 +8,7 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react";
 
@@ -230,7 +230,7 @@ function previewProjects(
       updatedAt: "2026-01-01T00:00:00.000Z",
     }) satisfies EnvironmentProject;
   return [
-    project("preview-project-app", "t3code", "T3", "blue"),
+    project("preview-project-app", "aoki", "T3", "blue"),
     project("preview-project-site", "website", "WS", "emerald"),
   ];
 }

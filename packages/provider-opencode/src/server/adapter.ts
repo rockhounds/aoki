@@ -9,9 +9,9 @@ import type {
   Todo as OpenCodeTodo,
   ToolPart,
 } from "@opencode-ai/sdk/v2";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { getModelSelectionStringOptionValue } from "@t3tools/shared/model";
-import { causeErrorTag } from "@t3tools/shared/observability";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { getModelSelectionStringOptionValue } from "@aoki/shared/model";
+import { causeErrorTag } from "@aoki/shared/observability";
 import {
   type AgentFeedbackMode,
   defaultInstanceIdForDriver,
@@ -39,7 +39,7 @@ import {
   type RuntimeRequestId,
   type ThreadId,
   settingsSecretLiteral,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { OpenCodeSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -58,35 +58,35 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import { brokenVersionDetail } from "@t3tools/provider-core/server/compatibility";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { mcpToolPresentation } from "@t3tools/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
+import { brokenVersionDetail } from "@aoki/provider-core/server/compatibility";
+import * as ProviderHost from "@aoki/provider-core/server/ProviderHost";
+import { mcpToolPresentation } from "@aoki/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@aoki/provider-core/server/ProviderEventLoggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@t3tools/provider-core/server/nativeProtocolLogging";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
-import { t3OrchestrationSystemPrompt } from "@t3tools/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
+} from "@aoki/provider-core/server/nativeProtocolLogging";
+import { mergeProviderInstanceEnvironment } from "@aoki/provider-core/server/instanceEnvironment";
+import { t3OrchestrationSystemPrompt } from "@aoki/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@aoki/provider-core/server/runtimeInstructions";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "./providerErrorMessage.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
-import { providerMessageTextWithAttachmentPaths } from "@t3tools/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import { makeProviderFailure } from "@aoki/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@aoki/provider-core/server/selectionTransition";
+import { providerMessageTextWithAttachmentPaths } from "@aoki/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapterDriver";
+} from "@aoki/provider-core/server/adapterDriver";
 import {
   makeSubagentChildThread,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
+} from "@aoki/provider-core/server/subagentProjection";
 import { openCodeCommandFailed, openCodeToolOutput, openCodeToolTurnItem } from "./toolItems.ts";
 
 export const OPENCODE_PROVIDER = ProviderDriverKind.make("opencode");

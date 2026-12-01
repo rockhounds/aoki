@@ -1,6 +1,6 @@
-import { changeRequestReferenceAutolinker } from "@t3tools/client-runtime/pull-request-references";
-import { setMarkdownTaskChecked } from "@t3tools/shared/markdownTaskEdits";
-import { markdownTaskMarkerOffset } from "@t3tools/shared/markdownTaskList";
+import { changeRequestReferenceAutolinker } from "@aoki/client-runtime/pull-request-references";
+import { setMarkdownTaskChecked } from "@aoki/shared/markdownTaskEdits";
+import { markdownTaskMarkerOffset } from "@aoki/shared/markdownTaskList";
 import { describe, expect, it } from "vite-plus/test";
 
 import { nativePullRequestMarkdown } from "./pullRequestAutolinks";

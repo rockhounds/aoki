@@ -6,18 +6,20 @@ import {
   type VcsStatusRemoteResult,
   type VcsStatusResult,
   type VcsStatusStreamEvent,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as Arr from "effect/Array";
 import * as Result from "effect/Result";
 
 import { foldLatinDiacritics } from "./path.ts";
 
-export const WORKTREE_BRANCH_PREFIX = "t3";
+export const WORKTREE_BRANCH_PREFIX = "aoki";
+// Worktrees created before the Aoki rename still carry T3 Code's prefix.
+const LEGACY_WORKTREE_BRANCH_PREFIX = "t3";
 const TEMP_WORKTREE_HEX_TOKEN = "[0-9a-f]{8}";
 const TEMP_WORKTREE_UUID_V4_TOKEN =
   "[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}";
 const TEMP_WORKTREE_BRANCH_PATTERN = new RegExp(
-  `^(?:${WORKTREE_BRANCH_PREFIX}[-/]${TEMP_WORKTREE_HEX_TOKEN}|t3code(?:[-/]${TEMP_WORKTREE_HEX_TOKEN}|\\/${TEMP_WORKTREE_UUID_V4_TOKEN}))$`,
+  `^(?:(?:${WORKTREE_BRANCH_PREFIX}|${LEGACY_WORKTREE_BRANCH_PREFIX})[-/]${TEMP_WORKTREE_HEX_TOKEN}|t3code(?:[-/]${TEMP_WORKTREE_HEX_TOKEN}|\\/${TEMP_WORKTREE_UUID_V4_TOKEN}))$`,
 );
 
 export function sanitizeBranchFragment(raw: string): string {
@@ -118,12 +120,16 @@ export function buildTemporaryWorktreeBranchName(
   return `${WORKTREE_BRANCH_PREFIX}/${token}`;
 }
 
-/** Flatten temporary t3/<hex> refs because an existing t3 branch blocks nested refs. */
+/** Flatten temporary aoki/<hex> refs because an existing aoki branch blocks nested refs. */
 export function flattenTemporaryWorktreeBranchName(refName: string): string {
   const normalized = refName.trim().toLowerCase();
-  const tokenStart = normalized.search(/[-/]/) + 1;
-  const token = normalized.slice(tokenStart, tokenStart + 8);
-  return `${WORKTREE_BRANCH_PREFIX}-${token}`;
+  const separator = normalized.search(/[-/]/);
+  const token = normalized.slice(separator + 1, separator + 9);
+  const prefix =
+    normalized.slice(0, separator) === LEGACY_WORKTREE_BRANCH_PREFIX
+      ? LEGACY_WORKTREE_BRANCH_PREFIX
+      : WORKTREE_BRANCH_PREFIX;
+  return `${prefix}-${token}`;
 }
 
 export function isTemporaryWorktreeBranch(refName: string): boolean {

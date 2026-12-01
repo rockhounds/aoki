@@ -1,4 +1,4 @@
-import { EnvironmentId, type EnvironmentCloudLinkStateResult } from "@t3tools/contracts";
+import { EnvironmentId, type EnvironmentCloudLinkStateResult } from "@aoki/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import "~/index.css";

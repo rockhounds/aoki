@@ -2,8 +2,8 @@ import {
   RelayAuthInvalidError,
   RelayEnvironmentConnectNotAuthorizedError,
   RelayEnvironmentEndpointTimedOutError,
-} from "@t3tools/contracts/relay";
-import { EnvironmentAuthInvalidError } from "@t3tools/contracts";
+} from "@aoki/contracts/relay";
+import { EnvironmentAuthInvalidError } from "@aoki/contracts";
 import { describe, expect, it } from "@effect/vitest";
 
 import {

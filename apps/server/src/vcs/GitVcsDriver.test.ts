@@ -19,9 +19,9 @@ import { ChildProcessSpawner } from "effect/process";
 import * as Metric from "effect/Metric";
 import { assert, it } from "@effect/vitest";
 
-import { CheckpointRef, GitCommandError, VcsProcessExitError } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
+import { CheckpointRef, GitCommandError, VcsProcessExitError } from "@aoki/contracts";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { symlinksSupported } from "@aoki/shared/testing/symlinks";
 import * as ServerConfig from "../config.ts";
 import { gitCommandDuration, gitCommandsTotal } from "../observability/Metrics.ts";
 import * as CheckpointStore from "../checkpointing/CheckpointStore.ts";
@@ -3146,7 +3146,7 @@ it.effect("deletes checkpoint refs without walking submodules in a repository th
         },
       }),
     );
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-checkpoint-delete-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-checkpoint-delete-" });
     const { git, checkpointRef } = yield* makeCheckpointFixture(driver, cwd);
     yield* driver.checkpoints.captureCheckpoint({ cwd, checkpointRef });
     commands.length = 0;

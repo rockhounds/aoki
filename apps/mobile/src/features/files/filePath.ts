@@ -1,10 +1,7 @@
-import type { FilesystemEntryMetadata } from "@t3tools/contracts";
-import { filePreviewDelimiter } from "@t3tools/shared/delimitedPreview";
-import { joinPath, resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
-import {
-  isWorkspaceAudioPreviewPath,
-  isWorkspaceVideoPreviewPath,
-} from "@t3tools/shared/filePreview";
+import type { FilesystemEntryMetadata } from "@aoki/contracts";
+import { filePreviewDelimiter } from "@aoki/shared/delimitedPreview";
+import { joinPath, resolvePathLinkTarget } from "@aoki/shared/fileLinks";
+import { isWorkspaceAudioPreviewPath, isWorkspaceVideoPreviewPath } from "@aoki/shared/filePreview";
 
 function isWindowsAbsolutePath(value: string): boolean {
   return /^[A-Za-z]:[\\/]/.test(value) || value.startsWith("\\\\");

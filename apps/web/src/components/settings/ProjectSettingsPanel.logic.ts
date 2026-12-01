@@ -1,4 +1,4 @@
-import type { ProjectIconOverride } from "@t3tools/contracts";
+import type { ProjectIconOverride } from "@aoki/contracts";
 
 import type {
   SidebarProjectGroupMember,

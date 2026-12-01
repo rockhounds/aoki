@@ -1,13 +1,13 @@
 import type { Element, Root } from "hast";
 import { toHtml } from "hast-util-to-html";
 import { describe, expect, it } from "vite-plus/test";
-import { serializeComposerFileLink } from "@t3tools/shared/composerTrigger";
-import { searchableMessageSegments } from "@t3tools/shared/threadFindText";
+import { serializeComposerFileLink } from "@aoki/shared/composerTrigger";
+import { searchableMessageSegments } from "@aoki/shared/threadFindText";
 import {
   encodeMarkdownLinkBoundaryWhitespace,
   extractMarkdownLinkHrefs,
   isMarkdownFileLinkLabel,
-} from "@t3tools/shared/markdownLinks";
+} from "@aoki/shared/markdownLinks";
 
 import {
   decodeMarkdownLinkEscapes,

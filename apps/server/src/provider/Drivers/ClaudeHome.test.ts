@@ -5,7 +5,7 @@ import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 
 import {
   claudeLocalSettingsDirectory,
@@ -21,7 +21,7 @@ it.layer(NodeServices.layer)("ClaudeHome", (it) => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const repo = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-local-" });
+      const repo = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-local-" });
       const worktree = path.join(repo, ".claude", "worktrees", "feature\u2028tools");
       const worktreeGitDir = path.join(repo, ".git", "worktrees", "feature\u2028tools");
       yield* fileSystem.makeDirectory(worktree, { recursive: true });

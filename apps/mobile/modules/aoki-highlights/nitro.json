@@ -1,0 +1,20 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["aokihighlights"],
+  "ios": {
+    "iosModuleName": "AokiHighlightsNative"
+  },
+  "android": {
+    "androidNamespace": ["aokihighlights"],
+    "androidCxxLibName": "aokihighlights"
+  },
+  "autolinking": {
+    "AokiHighlights": {
+      "all": {
+        "language": "c++",
+        "implementationClassName": "HybridAokiHighlights"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules", "Vendor"]
+}

@@ -1,4 +1,4 @@
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
+import { splitsSurrogatePair } from "@aoki/shared/assistantCitations";
 
 const REGIONAL_INDICATOR = /^\p{RI}$/u;
 

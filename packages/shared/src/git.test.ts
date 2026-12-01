@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@t3tools/contracts";
-import type { VcsStatusRemoteResult, VcsStatusResult } from "@t3tools/contracts";
+import { SourceControlProviderKind } from "@aoki/contracts";
+import type { VcsStatusRemoteResult, VcsStatusResult } from "@aoki/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -355,8 +355,16 @@ describe("isTemporaryWorktreeBranch", () => {
 
   it("normalizes a UUID-shaped random callback to the canonical 8-hex form", () => {
     expect(buildTemporaryWorktreeBranchName(() => "f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12")).toBe(
-      `${WORKTREE_BRANCH_PREFIX}/f4ae4e0e`,
+      "aoki/f4ae4e0e",
     );
+  });
+
+  it("matches legacy t3 temporary worktree refs", () => {
+    expect(isTemporaryWorktreeBranch("t3/deadbeef")).toBe(true);
+    expect(isTemporaryWorktreeBranch("t3-deadbeef")).toBe(true);
+    expect(isTemporaryWorktreeBranch("t3/feature")).toBe(false);
+    expect(flattenTemporaryWorktreeBranchName("t3/deadbeef")).toBe("t3-deadbeef");
+    expect(flattenTemporaryWorktreeBranchName("aoki/deadbeef")).toBe("aoki-deadbeef");
   });
 
   it("matches legacy t3code temporary worktree refs", () => {
@@ -373,7 +381,7 @@ describe("isTemporaryWorktreeBranch", () => {
     expect(isTemporaryWorktreeBranch("t3code/f4ae4e0e-f971-4d48-c4f2-9cf0aa54ab12")).toBe(false);
   });
 
-  it("matches the flat fallback used when a plain t3 branch exists", () => {
+  it("matches the flat fallback used when a plain aoki branch exists", () => {
     const flat = flattenTemporaryWorktreeBranchName(`${WORKTREE_BRANCH_PREFIX}/deadbeef`);
     expect(flat).toBe(`${WORKTREE_BRANCH_PREFIX}-deadbeef`);
     expect(isTemporaryWorktreeBranch(flat)).toBe(true);

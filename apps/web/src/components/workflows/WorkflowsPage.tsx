@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { workflowReferenceThreadId } from "@t3tools/client-runtime/workflows";
-import { EnvironmentId, type WorkflowRunSubject } from "@t3tools/contracts";
+import { workflowReferenceThreadId } from "@aoki/client-runtime/workflows";
+import { EnvironmentId, type WorkflowRunSubject } from "@aoki/contracts";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import { FileCode2Icon } from "lucide-react";
@@ -182,7 +182,7 @@ export function WorkflowsPage() {
     if (event.repeat) return;
     toggleRunPanel();
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- subscribes to the document right panel shortcut
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- subscribes to the document right panel shortcut
   useEffect(() => {
     document.addEventListener("keydown", onRightPanelKeyDown);
     return () => document.removeEventListener("keydown", onRightPanelKeyDown);
@@ -273,7 +273,7 @@ export function WorkflowsPage() {
               >
                 <SelectTrigger
                   size="sm"
-                  aria-label={gt("Environment", { $context: "a T3 Code server to pick" })}
+                  aria-label={gt("Environment", { $context: "an Aoki server to pick" })}
                 >
                   <SelectValue>
                     {away ??
@@ -405,7 +405,7 @@ export function WorkflowsPage() {
         {environmentId === null || !paneOpen ? null : (
           <PreviewPanelShell
             mode={wide ? "inline" : "embedded"}
-            widthStorageKey="t3code:workflow-pane-width"
+            widthStorageKey="aoki:workflow-pane-width"
             defaultWidth={
               typeof window === "undefined" ? 640 : Math.min(672, Math.floor(window.innerWidth / 2))
             }
