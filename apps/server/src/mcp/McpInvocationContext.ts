@@ -10,13 +10,13 @@ import {
   type OrchestrationV2LinkedSender,
   type RuntimeMode,
   type ThreadId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as Context from "effect/Context";
 import type * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import type { McpToolExposureMode } from "@t3tools/provider-core/server/mcpSession";
-import { formatThreadLink, hostedThreadLink } from "@t3tools/shared/threadLinks";
+import type { McpToolExposureMode } from "@aoki/provider-core/server/mcpSession";
+import { formatThreadLink, hostedThreadLink } from "@aoki/shared/threadLinks";
 
 const ALL_MCP_CAPABILITIES = [
   "preview",
@@ -66,6 +66,8 @@ export interface McpClientCaller {
  * `clientModeCeiling`), so a client gains nothing by sending a broad one.
  */
 export const MODE_LIMIT_HEADER = "t3-mode-limit";
+/** Read like `T3-Mode-Limit`; peers still send that name, since older servers read only it. */
+export const AOKI_MODE_LIMIT_HEADER = "aoki-mode-limit";
 
 /**
  * `T3-Link-Expires-At: <ISO time>` answers a peer link's request with when its
@@ -202,7 +204,7 @@ export const threadLinkFor = (
 export class McpInvocationContext extends Context.Service<
   McpInvocationContext,
   McpInvocationScope
->()("t3/mcp/McpInvocationContext") {}
+>()("aoki/mcp/McpInvocationContext") {}
 
 export const pendingUploadOwner = (scope: McpInvocationScope): string =>
   scope.thread?.threadId ?? scope.requestNamespace;

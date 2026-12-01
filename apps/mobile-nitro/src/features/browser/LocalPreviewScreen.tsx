@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@t3tools/contracts";
-import { normalizePreviewUrl } from "@t3tools/shared/preview";
+import type { EnvironmentId } from "@aoki/contracts";
+import { normalizePreviewUrl } from "@aoki/shared/preview";
 import { msg } from "gt-i18n";
 import { useRef, useState } from "react";
 import { useNavigation, useRoute } from "nitro-ui-navigation";

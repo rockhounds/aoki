@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/evals",
+  "name": "@aoki/evals",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,10 +16,10 @@
     "test": "vp test run --config ../vite.config.ts --dir ."
   },
   "dependencies": {
+    "@aoki/contracts": "workspace:*",
+    "@aoki/provider-core": "workspace:*",
+    "@aoki/shared": "workspace:*",
     "@effect/platform-node": "catalog:",
-    "@t3tools/contracts": "workspace:*",
-    "@t3tools/provider-core": "workspace:*",
-    "@t3tools/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

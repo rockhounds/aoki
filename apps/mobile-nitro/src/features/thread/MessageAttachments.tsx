@@ -1,7 +1,7 @@
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
-import type { ChatAttachment, EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
-import { imageMimeType } from "@t3tools/shared/image";
-import { videoMimeType } from "@t3tools/shared/video";
+import { formatAttachmentSize } from "@aoki/client-runtime/state/attachments";
+import type { ChatAttachment, EnvironmentId, ScopedThreadRef } from "@aoki/contracts";
+import { imageMimeType } from "@aoki/shared/image";
+import { videoMimeType } from "@aoki/shared/video";
 import { msg } from "gt-i18n";
 import { useEffect, useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

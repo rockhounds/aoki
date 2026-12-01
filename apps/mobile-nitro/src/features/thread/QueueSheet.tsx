@@ -1,20 +1,20 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { collectComposerModelMentions } from "@t3tools/client-runtime/composer-model-mentions";
-import { queuedRunEditBlockedReason } from "@t3tools/client-runtime/queued-run-edit";
-import { resolveUserMessagePresentation } from "@t3tools/client-runtime/user-message";
-import type { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts";
-import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
+import { collectComposerModelMentions } from "@aoki/client-runtime/composer-model-mentions";
+import { queuedRunEditBlockedReason } from "@aoki/client-runtime/queued-run-edit";
+import { resolveUserMessagePresentation } from "@aoki/client-runtime/user-message";
+import type { EnvironmentId, RunId, ThreadId } from "@aoki/contracts";
+import { assistantCitationsToPlainText } from "@aoki/shared/assistantCitations";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
   stripAttachmentOnlyBootstrapPrompt,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aoki/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerFileLinksToPlainText,
   restoreTrailingTokenSpace,
-} from "@t3tools/shared/composerInlineTokens";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
+} from "@aoki/shared/composerInlineTokens";
+import { markdownMathRanges } from "@aoki/shared/markdownMath";
 import { T3UIKit } from "app-t3uikit";
 import * as Cause from "effect/Cause";
 import { Atom } from "effect/reactivity";
@@ -212,7 +212,7 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
                 }}
               >
                 <View layout={{ flex: 1, gap: 2 }}>
-                  {attribution === "t3code" ? (
+                  {attribution === "aoki" ? (
                     <Text fontSize={11} fontWeight="medium" color={theme.muted}>
                       {m(msg("Sent by T3 Code"))}
                     </Text>

@@ -1,11 +1,11 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { CommandId, ThreadId } from "@t3tools/contracts";
+import { CommandId, ThreadId } from "@aoki/contracts";
 import { expect } from "e2e";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 // A shell keeps an environment's 25 newest settled threads; older ones are paged in.
 const NEWER_SETTLED = 25;
@@ -62,7 +62,7 @@ test(
     await browser.evaluate(
       () =>
         new Promise<null>((resolve, reject) => {
-          const open = indexedDB.open("t3code:connection-runtime");
+          const open = indexedDB.open("aoki:connection-runtime");
           open.onerror = () => reject(open.error);
           open.onsuccess = () => {
             const tx = open.result.transaction("shell", "readwrite");

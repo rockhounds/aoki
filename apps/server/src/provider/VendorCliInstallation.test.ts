@@ -1,10 +1,10 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderDriverKind, type ProviderInstallState } from "@t3tools/contracts";
-import { withVendorCliInstallPath } from "@t3tools/provider-core/server/instanceEnvironment";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import type { VendorCliInstallDriver } from "@t3tools/shared/vendorCliInstall";
+import { ProviderDriverKind, type ProviderInstallState } from "@aoki/contracts";
+import { withVendorCliInstallPath } from "@aoki/provider-core/server/instanceEnvironment";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import type { VendorCliInstallDriver } from "@aoki/shared/vendorCliInstall";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -28,7 +28,7 @@ const claudeCli = `#!/bin/sh\nprintf '%s\\n' '2.1.400 (Claude Code)'\n`;
 /** A temp HOME and a fake vendor script; the service runs `sh <script>` in place of the vendor's. */
 const makeHarness = Effect.fn("VendorCliInstallation.test.makeHarness")(function* (script: string) {
   const fs = yield* FileSystem.FileSystem;
-  const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-vendor-install-" });
+  const home = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-vendor-install-" });
   const scriptPath = `${home}/install.sh`;
   yield* fs.writeFileString(scriptPath, script.replaceAll("$T3_TEST_HOME", home));
   const service = yield* VendorCliInstallation.make({

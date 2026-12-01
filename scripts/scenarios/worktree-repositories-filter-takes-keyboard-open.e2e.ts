@@ -5,7 +5,7 @@ import * as Path from "effect/Path";
 
 import { T3_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./t3.ts";
+import { makeState, runPromise, test, WEB } from "./aoki.ts";
 
 const AUTHOR = ["-c", "user.name=Scenario", "-c", "user.email=scenario@example.invalid"];
 
@@ -34,7 +34,7 @@ test(
           yield* git([...AUTHOR, "commit", "--quiet", "--message", "Initial commit"]);
         }
         yield* fs.writeFileString(
-          path.join(folder, "t3.json"),
+          path.join(folder, "aoki.json"),
           '{ "defaultThreadEnvMode": "worktree" }',
         );
         return folder;

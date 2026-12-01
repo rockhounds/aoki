@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { ProjectReadFileError, type AssetResource, type ScopedThreadRef } from "@t3tools/contracts";
-import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
+import { ProjectReadFileError, type AssetResource, type ScopedThreadRef } from "@aoki/contracts";
+import { filePreviewDelimiter, parseDelimitedPreview } from "@aoki/shared/delimitedPreview";
 import {
   filePreviewKind,
   isWorkspaceBrowserPreviewPath,
   isWorkspaceImagePreviewPath,
-} from "@t3tools/shared/filePreview";
-import { fileBasename, isAbsolutePath, resolveWorkspaceFilePath } from "@t3tools/shared/path";
+} from "@aoki/shared/filePreview";
+import { fileBasename, isAbsolutePath, resolveWorkspaceFilePath } from "@aoki/shared/path";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";

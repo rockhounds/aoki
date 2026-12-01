@@ -36,7 +36,7 @@ If `t3` reports a server is already running, connect with `t3 pair` or pass a se
 
 ### Intel Macs
 
-There is no standalone `t3` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/pingdotgg/t3code/blob/main/docs/operations/00_development.md#first-checkout)):
+There is no standalone `aoki` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/pingdotgg/t3code/blob/main/docs/operations/00_development.md#first-checkout)):
 
 ```bash
 git clone https://github.com/pingdotgg/t3code
@@ -109,7 +109,7 @@ T3CODE_CODEX_PROBE_TIMEOUT_MS=60000 T3CODE_CLAUDE_PROBE_TIMEOUT_MS=60000 t3 serv
 | ------------ | -------------------------------------- |
 | Codex        | `T3CODE_CODEX_PROBE_TIMEOUT_MS`        |
 | Claude       | `T3CODE_CLAUDE_PROBE_TIMEOUT_MS`       |
-| Grok Build   | `T3CODE_CURSOR_PROBE_TIMEOUT_MS`       |
+| Grok Build   | `AOKI_CURSOR_PROBE_TIMEOUT_MS`       |
 | Antigravity  | `T3CODE_ANTIGRAVITY_PROBE_TIMEOUT_MS`  |
 | Kiro         | `T3CODE_KIRO_PROBE_TIMEOUT_MS`         |
 | fx           | `T3CODE_FX_PROBE_TIMEOUT_MS`           |

@@ -1,7 +1,7 @@
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- Effect's Crypto has no generateKeyPairSync.
 import * as NodeCrypto from "node:crypto";
-import { EnvironmentId } from "@t3tools/contracts";
-import { RELAY_MINT_REQUEST_TYP, signRelayJwt } from "@t3tools/shared/relayJwt";
+import { EnvironmentId } from "@aoki/contracts";
+import { RELAY_MINT_REQUEST_TYP, signRelayJwt } from "@aoki/shared/relayJwt";
 import { assert, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -330,7 +330,7 @@ it.effect("clears and cancels pending host enrollment on unlink and skips stale 
       onHttpRequest: (url, stored) => {
         seenUrls.push(url);
         if (url.endsWith("/link")) {
-          // Simulate CLI `t3 connect unlink` removing the request while `/link` is in flight.
+          // Simulate CLI `aoki connect unlink` removing the request while `/link` is in flight.
           stored.delete(CLOUD_HOST_REQUEST_SECRET);
           return Response.json({
             ok: true,

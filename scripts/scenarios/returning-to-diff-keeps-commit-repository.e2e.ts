@@ -1,4 +1,4 @@
-import { CommandId, EnvironmentHttpApi } from "@t3tools/contracts";
+import { CommandId, EnvironmentHttpApi } from "@aoki/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -7,7 +7,7 @@ import * as HttpApiClient from "effect/http-api/HttpApiClient";
 
 import { T3_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./t3.ts";
+import { makeState, runPromise, test, WEB } from "./aoki.ts";
 
 test(
   "Returning to Diff keeps the selected commit in its repository",

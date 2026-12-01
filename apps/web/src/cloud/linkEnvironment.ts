@@ -16,15 +16,15 @@ import {
   EnvironmentHttpUnauthorizedError,
   EnvironmentId,
   WS_METHODS,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import {
   type RelayEnvironmentLinkResponse,
   type RelayManagedEndpointProviderKind,
-} from "@t3tools/contracts/relay";
-import { EnvironmentRegistry, EnvironmentSupervisor } from "@t3tools/client-runtime/connection";
-import { request, runStream } from "@t3tools/client-runtime/rpc";
-import { ManagedRelay, relayRequestFailureDetail } from "@t3tools/client-runtime/relay";
-import { executeConnectedEnvironmentHttpRequest } from "@t3tools/client-runtime/state/environmentHttpAuth";
+} from "@aoki/contracts/relay";
+import { EnvironmentRegistry, EnvironmentSupervisor } from "@aoki/client-runtime/connection";
+import { request, runStream } from "@aoki/client-runtime/rpc";
+import { ManagedRelay, relayRequestFailureDetail } from "@aoki/client-runtime/relay";
+import { executeConnectedEnvironmentHttpRequest } from "@aoki/client-runtime/state/environmentHttpAuth";
 
 import { m } from "../i18n/messages";
 import { resolveCloudPublicConfig } from "./publicConfig";
@@ -69,7 +69,7 @@ const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelayClientA
     if (status.status === "unsupported") {
       return yield* new CloudEnvironmentLinkError({
         message: m(
-          msg`T3 Code cannot install the relay client automatically on ${{ platform: status.platform }}-${{ arch: status.arch }}.`,
+          msg`Aoki cannot install the relay client automatically on ${{ platform: status.platform }}-${{ arch: status.arch }}.`,
         ),
       });
     }
@@ -107,7 +107,7 @@ const ensureRelayClientAvailable = Effect.fn("linkEnvironment.ensureRelayClientA
         message:
           installedStatus.status === "unsupported"
             ? m(
-                msg`T3 Code cannot install the relay client automatically on ${{ platform: installedStatus.platform }}-${{ arch: installedStatus.arch }}.`,
+                msg`Aoki cannot install the relay client automatically on ${{ platform: installedStatus.platform }}-${{ arch: installedStatus.arch }}.`,
               )
             : m(msg("The relay client is still unavailable after installation.")),
       });
@@ -397,7 +397,7 @@ export const linkEnvironmentToCloud: (input: {
   const configuredRelayUrl = relayUrl();
   if (!configuredRelayUrl) {
     return yield* new CloudEnvironmentLinkError({
-      message: m(msg`${{ name: "T3CODE_RELAY_URL" }} is not configured.`),
+      message: m(msg`${{ name: "AOKI_RELAY_URL" }} is not configured.`),
     });
   }
   const managedTunnelsEnabled = (input.mode ?? "managed") === "managed";

@@ -1,17 +1,17 @@
 import {
   collectComposerModelMentions,
   type ComposerModelMentionOccurrence,
-} from "@t3tools/client-runtime/composer-model-mentions";
-import { isProviderSkillUserInvocable } from "@t3tools/client-runtime/providerSkills";
-import { filePreviewKind } from "@t3tools/shared/filePreview";
-import { videoMimeType } from "@t3tools/shared/video";
+} from "@aoki/client-runtime/composer-model-mentions";
+import { isProviderSkillUserInvocable } from "@aoki/client-runtime/providerSkills";
+import { filePreviewKind } from "@aoki/shared/filePreview";
+import { videoMimeType } from "@aoki/shared/video";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
 import {
   assistantCitationLabel,
   collectAssistantCitations,
   expandAssistantCitationsForProvider,
-} from "@t3tools/shared/assistantCitations";
+} from "@aoki/shared/assistantCitations";
 import {
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
   COMPOSER_CONTEXT_MAX_RECORDS,
@@ -21,22 +21,22 @@ import {
   type ServerProviderSkill,
   type EnvironmentContextRecord,
   type EnvironmentId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as Schema from "effect/Schema";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   collectComposerContextReferences,
   isImageReferencesOnly,
   sanitizeComposerContextLabel,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aoki/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerMathRanges,
   type ComposerInlineToken,
-} from "@t3tools/shared/composerInlineTokens";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
+} from "@aoki/shared/composerInlineTokens";
+import { markdownMathRanges } from "@aoki/shared/markdownMath";
 
-export { reidentifyComposerContext } from "@t3tools/shared/composerContextReferences";
+export { reidentifyComposerContext } from "@aoki/shared/composerContextReferences";
 
 const isMessageContext = Schema.is(OrchestrationMessageContext);
 const decodeMessageContext = Schema.decodeUnknownOption(OrchestrationMessageContext);

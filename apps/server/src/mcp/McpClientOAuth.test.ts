@@ -4,7 +4,7 @@ import * as NodeHttp from "node:http";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import type { ResolvedMcpServer } from "@t3tools/contracts";
+import type { ResolvedMcpServer } from "@aoki/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
@@ -147,7 +147,7 @@ const approve = (authorizationUrl: string) => {
 
 const layer = McpClientOAuth.layer.pipe(
   Layer.provideMerge(ServerSecretStore.layer),
-  Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-oauth-test-" })),
+  Layer.provideMerge(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-mcp-oauth-test-" })),
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
 );
 

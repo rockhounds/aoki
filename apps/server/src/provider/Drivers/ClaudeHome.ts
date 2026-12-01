@@ -1,4 +1,4 @@
-import type { ClaudeSettings, ProviderInstanceEnvironment } from "@t3tools/contracts";
+import type { ClaudeSettings, ProviderInstanceEnvironment } from "@aoki/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -7,9 +7,9 @@ import * as Schema from "effect/Schema";
 import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,
-} from "@t3tools/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@aoki/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@aoki/provider-core/server/pathExpansion";
+import * as HostProcess from "@aoki/shared/HostProcess";
 
 import { parseGitfileTarget } from "../../project/worktreeContainer.ts";
 import { readClaudeSettingsEnv } from "./ClaudeSkills.ts";

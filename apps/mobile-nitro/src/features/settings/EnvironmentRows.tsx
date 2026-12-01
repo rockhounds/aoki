@@ -9,15 +9,15 @@ import {
   hasSavedBearerRoute,
   hostFreezeNotice,
   orchestrationProtocolCompatibilityError,
-} from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { Discovery, relayOfflineReasonMessage } from "@t3tools/client-runtime/relay";
-import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/connection";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { Discovery, relayOfflineReasonMessage } from "@aoki/client-runtime/relay";
+import { runAtomCommand, squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
 import {
   type EnvironmentId,
   type EnvironmentMachineKind,
   resolveEnvironmentMachineKind,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as Option from "effect/Option";
 import { msg, type Msg } from "gt-i18n";
 import { useState } from "react";
@@ -776,7 +776,7 @@ export function CloudEnvironmentRows(props: {
     <View layout={{ gap: 12, paddingTop: showHeader ? 20 : 0 }}>
       {showHeader ? (
         <Text fontSize={14} fontWeight="bold" color={theme.secondary} layout={{ paddingLeft: 4 }}>
-          {/* oxlint-disable-next-line t3code/no-untranslated-copy -- product name */}
+          {/* oxlint-disable-next-line aoki/no-untranslated-copy -- product name */}
           T3 CONNECT
         </Text>
       ) : null}

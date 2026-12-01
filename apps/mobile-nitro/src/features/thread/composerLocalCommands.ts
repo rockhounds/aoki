@@ -3,16 +3,16 @@ import {
   isAtomCommandInterrupted,
   isAtomCommandOutcomeUnknown,
   runAtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
-import { deriveThreadTitleSeed } from "@t3tools/client-runtime/operations";
+} from "@aoki/client-runtime/state/runtime";
+import { deriveThreadTitleSeed } from "@aoki/client-runtime/operations";
 import {
   type CodexFeedbackSubmission,
   submitCodexFeedback,
-} from "@t3tools/client-runtime/state/threads";
+} from "@aoki/client-runtime/state/threads";
 import {
   makeUnconfirmedSideChatForks,
   sideChatHasStarted,
-} from "@t3tools/client-runtime/unconfirmed-side-chat-fork";
+} from "@aoki/client-runtime/unconfirmed-side-chat-fork";
 import {
   type ChatAttachment,
   CommandId,
@@ -22,10 +22,10 @@ import {
   type RuntimeMode,
   type ScopedThreadRef,
   ThreadId,
-} from "@t3tools/contracts";
-import { stripAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
-import { orchestrationV2WorktreePending } from "@t3tools/shared/orchestrationV2ThreadError";
-import { hasProviderUsageLimits } from "@t3tools/shared/usageLimits";
+} from "@aoki/contracts";
+import { stripAttachmentOnlyBootstrapPrompt } from "@aoki/shared/composerContextReferences";
+import { orchestrationV2WorktreePending } from "@aoki/shared/orchestrationV2ThreadError";
+import { hasProviderUsageLimits } from "@aoki/shared/usageLimits";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 

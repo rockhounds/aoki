@@ -15,7 +15,7 @@ import {
   type ThreadHandoffProjectChoice,
   type ThreadId,
   TurnItemId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -111,7 +111,7 @@ export class ThreadHandoff extends Context.Service<
     /** Settles one thread's move now: what the follower does when its turn ends. */
     readonly settle: (threadId: ThreadId) => Effect.Effect<void>;
   }
->()("t3/peer/handoff/ThreadHandoff") {}
+>()("aoki/peer/handoff/ThreadHandoff") {}
 
 const STILL_FENCED =
   "This thread arrived over a limited link. Its user here makes it a normal thread before it can move on.";
@@ -145,7 +145,7 @@ const fromRemote = (cause: OrchestratorMcpFailure) =>
   new ThreadHandoffError({
     reason: "failed",
     message: refusesArgument(cause, "subagentBranches")
-      ? "Update T3 Code on the other machine before moving a thread with subagent branches."
+      ? "Update Aoki on the other machine before moving a thread with subagent branches."
       : cause.message,
     cause,
   });
@@ -416,7 +416,7 @@ const make = Effect.gen(function* () {
         ? [
             names.length <= 4_000
               ? `Branches carried by this move: ${names}.`
-              : `This move carried ${branches.length} branches. List them with git branch --list 't3code/moved/*'.`,
+              : `This move carried ${branches.length} branches. List them with git branch --list 'aoki/moved/*'.`,
           ]
         : []),
       ...(missing.length
@@ -593,7 +593,7 @@ const make = Effect.gen(function* () {
                   Effect.provideService(Path.Path, path),
                 )
               : [];
-      const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-handoff-" }).pipe(
+      const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-handoff-" }).pipe(
         Effect.mapError(
           () =>
             new ThreadHandoffError({

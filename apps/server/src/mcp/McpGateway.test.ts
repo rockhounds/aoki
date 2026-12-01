@@ -14,8 +14,8 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+} from "@aoki/contracts";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -277,7 +277,7 @@ const ids = Layer.mock(IdAllocator.IdAllocatorV2)({
 const shared = McpGateway.layer.pipe(
   Layer.provideMerge(McpClientOAuth.layer),
   Layer.provide(ServerSecretStore.layer),
-  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-gateway-test-" })),
+  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-mcp-gateway-test-" })),
   Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
 );
 

@@ -303,7 +303,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "t3-server-environment-name-test-",
+        prefix: "aoki-server-environment-name-test-",
       });
       yield* Effect.gen(function* () {
         const settings = yield* ServerSettings.ServerSettingsService;

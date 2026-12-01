@@ -2,7 +2,7 @@
 // Only the bytes pass through, never T3's schemas, so foreign payloads and SSE reach the agent
 // as the upstream sent them. The session's T3 bearer stops here; the upstream's own token is
 // added here and goes nowhere else.
-import { mcpServerVariableRecord, type ThreadId } from "@t3tools/contracts";
+import { mcpServerVariableRecord, type ThreadId } from "@aoki/contracts";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -216,9 +216,7 @@ const makeHandler = Effect.gen(function* () {
     const handshake = body === undefined || isHandshake(body);
     const signInRequired = Effect.sync(() => route.setSignInRequired(true)).pipe(
       Effect.andThen(handshake ? Effect.void : notices.announce(scope.thread.threadId, name)),
-      Effect.as(
-        refuse(401, "mcp_sign_in_required", `Sign in to ${name} in T3 Code, then try again.`),
-      ),
+      Effect.as(refuse(401, "mcp_sign_in_required", `Sign in to ${name} in Aoki, then try again.`)),
     );
     /**
      * Authorization as of now, checked right before anything goes upstream: the credential still

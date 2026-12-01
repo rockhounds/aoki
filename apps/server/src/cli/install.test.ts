@@ -132,10 +132,10 @@ it.layer(NodeServices.layer)("t3 install", (it) => {
       yield* provide(installCli());
       assert.equal(yield* fs.readFileString(link), posixLauncherScript(executable));
 
-      // install.sh can have written the script through a symlinked T3CODE_HOME.
+      // install.sh can have written the script through a symlinked AOKI_HOME.
       yield* fs.makeDirectory(path.dirname(older));
       yield* fs.writeFileString(older, "", { mode: 0o755 });
-      yield* fs.symlink(path.join(root, ".t3"), alias);
+      yield* fs.symlink(path.join(root, ".aoki"), alias);
       yield* fs.writeFileString(
         link,
         posixLauncherScript(path.join(alias, "runtime/versions/0.0.1/t3")),

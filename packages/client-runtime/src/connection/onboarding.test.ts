@@ -4,7 +4,7 @@ import {
   type AuthEnvironmentScope,
   type DpopFailureReason,
   ORCHESTRATION_PROTOCOL_VERSION,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -917,7 +917,7 @@ describe("pairing directly over T3 Connect", () => {
       const registered: Array<ConnectionRegistration> = [];
       const error = yield* run({ calls, registered, sessionKeyPairing: false }).pipe(Effect.flip);
 
-      expect(error.message).toContain("Update T3 Code");
+      expect(error.message).toContain("Update Aoki");
       expect(calls).toEqual([]);
       expect(registered).toEqual([]);
     }),

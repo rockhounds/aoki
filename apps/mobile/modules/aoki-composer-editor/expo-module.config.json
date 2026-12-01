@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["AokiComposerEditorModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.aokicomposereditor.AokiComposerEditorModule"]
+  }
+}

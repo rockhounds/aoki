@@ -2,7 +2,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Layer from "effect/Layer";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Digest from "effect/crypto/Digest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -1188,7 +1188,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("Antigravity inst
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const baseDir = yield* fs
-          .makeTempDirectoryScoped({ prefix: "t3-agy-env-test-" })
+          .makeTempDirectoryScoped({ prefix: "aoki-agy-env-test-" })
           .pipe(Effect.flatMap((directory) => fs.realPath(directory)));
         const emptyDirectories = ["a", "b", "c", "d", "e"].map((name) => path.join(baseDir, name));
         for (const directory of emptyDirectories) yield* fs.makeDirectory(directory);

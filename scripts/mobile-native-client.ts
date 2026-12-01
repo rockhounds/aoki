@@ -1,8 +1,8 @@
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { isCommandAvailable, resolveSpawnCommand } from "@t3tools/shared/shell";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { isCommandAvailable, resolveSpawnCommand } from "@aoki/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Console from "effect/Console";
 import * as Context from "effect/Context";
@@ -151,8 +151,8 @@ const clientApps = {
   expo: {
     name: "expo",
     directory: "apps/mobile",
-    packageName: "@t3tools/mobile",
-    bundleId: { ios: "com.t3tools.t3code.dev", android: "com.t3tools.t3code.dev" },
+    packageName: "@aoki/mobile",
+    bundleId: { ios: "io.github.rockhounds.aoki.dev", android: "io.github.rockhounds.aoki.dev" },
     artifactNames: { ios: "T3CodeDev.app", android: "app-debug.apk" },
     variant: "development",
     install: "vp run mobile:install",
@@ -161,7 +161,7 @@ const clientApps = {
   nitro: {
     name: "nitro",
     directory: "apps/mobile-nitro",
-    packageName: "@t3tools/mobile-nitro",
+    packageName: "@aoki/mobile-nitro",
     bundleId: { ios: "com.t3tools.nitrotrial.dev", android: "com.t3tools.nitrotrial" },
     artifactNames: { ios: "ReactNitro.app", android: "app-debug.apk" },
     variant: "nitro-development",
@@ -257,7 +257,7 @@ const command = Effect.fn("nativeClient.command")(function* (
         ...(sdk ? { ANDROID_HOME: sdk } : {}),
         APP_VARIANT: "development",
         MOBILE_VERSION_POLICY: "appVersion",
-        T3CODE_IOS_PERSONAL_TEAM: "0",
+        AOKI_IOS_PERSONAL_TEAM: "0",
         CI: "1",
         EXPO_NO_GIT_STATUS: "1",
         // macOS tar otherwise adds AppleDouble entries that change the extracted bundle.
@@ -801,7 +801,7 @@ const buildExpo = Effect.fn("nativeClient.buildExpo")(function* (
     );
   }
   yield* prebuild;
-  const output = yield* fs.makeTempDirectoryScoped({ prefix: "t3-native-client-" });
+  const output = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-native-client-" });
   yield* command("pod", ["install"], true, path.join(app, "ios"));
   // One device-independent arm64 simulator build installs on every iPhone and iPad simulator.
   yield* command(
@@ -1151,7 +1151,7 @@ export const resolveArtifact = Effect.fn("nativeClient.resolveArtifact")(functio
   const path = yield* Path.Path;
   const app = yield* ClientApp;
   const key = clientKey(app, platform, abi, fingerprint);
-  const directory = path.join(home, ".cache/t3code/native-clients/artifacts", key);
+  const directory = path.join(home, ".cache/aoki/native-clients/artifacts", key);
   const artifact = { directory, file: path.join(directory, app.artifactNames[platform]) };
   if (yield* fs.exists(artifact.file)) {
     yield* Console.error(`Using cached client ${key}.`);
@@ -1397,7 +1397,7 @@ const installIntoSession = Effect.fn("nativeClient.installIntoSession")(function
         ...(app.name === "nitro"
           ? ["--relaunch", ...server.flatMap((argument) => ["--launch-args", argument])]
           : [
-              `t3code-dev://expo-development-client/?url=${url}&disableOnboarding=1&disableFab=1&disableAutoLaunch=1`,
+              `aoki-dev://expo-development-client/?url=${url}&disableOnboarding=1&disableFab=1&disableAutoLaunch=1`,
             ]),
         ...target,
       ],
@@ -1539,7 +1539,7 @@ const main = Command.make(
       return yield* new NativeClientError({
         message: "HOME or USERPROFILE must be set to store native client records.",
       });
-    const cache = path.join(home, ".cache/t3code/native-clients");
+    const cache = path.join(home, ".cache/aoki/native-clients");
     const app = yield* ClientApp;
     const records = app.name === "expo" ? platform : `${app.name}-${platform}`;
     const recordPath = path.join(cache, records, `${yield* digest(device)}.json`);

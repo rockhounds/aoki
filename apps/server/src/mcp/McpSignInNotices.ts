@@ -1,5 +1,5 @@
-import { CommandId, type ThreadId } from "@t3tools/contracts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import { CommandId, type ThreadId } from "@aoki/contracts";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -23,7 +23,7 @@ export class McpSignInNotices extends Context.Service<
       requested?: boolean,
     ) => Effect.Effect<void>;
   }
->()("t3/mcp/McpSignInNotices") {}
+>()("aoki/mcp/McpSignInNotices") {}
 
 const make = Effect.gen(function* () {
   const projections = yield* ProjectionStore.ProjectionStoreV2;
@@ -73,7 +73,7 @@ const make = Effect.gen(function* () {
               type: "system_notice",
               message: requested
                 ? `Sign in to ${server} to finish setting it up.`
-                : `Sign in to ${server} in T3 Code for the agent to use it.`,
+                : `Sign in to ${server} in Aoki for the agent to use it.`,
               mcpSignIn: requested ? { server, requested: true } : { server },
             },
           },

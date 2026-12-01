@@ -1,5 +1,5 @@
-import { AgentFeedbackKind, AgentFeedbackTrace } from "@t3tools/contracts";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+import { AgentFeedbackKind, AgentFeedbackTrace } from "@aoki/contracts";
+import { resolveAokiMcpToolId } from "@aoki/shared/aokiMcpToolPresentation";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
@@ -127,92 +127,92 @@ export class FeedbackStorageError extends Schema.TaggedError<FeedbackStorageErro
 /** The MCP client label `t3 feedback` signs in with, so its reports count as `cli`. */
 export const FEEDBACK_CLI_CLIENT_LABEL = "t3 feedback cli";
 
-/** Listed `t3` command paths a report may name. */
+/** Listed `aoki` command paths a report may name. */
 const T3_CLI_COMMANDS: ReadonlyArray<string> = [
-  "t3",
-  "t3 help",
-  "t3 serve",
-  "t3 app",
-  "t3 pair",
-  "t3 auth",
-  "t3 auth connect-device",
-  "t3 auth connect-device approve",
-  "t3 auth connect-device list",
-  "t3 auth connect-device revoke",
-  "t3 auth pairing",
-  "t3 auth pairing create",
-  "t3 auth pairing list",
-  "t3 auth pairing revoke",
-  "t3 auth session",
-  "t3 auth session issue",
-  "t3 auth session list",
-  "t3 auth session revoke",
-  "t3 environment",
-  "t3 environment name",
-  "t3 environment link",
-  "t3 environment list",
-  "t3 environment unlink",
-  "t3 browser",
-  "t3 browser setup",
-  "t3 project",
-  "t3 project add",
-  "t3 project remove",
-  "t3 project rename",
-  "t3 thread",
-  "t3 thread list",
-  "t3 thread start",
-  "t3 thread send",
-  "t3 thread show",
-  "t3 feedback",
-  "t3 feedback list",
-  "t3 workflow",
-  "t3 workflow start",
-  "t3 workflow list",
-  "t3 workflow show",
-  "t3 workflow resume",
-  "t3 workflow cancel",
-  "t3 workflow signal",
-  "t3 workflow withdraw",
-  "t3 workflow questions",
-  "t3 workflow hooks",
-  "t3 workflow store",
-  "t3 workflow store list",
-  "t3 workflow store set",
-  "t3 workflow store delete",
-  "t3 up",
-  "t3 status",
-  "t3 service",
-  "t3 service install",
-  "t3 service restart",
-  "t3 service uninstall",
-  "t3 service status",
-  "t3 service protect",
-  "t3 update",
-  "t3 install",
-  "t3 uninstall",
-  "t3 theme",
-  "t3 theme set",
-  "t3 theme clear",
-  "t3 theme show",
-  "t3 trace",
-  "t3 trace summary",
-  "t3 doctor",
-  "t3 policy",
-  "t3 policy show",
-  "t3 policy check",
-  "t3 policy templates",
-  "t3 policy settings",
-  "t3 triage",
-  "t3 connect",
-  "t3 connect link",
-  "t3 connect login",
-  "t3 connect logout",
-  "t3 connect publish",
-  "t3 connect request",
-  "t3 connect request status",
-  "t3 connect request cancel",
-  "t3 connect status",
-  "t3 connect unlink",
+  "aoki",
+  "aoki help",
+  "aoki serve",
+  "aoki app",
+  "aoki pair",
+  "aoki auth",
+  "aoki auth connect-device",
+  "aoki auth connect-device approve",
+  "aoki auth connect-device list",
+  "aoki auth connect-device revoke",
+  "aoki auth pairing",
+  "aoki auth pairing create",
+  "aoki auth pairing list",
+  "aoki auth pairing revoke",
+  "aoki auth session",
+  "aoki auth session issue",
+  "aoki auth session list",
+  "aoki auth session revoke",
+  "aoki environment",
+  "aoki environment name",
+  "aoki environment link",
+  "aoki environment list",
+  "aoki environment unlink",
+  "aoki browser",
+  "aoki browser setup",
+  "aoki project",
+  "aoki project add",
+  "aoki project remove",
+  "aoki project rename",
+  "aoki thread",
+  "aoki thread list",
+  "aoki thread start",
+  "aoki thread send",
+  "aoki thread show",
+  "aoki feedback",
+  "aoki feedback list",
+  "aoki workflow",
+  "aoki workflow start",
+  "aoki workflow list",
+  "aoki workflow show",
+  "aoki workflow resume",
+  "aoki workflow cancel",
+  "aoki workflow signal",
+  "aoki workflow withdraw",
+  "aoki workflow questions",
+  "aoki workflow hooks",
+  "aoki workflow store",
+  "aoki workflow store list",
+  "aoki workflow store set",
+  "aoki workflow store delete",
+  "aoki up",
+  "aoki status",
+  "aoki service",
+  "aoki service install",
+  "aoki service restart",
+  "aoki service uninstall",
+  "aoki service status",
+  "aoki service protect",
+  "aoki update",
+  "aoki install",
+  "aoki uninstall",
+  "aoki theme",
+  "aoki theme set",
+  "aoki theme clear",
+  "aoki theme show",
+  "aoki trace",
+  "aoki trace summary",
+  "aoki doctor",
+  "aoki policy",
+  "aoki policy show",
+  "aoki policy check",
+  "aoki policy templates",
+  "aoki policy settings",
+  "aoki triage",
+  "aoki connect",
+  "aoki connect link",
+  "aoki connect login",
+  "aoki connect logout",
+  "aoki connect publish",
+  "aoki connect request",
+  "aoki connect request status",
+  "aoki connect request cancel",
+  "aoki connect status",
+  "aoki connect unlink",
 ];
 
 export type FeedbackInput = typeof FeedbackInput.Type;
@@ -223,8 +223,8 @@ export type FeedbackReport = typeof FeedbackReport.Type;
 const T3_PREFIX = /^(?:mcp__t3[-_]?code(?:[-_]direct)?__|t3[-_]?code(?:[-_]direct)?[.:/])/iu;
 
 /** The bare name of a registered T3 tool however a provider prefixed it, else undefined. */
-export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>) => {
-  const tool = resolveT3McpToolId(name) ?? name.replace(T3_PREFIX, "");
+export const resolveAokiToolName = (name: string, toolNames: ReadonlyArray<string>) => {
+  const tool = resolveAokiMcpToolId(name) ?? name.replace(T3_PREFIX, "");
   if (toolNames.includes(tool)) return tool;
   // OpenCode 2 prefixes tools with `t3-code-<thread>_`, underscores and all: the longest name wins.
   if (!/^t3-code-/iu.test(name)) return undefined;
@@ -234,12 +234,12 @@ export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>
 };
 
 /**
- * The stored subject: a T3 tool, a `t3` command, or `general` for anything else. An agent names
+ * The stored subject: a T3 tool, a `aoki` command, or `general` for anything else. An agent names
  * what it had trouble with, such as a bundled CLI; refusing that loses the report, and storing it
  * would send its free text.
  */
 export const resolveFeedbackSubject = (value: string, toolNames: ReadonlyArray<string>) => {
   const subject = value.trim();
   if (T3_CLI_COMMANDS.includes(subject)) return subject;
-  return resolveT3ToolName(subject, toolNames) ?? "general";
+  return resolveAokiToolName(subject, toolNames) ?? "general";
 };

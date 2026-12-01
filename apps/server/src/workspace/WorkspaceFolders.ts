@@ -9,13 +9,13 @@ import {
   type WorkspaceListFoldersResult,
   type WorkspaceScanFoldersInput,
   type WorkspaceScanFoldersResult,
-} from "@t3tools/contracts";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { fromLenientJson } from "@t3tools/shared/schemaJson";
-import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts";
-import { parseT3ProjectFile } from "@t3tools/shared/t3ProjectFile";
+} from "@aoki/contracts";
+import { expandHomePath } from "@aoki/provider-core/server/pathExpansion";
+import { splitsSurrogatePair } from "@aoki/shared/assistantCitations";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { fromLenientJson } from "@aoki/shared/schemaJson";
+import { AOKI_PROJECT_FILE_NAME } from "@aoki/contracts";
+import { parseAokiProjectFile } from "@aoki/shared/aokiProjectFile";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -76,7 +76,7 @@ export class WorkspaceFolders extends Context.Service<
       input: WorkspaceScanFoldersInput,
     ) => Effect.Effect<WorkspaceScanFoldersResult, WorkspaceFoldersError>;
   }
->()("t3/workspace/WorkspaceFolders") {}
+>()("aoki/workspace/WorkspaceFolders") {}
 
 const DETECTION_CONCURRENCY = 8;
 const nameGraphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
@@ -355,8 +355,8 @@ export const discoverFolders = Effect.fn("WorkspaceFolders.discover")(function* 
   const { realPath, ownsHistory } = yield* folderProbes;
   const root = path.resolve(expandHomePath(workspaceRoot.trim(), yield* HostProcess.HomeDirectory));
   const ignored = (
-    parseT3ProjectFile(
-      yield* readRegularFile(path.join(root, T3_PROJECT_FILE_NAME)).pipe(
+    parseAokiProjectFile(
+      yield* readRegularFile(path.join(root, AOKI_PROJECT_FILE_NAME)).pipe(
         Effect.orElseSucceed(() => ""),
       ),
     )?.ignoreRepositories ?? []

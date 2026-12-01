@@ -220,6 +220,15 @@ describe("scoreThreadSearch", () => {
     expect(rankTitles("lakebed", named)).toEqual(["Lakebed", "Lakebed perf audit"]);
   });
 
+  it("finds a branch pasted with the app's worktree prefix", () => {
+    const subject = thread("Cmd+K search", { branch: "aoki/cmdk-search-v2" });
+    expect(scoreThreadSearch(foldSearchQuery("aoki/cmdk-search-v2"), subject, NOW)).not.toBeNull();
+    expect(scoreThreadSearch(foldSearchQuery("aoki/cmdk"), subject, NOW)).not.toBeNull();
+    const legacy = thread("Cmd+K search", { branch: "t3/cmdk-search-v2" });
+    expect(scoreThreadSearch(foldSearchQuery("t3/cmdk-search-v2"), legacy, NOW)).not.toBeNull();
+    expect(scoreThreadSearch(foldSearchQuery("t3/cmdk"), legacy, NOW)).not.toBeNull();
+  });
+
   it("ranks a title holding the words above the app's own branch prefix and project name", () => {
     const busy = { activityAt: NOW, opens: { openedAt: NOW, score: 6, picks: [] } };
     expect(

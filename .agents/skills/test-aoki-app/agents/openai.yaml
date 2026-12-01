@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aoki App Testing"
+  short_description: "Test web and desktop in Aoki's Browser panel"
+  default_prompt: "Use $test-aoki-app to verify the affected web or desktop flow through Aoki's Browser panel."

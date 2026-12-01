@@ -11,12 +11,12 @@ import {
   type ServerConfig,
   type ServerProviderModel,
   type ThreadId,
-} from "@t3tools/contracts";
-import { withImplicitFastModeDefault } from "@t3tools/shared/model";
+} from "@aoki/contracts";
+import { withImplicitFastModeDefault } from "@aoki/shared/model";
 import {
   resolveProjectSettings,
   type LegacyProjectSettingsFields,
-} from "@t3tools/shared/projectSettings";
+} from "@aoki/shared/projectSettings";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 

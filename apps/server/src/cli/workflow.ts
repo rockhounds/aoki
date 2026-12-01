@@ -1,5 +1,5 @@
-import { WorkflowHook, WorkflowRunStatus } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { WorkflowHook, WorkflowRunStatus } from "@aoki/contracts";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -289,7 +289,7 @@ const signalCommand = Command.make("signal", {
         });
       }
       // An agent answers through this command, so its answer is named after its thread.
-      const callingThread = (yield* HostProcess.Environment).T3CODE_THREAD_ID?.trim();
+      const callingThread = (yield* HostProcess.Environment).AOKI_THREAD_ID?.trim();
       const threadTitle =
         callingThread === undefined || callingThread === ""
           ? undefined

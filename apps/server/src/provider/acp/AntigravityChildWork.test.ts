@@ -405,7 +405,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-idle-" });
+      const profile = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-agy-idle-" });
       const writeJson = (segments: ReadonlyArray<string>, value: unknown) => {
         const file = path.join(profile, "antigravity-acp", "brain", ...segments);
         return fs
@@ -457,7 +457,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-long-session-" });
+        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-agy-long-session-" });
         const writeJson = (segments: ReadonlyArray<string>, value: unknown) => {
           const file = path.join(profile, "antigravity-acp", "brain", ...segments);
           return fs

@@ -1,14 +1,14 @@
 // @effect-diagnostics globalTimers:off - The retry backoff runs outside an Effect runtime.
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { asLaunchingThread } from "@t3tools/client-runtime/state/thread-inbox";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
+import { asLaunchingThread } from "@aoki/client-runtime/state/thread-inbox";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import {
   pendingThreadCreationShell,
   resolveThreadOutboxDeliveryAction,
   shouldRetryThreadOutboxDelivery,
   threadOutboxRetryDelayMs,
-} from "@t3tools/client-runtime/state/thread-outbox";
+} from "@aoki/client-runtime/state/thread-outbox";
 import {
   AuthOrchestrationOperateScope,
   CommandId,
@@ -21,9 +21,9 @@ import {
   ProviderInteractionMode,
   RuntimeMode,
   ThreadId,
-} from "@t3tools/contracts";
-import { restoreAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
-import { buildTemporaryWorktreeBranchName } from "@t3tools/shared/git";
+} from "@aoki/contracts";
+import { restoreAttachmentOnlyBootstrapPrompt } from "@aoki/shared/composerContextReferences";
+import { buildTemporaryWorktreeBranchName } from "@aoki/shared/git";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

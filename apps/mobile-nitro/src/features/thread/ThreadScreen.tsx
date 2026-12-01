@@ -2,23 +2,23 @@ import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import {
   resolveThreadWorkingStartedAt,
   threadRuntimeCanArchive,
-} from "@t3tools/client-runtime/state/models";
+} from "@aoki/client-runtime/state/models";
 import {
   threadCanStartHandoff,
   threadHandoffClosesComposer,
-} from "@t3tools/client-runtime/state/peerLinks";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { resolveProjectDisplayTitle } from "@t3tools/client-runtime/state/project-grouping";
+} from "@aoki/client-runtime/state/peerLinks";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { resolveProjectDisplayTitle } from "@aoki/client-runtime/state/project-grouping";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import {
   type EnvironmentProject,
   SYNCING_SHOW_DELAY_MS,
-} from "@t3tools/client-runtime/state/shell";
+} from "@aoki/client-runtime/state/shell";
 import {
   deriveProviderSubagentStatus,
   deriveRunlessWorkStartedAt,
@@ -27,12 +27,12 @@ import {
   deriveThreadStructureRuntime,
   formatModelSelectionEffort,
   threadRuntimeHasInterruptibleRun,
-} from "@t3tools/client-runtime/state/thread-execution";
+} from "@aoki/client-runtime/state/thread-execution";
 import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   threadErrorText,
-} from "@t3tools/client-runtime/state/threads";
-import { workspacePreparationRetryRunIds } from "@t3tools/client-runtime/state/turn-item-presentation";
+} from "@aoki/client-runtime/state/threads";
+import { workspacePreparationRetryRunIds } from "@aoki/client-runtime/state/turn-item-presentation";
 import {
   buildThreadFeed,
   createThreadFeedCache,
@@ -43,15 +43,15 @@ import {
   type ThreadFeedEntry,
   type WorkRowCopyCoordinator,
   threadFeedRunIsUnsettled,
-} from "@t3tools/client-runtime/work-log/thread-feed";
+} from "@aoki/client-runtime/work-log/thread-feed";
 import {
   AuthOrchestrationOperateScope,
   isProviderNativeSubagentThread,
   type RunId,
   type ScopedThreadRef,
   type ThreadGuestMessage,
-} from "@t3tools/contracts";
-import { formatModelSlugName } from "@t3tools/shared/model";
+} from "@aoki/contracts";
+import { formatModelSlugName } from "@aoki/shared/model";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
@@ -82,7 +82,7 @@ import { orchestrationEnvironment } from "../../state/orchestration.ts";
 import { useCanMoveThreads } from "../../state/peerLinks.ts";
 import { useServerBrowserEnabled, useThreadServerBrowserTabCount } from "../../state/preview.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
+import { isScratchProject } from "@aoki/client-runtime/state/projects";
 import { preferencesAtom, readPreferences, savePreferences } from "../../state/preferences.ts";
 import {
   readEnvironmentScope,

@@ -24,7 +24,7 @@ import {
   EnvironmentId,
   resolveEnvironmentMachineKind,
 } from "@t3tools/contracts";
-import { orderPinnedEnvironmentsFirst } from "@t3tools/client-runtime/state/presentation";
+import { orderPinnedEnvironmentsFirst } from "@aoki/client-runtime/state/presentation";
 import {
   isAtomCommandInterrupted,
   settlePromise,

@@ -6,11 +6,11 @@ import {
   type EnvironmentId,
   type MessageId,
   type ThreadId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import {
   createAssistantTextSelector,
   withAssistantCitationComment,
-} from "@t3tools/shared/assistantCitations";
+} from "@aoki/shared/assistantCitations";
 import { T3UIKit } from "app-t3uikit";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";

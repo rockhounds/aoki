@@ -1,10 +1,10 @@
 /// <reference lib="dom" />
-import { CommandId, ThreadId } from "@t3tools/contracts";
+import { CommandId, ThreadId } from "@aoki/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 test(
   "An offline settle leaves a newer pin reorder in place",
@@ -35,7 +35,7 @@ test(
     );
 
     await browser.addInitScript(() => {
-      localStorage.setItem("t3code:sidebar:settled-expanded", "true");
+      localStorage.setItem("aoki:sidebar:settled-expanded", "true");
       const sockets = new Set<WebSocket>();
       let offline = false;
       Object.defineProperty(navigator, "onLine", { get: () => !offline });

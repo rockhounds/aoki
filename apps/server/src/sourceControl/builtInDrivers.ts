@@ -1,10 +1,10 @@
-import type { SourceControlProviderKind } from "@t3tools/contracts";
+import type { SourceControlProviderKind } from "@aoki/contracts";
 import type {
   SourceControlDriver,
   SourceControlDriverInstance,
-} from "@t3tools/source-control-core/server/driver";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
-import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
+} from "@aoki/source-control-core/server/driver";
+import * as SourceControlRateLimit from "@aoki/source-control-core/server/SourceControlRateLimit";
+import * as FeatureFlags from "@aoki/shared/FeatureFlags";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -29,7 +29,7 @@ export class SourceControlDrivers extends Context.Service<
     /** The instances built so far, in `kinds` order. */
     readonly loaded: () => ReadonlyArray<SourceControlDriverInstance>;
   }
->()("t3/sourceControl/builtInDrivers/SourceControlDrivers") {}
+>()("aoki/sourceControl/builtInDrivers/SourceControlDrivers") {}
 
 /** @public */
 export function fromInstances(
@@ -47,14 +47,14 @@ type DriverImport = () => Promise<{ readonly driver: SourceControlDriver }>;
 
 // Each driver is a large module graph, and most servers only ever talk to one host.
 const DRIVERS: Readonly<Record<string, DriverImport>> = {
-  github: () => import("@t3tools/source-control-github/server/driver"),
-  "cursor-origin": () => import("@t3tools/source-control-cursor-origin/server/driver"),
-  gitlab: () => import("@t3tools/source-control-gitlab/server/driver"),
-  gitcafe: () => import("@t3tools/source-control-gitcafe/server/driver"),
-  "tanstack-source": () => import("@t3tools/source-control-tanstack-source/server/driver"),
-  forgejo: () => import("@t3tools/source-control-forgejo/server/driver"),
-  bitbucket: () => import("@t3tools/source-control-bitbucket/server/driver"),
-  "azure-devops": () => import("@t3tools/source-control-azure-devops/server/driver"),
+  github: () => import("@aoki/source-control-github/server/driver"),
+  "cursor-origin": () => import("@aoki/source-control-cursor-origin/server/driver"),
+  gitlab: () => import("@aoki/source-control-gitlab/server/driver"),
+  gitcafe: () => import("@aoki/source-control-gitcafe/server/driver"),
+  "tanstack-source": () => import("@aoki/source-control-tanstack-source/server/driver"),
+  forgejo: () => import("@aoki/source-control-forgejo/server/driver"),
+  bitbucket: () => import("@aoki/source-control-bitbucket/server/driver"),
+  "azure-devops": () => import("@aoki/source-control-azure-devops/server/driver"),
 };
 
 /** Drivers offered only while their feature flag is on. */

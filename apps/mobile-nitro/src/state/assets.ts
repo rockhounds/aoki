@@ -4,9 +4,9 @@ import {
   assetUrlStateFromResult,
   createAssetEnvironmentAtoms,
   createProjectFaviconUrlAtomFamily,
-} from "@t3tools/client-runtime/state/assets";
-import { executeAtomQuery } from "@t3tools/client-runtime/state/runtime";
-import type { AssetResource, EnvironmentId } from "@t3tools/contracts";
+} from "@aoki/client-runtime/state/assets";
+import { executeAtomQuery } from "@aoki/client-runtime/state/runtime";
+import type { AssetResource, EnvironmentId } from "@aoki/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

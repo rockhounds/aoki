@@ -1,26 +1,23 @@
-import { collectComposerModelMentions } from "@t3tools/client-runtime/composer-model-mentions";
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
-import type { ComposerContextRecord } from "@t3tools/contracts";
-import {
-  assistantCitationLabel,
-  collectAssistantCitations,
-} from "@t3tools/shared/assistantCitations";
-import { collectComposerContextReferences } from "@t3tools/shared/composerContextReferences";
+import { collectComposerModelMentions } from "@aoki/client-runtime/composer-model-mentions";
+import { formatAttachmentSize } from "@aoki/client-runtime/state/attachments";
+import type { ComposerContextRecord } from "@aoki/contracts";
+import { assistantCitationLabel, collectAssistantCitations } from "@aoki/shared/assistantCitations";
+import { collectComposerContextReferences } from "@aoki/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerMathRanges,
   type ComposerInlineToken,
-} from "@t3tools/shared/composerInlineTokens";
-import { imageMimeType } from "@t3tools/shared/image";
-import { resolveMarkdownFileIcon } from "@t3tools/shared/markdownFileIcon";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
+} from "@aoki/shared/composerInlineTokens";
+import { imageMimeType } from "@aoki/shared/image";
+import { resolveMarkdownFileIcon } from "@aoki/shared/markdownFileIcon";
+import { markdownMathRanges } from "@aoki/shared/markdownMath";
 import {
   flattenThemeColor,
   isDarkThemeColor,
   themeAccentWithContrast,
-} from "@t3tools/shared/mobileTheme";
-import { fileDisplayName } from "@t3tools/shared/path";
-import { videoMimeType } from "@t3tools/shared/video";
+} from "@aoki/shared/mobileTheme";
+import { fileDisplayName } from "@aoki/shared/path";
+import { videoMimeType } from "@aoki/shared/video";
 import { msg } from "gt-i18n";
 
 import { currentFormattingLocale, m as mNow, type MessageResolver } from "../../i18n/messages.ts";

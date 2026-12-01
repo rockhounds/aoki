@@ -1,16 +1,16 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { connectionCatalogDisplayUrl } from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { connectionCatalogDisplayUrl } from "@aoki/client-runtime/connection";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@t3tools/client-runtime/secret-request";
+} from "@aoki/client-runtime/secret-request";
 import {
   runAtomCommand,
   squashAtomCommandFailure,
   type AtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+} from "@aoki/client-runtime/state/runtime";
+import { hasFeatureFlag } from "@aoki/client-runtime/state/server";
 import {
   AuthProvidersManageScope,
   AuthSettingsWriteScope,
@@ -25,10 +25,10 @@ import {
   type EnvironmentSpeechModel,
   type SecretProviderId,
   type SettingsSecretValue,
-} from "@t3tools/contracts";
-import { formatBytes } from "@t3tools/shared/formatBytes";
-import { speechModelDownloadPercent } from "@t3tools/shared/speech";
-import { cloudSpeechDisclosure } from "@t3tools/shared/speechCopy";
+} from "@aoki/contracts";
+import { formatBytes } from "@aoki/shared/formatBytes";
+import { speechModelDownloadPercent } from "@aoki/shared/speech";
+import { cloudSpeechDisclosure } from "@aoki/shared/speechCopy";
 import { AsyncResult } from "effect/reactivity";
 import * as Schema from "effect/Schema";
 import { msg, part, plural, type Msg } from "gt-i18n";

@@ -1,6 +1,6 @@
-import { scopedProjectKey } from "@t3tools/client-runtime/environment";
-import { EnvironmentId, ProjectId, ThreadId, type PullRequestRef } from "@t3tools/contracts";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { scopedProjectKey } from "@aoki/client-runtime/environment";
+import { EnvironmentId, ProjectId, ThreadId, type PullRequestRef } from "@aoki/contracts";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

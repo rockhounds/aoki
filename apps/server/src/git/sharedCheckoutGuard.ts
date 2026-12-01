@@ -1,9 +1,5 @@
-import {
-  GitCommandError,
-  type OrchestrationV2ThreadShell,
-  type ProjectId,
-} from "@t3tools/contracts";
-import { workspaceRelativeFilePath } from "@t3tools/shared/path";
+import { GitCommandError, type OrchestrationV2ThreadShell, type ProjectId } from "@aoki/contracts";
+import { workspaceRelativeFilePath } from "@aoki/shared/path";
 import * as Effect from "effect/Effect";
 
 import * as GitWorkflowService from "./GitWorkflowService.ts";

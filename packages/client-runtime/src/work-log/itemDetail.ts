@@ -2,24 +2,24 @@ import type {
   AssetResource,
   OrchestrationV2FileSearchResult,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts";
-import { commandItemOutput } from "@t3tools/shared/commandOutput";
-import { MCP_APP_OUTPUT_KEY } from "@t3tools/shared/mcpApp";
-import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
+} from "@aoki/contracts";
+import { EnvironmentId, ThreadId } from "@aoki/contracts";
+import { commandItemOutput } from "@aoki/shared/commandOutput";
+import { MCP_APP_OUTPUT_KEY } from "@aoki/shared/mcpApp";
+import { viewedImagePreviewPath } from "@aoki/shared/mediaPreview";
 import {
   collectToolFilePaths,
   isJavaScriptReplTool,
   truncatedCommandNotificationPrefix,
-} from "@t3tools/shared/toolActivity";
+} from "@aoki/shared/toolActivity";
 import {
   compactDynamicToolOutput,
   mcpToolResultOutput,
   toolOutputImageBlocks,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
-import { replaceThreadLinks, threadLinkCandidates } from "@t3tools/shared/threadLinks";
+} from "@aoki/shared/toolOutput";
+import { resolveAokiMcpToolId } from "@aoki/shared/aokiMcpToolPresentation";
+import { replaceThreadLinks, threadLinkCandidates } from "@aoki/shared/threadLinks";
 import * as DateTime from "effect/DateTime";
 
 const MAX_TEXT_BLOCK_DEPTH = 4;
@@ -28,7 +28,7 @@ export function threadReadTarget(
   item: OrchestrationV2TurnItem | undefined,
   sourceEnvironmentId: EnvironmentId,
 ) {
-  if (item?.type !== "dynamic_tool" || resolveT3McpToolId(item.toolName) !== "t3_thread_read") {
+  if (item?.type !== "dynamic_tool" || resolveAokiMcpToolId(item.toolName) !== "t3_thread_read") {
     return null;
   }
   const input = isRecord(item.input) ? item.input : undefined;

@@ -3,18 +3,18 @@ import {
   DEFAULT_ACTIVITY_FILTER,
   filterPullRequestActivity,
   type ActivityFilter,
-} from "@t3tools/client-runtime/pull-request-activity-filter";
+} from "@aoki/client-runtime/pull-request-activity-filter";
 import {
   pullRequestChecksRefreshIntervalMs,
   resolvePullRequestDetailChecks,
-} from "@t3tools/client-runtime/pull-request-checks";
+} from "@aoki/client-runtime/pull-request-checks";
 import {
   maintainerEditsChoiceInForce,
   type MaintainerEditsChoice,
-} from "@t3tools/client-runtime/pull-request-editing";
-import { reviewGuideState, stopFilePaths } from "@t3tools/client-runtime/review-guide-tour";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/pull-request-editing";
+import { reviewGuideState, stopFilePaths } from "@aoki/client-runtime/review-guide-tour";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import type {
   PullRequestActivity,
   PullRequestComment,
@@ -25,7 +25,7 @@ import type {
   PullRequestReviewGuideStop,
   PullRequestStack,
   PullRequestSummary,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import {
   createContext,

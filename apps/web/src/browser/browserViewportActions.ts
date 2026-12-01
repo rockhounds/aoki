@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { PreviewViewportSetting, ScopedThreadRef } from "@t3tools/contracts";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
+import { runAtomCommand, squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
+import type { PreviewViewportSetting, ScopedThreadRef } from "@aoki/contracts";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

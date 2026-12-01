@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import * as NodeSqliteClient from "@aoki/shared/nodeSqliteClient";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -261,8 +261,8 @@ it.layer(DatabaseMaintenance.layer.pipe(Layer.provideMerge(NodeServices.layer)))
         if ((yield* HostProcess.Platform) === "win32") return;
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-space-home-" });
-        const data = yield* fs.makeTempDirectoryScoped({ prefix: "t3-space-data-" });
+        const home = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-space-home-" });
+        const data = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-space-data-" });
         yield* fs.writeFileString(path.join(data, "statev2.sqlite"), "");
         const linked = path.join(home, "statev2.sqlite");
         yield* fs.symlink(path.join(data, "statev2.sqlite"), linked);

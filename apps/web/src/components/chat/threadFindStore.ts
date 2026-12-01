@@ -2,14 +2,14 @@ import type {
   OrchestrationThreadSearchMatch,
   OrchestrationV2SearchThreadResult,
   ScopedThreadRef,
-} from "@t3tools/contracts";
-import { parseScopedThreadKey, scopedThreadKey } from "@t3tools/client-runtime/environment";
+} from "@aoki/contracts";
+import { parseScopedThreadKey, scopedThreadKey } from "@aoki/client-runtime/environment";
 import {
   findMessagePhrase,
   findSearchTokenRanges,
   isMessageWordAt,
   messageSearchTokens,
-} from "@t3tools/shared/paletteSearch";
+} from "@aoki/shared/paletteSearch";
 import { create } from "zustand";
 import type { ThemeAppearance } from "~/themePalette";
 import { rightPanelHostRef } from "../../rightPanelStore";
