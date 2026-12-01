@@ -1,4 +1,4 @@
-import { EnvironmentId, type ServerSelfUpdateCapability } from "@t3tools/contracts";
+import { EnvironmentId, type ServerSelfUpdateCapability } from "@aoki/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -62,7 +62,7 @@ function withoutDesktopControl(base: UpdateEverythingMachine): UpdateEverythingM
 }
 
 describe("collectServerUpdateTargets", () => {
-  it("updates remote servers that can move to the target and names every skipped one", () => {
+  it("updates remote servers to their channel's published release and names every skipped one", () => {
     const { targets, skipped } = collectServerUpdateTargets(
       [
         machine("this-app", "0.0.40", "desktop-managed", { hostedByThisApp: true }),
@@ -85,27 +85,27 @@ describe("collectServerUpdateTargets", () => {
         machine("manual", "0.0.40", undefined),
         withoutDesktopControl(machine("wsl-backend", "0.0.40", "desktop-managed")),
       ],
-      "0.0.50",
+      { stable: "0.0.50", nightly: "0.0.50-nightly.20261002.1" },
     );
 
     expect(targets.map((target) => [target.serverLabel, target.targetVersion])).toEqual([
       ["service", "0.0.50"],
-      ["other-desktop", "0.0.50"],
+      ["nightly-service", "0.0.50-nightly.20261002.1"],
+      ["other-desktop", "0.0.50-nightly.20261002.1"],
     ]);
     expect(skipped.map((entry) => [entry.label, entry.reason])).toEqual([
-      ["nightly-service", "on the nightly channel"],
       ["offline", "not connected"],
       ["never-connected", "still loading"],
       ["no-scope", "no permission"],
       ["busy", "already updating"],
       ["manual", "needs a manual update"],
-      ["wsl-backend", "update T3 Code on that machine"],
+      ["wsl-backend", "update Aoki on that machine"],
     ]);
   });
 
   it("says why a disconnected server was skipped when its connection says", () => {
     const replaced =
-      "This address now runs a different T3 Code install (b7a4, not 0359). Remove this connection and add it again.";
+      "This address now runs a different Aoki install (b7a4, not 0359). Remove this connection and add it again.";
     const { skipped } = collectServerUpdateTargets(
       [
         machine("replaced", "0.0.40", "boot-service", {
@@ -120,7 +120,7 @@ describe("collectServerUpdateTargets", () => {
           turnedOff: true,
         }),
       ],
-      "0.0.50",
+      { stable: "0.0.50" },
     );
 
     expect(skipped.map((entry) => [entry.label, entry.reason])).toEqual([
@@ -130,16 +130,26 @@ describe("collectServerUpdateTargets", () => {
     ]);
   });
 
-  it("does not offer a Nightly build to a Stable desktop app, whose own feed has nothing newer", () => {
-    const { targets, skipped } = collectServerUpdateTargets(
-      [machine("stable-desktop", "0.1.9", "desktop-managed")],
-      "0.1.10-nightly.20261116.4761",
-    );
+  it("offers nothing when the feed publishes no release for a machine's channel", () => {
+    const machines = [
+      machine("service", "0.0.40", "boot-service"),
+      machine("nightly-service", "0.0.49-nightly.20261001.3", "boot-service"),
+      machine("stable-desktop", "0.1.9", "desktop-managed"),
+    ];
 
-    expect(targets.map((target) => target.serverLabel)).toEqual([]);
-    expect(skipped.map((entry) => [entry.label, entry.reason])).toEqual([
-      ["stable-desktop", "on the stable channel"],
+    // Version skew alone is not an update: an empty feed means nothing exists to install.
+    expect(collectServerUpdateTargets(machines, {}).targets).toEqual([]);
+    expect(collectServerUpdateTargets(machines, {}).skipped).toEqual([]);
+
+    // A release only counts where it is newer: nightly machines see no stable update,
+    // and 0.0.50 is not an update for a server already on 0.1.9.
+    const { targets, skipped } = collectServerUpdateTargets(machines, {
+      stable: "0.0.50",
+    });
+    expect(targets.map((target) => [target.serverLabel, target.targetVersion])).toEqual([
+      ["service", "0.0.50"],
     ]);
+    expect(skipped).toEqual([]);
   });
 
   it("skips servers whose policy refuses the update, with the policy's message", () => {
@@ -165,11 +175,11 @@ describe("collectServerUpdateTargets", () => {
     ];
 
     expect(
-      collectServerUpdateTargets(machines, "0.0.50").skipped.map((entry) => [
+      collectServerUpdateTargets(machines, { stable: "0.0.50" }).skipped.map((entry) => [
         entry.label,
         entry.reason,
       ]),
-    ).toEqual([["off", "Example Corp manages T3 Code updates."]]);
+    ).toEqual([["off", "Example Corp manages Aoki updates."]]);
     expect(
       collectServerUpdateTargets(
         machines.map((entry) => ({
@@ -182,7 +192,7 @@ describe("collectServerUpdateTargets", () => {
             },
           },
         })),
-        "0.0.50-nightly.20261028.1",
+        { nightly: "0.0.50-nightly.20261028.1" },
       ).skipped.map((entry) => entry.label),
     ).toEqual(["off", "no-nightly"]);
   });
@@ -245,7 +255,7 @@ describe("collectChannelSwitchTargets", () => {
     ]);
     expect(targets.every((target) => target.targetDatabaseMigration === 69)).toBe(true);
     expect(skipped.map((entry) => [entry.label, entry.reason])).toEqual([
-      ["newer-service", "run `t3 update --channel stable --allow-downgrade` there"],
+      ["newer-service", "run `aoki update --channel stable --allow-downgrade` there"],
       [
         "new-service",
         "its database has changes 0.1.3 does not support yet; stay on Nightly until Stable has them",
@@ -294,11 +304,8 @@ describe("collectChannelSwitchTargets", () => {
         `its database has changes ${NIGHTLY} does not support yet; stay on Stable until Nightly has them`,
       ],
       ["old-desktop", "change the update track on that machine"],
-      ["behind-desktop", "update T3 Code on that machine"],
-      [
-        "no-nightly",
-        "Example Corp manages T3 Code updates. Only stable releases can be installed.",
-      ],
+      ["behind-desktop", "update Aoki on that machine"],
+      ["no-nightly", "Example Corp manages Aoki updates. Only stable releases can be installed."],
     ]);
   });
 });
@@ -447,7 +454,7 @@ describe("runUpdateEverything", () => {
 });
 
 describe("describeUpdateEverything", () => {
-  it("gives each machine one row with its T3 Code and provider updates", () => {
+  it("gives each machine one row with its Aoki and provider updates", () => {
     const id = EnvironmentId.make;
     const { rows } = describeUpdateEverything({
       localVersion: "1.1.0",
