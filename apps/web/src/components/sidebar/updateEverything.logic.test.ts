@@ -94,7 +94,7 @@ describe("resolveFleetTargetVersion", () => {
 });
 
 describe("collectServerUpdateTargets", () => {
-  it("updates remote servers that can move to the target and names every skipped one", () => {
+  it("updates remote servers to their channel's published release and names every skipped one", () => {
     const { targets, skipped } = collectServerUpdateTargets(
       [
         machine("this-app", "0.0.40", "desktop-managed", { hostedByThisApp: true }),
@@ -119,16 +119,16 @@ describe("collectServerUpdateTargets", () => {
         refusing(machine("refused", "0.0.40", "boot-service"), "0.0.50", "0.0.51"),
         refusing(machine("refused-other-release", "0.0.40", "boot-service"), "0.0.49"),
       ],
-      "0.0.50",
+      { stable: "0.0.50", nightly: "0.0.50-nightly.20261002.1" },
     );
 
     expect(targets.map((target) => [target.serverLabel, target.targetVersion])).toEqual([
       ["service", "0.0.50"],
-      ["other-desktop", "0.0.50"],
+      ["nightly-service", "0.0.50-nightly.20261002.1"],
+      ["other-desktop", "0.0.50-nightly.20261002.1"],
       ["refused-other-release", "0.0.50"],
     ]);
     expect(skipped.map((entry) => [entry.label, entry.reason])).toEqual([
-      ["nightly-service", "on the nightly channel"],
       ["offline", "not connected"],
       ["never-connected", "still loading"],
       ["no-scope", "no permission"],
@@ -137,6 +137,28 @@ describe("collectServerUpdateTargets", () => {
       ["wsl-backend", "update Aoki on that machine"],
       ["refused", "old launcher"],
     ]);
+  });
+
+  it("offers nothing when the feed publishes no release for a machine's channel", () => {
+    const machines = [
+      machine("service", "0.0.40", "boot-service"),
+      machine("nightly-service", "0.0.49-nightly.20261001.3", "boot-service"),
+      machine("stable-desktop", "0.1.9", "desktop-managed"),
+    ];
+
+    // Version skew alone is not an update: an empty feed means nothing exists to install.
+    expect(collectServerUpdateTargets(machines, {}).targets).toEqual([]);
+    expect(collectServerUpdateTargets(machines, {}).skipped).toEqual([]);
+
+    // A release only counts where it is newer: nightly machines see no stable update,
+    // and 0.0.50 is not an update for a server already on 0.1.9.
+    const { targets, skipped } = collectServerUpdateTargets(machines, {
+      stable: "0.0.50",
+    });
+    expect(targets.map((target) => [target.serverLabel, target.targetVersion])).toEqual([
+      ["service", "0.0.50"],
+    ]);
+    expect(skipped).toEqual([]);
   });
 });
 
@@ -247,10 +269,7 @@ describe("collectChannelSwitchTargets", () => {
       ],
       ["old-desktop", "change the update track on that machine"],
       ["behind-desktop", "update Aoki on that machine"],
-      [
-        "no-nightly",
-        "Example Corp manages Aoki updates. Only stable releases can be installed.",
-      ],
+      ["no-nightly", "Example Corp manages Aoki updates. Only stable releases can be installed."],
     ]);
   });
 });

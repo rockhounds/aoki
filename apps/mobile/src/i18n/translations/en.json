@@ -8147,5 +8147,6 @@
   "18f584ad8c4e3a6f": "Restarts Aoki. Running threads may be interrupted.",
   "dfa346b68572c1cf": "This version of Aoki has no command with this name.",
   "8fef1302775da940": "update Aoki on that machine",
-  "0de15158c4dee9b5": "It waits for something you do outside Aoki. Open the thread for details."
+  "0de15158c4dee9b5": "It waits for something you do outside Aoki. Open the thread for details.",
+  "ac49abb41c687db5": "Aoki"
 }

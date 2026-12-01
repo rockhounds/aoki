@@ -39,6 +39,4 @@ export const RELEASE_CHANNEL =
       ? "preview"
       : releaseChannelOf(APP_VERSION);
 export const AOKI_UPSTREAM_VERSION = import.meta.env.AOKI_UPSTREAM_VERSION || "";
-export const DESKTOP_DOWNLOAD_URL = "https://t3.codes/download";
-// Redirects to the App Store or Google Play to match the phone that opens it.
-export const MOBILE_APP_URL = "https://t3.codes/mobile";
+export const DESKTOP_DOWNLOAD_URL = "https://github.com/rockhounds/aoki/releases";

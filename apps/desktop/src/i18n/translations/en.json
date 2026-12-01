@@ -26,7 +26,7 @@
   "8ac85f6f6b935f15": "The server wrote no output.",
   "7ac6c5e098aabe51": "wslpath timed out waiting for WSL to respond.",
   "4b99117c06a10209": ["Version ", ["version"], ". Logs: ", ["logDir"]],
-  "c7854618856ecd2f": ["Version ", ["version"], ". T3 Code tries again in the background. Logs: ", ["logDir"]],
+  "c7854618856ecd2f": ["Version ", ["version"], ". Aoki tries again in the background. Logs: ", ["logDir"]],
   "4f12f349194f1c68": "WSL backend is still unavailable",
   "1f0546c43b56fda7": "T3 Code will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "WSL backend couldn't start",
@@ -37,8 +37,8 @@
     ["flag"],
     "` to each command. Then reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server."
   ],
-  "da633553704329ef": ["The T3 Code background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stop it with `", ["command"], "` and reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server."],
-  "8d2a42527fff502b": ["The T3 Code background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], "). Stop it with `", ["command"], "` and reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server."],
+  "da633553704329ef": ["The Aoki background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stop it with `", ["command"], "` and reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server."],
+  "8d2a42527fff502b": ["The Aoki background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], "). Stop it with `", ["command"], "` and reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server."],
   "57a607f86f2e172e": [
     "Another T3 Code server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
     ["pid"],

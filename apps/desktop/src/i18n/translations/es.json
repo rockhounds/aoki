@@ -26,7 +26,7 @@
   "8ac85f6f6b935f15": "El servidor no escribió ninguna salida.",
   "7ac6c5e098aabe51": "Se agotó el tiempo de espera de wslpath mientras esperaba una respuesta de WSL.",
   "4b99117c06a10209": ["Versión ", ["version"], ". Registros: ", ["logDir"]],
-  "c7854618856ecd2f": ["Versión ", ["version"], ". T3 Code lo vuelve a intentar en segundo plano. Registros: ", ["logDir"]],
+  "c7854618856ecd2f": ["Versión ", ["version"], ". Aoki lo vuelve a intentar en segundo plano. Registros: ", ["logDir"]],
   "4f12f349194f1c68": "El backend de WSL sigue sin estar disponible",
   "1f0546c43b56fda7": "T3 Code usará el backend de Windows en este inicio y volverá a intentar WSL la próxima vez que se abra la app.",
   "1d2cdba7f33a334f": "No se pudo iniciar el backend de WSL",
@@ -37,8 +37,8 @@
     ["flag"],
     "` a cada comando. Después vuelve a abrir Aoki. También puedes definir otro AOKI_HOME y emparejarte con el servidor en ejecución."
   ],
-  "da633553704329ef": ["El servicio en segundo plano de T3 Code está usando este directorio de T3 (PID ", ["pid"], ", puerto ", ["port"], ", versión ", ["version"], "). Detenlo con `", ["command"], "` y vuelve a abrir Aoki. También puedes definir otro AOKI_HOME y emparejarte con el servidor en ejecución."],
-  "8d2a42527fff502b": ["El servicio en segundo plano de T3 Code está usando este directorio de T3 (PID ", ["pid"], ", puerto ", ["port"], "). Detenlo con `", ["command"], "` y vuelve a abrir Aoki. También puedes definir otro AOKI_HOME y emparejarte con el servidor en ejecución."],
+  "da633553704329ef": ["El servicio en segundo plano de Aoki está usando este directorio de T3 (PID ", ["pid"], ", puerto ", ["port"], ", versión ", ["version"], "). Detenlo con `", ["command"], "` y vuelve a abrir Aoki. También puedes definir otro AOKI_HOME y emparejarte con el servidor en ejecución."],
+  "8d2a42527fff502b": ["El servicio en segundo plano de Aoki está usando este directorio de T3 (PID ", ["pid"], ", puerto ", ["port"], "). Detenlo con `", ["command"], "` y vuelve a abrir Aoki. También puedes definir otro AOKI_HOME y emparejarte con el servidor en ejecución."],
   "57a607f86f2e172e": [
     "Otro servidor de T3 Code (por ejemplo, `t3 serve` o uno iniciado por SSH) está usando este directorio de T3 (PID ",
     ["pid"],

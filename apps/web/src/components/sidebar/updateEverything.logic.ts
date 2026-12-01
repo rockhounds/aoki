@@ -18,8 +18,10 @@ import { formatConjunctionList } from "@aoki/client-runtime/list-format";
 import { getLocale, type M, mSource, msg, plural, part } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";
+import type { CliReleaseFeed } from "~/state/cliReleaseFeed";
 import {
   resolveServerSelfUpdateCapability,
+  resolveServerUpdateTarget,
   resolveVersionMismatch,
   supportsDesktopAppUpdate,
 } from "~/versionSkew";
@@ -88,11 +90,11 @@ export function resolveFleetTargetVersion(
 }
 
 /** Skip current and app-hosted servers; the latter update with the app and would relaunch mid-run.
- * Desktop-managed servers use their own feed. Each server's updater checks that it can install the
- * release before it restarts, so no registry precheck runs here. */
+ * Each machine targets the newest release `releases` publishes on its own channel, so every offer
+ * here names a version that exists. A channel the feed does not publish leaves nothing to offer. */
 export function collectServerUpdateTargets(
   machines: ReadonlyArray<UpdateEverythingMachine>,
-  targetVersion: string,
+  releases: CliReleaseFeed,
   resolve: MessageResolver = mSource,
 ): {
   readonly targets: ServerUpdateTarget[];
@@ -106,28 +108,21 @@ export function collectServerUpdateTargets(
   for (const machine of machines) {
     const config = machine.serverConfig;
     if (machine.hostedByThisApp) continue;
-    if (
-      config !== null &&
-      resolveVersionMismatch(config.environment.serverVersion, targetVersion) === null
-    ) {
-      continue;
-    }
     const skip = (reason: string) =>
       skipped.push({ environmentId: machine.environmentId, label: machine.label, reason });
+    if (config === null) {
+      skip(machineUnavailableReason(machine, resolve) ?? resolve(msg("not connected")));
+      continue;
+    }
+    // A channel the feed does not publish leaves nothing to offer, whatever the version skew.
+    const targetVersion = resolveServerUpdateTarget(releases, config.environment.serverVersion);
+    if (targetVersion === undefined) {
+      continue;
+    }
     const reason = serverUpdateSkipReason(machine, targetVersion, resolve);
     const selfUpdate = resolveServerSelfUpdateCapability(config);
     if (config === null || selfUpdate === null || reason !== null) {
       skip(reason ?? resolve(msg("not connected")));
-      continue;
-    }
-    const serverChannel = cliReleaseChannelOf(config.environment.serverVersion);
-    // A desktop app installs its own track's newest release. Nightly builds run ahead of Stable, so a
-    // Nightly host behind a Stable target has something newer; a Stable host may not.
-    if (
-      serverChannel !== cliReleaseChannelOf(targetVersion) &&
-      (selfUpdate !== "desktop-managed" || serverChannel === "stable")
-    ) {
-      skip(resolve(msg`on the ${{ channel: serverChannel }} channel`));
       continue;
     }
     const refusal = refusedUpdateReason(config, targetVersion);
@@ -594,7 +589,8 @@ export function resolveRestoredRetry(
   ) {
     return "current";
   }
-  return collectServerUpdateTargets([current], targetVersion, m).targets[0] ?? null;
+  const channel = cliReleaseChannelOf(targetVersion);
+  return collectServerUpdateTargets([current], { [channel]: targetVersion }, m).targets[0] ?? null;
 }
 
 export function isServerUpdateHandedOff(state: ServerUpdateState): boolean {

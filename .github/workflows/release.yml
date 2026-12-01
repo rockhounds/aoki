@@ -645,7 +645,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-launcher
-          path: npm-packages/t3.tgz
+          path: npm-packages/rockhounds-aoki.tgz
           if-no-files-found: error
           retention-days: 30
 
@@ -1036,7 +1036,7 @@ jobs:
         timeout-minutes: 5
         env:
           GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          PACKAGE_NAME: com.t3tools.t3code
+          PACKAGE_NAME: io.github.rockhounds.aoki
           APK_OUTPUT_DIR: ${{ runner.temp }}/android-apk
         run: |
           if [ -n "$GOOGLE_PLAY_SERVICE_ACCOUNT_JSON" ]; then
@@ -1153,12 +1153,12 @@ jobs:
         run: |
           {
             echo 'files<<EOF'
-            printf 'release-assets/T3-Code-*%s\n' \
+            printf 'release-assets/Aoki-*%s\n' \
               {arm64,x64}.{dmg,zip,exe} {arm64,x86_64}.AppImage {arm64,amd64}.deb
             printf 'release-assets/aoki-*%s\n' \
               -{darwin-arm64,linux-arm64,linux-x64}.tar.gz -win32-{arm64,x64}.zip
             if [[ "${{ needs.preflight.outputs.release_channel }}" != "preview" ]]; then
-              printf 'release-assets/T3-Code-*%s.blockmap\n' {arm64,x64}.{dmg,zip,exe}
+              printf 'release-assets/Aoki-*%s.blockmap\n' {arm64,x64}.{dmg,zip,exe}
               # The merge above requires the macOS and Windows manifests.
               printf 'release-assets/*%s.yml\n' '' -linux -linux-arm64
             fi
@@ -1383,9 +1383,9 @@ jobs:
         env:
           RELEASE_VERSION: ${{ needs.preflight.outputs.version }}
         run: |
-          built="$(tar -xzOf npm-packages/t3.tgz package/package.json | jq -r .version)"
+          built="$(tar -xzOf npm-packages/rockhounds-aoki.tgz package/package.json | jq -r .version)"
           if [[ "$built" != "$RELEASE_VERSION" ]]; then
-            echo "::error::npm-launcher holds t3@$built, expected t3@$RELEASE_VERSION." >&2
+            echo "::error::npm-launcher holds @rockhounds/aoki@$built, expected @rockhounds/aoki@$RELEASE_VERSION." >&2
             exit 1
           fi
 
@@ -1394,8 +1394,8 @@ jobs:
           DIST_TAG: ${{ needs.preflight.outputs.cli_dist_tag }}
         run: |
           # The ./ keeps npm from reading the path as a GitHub owner/repo spec.
-          if ! npm publish --access public --tag "$DIST_TAG" --provenance ./npm-packages/t3.tgz; then
-            echo "::error::npm publish failed. Make sure package t3 has a trusted publisher registered for .github/workflows/release.yml (see docs/operations/03_release.md)." >&2
+          if ! npm publish --access public --tag "$DIST_TAG" --provenance ./npm-packages/rockhounds-aoki.tgz; then
+            echo "::error::npm publish failed. Make sure package @rockhounds/aoki has a trusted publisher registered for .github/workflows/release.yml (see docs/operations/03_release.md)." >&2
             exit 1
           fi
 

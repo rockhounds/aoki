@@ -26,7 +26,7 @@
   "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
   "7ac6c5e098aabe51": "Le délai d’attente de wslpath a expiré sans réponse de WSL.",
   "4b99117c06a10209": ["Version ", ["version"], ". Journaux : ", ["logDir"]],
-  "c7854618856ecd2f": ["Version ", ["version"], ". T3 Code réessaie en arrière-plan. Journaux : ", ["logDir"]],
+  "c7854618856ecd2f": ["Version ", ["version"], ". Aoki réessaie en arrière-plan. Journaux : ", ["logDir"]],
   "4f12f349194f1c68": "Le backend WSL est toujours indisponible",
   "1f0546c43b56fda7": "T3 Code utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
@@ -37,8 +37,8 @@
     ["flag"],
     "` à chaque commande. Rouvrez ensuite Aoki. Vous pouvez aussi définir un AOKI_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "da633553704329ef": ["Le service en arrière-plan de T3 Code utilise ce home T3 (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Aoki. Vous pouvez aussi définir un AOKI_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
-  "8d2a42527fff502b": ["Le service en arrière-plan de T3 Code utilise ce home T3 (PID ", ["pid"], ", port ", ["port"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Aoki. Vous pouvez aussi définir un AOKI_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
+  "da633553704329ef": ["Le service en arrière-plan de Aoki utilise ce home T3 (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Aoki. Vous pouvez aussi définir un AOKI_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
+  "8d2a42527fff502b": ["Le service en arrière-plan de Aoki utilise ce home T3 (PID ", ["pid"], ", port ", ["port"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Aoki. Vous pouvez aussi définir un AOKI_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
   "57a607f86f2e172e": [
     "Un autre serveur T3 Code (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home T3 (PID ",
     ["pid"],

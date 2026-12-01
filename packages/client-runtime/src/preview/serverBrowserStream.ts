@@ -606,7 +606,7 @@ const decodeHostSetup = (reason: string): PreviewStreamHostSetup => {
       return { need: value.need, command: value.command };
     }
   } catch {}
-  return { need: "sandbox", command: "sudo npx t3 browser setup" };
+  return { need: "sandbox", command: "sudo npx @rockhounds/aoki browser setup" };
 };
 
 export const previewStreamHostSetupMessage = (

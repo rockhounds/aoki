@@ -42,7 +42,7 @@
 [data-blume-header] a[href="https://t3.codes"] > span:last-child {
   color: var(--blume-muted-foreground);
 }
-[data-blume-header] a[href="https://t3.codes/download"] {
+[data-blume-header] a[href="https://github.com/rockhounds/aoki/releases"] {
   font-weight: 400;
 }
 

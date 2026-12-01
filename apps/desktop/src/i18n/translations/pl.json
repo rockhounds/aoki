@@ -26,7 +26,7 @@
   "8ac85f6f6b935f15": "Serwer nie zwrócił żadnych komunikatów.",
   "7ac6c5e098aabe51": "Upłynął limit czasu oczekiwania programu wslpath na odpowiedź WSL.",
   "4b99117c06a10209": ["Wersja ", ["version"], ". Dzienniki: ", ["logDir"]],
-  "c7854618856ecd2f": ["Wersja ", ["version"], ". T3 Code spróbuje ponownie w tle. Dzienniki: ", ["logDir"]],
+  "c7854618856ecd2f": ["Wersja ", ["version"], ". Aoki spróbuje ponownie w tle. Dzienniki: ", ["logDir"]],
   "4f12f349194f1c68": "Backend WSL nadal jest niedostępny",
   "1f0546c43b56fda7": "Przy tym uruchomieniu T3 Code użyje backendu Windows i spróbuje ponownie z WSL przy następnym starcie aplikacji.",
   "1d2cdba7f33a334f": "Nie udało się uruchomić backendu WSL",
@@ -37,8 +37,8 @@
     ["flag"],
     "`. Następnie otwórz Aoki ponownie. Możesz też ustawić oddzielne AOKI_HOME i sparować się z uruchomionym serwerem."
   ],
-  "da633553704329ef": ["Usługa w tle T3 Code korzysta z tego katalogu domowego T3 (PID ", ["pid"], ", port ", ["port"], ", wersja ", ["version"], "). Zatrzymaj ją poleceniem `", ["command"], "`, a następnie otwórz Aoki ponownie. Możesz też ustawić oddzielne AOKI_HOME i sparować się z uruchomionym serwerem."],
-  "8d2a42527fff502b": ["Usługa w tle T3 Code korzysta z tego katalogu domowego T3 (PID ", ["pid"], ", port ", ["port"], "). Zatrzymaj ją poleceniem `", ["command"], "`, a następnie otwórz Aoki ponownie. Możesz też ustawić oddzielne AOKI_HOME i sparować się z uruchomionym serwerem."],
+  "da633553704329ef": ["Usługa w tle Aoki korzysta z tego katalogu domowego T3 (PID ", ["pid"], ", port ", ["port"], ", wersja ", ["version"], "). Zatrzymaj ją poleceniem `", ["command"], "`, a następnie otwórz Aoki ponownie. Możesz też ustawić oddzielne AOKI_HOME i sparować się z uruchomionym serwerem."],
+  "8d2a42527fff502b": ["Usługa w tle Aoki korzysta z tego katalogu domowego T3 (PID ", ["pid"], ", port ", ["port"], "). Zatrzymaj ją poleceniem `", ["command"], "`, a następnie otwórz Aoki ponownie. Możesz też ustawić oddzielne AOKI_HOME i sparować się z uruchomionym serwerem."],
   "57a607f86f2e172e": [
     "Inny serwer T3 Code (na przykład `t3 serve` albo serwer uruchomiony przez SSH) korzysta z tego katalogu domowego T3 (PID ",
     ["pid"],

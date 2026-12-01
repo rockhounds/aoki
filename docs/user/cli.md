@@ -2,7 +2,7 @@
 
 The `aoki` command runs and manages Aoki servers, background services, remote access, threads, workflows, and diagnostics. Run `aoki --help` or `aoki <command> --help` for full flags.
 
-See [Install Aoki](./install.md#command-line) for installation (`curl -fsSL https://t3.codes/install.sh | sh`, `irm https://t3.codes/install.ps1 | iex`, or `npx @rockhounds/aoki@latest`).
+See [Install Aoki](./install.md#command-line) for installation (`curl -fsSL https://raw.githubusercontent.com/rockhounds/aoki/main/scripts/install.sh | sh`, `irm https://raw.githubusercontent.com/rockhounds/aoki/main/scripts/install.ps1 | iex`, or `npx @rockhounds/aoki@latest`).
 
 ## Running and connecting
 
@@ -48,7 +48,7 @@ See [Install Aoki](./install.md#command-line) for installation (`curl -fsSL http
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `aoki doctor`        | Inspect database size and reclaim disk space (`--dry-run`, `--fix`); names a settings file it cannot read.                                                                    |
 | `aoki browser setup` | One-time Linux host setup (AppArmor sandbox profile, libraries, fonts) for the headless preview browser.                                                                      |
-| `aoki browser open`  | Open a URL in the thread's built-in browser or the default browser; Linux terminals use it as `BROWSER`.   |
+| `aoki browser open`  | Open a URL in the thread's built-in browser or the default browser; Linux terminals use it as `BROWSER`.                                                                      |
 | `aoki trace summary` | Summarize local server trace latency and errors (`--since 30m`, `--limit 50`).                                                                                                |
 | `aoki triage`        | Launch Claude Code, Codex, or Antigravity in your terminal with the Aoki triage playbook.                                                                                     |
 | `aoki feedback`      | With [your own analytics endpoint](./telemetry.md#agent-feedback), send or inspect agent feedback reports (`list [--json]`, `--kind`, `--subject`, `--expected`, `--actual`). |
