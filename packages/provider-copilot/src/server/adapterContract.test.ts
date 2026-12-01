@@ -1,6 +1,6 @@
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as AdapterContract from "@t3tools/provider-testing/adapterContract";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import * as AdapterContract from "@aoki/provider-testing/adapterContract";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as TestClock from "effect/testing/TestClock";

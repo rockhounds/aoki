@@ -1,5 +1,5 @@
-import type { ConnectionCatalogEntry } from "@t3tools/client-runtime/connection";
-import { createRelaySessionRestore } from "@t3tools/client-runtime/relay";
+import type { ConnectionCatalogEntry } from "@aoki/client-runtime/connection";
+import { createRelaySessionRestore } from "@aoki/client-runtime/relay";
 
 import { t3Platform } from "../platform/native.ts";
 import { markPerf } from "../platform/startupTrace.ts";

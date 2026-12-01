@@ -1,9 +1,9 @@
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import {
   COMPOSER_CONTEXT_REVIEW_DIFF_MAX_CHARS,
   COMPOSER_CONTEXT_REVIEW_TEXT_MAX_CHARS,
-} from "@t3tools/contracts/composerContext";
-import type { ReviewCommentTarget } from "@t3tools/shared/reviewCommentFormat";
+} from "@aoki/contracts/composerContext";
+import type { ReviewCommentTarget } from "@aoki/shared/reviewCommentFormat";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { expect, it, vi } from "vite-plus/test";
 

@@ -1,17 +1,17 @@
-import type { appLinkIcon } from "@t3tools/client-runtime/app-links";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import type { appLinkIcon } from "@aoki/client-runtime/app-links";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 import { useNativeFileDrag } from "../../useNativeFileDrag";
 import { useFileMetadata } from "../../hooks/useFileMetadata";
 import { useAssetUrlState } from "../../assets/assetUrls";
-import { formatFilePathForClipboard } from "@t3tools/client-runtime/media-actions";
+import { formatFilePathForClipboard } from "@aoki/client-runtime/media-actions";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ContextMenuSource } from "@t3tools/contracts/ipc";
+} from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ContextMenuSource } from "@aoki/contracts/ipc";
 import { memo, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { useGT, useMessages } from "gt-react";
 import { AppWindowIcon } from "lucide-react";

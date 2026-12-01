@@ -1,11 +1,11 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
+import { MACHINE_SYMBOLS } from "@aoki/client-runtime/machine-symbols";
 import {
   matrixState,
   matrixStateLabel,
   needsAttention,
   sortMatrixEnvironments,
-} from "@t3tools/client-runtime/environment-matrix";
-import type { McpServerFormMode } from "@t3tools/client-runtime/mcp-server-form";
+} from "@aoki/client-runtime/environment-matrix";
+import type { McpServerFormMode } from "@aoki/client-runtime/mcp-server-form";
 import {
   addCopiedServer,
   addsWithoutForm,
@@ -33,8 +33,8 @@ import {
   type ToolsEnvironment,
   unreadToolsEnvironments,
   writeToolAction,
-} from "@t3tools/client-runtime/tools-matrix";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/tools-matrix";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import { msg } from "gt-i18n";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";
@@ -380,7 +380,7 @@ function ServerPage(props: {
               title={agent.label}
               note={
                 agent.unsupported
-                  ? { tone: "muted", text: msg("Uses SSE, which T3 Code doesn't support.") }
+                  ? { tone: "muted", text: msg("Uses SSE, which Aoki doesn't support.") }
                   : null
               }
               {...(single ? {} : { value: m(toolAgentWhere(agent)) })}

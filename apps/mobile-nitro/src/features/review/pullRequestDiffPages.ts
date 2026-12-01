@@ -1,6 +1,6 @@
-import { orderDiffFilesForReview } from "@t3tools/client-runtime/diff-file-order";
-import { withheldDiffFile } from "@t3tools/client-runtime/withheld-diff-file";
-import type { PullRequestDiffResult } from "@t3tools/contracts/pullRequest";
+import { orderDiffFilesForReview } from "@aoki/client-runtime/diff-file-order";
+import { withheldDiffFile } from "@aoki/client-runtime/withheld-diff-file";
+import type { PullRequestDiffResult } from "@aoki/contracts/pullRequest";
 
 import { msg } from "gt-i18n";
 

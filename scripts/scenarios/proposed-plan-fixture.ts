@@ -5,7 +5,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, type T3 } from "./t3.ts";
+import { makeState, rpcClient, runPromise, type T3 } from "./aoki.ts";
 
 const SettingsJson = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
 const decodeSettings = Schema.decodeEffect(SettingsJson);

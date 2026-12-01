@@ -5,9 +5,9 @@ import {
   isCaptainsOwn,
   pickCaptainRequest,
   type CaptainRequest,
-} from "@t3tools/client-runtime/state/captain";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/client-runtime/state/captain";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, ScrollView, View, type ColorValue } from "react-native";
@@ -219,7 +219,7 @@ export function CaptainRequests(props: {
             tintColorClassName="accent-warning-foreground"
             type="monochrome"
           />
-          <Text numberOfLines={1} className="min-w-0 shrink font-t3-bold text-sm text-foreground">
+          <Text numberOfLines={1} className="min-w-0 shrink font-aoki-bold text-sm text-foreground">
             {title}
           </Text>
         </Pressable>

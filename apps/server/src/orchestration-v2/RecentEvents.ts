@@ -1,9 +1,9 @@
 import * as Deferred from "effect/Deferred";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
-import type { ApplicationStoredEvent } from "@t3tools/contracts/applicationEvent";
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2StoredEvent } from "@t3tools/contracts/orchestrationV2";
+import type { ApplicationStoredEvent } from "@aoki/contracts/applicationEvent";
+import type { ThreadId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2StoredEvent } from "@aoki/contracts/orchestrationV2";
 import { estimateSerializedBytes } from "./LiveStreamBudget.ts";
 
 export class ReplayGap extends Schema.TaggedError<ReplayGap>()("ReplayGap", {}) {}

@@ -8,14 +8,14 @@ import {
   ScheduledTaskId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { IssueTrackerKind, type ThreadIssueLink } from "@t3tools/contracts/issue";
-import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { ThreadLinkedPullRequest } from "@t3tools/contracts/threadPullRequest";
+} from "@aoki/contracts/baseSchemas";
+import { IssueTrackerKind, type ThreadIssueLink } from "@aoki/contracts/issue";
+import type { OrchestrationV2DomainEvent } from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProvider } from "@aoki/contracts/server";
+import type { ThreadLinkedPullRequest } from "@aoki/contracts/threadPullRequest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { EXACT_PHRASE_GAP } from "@t3tools/shared/paletteSearch";
+import { EXACT_PHRASE_GAP } from "@aoki/shared/paletteSearch";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -690,7 +690,7 @@ it.layer(layerTest)("ThreadSearch filters before it ranks", (it) => {
             escaped,
             "heron-prose",
             "assistant",
-            "Edit \\_\\_prose\\_\\_.py and foo\\_bar\\_baz from C:\\Users\\me\\.t3\\shot.png per \\d+\\.\\d+ or `raw\\_span`\n\n```\nfenced\\_kept\n```",
+            "Edit \\_\\_prose\\_\\_.py and foo\\_bar\\_baz from C:\\Users\\me\\.aoki\\shot.png per \\d+\\.\\d+ or `raw\\_span`\n\n```\nfenced\\_kept\n```",
           ),
         ],
         projections.apply,
@@ -730,7 +730,7 @@ it.layer(layerTest)("ThreadSearch filters before it ranks", (it) => {
         ["multi-kept", "[c](https://x.dev/multi-kept )"],
         [
           "__prose__.py",
-          String.raw`Edit __prose__.py and foo_bar_baz from C:\Users\me\.t3\shot.png per \d+.\d+`,
+          String.raw`Edit __prose__.py and foo_bar_baz from C:\Users\me\.aoki\shot.png per \d+.\d+`,
         ],
         [String.raw`raw\_span`, String.raw`raw\_span fenced\_kept`],
         [String.raw`fenced\_kept`, String.raw`fenced\_kept`],
@@ -991,10 +991,10 @@ it.layer(layerTest)("ThreadSearch.searchOlderSettled", (it) => {
               {
                 tracker: IssueTrackerKind.make("github"),
                 host: "github.com",
-                scope: "pingdotgg/t3code",
+                scope: "pingdotgg/aoki",
                 key: "41",
                 projectId: project,
-                url: "https://github.com/pingdotgg/t3code/issues/41",
+                url: "https://github.com/pingdotgg/aoki/issues/41",
                 source: "manual",
                 linkedAt: DateTime.formatIso(old),
                 displayKey: "#41",
@@ -1571,7 +1571,7 @@ it.effect(
             getProviders: Effect.succeed(providers),
           }),
         ),
-      ).pipe(Layer.provideMerge(makeMcpTestBaseLayer({ prefix: "t3-search-skills-" })));
+      ).pipe(Layer.provideMerge(makeMcpTestBaseLayer({ prefix: "aoki-search-skills-" })));
 
       yield* Effect.gen(function* () {
         yield* createProject(projectId);

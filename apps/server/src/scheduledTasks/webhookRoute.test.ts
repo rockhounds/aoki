@@ -17,13 +17,10 @@ import * as HttpApi from "effect/http-api/HttpApi";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 import * as TestClock from "effect/testing/TestClock";
 
-import { RELAY_HOOK_DELIVERY_TYP, signRelayJwt } from "@t3tools/shared/relayJwt";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
-import {
-  ScheduledTaskWebhookDeliveryId,
-  ScheduledTaskError,
-} from "@t3tools/contracts/scheduledTask";
+import { RELAY_HOOK_DELIVERY_TYP, signRelayJwt } from "@aoki/shared/relayJwt";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { EnvironmentHttpApi } from "@aoki/contracts/environmentHttp";
+import { ScheduledTaskWebhookDeliveryId, ScheduledTaskError } from "@aoki/contracts/scheduledTask";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import { CLOUD_MINT_PUBLIC_KEY, RELAY_ISSUER_SECRET, RELAY_URL_SECRET } from "../cloud/config.ts";
 import * as ServerConfig from "../config.ts";
@@ -97,7 +94,7 @@ const makeWebhookRouteHarness = (
       PlatformNodeCrypto.layerSignature,
     );
     const layerConfig = ServerConfig.layerTest("/repo", {
-      prefix: "t3-webhook-route-",
+      prefix: "aoki-webhook-route-",
     }).pipe(Layer.provide(layerNode));
     const layerSecretStore = ServerSecretStore.layer.pipe(
       Layer.provide(layerConfig),

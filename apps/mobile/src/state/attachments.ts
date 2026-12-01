@@ -1,13 +1,10 @@
-import { createAttachmentEnvironmentAtoms } from "@t3tools/client-runtime/state/attachments";
-import type { AtomCommand } from "@t3tools/client-runtime/state/runtime";
-import {
-  AuthOrchestrationOperateScope,
-  EnvironmentAuthorizationError,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { createAttachmentEnvironmentAtoms } from "@aoki/client-runtime/state/attachments";
+import type { AtomCommand } from "@aoki/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, EnvironmentAuthorizationError } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import { msg } from "gt-react-native";
-import { withI18nMessage } from "@t3tools/client-runtime/errors";
+import { withI18nMessage } from "@aoki/client-runtime/errors";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { readEnvironmentScope } from "./session";

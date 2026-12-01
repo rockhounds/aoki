@@ -1,9 +1,9 @@
-import { markdownFlowLineLookup } from "@t3tools/shared/markdownChunks";
-import { blankMarkdownCode, markdownLinkDestinationScanner } from "@t3tools/shared/markdownLinks";
+import { markdownFlowLineLookup } from "@aoki/shared/markdownChunks";
+import { blankMarkdownCode, markdownLinkDestinationScanner } from "@aoki/shared/markdownLinks";
 import * as Effect from "effect/Effect";
 import * as Atom from "effect/reactivity/Atom";
 import githubShortcodes from "emojibase-data/en/shortcodes/github.json" with { type: "json" };
-import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@t3tools/contracts/assets";
+import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@aoki/contracts/assets";
 import { sourceControlClients } from "./sourceControlClients.ts";
 
 /** The asset to request for media a host keeps behind a credential; null for any other URL. */

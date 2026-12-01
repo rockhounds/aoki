@@ -2,30 +2,30 @@ import {
   type FileDiffFoldChoices,
   isFileDiffCollapsed,
   withFileDiffFold,
-} from "@t3tools/client-runtime/pull-request-diff-fold";
+} from "@aoki/client-runtime/pull-request-diff-fold";
 import { useAtomValue } from "@effect/atom-react";
-import { deriveThreadCheckpointSummaries } from "@t3tools/client-runtime/state/thread-checkpoints";
+import { deriveThreadCheckpointSummaries } from "@aoki/client-runtime/state/thread-checkpoints";
 import {
   resolveThreadGitCheckout,
   reviewRepositoryChoices,
   reviewSectionForRepository,
   reviewTurnDiffText,
-} from "@t3tools/client-runtime/state/thread-repositories";
-import { buildCheckpointDiffTargets } from "@t3tools/client-runtime/state/threads";
+} from "@aoki/client-runtime/state/thread-repositories";
+import { buildCheckpointDiffTargets } from "@aoki/client-runtime/state/threads";
 import {
   branchChangesStatusRevision,
   revisionedQuery,
   workingTreeStatusRevision,
-} from "@t3tools/client-runtime/state/revisionedQuery";
-import { executeAtomQuery } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { VcsStatusResult } from "@t3tools/contracts/git";
+} from "@aoki/client-runtime/state/revisionedQuery";
+import { executeAtomQuery } from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { VcsStatusResult } from "@aoki/contracts/git";
 import {
   buildReviewCommentTarget,
   formatReviewSelectedRangeLabel,
   getSelectedReviewCommentLines,
-} from "@t3tools/shared/reviewCommentFormat";
+} from "@aoki/shared/reviewCommentFormat";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, plural, part } from "gt-i18n";
 import { useEffect, useMemo, useRef, useState } from "react";

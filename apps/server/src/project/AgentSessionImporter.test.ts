@@ -1,19 +1,19 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import type { AgentSessionSource } from "@t3tools/contracts/agentSessions";
-import type { ApplicationStoredEvent } from "@t3tools/contracts/applicationEvent";
-import { EventId, ProjectId, MessageId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { AgentSessionSource } from "@aoki/contracts/agentSessions";
+import type { ApplicationStoredEvent } from "@aoki/contracts/applicationEvent";
+import { EventId, ProjectId, MessageId, RunId, ThreadId } from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2DomainEvent,
   OrchestrationV2ProviderThread,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerSettingsError } from "@t3tools/contracts/settings";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerSettingsError } from "@aoki/contracts/settings";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import * as AcpRegistryRuntimeCoordinator from "@aoki/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -51,7 +51,7 @@ import * as ProjectEnrichmentService from "./ProjectEnrichmentService.ts";
 import * as ProjectFaviconResolver from "./ProjectFaviconResolver.ts";
 import * as ProjectService from "./ProjectService.ts";
 import * as RepositoryIdentityResolver from "./RepositoryIdentityResolver.ts";
-import * as T3ProjectFileLoader from "./T3ProjectFileLoader.ts";
+import * as AokiProjectFileLoader from "./AokiProjectFileLoader.ts";
 
 const projectId = ProjectId.make("agent-session-import-project");
 const timestamp = "2026-09-01T10:00:00.000Z";
@@ -253,7 +253,7 @@ const makeImporter = Effect.fn(function* (
   const layerNode = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer);
   const layerWorkspacePaths = WorkspacePaths.layer.pipe(Layer.provide(NodeServices.layer));
   const layerConfig = ServerConfig.layerTest("/workspace/project", {
-    prefix: "t3-agent-importer-",
+    prefix: "aoki-agent-importer-",
   }).pipe(Layer.provide(layerNode));
   const layerProjectStore = ProjectStore.layer.pipe(Layer.provide(layerDatabase));
   const layerSeedProject = Layer.effectDiscard(
@@ -337,7 +337,7 @@ const makeImporter = Effect.fn(function* (
                 Layer.provide(
                   Layer.mergeAll(
                     layerWorkspacePaths,
-                    T3ProjectFileLoader.layer.pipe(Layer.provide(NodeServices.layer)),
+                    AokiProjectFileLoader.layer.pipe(Layer.provide(NodeServices.layer)),
                     NodeServices.layer,
                   ),
                 ),

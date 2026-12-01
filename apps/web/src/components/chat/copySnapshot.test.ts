@@ -1,10 +1,10 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ComposerContextId } from "@t3tools/contracts/composerContext";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { ComposerContextId } from "@aoki/contracts/composerContext";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextClipboardHtml,
   encodeComposerContextFragment,
-} from "@t3tools/shared/composerContextClipboard";
+} from "@aoki/shared/composerContextClipboard";
 import { expect, it } from "vite-plus/test";
 
 import { copySnapshot } from "./copySnapshot";

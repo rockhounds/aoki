@@ -1,4 +1,4 @@
-import { RuntimeRequestId } from "@t3tools/contracts/baseSchemas";
+import { RuntimeRequestId } from "@aoki/contracts/baseSchemas";
 import { act, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vite-plus/test";

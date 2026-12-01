@@ -4,16 +4,16 @@
  *
  * @module ProviderUsageAnalytics
  */
-import type { RunId } from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { RunId } from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import type {
   OrchestrationV2Actor,
   OrchestrationV2CreationSource,
   OrchestrationV2ProviderTurn,
   OrchestrationV2RunAttempt,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import type { TurnTokenUsage } from "@t3tools/contracts/providerRuntime";
+} from "@aoki/contracts/orchestrationV2";
+import type { ProviderInteractionMode, RuntimeMode } from "@aoki/contracts/providerPolicy";
+import type { TurnTokenUsage } from "@aoki/contracts/providerRuntime";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -22,9 +22,9 @@ import * as Layer from "effect/Layer";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
-} from "@t3tools/shared/model";
-import { PROVIDER_PROCESS_EXIT_CODES } from "@t3tools/provider-core/server/failure";
-import { scrubModelId } from "@t3tools/shared/telemetryScrub";
+} from "@aoki/shared/model";
+import { PROVIDER_PROCESS_EXIT_CODES } from "@aoki/provider-core/server/failure";
+import { scrubModelId } from "@aoki/shared/telemetryScrub";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as AnalyticsService from "./AnalyticsService.ts";
 import type { ToolCountField } from "./eventProjection.ts";
@@ -416,7 +416,7 @@ export class ProviderTurnAnalytics extends Context.Reference<{
   }) => Effect.Effect<void>;
   readonly turnCompleted: (report: ProviderTurnReport) => Effect.Effect<void>;
   readonly runSettled: (report: RunSettledReport) => Effect.Effect<void>;
-}>("t3/telemetry/ProviderTurnAnalytics", {
+}>("aoki/telemetry/ProviderTurnAnalytics", {
   defaultValue: () => ({
     runStarted: () => Effect.void,
     turnCompleted: () => Effect.void,

@@ -1,27 +1,27 @@
-import type { PullRequestSummary } from "@t3tools/contracts/pullRequest";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+import type { PullRequestSummary } from "@aoki/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
 import { msg, select } from "gt-i18n";
-import { graphemeCutIndex } from "@t3tools/shared/String";
+import { graphemeCutIndex } from "@aoki/shared/String";
 import {
   makeThreadPullRequests,
   pullRequestListLines,
   type PullRequestListLine,
   type ThreadPullRequestBadge,
-} from "@t3tools/source-control-core/shared/threadPullRequests";
+} from "@aoki/source-control-core/shared/threadPullRequests";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 
 export {
   threadPullRequestSearchTerms,
   visibleThreadPullRequests,
-} from "@t3tools/shared/threadPullRequests";
+} from "@aoki/shared/threadPullRequests";
 export {
   pullRequestListLines,
   type PullRequestListLine,
   type ThreadCurrentPullRequest,
   type ThreadPullRequestBadge,
   type ThreadPullRequestChain,
-} from "@t3tools/source-control-core/shared/threadPullRequests";
+} from "@aoki/source-control-core/shared/threadPullRequests";
 
 export const {
   normalizeThreadPullRequestKey,

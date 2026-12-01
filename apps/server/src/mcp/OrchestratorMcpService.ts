@@ -1,5 +1,5 @@
 import * as ProgressBuffer from "../orchestration-v2/ProgressBuffer.ts";
-import { graphemePrefix } from "@t3tools/shared/graphemes";
+import { graphemePrefix } from "@aoki/shared/graphemes";
 
 import {
   CommandId,
@@ -9,9 +9,9 @@ import {
   ThreadId,
   type RunId,
   type ProjectId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/baseSchemas";
+import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@aoki/contracts/model";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   isMovedThreadId,
   sideChatContextThreadId,
@@ -26,7 +26,7 @@ import {
   type OrchestrationV2ThreadShell,
   type OrchestrationV2ThreadLaunchWorkspaceStrategy,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   ORCHESTRATOR_MCP_RUNNING_TASK_NEXT,
   OrchestratorMcpFailure,
@@ -72,30 +72,30 @@ import {
   type OrchestratorMcpThreadWaitInput,
   type OrchestratorMcpThreadWaitResult,
   orchestratorMcpQueueSendNext,
-} from "@t3tools/contracts/orchestratorMcp";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestratorMcp";
+import { ProviderDriverKind } from "@aoki/contracts/providerInstance";
 import {
   type ProviderInteractionMode,
   type RuntimeMode,
   ProviderRequestKind,
-} from "@t3tools/contracts/providerPolicy";
+} from "@aoki/contracts/providerPolicy";
 import {
   type ScheduledTask,
   type ScheduledTaskUpsertInput,
   scheduledTaskEffectiveSendMode,
   scheduledTaskThreadMode,
-} from "@t3tools/contracts/scheduledTask";
-import { SECRET_FILE_NOTE, SECRET_REQUEST_UNSAVED_NOTE } from "@t3tools/contracts/secretRequest";
+} from "@aoki/contracts/scheduledTask";
+import { SECRET_FILE_NOTE, SECRET_REQUEST_UNSAVED_NOTE } from "@aoki/contracts/secretRequest";
 import {
   isProviderAvailable,
   type ServerProvider,
   type ServerProviderModel,
-} from "@t3tools/contracts/server";
+} from "@aoki/contracts/server";
 import {
   resolveProjectProviderInstanceEnabled,
   type ServerSettings as ServerSettingsValues,
-} from "@t3tools/contracts/settings";
-import { expandAssistantCitationsForProvider } from "@t3tools/shared/assistantCitations";
+} from "@aoki/contracts/settings";
+import { expandAssistantCitationsForProvider } from "@aoki/shared/assistantCitations";
 import {
   compatibleProviderOptionSelections,
   findProviderOptionConflict,
@@ -103,17 +103,17 @@ import {
   selectableProviderOptionChoices,
   serviceTierSpeed,
   withLegacyUltracodeEffort,
-} from "@t3tools/shared/model";
-import { foldSearchText } from "@t3tools/shared/path";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
-import { latestRootProviderFailure, runRanAfter } from "@t3tools/shared/orchestrationV2ThreadError";
-import { firstListedModel, replaceHiddenModel } from "@t3tools/shared/listedModels";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
-import { resolveModelFavoriteSlug } from "@t3tools/shared/serverSettings";
-import { bareThreadLinkHref, formatThreadLink } from "@t3tools/shared/threadLinks";
-import { threadPullRequestUpdatedAtMs } from "@t3tools/shared/threadPullRequests";
-import { fileChangeOperation } from "@t3tools/shared/toolActivity";
+} from "@aoki/shared/model";
+import { foldSearchText } from "@aoki/shared/path";
+import { backgroundWorkHoldsCompletion } from "@aoki/shared/orchestrationV2PendingBackgroundWork";
+import * as NodeSqliteClient from "@aoki/shared/nodeSqliteClient";
+import { latestRootProviderFailure, runRanAfter } from "@aoki/shared/orchestrationV2ThreadError";
+import { firstListedModel, replaceHiddenModel } from "@aoki/shared/listedModels";
+import { resolveProjectSettings } from "@aoki/shared/projectSettings";
+import { resolveModelFavoriteSlug } from "@aoki/shared/serverSettings";
+import { bareThreadLinkHref, formatThreadLink } from "@aoki/shared/threadLinks";
+import { threadPullRequestUpdatedAtMs } from "@aoki/shared/threadPullRequests";
+import { fileChangeOperation } from "@aoki/shared/toolActivity";
 import {
   normalizeThreadPullRequestKey,
   visibleThreadPullRequests,
@@ -146,7 +146,7 @@ import {
   delegatedTaskProgress,
   delegatedTaskReportRuns,
   monitorUpdateRunIds,
-} from "@t3tools/provider-core/server/subagentProjection";
+} from "@aoki/provider-core/server/subagentProjection";
 import {
   DispatchModeLimit,
   type DispatchModeRefusal,
@@ -328,7 +328,7 @@ export interface OrchestratorMcpServiceShape {
 export class OrchestratorMcpService extends Context.Service<
   OrchestratorMcpService,
   OrchestratorMcpServiceShape
->()("t3/mcp/OrchestratorMcpService") {}
+>()("aoki/mcp/OrchestratorMcpService") {}
 
 export const isThreadManagementError = Schema.is(ThreadManagementService.ThreadManagementError);
 
@@ -1692,7 +1692,7 @@ function turnItemText(item: OrchestrationV2TurnItem): string | null {
     case "secret_request":
       return `Asked the user for ${item.label}: ${item.secretStatus}.`;
     case "feedback_request":
-      return `Asked the user to approve a ${item.preview.kind} report about ${item.preview.subject} for the T3 team: ${item.feedbackStatus}.`;
+      return `Asked the user to approve a ${item.preview.kind} report about ${item.preview.subject} for the Aoki team: ${item.feedbackStatus}.`;
     case "handoff_request":
       return `Asked the user to move this thread${item.label === undefined ? "" : ` to ${item.label}`}: ${
         item.failure === undefined
@@ -3230,7 +3230,7 @@ const make = Effect.gen(function* () {
         return yield* failure(
           "invalid_request",
           parent === undefined
-            ? "bindToCurrentThread needs an agent running inside a T3 thread."
+            ? "bindToCurrentThread needs an agent running inside an Aoki thread."
             : "bindToCurrentThread binds to this thread, which belongs to a different project.",
         );
       }
@@ -3343,7 +3343,7 @@ const make = Effect.gen(function* () {
           return yield* failure(
             "invalid_request",
             parent === undefined
-              ? "bindToCurrentThread needs an agent running inside a T3 thread."
+              ? "bindToCurrentThread needs an agent running inside an Aoki thread."
               : "bindToCurrentThread binds to this thread, which belongs to a different project.",
           );
         }
@@ -4576,7 +4576,7 @@ const make = Effect.gen(function* () {
               "target_required",
               scope.client?.linked === true
                 ? "Pass projectId, or allProjects: true for every project, explicitly for calls to a linked environment."
-                : "Pass projectId, or allProjects: true for every project. This MCP client is not running inside a T3 thread.",
+                : "Pass projectId, or allProjects: true for every project. This MCP client is not running inside an Aoki thread.",
             ),
           );
       if (!input.allProjects && input.projectId !== undefined) {

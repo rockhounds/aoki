@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2LinkedSender } from "@t3tools/contracts/orchestrationV2";
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
-import type { PeerLinkError } from "@t3tools/contracts/peerLink";
-import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2LinkedSender } from "@aoki/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@aoki/contracts/orchestratorMcp";
+import type { PeerLinkError } from "@aoki/contracts/peerLink";
+import type { ProviderInteractionMode, RuntimeMode } from "@aoki/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -20,7 +20,7 @@ import * as ToolFailures from "../mcp/ToolFailures.ts";
 import * as McpInvocationContext from "../mcp/McpInvocationContext.ts";
 import * as PeerLinks from "./PeerLinks.ts";
 
-/** The only MCP protocol version a T3 Code `/mcp` registers. */
+/** The only MCP protocol version an Aoki `/mcp` registers. */
 const PROTOCOL_VERSION = "2025-06-18";
 
 /** A title can be any length; the header carrying it stays well under HTTP header limits. */
@@ -53,13 +53,13 @@ export class PeerMcpClient extends Context.Service<
       readonly success: S;
     }) => Effect.Effect<S["Type"], OrchestratorMcpFailure>;
   }
->()("t3/peer/PeerMcpClient") {}
+>()("aoki/peer/PeerMcpClient") {}
 
 /**
  * Set around calls this server makes with no user behind them: neither they nor their handshake
  * renew the link. Only for peers with the `delegationClaims` capability; older ones renew anyway.
  */
-export const KeepLinkExpiry = Context.Reference<boolean>("t3/peer/PeerMcpClient/KeepLinkExpiry", {
+export const KeepLinkExpiry = Context.Reference<boolean>("aoki/peer/PeerMcpClient/KeepLinkExpiry", {
   defaultValue: () => false,
 });
 
@@ -112,7 +112,7 @@ const diagnose = (loss: TransportLoss) => {
     case "replyLost":
       return `The connection to the linked environment dropped before its reply arrived. ${MAY_HAVE_RUN}`;
     case "gateway":
-      return `The linked environment's address answered HTTP ${loss.status} instead of T3 Code. That is usually a tunnel or proxy in front of it reporting that T3 Code there is down, restarting, or took too long. ${loss.toolRequestSent ? MAY_HAVE_RUN : NOT_RUN}`;
+      return `The linked environment's address answered HTTP ${loss.status} instead of Aoki. That is usually a tunnel or proxy in front of it reporting that Aoki there is down, restarting, or took too long. ${loss.toolRequestSent ? MAY_HAVE_RUN : NOT_RUN}`;
   }
 };
 
@@ -264,7 +264,7 @@ const make = Effect.gen(function* () {
           params: {
             protocolVersion: PROTOCOL_VERSION,
             capabilities: {},
-            clientInfo: { name: "t3code-peer", version: "1" },
+            clientInfo: { name: "aoki-peer", version: "1" },
           },
         },
         callHeaders,

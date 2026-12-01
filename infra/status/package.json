@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/status",
+  "name": "@aoki/status",
   "private": true,
   "type": "module",
   "scripts": {

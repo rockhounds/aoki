@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSettings, ServerSettingsPatch } from "@t3tools/contracts/settings";
-import { resolveServerBackgroundActivitySettings } from "@t3tools/shared/backgroundActivitySettings";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
-import { applyServerSettingsPatch } from "@t3tools/shared/serverSettings";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ServerSettings, ServerSettingsPatch } from "@aoki/contracts/settings";
+import { resolveServerBackgroundActivitySettings } from "@aoki/shared/backgroundActivitySettings";
+import { resolveProjectSettings } from "@aoki/shared/projectSettings";
+import { applyServerSettingsPatch } from "@aoki/shared/serverSettings";
 import * as Equal from "effect/Equal";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
@@ -223,7 +223,7 @@ function showPendingModelWrite(
 }
 
 const UNSUPPORTED_SETTING = msg(
-  "This environment does not support this setting. Update T3 Code on it.",
+  "This environment does not support this setting. Update Aoki on it.",
 );
 
 /** Saves run independently, but a second alert must not replace one still on screen. */

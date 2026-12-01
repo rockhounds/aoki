@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { createThreadLinksAtom } from "@t3tools/client-runtime/state/thread-links";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { threadLinkRefs } from "@t3tools/shared/threadLinks";
-import { relabelThreadLinks } from "@t3tools/shared/threadLinksCopy";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { createThreadLinksAtom } from "@aoki/client-runtime/state/thread-links";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import { threadLinkRefs } from "@aoki/shared/threadLinks";
+import { relabelThreadLinks } from "@aoki/shared/threadLinksCopy";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

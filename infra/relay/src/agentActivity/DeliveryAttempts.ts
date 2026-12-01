@@ -66,7 +66,7 @@ export class DeliveryAttempts extends Context.Service<
     /** Delete attempts claimed before the retention period; returns how many were removed. */
     readonly pruneExpired: Effect.Effect<number, DeliveryAttemptRecordPersistenceError>;
   }
->()("t3code-relay/agentActivity/DeliveryAttempts") {}
+>()("aoki-relay/agentActivity/DeliveryAttempts") {}
 
 const SOURCE_JOB_CLAIM_LEASE_MINUTES = 10;
 // Jobs expire 10 minutes after creation, so an older claim can no longer stop a repeat.

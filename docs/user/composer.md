@@ -52,13 +52,13 @@ With Codex, Claude, Grok Build, and OpenCode 2.2.5+, send `/goal <criteria>` (fo
 
 ## Custom models and defaults
 
-Choose a default in **Settings → Threads** on web or desktop. A project's available default takes priority over the environment's. Without either, T3 Code tries your last selection. Add unlisted models in the provider’s **Models** section under **Settings → Providers** except for Antigravity.
+Choose a default in **Settings → Threads** on web or desktop. A project's available default takes priority over the environment's. Without either, Aoki tries your last selection. Add unlisted models in the provider’s **Models** section under **Settings → Providers** except for Antigravity.
 
 Use Tab or Right Arrow to accept a suggested prompt (space on mobile) or Escape to dismiss. Suggestions use your plan. Disable **Settings → Threads → Suggest next prompt** to stop requests.
 
 ## Switch providers
 
-When switching providers or resuming a fork without native history, repeat essential constraints and reattach files. The new session gets selected history, prioritizing the original request and recent turns. It can retrieve older messages. Attachments and reasoning traces don't transfer. Set `T3CODE_CONTEXT_HANDOFF_TOKEN_CAP` on the server to change the initial allowance (default 16,000 tokens, range 1,024–64,000).
+When switching providers or resuming a fork without native history, repeat essential constraints and reattach files. The new session gets selected history, prioritizing the original request and recent turns. It can retrieve older messages. Attachments and reasoning traces don't transfer. Set `AOKI_CONTEXT_HANDOFF_TOKEN_CAP` on the server to change the initial allowance (default 16,000 tokens, range 1,024–64,000).
 
 ## Activity log
 

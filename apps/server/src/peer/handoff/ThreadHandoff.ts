@@ -5,8 +5,8 @@ import {
   type EnvironmentId,
   type ProjectId,
   type ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { repositoryGroupingKeyOf } from "@t3tools/contracts/environment";
+} from "@aoki/contracts/baseSchemas";
+import { repositoryGroupingKeyOf } from "@aoki/contracts/environment";
 import {
   isCompactionCommandMessage,
   isMovedThreadId,
@@ -16,7 +16,7 @@ import {
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadHandoff,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   ORCHESTRATOR_MCP_TITLE_MAX_LENGTH,
   OrchestratorMcpFailure,
@@ -25,14 +25,14 @@ import {
   type OrchestratorMcpThreadImportInput,
   OrchestratorMcpThreadSendInput,
   OrchestratorMcpThreadSendResult,
-} from "@t3tools/contracts/orchestratorMcp";
-import { ThreadHandoffError } from "@t3tools/contracts/peerLink";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+} from "@aoki/contracts/orchestratorMcp";
+import { ThreadHandoffError } from "@aoki/contracts/peerLink";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
 import {
   THREAD_HANDOFF_NOT_ANSWERING,
   type ThreadHandoffOption,
   type ThreadHandoffProjectChoice,
-} from "@t3tools/contracts/rpc";
+} from "@aoki/contracts/rpc";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -53,14 +53,14 @@ import * as Tool from "effect/ai/Tool";
 import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import { projectsWithRepository } from "@t3tools/shared/repositoryProjects";
-import { sentMessageFromToolItem } from "@t3tools/shared/toolOutput";
-import { trimToCodeUnits } from "@t3tools/shared/String";
+import { projectsWithRepository } from "@aoki/shared/repositoryProjects";
+import { sentMessageFromToolItem } from "@aoki/shared/toolOutput";
+import { trimToCodeUnits } from "@aoki/shared/String";
 
 import {
   assistantCitationsToPlainText,
   splitsSurrogatePair,
-} from "@t3tools/shared/assistantCitations";
+} from "@aoki/shared/assistantCitations";
 
 import { runtimeModeRank } from "../../mcp/delegatedTaskModes.ts";
 import type * as McpInvocationContext from "../../mcp/McpInvocationContext.ts";
@@ -185,7 +185,7 @@ export class ThreadHandoff extends Context.Service<
     /** Settles one thread's move now: what the follower does when its turn ends. */
     readonly settle: (threadId: ThreadId) => Effect.Effect<void>;
   }
->()("t3/peer/handoff/ThreadHandoff") {}
+>()("aoki/peer/handoff/ThreadHandoff") {}
 
 const stillFenced = (threadId: ThreadId) =>
   isMovedThreadId(threadId)
@@ -201,7 +201,7 @@ const MAX_SUBAGENT_REPORTS_CHARS = 150_000;
 const MAX_SUBAGENT_LISTING_CHARS = 190_000;
 
 const CONTEXT_LEFT_NOTICE =
-  " Context attached to earlier messages, such as review comments and terminal excerpts, did not arrive because T3 Code on this machine is older. Ask the user for it if you need it.";
+  " Context attached to earlier messages, such as review comments and terminal excerpts, did not arrive because Aoki on this machine is older. Ask the user for it if you need it.";
 
 const importTitle = (title: string): string =>
   trimToCodeUnits(title, ORCHESTRATOR_MCP_TITLE_MAX_LENGTH) ||
@@ -249,9 +249,9 @@ const fromRemote = (cause: OrchestratorMcpFailure) =>
   new ThreadHandoffError({
     reason: "failed",
     message: refusesArgument(cause, "scratch")
-      ? "Update T3 Code on the other machine before moving a No project thread."
+      ? "Update Aoki on the other machine before moving a No project thread."
       : refusesArgument(cause, "subagentBranches")
-        ? "Update T3 Code on the other machine before moving a thread with subagent branches."
+        ? "Update Aoki on the other machine before moving a thread with subagent branches."
         : // A lost transport's message ends in retry advice for an agent; a user reads this one.
           isPeerTransportFailure(cause)
           ? cause.diagnosis
@@ -592,7 +592,7 @@ const make = Effect.gen(function* () {
         ? [
             names.length <= 4_000
               ? `Branches carried by this move: ${names}.`
-              : `This move carried ${branches.length} branches. List them with git branch --list 't3code/moved/*'.`,
+              : `This move carried ${branches.length} branches. List them with git branch --list 'aoki/moved/*'.`,
           ]
         : []),
       ...(missing.length
@@ -818,7 +818,7 @@ const make = Effect.gen(function* () {
       .pipe(
         Effect.mapError(
           () =>
-            // oxlint-disable-next-line t3code/require-error-cause -- the request error names the signed upload URL
+            // oxlint-disable-next-line aoki/require-error-cause -- the request error names the signed upload URL
             new ThreadHandoffError({
               reason: "failed",
               message: "The linked environment stopped answering mid-upload.",
@@ -908,7 +908,7 @@ const make = Effect.gen(function* () {
                   Effect.provideService(Path.Path, path),
                 )
               : [];
-      const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-handoff-" }).pipe(
+      const tempDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-handoff-" }).pipe(
         Effect.mapError(
           (cause) =>
             new ThreadHandoffError({
@@ -1535,7 +1535,7 @@ const make = Effect.gen(function* () {
       if (scope.thread === undefined) {
         return yield* new ThreadHandoffError({
           reason: "refused",
-          message: "Only an agent running in a T3 thread can ask to move it.",
+          message: "Only an agent running in an Aoki thread can ask to move it.",
         });
       }
       if (

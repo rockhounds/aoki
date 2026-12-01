@@ -7,15 +7,11 @@ import {
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import {
-  DeviceHostUnavailableError,
-  DeviceId,
-  DeviceOperationError,
-} from "@t3tools/contracts/device";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
+} from "@aoki/contracts/baseSchemas";
+import { DeviceHostUnavailableError, DeviceId, DeviceOperationError } from "@aoki/contracts/device";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import * as NetService from "@aoki/shared/Net";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -210,7 +206,7 @@ const makeToolkitLayer = <SeedError = never>(
   seedExtraThreads: Effect.Effect<void, SeedError, ProjectionStore.ProjectionStoreV2> = Effect.void,
 ) => {
   const layerSupport = McpToolkitSupport.makeMcpTestBaseLayer({
-    prefix: "t3-mcp-device-toolkit-test-",
+    prefix: "aoki-mcp-device-toolkit-test-",
     name: "mcp-device-toolkit",
     environmentDescriptor: descriptorOf(environmentId, "Device Test"),
   });
@@ -643,12 +639,12 @@ describe("device targeting across hosts", () => {
           const result = yield* call("device_open", { platform: "android", hostId: "local" });
           const { quickStart } = result.structuredContent as { quickStart: string };
           expect(quickStart).toContain(
-            "  & 'C:\\Users\\O''Neil\\T3 Code\\O’’Brien\\agent-device.cmd' snapshot -i  #",
+            "  & 'C:\\Users\\O''Neil\\Aoki\\O’’Brien\\agent-device.cmd' snapshot -i  #",
           );
         }),
       {
         agentLauncher: () =>
-          Effect.succeedSome("C:\\Users\\O'Neil\\T3 Code\\O’Brien\\agent-device.cmd"),
+          Effect.succeedSome("C:\\Users\\O'Neil\\Aoki\\O’Brien\\agent-device.cmd"),
       },
     ).pipe(Effect.provideService(HostProcess.Platform, "win32")),
   );

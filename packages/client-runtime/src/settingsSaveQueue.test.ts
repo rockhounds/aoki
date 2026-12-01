@@ -1,7 +1,7 @@
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
-import { applyServerSettingsPatch } from "@t3tools/shared/serverSettings";
+import { ProjectId } from "@aoki/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
+import { applyServerSettingsPatch } from "@aoki/shared/serverSettings";
 import { expect, it } from "vite-plus/test";
 
 import { droppedSettingKeys } from "./settingsSaveQueue.ts";

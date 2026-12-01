@@ -4,10 +4,10 @@ import {
   type IconPickerAnchor,
   iconPickerAtom,
   iconPickerFrame,
-} from "@t3tools/client-runtime/environment-editing";
-import { ENVIRONMENT_MACHINE_KIND_LABELS } from "@t3tools/client-runtime/environment-identity";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
+} from "@aoki/client-runtime/environment-editing";
+import { ENVIRONMENT_MACHINE_KIND_LABELS } from "@aoki/client-runtime/environment-identity";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@aoki/contracts/environment";
 import { useMessages } from "gt-react-native";
 import { type RefObject, useLayoutEffect, useState } from "react";
 import { Pressable, View, type ViewInstance } from "react-native";
@@ -97,7 +97,7 @@ function Popover(props: {
   const { left, top, width, height, cellWidth } = iconPickerFrame(props.anchor);
   const opacity = useSharedValue(0);
   const scale = useSharedValue<number>(ICON_PICKER.opensFrom);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- runs the native animation as the card opens and closes, and takes the card away after it
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- runs the native animation as the card opens and closes, and takes the card away after it
   useLayoutEffect(() => {
     opacity.set(withTiming(closing ? 0 : 1, closing ? CLOSES : OPENS));
     scale.set(withTiming(closing ? ICON_PICKER.closesTo : 1, closing ? CLOSES : OPENS));

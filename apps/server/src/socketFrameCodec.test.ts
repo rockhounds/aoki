@@ -1,10 +1,10 @@
 import { assert, describe, it } from "@effect/vitest";
-import { decodeSocketFrames, SOCKET_ZSTD_ACCEPTED } from "@t3tools/shared/socketFrameCodec";
+import { decodeSocketFrames, SOCKET_ZSTD_ACCEPTED } from "@aoki/shared/socketFrameCodec";
 import {
   joinSocketFrameParts,
   SOCKET_FRAME_PART_BYTES,
   splitLargeSocketFrames,
-} from "@t3tools/shared/socketFrameParts";
+} from "@aoki/shared/socketFrameParts";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";

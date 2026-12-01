@@ -1,7 +1,7 @@
-import type { ProviderOptionSelection } from "@t3tools/contracts/model";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
-import { createModelCapabilities } from "@t3tools/shared/model";
+import type { ProviderOptionSelection } from "@aoki/contracts/model";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProviderModel } from "@aoki/contracts/server";
+import { createModelCapabilities } from "@aoki/shared/model";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { expect, it } from "vite-plus/test";

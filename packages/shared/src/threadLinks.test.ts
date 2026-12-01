@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import { mSource } from "gt-i18n";
 import type { Nodes } from "mdast";
 import remarkParse from "remark-parse";
@@ -63,6 +63,18 @@ describe("thread links", () => {
     );
     expect(parseThreadLinkHref("t3-thread://v2/env-1/thread:a/b%3A1")).toEqual(
       ref("env-1", "thread:a/b%3A1"),
+    );
+  });
+
+  it("reads aoki-thread links like t3-thread links", () => {
+    expect(parseThreadLinkHref("aoki-thread://v1/mcp:1234")).toEqual(v1("mcp:1234"));
+    expect(parseThreadLinkHref("aoki-thread://v2/env-1/t1")).toEqual(ref("env-1", "t1"));
+    expect(parseThreadLinkHref("aoki-thread://v2/env-1")).toBeNull();
+    expect(relabelThreadLinks("[old](aoki-thread://v2/local/t1)", local, () => "Here")).toBe(
+      "[Here](t3-thread://v2/local/t1)",
+    );
+    expect(replaceThreadLinks("See(aoki-thread://v1/thread:_review_:0)", () => "linked")).toBe(
+      "See(linked)",
     );
   });
 

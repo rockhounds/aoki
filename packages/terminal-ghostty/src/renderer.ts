@@ -1,4 +1,4 @@
-import { MAX_TERMINAL_COLS, MAX_TERMINAL_ROWS } from "@t3tools/contracts/terminal";
+import { MAX_TERMINAL_COLS, MAX_TERMINAL_ROWS } from "@aoki/contracts/terminal";
 import {
   GHOSTTY_CELL_WIDE,
   ghosttyColorsEqual,

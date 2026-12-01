@@ -6,12 +6,12 @@ Scanned history defaults to 92 days. Change `usageHistoryRetentionDays` in `user
 
 ## Read usage from the CLI
 
-Run these commands on the machine hosting your T3 Code server. Each prints one JSON object for the running local environment. Use `--base-dir /path/to/t3-home` or `T3CODE_HOME` to select another local server.
+Run these commands on the machine hosting your Aoki server. Each prints one JSON object for the running local environment. Use `--base-dir /path/to/aoki-home` or `AOKI_HOME` to select another local server.
 
 ```sh
-t3 usage limits
-t3 usage tokens
-t3 usage cost --since 2026-09-01 --until 2026-09-26
+aoki usage limits
+aoki usage tokens
+aoki usage cost --since 2026-09-01 --until 2026-09-26
 ```
 
 `limits` reads cached quotas, counts duplicate accounts once, and reports remaining percentages, reset times, and when each account was checked. HTTP quotas appear under `quotaSources`. Check `notices` for failed readings. The command never refreshes providers or spends reset credits.
@@ -21,7 +21,7 @@ Dates are inclusive UTC. Check `unpricedRecords` for missing prices and `accessR
 ## Custom model prices and filtering
 
 - **Custom prices & model mapping**: Open the environment dropdown on **Usage → Model prices** (or click **Set price** on an unpriced model) to set USD per million input/output/cache tokens, or set **Map to** to merge a preview/alias model ID into a target model's totals.
-- **Filter models**: Add `usageModelFilter` to `<t3-home>/userdata/settings.json` (applied before **Map to**):
+- **Filter models**: Add `usageModelFilter` to `<aoki-home>/userdata/settings.json` (applied before **Map to**):
 
 ```json
 {

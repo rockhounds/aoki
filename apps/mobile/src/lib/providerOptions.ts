@@ -1,17 +1,17 @@
-import { replaceDescriptorCurrentValue } from "@t3tools/client-runtime/model-traits";
+import { replaceDescriptorCurrentValue } from "@aoki/client-runtime/model-traits";
 import type {
   ModelCapabilities,
   ProviderOptionDescriptor,
   ProviderOptionSelection,
-} from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
+} from "@aoki/contracts/model";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProviderModel } from "@aoki/contracts/server";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionDescriptors,
   withImplicitFastModeDefault,
-} from "@t3tools/shared/model";
+} from "@aoki/shared/model";
 
 export function resolveProviderOptionDescriptors(input: {
   readonly capabilities: ModelCapabilities | null | undefined;

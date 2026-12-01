@@ -1,9 +1,9 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   refreshToolsEnvironment,
   type ToolsEnvironment,
   unreadToolsEnvironments,
-} from "@t3tools/client-runtime/tools-matrix";
+} from "@aoki/client-runtime/tools-matrix";
 import { useGT, useMessages } from "gt-react-native";
 
 import { appAtomRegistry } from "../../state/atom-registry";

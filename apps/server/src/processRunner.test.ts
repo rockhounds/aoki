@@ -20,8 +20,8 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { SpawnExecutableResolution } from "@aoki/shared/shell";
 
 import * as ProcessLauncher from "./process/ProcessLauncher.ts";
 import * as ProcessRunner from "./processRunner.ts";
@@ -540,7 +540,7 @@ describe("ProcessRunner.layer", () => {
       }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );
 
-  // An editor opened from T3 Code is unreferenced, and may hold unsaved work.
+  // An editor opened from Aoki is unreferenced, and may hold unsaved work.
   it.live.skipIf(HostProcess.Platform.defaultValue() !== "linux")(
     "leaves an unreferenced command running when the server's whole process group is killed",
     () =>

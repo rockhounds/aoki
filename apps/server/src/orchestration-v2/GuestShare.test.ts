@@ -6,8 +6,8 @@ import {
   MessageId,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -17,7 +17,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 
 import * as MilestoneHub from "../milestones/MilestoneHub.ts";
 import * as OrchestrationMilestones from "../milestones/OrchestrationMilestones.ts";

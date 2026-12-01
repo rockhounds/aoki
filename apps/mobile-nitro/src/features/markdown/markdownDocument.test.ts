@@ -3,8 +3,8 @@ import {
   extractMarkdownLinkHrefs,
   INLINE_CODE_FILE_LINK_REGEX,
   isInlineCodeFileLink,
-} from "@t3tools/shared/markdownLinks";
-import { markdownWithProseFileLinks } from "@t3tools/shared/markdownProseFileLinks";
+} from "@aoki/shared/markdownLinks";
+import { markdownWithProseFileLinks } from "@aoki/shared/markdownProseFileLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -1,20 +1,20 @@
 import { T, msg, useGT, useMessages } from "gt-react";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 
 import { useStableCallback } from "../../hooks/useStableCallback";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import { DownloadIcon } from "lucide-react";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { useRemoveClonedProject } from "../../hooks/useRemoveClonedProject";
 import { sourceControlEnvironment } from "../../state/sourceControl";
 import { useProjectClone } from "../../state/projectClones";
-import type { ScopedProjectRef } from "@t3tools/contracts/environment";
-import { projectCloneDisplayName } from "@t3tools/contracts/projectClone";
-import { projectCloneProgressSummary } from "@t3tools/client-runtime/contract-labels";
+import type { ScopedProjectRef } from "@aoki/contracts/environment";
+import { projectCloneDisplayName } from "@aoki/contracts/projectClone";
+import { projectCloneProgressSummary } from "@aoki/client-runtime/contract-labels";
 import { dismissProjectFileCopy, useProjectFileCopy } from "../../lib/addProjectToMachine";
 import { type ComposerBannerStackItem } from "./ComposerBannerStack";
 import { useAtomCommand } from "../../state/use-atom-command";

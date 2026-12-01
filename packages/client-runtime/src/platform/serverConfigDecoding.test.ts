@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { type ServerConfig, serverConfigSnapshotDigest } from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS, ServerSettings } from "@t3tools/contracts/settings";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { type ServerConfig, serverConfigSnapshotDigest } from "@aoki/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, ServerSettings } from "@aoki/contracts/settings";
 import { expect, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

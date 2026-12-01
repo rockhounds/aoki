@@ -13,12 +13,12 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { ChatAttachmentId } from "@t3tools/contracts/chatAttachment";
+} from "@aoki/contracts/baseSchemas";
+import { ChatAttachmentId } from "@aoki/contracts/chatAttachment";
 import type {
   OrchestrationV2Command,
   OrchestrationV2ServerCommand,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

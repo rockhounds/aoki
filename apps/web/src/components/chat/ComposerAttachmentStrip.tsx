@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import type {
   ChatAttachment,
   ChatFileAttachment,
   SnapShotSource,
-} from "@t3tools/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { addedOrderIndex, formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
+} from "@aoki/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import { addedOrderIndex, formatAttachmentSize } from "@aoki/client-runtime/state/attachments";
+import { voiceMessageDuration } from "@aoki/shared/speech";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { T, useGT, useMessages, plural, part } from "gt-react";
 import {
@@ -166,7 +166,7 @@ function SnapShotAttachmentFrame({
 }) {
   const frameRef = useRef<HTMLDivElement>(null);
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- scrolls the mounted tile into view and registers it as the SnapShot animation destination
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- scrolls the mounted tile into view and registers it as the SnapShot animation destination
   useLayoutEffect(() => {
     const frame = frameRef.current;
     if (!frame || (!animationId && !arrival)) return;

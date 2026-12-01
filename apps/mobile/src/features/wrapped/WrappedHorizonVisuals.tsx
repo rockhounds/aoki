@@ -1,4 +1,4 @@
-import { T3_WORDMARK_PATH, WRAPPED_START as START } from "@t3tools/client-runtime/state/wrapped";
+import { AOKI_WORDMARK_PATH, WRAPPED_START as START } from "@aoki/client-runtime/state/wrapped";
 import { View } from "react-native";
 import Svg, { Defs, G, LinearGradient, Mask, Path, Rect, Stop } from "react-native-svg";
 
@@ -11,7 +11,7 @@ export function T3Reflection({ width }: { readonly width: number }) {
     <View>
       <View style={{ paddingHorizontal: 24 }}>
         <Svg width={mark} height={height} viewBox="15.5309 37 94.3941 56.96">
-          <Path d={T3_WORDMARK_PATH} fill={START.accent} />
+          <Path d={AOKI_WORDMARK_PATH} fill={START.accent} />
         </Svg>
       </View>
       <View
@@ -36,7 +36,7 @@ export function T3Reflection({ width }: { readonly width: number }) {
           </Defs>
           <G mask="url(#fade)">
             <Path
-              d={T3_WORDMARK_PATH}
+              d={AOKI_WORDMARK_PATH}
               fill={START.accent}
               transform="translate(0, 130.96) scale(1, -1)"
             />

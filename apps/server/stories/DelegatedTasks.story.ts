@@ -5,7 +5,7 @@ import {
   RuntimeRequestId,
   ScheduledTaskId,
   type ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import { ClaudeBackgroundWorkBlocksQueryReplacementError } from "../src/orchestration-v2/Adapters/ClaudeAdapter.ts";

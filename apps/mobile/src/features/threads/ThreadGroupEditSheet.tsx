@@ -4,10 +4,10 @@ import {
   groupIconNames,
   groupIconSvg,
   groupIconColorLabels,
-} from "@t3tools/client-runtime/thread-group-editor";
-import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
-import { ProjectIconColor, type ProjectIconOverride } from "@t3tools/contracts/project";
-import { PROJECT_ICON_COLORS } from "@t3tools/shared/mobileTheme";
+} from "@aoki/client-runtime/thread-group-editor";
+import type { ThreadGroup } from "@aoki/contracts/orchestrationV2";
+import { ProjectIconColor, type ProjectIconOverride } from "@aoki/contracts/project";
+import { PROJECT_ICON_COLORS } from "@aoki/shared/mobileTheme";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";

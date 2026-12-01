@@ -6,15 +6,15 @@ import {
   EnvironmentId,
   ProjectId,
   TrimmedNonEmptyString,
-} from "@t3tools/contracts/baseSchemas";
-import { GitCommandError } from "@t3tools/contracts/git";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
-import { VcsProcessSpawnError } from "@t3tools/contracts/vcs";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
+} from "@aoki/contracts/baseSchemas";
+import { GitCommandError } from "@aoki/contracts/git";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProvider } from "@aoki/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
+import { VcsProcessSpawnError } from "@aoki/contracts/vcs";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import * as TestSourceControlHost from "@aoki/source-control-testing/TestSourceControlHost";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -116,7 +116,7 @@ const layerGitVcsDriver = (overrides: Partial<GitVcsDriver.GitVcsDriver["Service
     Layer.provide(GitVcsDriver.layer),
     Layer.provide(layerUnusedVcsProcess),
     Layer.provide(
-      ServerConfig.layerTest(process.cwd(), { prefix: "t3code-startup-git-test-" }).pipe(
+      ServerConfig.layerTest(process.cwd(), { prefix: "aoki-startup-git-test-" }).pipe(
         Layer.provideMerge(NodeServices.layer),
         Layer.provideMerge(NodeCrypto.layer),
       ),
@@ -220,7 +220,7 @@ const layerStartupDependencies = (options: {
     })),
   ).pipe(
     Layer.provide(
-      ServerConfig.layerTest(options.cwd, { prefix: "t3code-startup-test-" }).pipe(
+      ServerConfig.layerTest(options.cwd, { prefix: "aoki-startup-test-" }).pipe(
         Layer.provide(NodeServices.layer),
       ),
     ),
@@ -478,7 +478,7 @@ it.effect.each([
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const workspaceRoot = yield* fs.makeTempDirectoryScoped({
-      prefix: "t3code-startup-bootstrap-",
+      prefix: "aoki-startup-bootstrap-",
     });
     const instanceId = ProviderInstanceId.make(
       scenario === "disabled-default" ? "custom" : "codex",
@@ -579,7 +579,7 @@ it.effect.each([
 it.effect("starts the bootstrap thread on a visible model when the default is hidden", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "t3code-startup-hidden-default-" });
+    const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-startup-hidden-default-" });
     const instanceId = ProviderInstanceId.make("codex");
     const launched: Array<ThreadLaunch.ThreadLaunchInput["modelSelection"]> = [];
     const dependencies = layerStartupDependencies({
@@ -636,7 +636,7 @@ it.effect("starts the bootstrap thread on a visible model when the default is hi
 it.effect("parks automatic pull until activation without delaying command readiness", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "t3code-auto-pull-project-" });
+    const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-auto-pull-project-" });
     const activation = yield* Deferred.make<void>();
     const prepared = yield* Deferred.make<void>();
     const commitTrial = yield* Deferred.make<void>();
@@ -710,7 +710,7 @@ it.effect("parks automatic pull until activation without delaying command readin
 it.effect("reads pending guest requests before commands are accepted", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "t3code-startup-milestones-" });
+    const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-startup-milestones-" });
     const readAllowed = yield* Deferred.make<void>();
     const order: Array<string> = [];
     const record = (step: string) => Effect.sync(() => void order.push(step));

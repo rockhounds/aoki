@@ -14,13 +14,13 @@ import {
   ProviderSessionId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   IssueSummariesInput,
   IssueSummary,
   IssueTrackerKind,
   type IssueRef,
-} from "@t3tools/contracts/issue";
+} from "@aoki/contracts/issue";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2Command,
@@ -32,22 +32,22 @@ import {
   type OrchestrationV2ProviderCapabilities,
   type OrchestrationV2ProviderSession,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import {
   PullRequestRef,
   PullRequestRefreshSignal,
   PullRequestSubscribeRefreshesInput,
   PullRequestSummary,
-} from "@t3tools/contracts/pullRequest";
-import { ReviewDiffPreviewInput, ReviewDiffPreviewResult } from "@t3tools/contracts/review";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+} from "@aoki/contracts/pullRequest";
+import { ReviewDiffPreviewInput, ReviewDiffPreviewResult } from "@aoki/contracts/review";
+import { WS_METHODS } from "@aoki/contracts/rpc";
 import {
   ServerLifecycleStreamEvent,
   type ServerConfig as ServerConfigType,
-} from "@t3tools/contracts/server";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import { MAX_SOCKET_ACK_WINDOW } from "@t3tools/shared/socketFrameParts";
+} from "@aoki/contracts/server";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
+import { MAX_SOCKET_ACK_WINDOW } from "@aoki/shared/socketFrameParts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -105,8 +105,8 @@ const CLIENT_WIRE_CEILINGS = {
   "thread-link-lookups-per-message": 1,
 } as const;
 
-const CLIENT_WIRE_REPORT_PATH_ENV = "T3CODE_CLIENT_WIRE_BENCHMARK_REPORT_PATH";
-const CLIENT_WIRE_RESULT_PATH_ENV = "T3CODE_CLIENT_WIRE_BENCHMARK_RESULT_PATH";
+const CLIENT_WIRE_REPORT_PATH_ENV = "AOKI_CLIENT_WIRE_BENCHMARK_REPORT_PATH";
+const CLIENT_WIRE_RESULT_PATH_ENV = "AOKI_CLIENT_WIRE_BENCHMARK_RESULT_PATH";
 
 const ENV_ID = EnvironmentId.make("environment-wire-efficiency");
 const PROJECT_ID = ProjectId.make("project-wire-efficiency");

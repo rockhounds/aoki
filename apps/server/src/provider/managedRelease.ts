@@ -3,15 +3,15 @@ import {
   ProviderDriverKind,
   type ProviderInstanceConfig,
   type ProviderInstanceConfigMap,
-} from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/providerInstance";
 import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,
-} from "@t3tools/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { compareSemverVersions, parseSemver } from "@t3tools/shared/semver";
-import { resolveCommandPath, resolveCommandPaths } from "@t3tools/shared/shell";
+} from "@aoki/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@aoki/provider-core/server/pathExpansion";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { compareSemverVersions, parseSemver } from "@aoki/shared/semver";
+import { resolveCommandPath, resolveCommandPaths } from "@aoki/shared/shell";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -29,7 +29,7 @@ const isNewer = (candidate: string, current: string) =>
 
 /**
  * Picks the release a managed installation's `start` downloads. A fresh install
- * gets T3 Code's pinned release; an existing one moves to the newest known
+ * gets Aoki's pinned release; an existing one moves to the newest known
  * release above it. Null means nothing newer is known, so `start` re-checks the
  * installed runtime instead of downgrading it.
  */
@@ -97,7 +97,7 @@ export const customBinaryPaths = Effect.fn("customBinaryPaths")(function* (
     const configured = hasBinaryPath(config) ? config.binaryPath.trim() : "";
     const binaryPath = expandHomePath(configured || (driver === CODEX ? "codex" : ""), home);
     if (!binaryPath) continue;
-    // Managed Codex starts T3 Code's own executable and only carries the default name. A custom path
+    // Managed Codex starts Aoki's own executable and only carries the default name. A custom path
     // still counts: turning managed setup off keeps it, and Codex then starts from it.
     if (driver === CODEX && binaryPath === "codex" && usesManagedSetup(config)) continue;
     const hasSecretPath = environment?.some(

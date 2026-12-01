@@ -1,12 +1,12 @@
 import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon, PaperclipIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
-import { markdownImageSourceFragment } from "@t3tools/client-runtime/markdown-images";
-import { makePullRequestMediaKindAtom } from "@t3tools/client-runtime/pull-request-markdown";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@t3tools/contracts/assets";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { markdownImageSourceFragment } from "@aoki/client-runtime/markdown-images";
+import { makePullRequestMediaKindAtom } from "@aoki/client-runtime/pull-request-markdown";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
+import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@aoki/contracts/assets";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
 

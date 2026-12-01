@@ -2,8 +2,8 @@
 import type {
   ProviderInstanceConfigMap,
   ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { SecretReference } from "@t3tools/contracts/secretReference";
+} from "@aoki/contracts/providerInstance";
+import type { SecretReference } from "@aoki/contracts/secretReference";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 
@@ -26,4 +26,4 @@ export interface ProviderInstanceRegistryMutatorShape {
 export class ProviderInstanceRegistryMutator extends Context.Service<
   ProviderInstanceRegistryMutator,
   ProviderInstanceRegistryMutatorShape
->()("t3/provider/ProviderInstanceRegistryMutator") {}
+>()("aoki/provider/ProviderInstanceRegistryMutator") {}

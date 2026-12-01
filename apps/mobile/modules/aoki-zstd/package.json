@@ -1,0 +1,9 @@
+{
+  "name": "@aoki/mobile-zstd-native",
+  "version": "0.0.0",
+  "private": true,
+  "types": "./src/AokiZstdDecoder.nitro.ts",
+  "peerDependencies": {
+    "react-native-nitro-modules": "*"
+  }
+}

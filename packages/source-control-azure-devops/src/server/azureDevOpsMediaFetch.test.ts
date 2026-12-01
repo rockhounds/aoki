@@ -10,9 +10,9 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import type * as SourceControlHost from "@t3tools/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import type * as SourceControlHost from "@aoki/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@aoki/source-control-testing/TestSourceControlHost";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as AzureDevOpsCli from "./AzureDevOpsCli.ts";
 import * as AzureDevOpsMediaFetch from "./azureDevOpsMediaFetch.ts";
 

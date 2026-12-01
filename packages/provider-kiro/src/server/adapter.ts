@@ -1,9 +1,9 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@t3tools/shared/nodeRuntime";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@aoki/shared/nodeRuntime";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { ProviderDriverKind } from "@aoki/contracts/providerInstance";
 import type { KiroSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@t3tools/shared/model";
+import { getModelSelectionStringOptionValue } from "@aoki/shared/model";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
@@ -16,26 +16,26 @@ import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@aoki/provider-acp/server/AcpSessionRuntime";
 import {
   makeAcpAdapter,
   type AcpAdapterFlavor,
   type AcpAdapterRuntimeInput,
   type AcpAdapterSubagentUpdate,
-} from "@t3tools/provider-acp/server/adapter";
-import type { AcpToolCallState } from "@t3tools/provider-acp/server/runtimeModel";
-import { makeAcpNativeLoggerFactory } from "@t3tools/provider-acp/server/nativeLogging";
+} from "@aoki/provider-acp/server/adapter";
+import type { AcpToolCallState } from "@aoki/provider-acp/server/runtimeModel";
+import { makeAcpNativeLoggerFactory } from "@aoki/provider-acp/server/nativeLogging";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapterDriver";
-import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import type * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
-import type * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import type * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
+} from "@aoki/provider-core/server/adapterDriver";
+import { makeProviderFailure } from "@aoki/provider-core/server/failure";
+import type * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import { mergeProviderInstanceEnvironment } from "@aoki/provider-core/server/instanceEnvironment";
+import type * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@aoki/provider-core/server/ProviderEventLoggers";
+import type * as ProviderHost from "@aoki/provider-core/server/ProviderHost";
 import {
   KIRO_AGENT_CONFIG_ID,
   KIRO_AUTOPILOT_CONFIG_ID,

@@ -9,6 +9,7 @@
 //
 //   vp run check:changed                  compare against the closest merge base with any remote main
 //   vp run check:changed <ref>            compare against the merge base with <ref>
+//   vp run check:changed --base-tree <ref> compare directly against <ref>'s tree, for a sync delta
 //   vp run check:changed --compact        only print failing/timed-out step output plus summary
 //   vp run check:changed --format         format changed files before running checks (opt-in)
 //   vp run check:changed --concurrency 1  run the steps one at a time
@@ -25,11 +26,11 @@ import * as NodeOS from "node:os";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
-import { directoryCandidateNames } from "@t3tools/shared/directoryEntries";
+import { directoryCandidateNames } from "@aoki/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -350,6 +351,7 @@ export const docReaderTests = (files: ReadonlyArray<string>) =>
 
 const checkChanged = Effect.fn("checkChanged")(function* (input: {
   readonly ref: Option.Option<string>;
+  readonly baseTree: Option.Option<string>;
   readonly concurrency: Option.Option<number>;
   readonly timeout: Option.Option<number>;
   readonly compact: boolean;
@@ -377,7 +379,16 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
     () => 900,
   );
 
-  const { ref, base } = yield* comparisonBase(root, input.ref);
+  const requestedBase = input.baseTree;
+  const { ref, base } = yield* Option.isSome(requestedBase)
+    ? git(root, ["rev-parse", "--verify", `${requestedBase.value}^{commit}`]).pipe(
+        Effect.map((stdout) => ({ ref: requestedBase.value, base: stdout.toString().trim() })),
+        Effect.mapError(
+          () =>
+            `check:changed: ${requestedBase.value} is not a commit; pass a commit id to --base-tree.`,
+        ),
+      )
+    : comparisonBase(root, input.ref);
   // --no-renames lists a rename as its old and new path, as CI does.
   const changedFiles = gitPaths(root, "diff", ["--name-only", "--no-renames", base, "--"]);
   const untrackedFiles = gitPaths(root, "ls-files", ["--others", "--exclude-standard"]);
@@ -557,7 +568,7 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
   }
   for (const test of docReaderTests(files)) tests.add(test);
   // It reads files other than the ones beside it, so no changed file selects it.
-  if (affected.includes("t3")) tests.add("apps/server/src/provider/AgentContextBudget.test.ts");
+  if (affected.includes("aoki")) tests.add("apps/server/src/provider/AgentContextBudget.test.ts");
   const { vitestTests, nodeTests } = splitTests(tests, platform);
 
   // React Compiler coverage compiles every client source file, so run only the
@@ -662,10 +673,10 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
   // CI's Lint job checks the GT catalogs, which gt generates from these apps and the
   // packages they depend on.
   const i18nApps = [
-    { dir: "apps/web", sources: ["@t3tools/web"] },
+    { dir: "apps/web", sources: ["@aoki/web"] },
     // Nitro's strings live in mobile's catalogs: apps/mobile/gt.config.json scans its source.
-    { dir: "apps/mobile", sources: ["@t3tools/mobile", "@t3tools/mobile-nitro"] },
-    { dir: "apps/desktop", sources: ["@t3tools/desktop"] },
+    { dir: "apps/mobile", sources: ["@aoki/mobile", "@aoki/mobile-nitro"] },
+    { dir: "apps/desktop", sources: ["@aoki/desktop"] },
   ].flatMap(({ dir, sources }) => (sources.some((name) => affected.includes(name)) ? [dir] : []));
   // The affected packages include dependents, so a change is checked against its callers too.
   // A change that affects every package checks the whole workspace, root files included.
@@ -705,12 +716,12 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
     ...graphql.map((dir) =>
       command(`graphql (${dir})`, ["run", "--filter", `./${dir}`, "generate", "--check"]),
     ),
-    ...(affected.includes("@t3tools/shared") || files.includes("scripts/generate-html-render.ts")
+    ...(affected.includes("@aoki/shared") || files.includes("scripts/generate-html-render.ts")
       ? [command("HTML preview assets", ["run", "html-render:generate", "--check"])]
       : []),
     ...(i18nApps.length > 0 ? [command("i18n", ["run", "i18n:check", ...i18nApps])] : []),
-    ...(affected.includes("@t3tools/marketing")
-      ? [command("astro check", ["run", "--filter", "@t3tools/marketing", "typecheck"])]
+    ...(affected.includes("@aoki/marketing")
+      ? [command("astro check", ["run", "--filter", "@aoki/marketing", "typecheck"])]
       : []),
     // From the repo root, the root vite.config.ts hands each file to its package's config.
     ...(vitestTests.length > 0
@@ -809,6 +820,12 @@ export const checkChangedCommand = Command.make(
     ref: Argument.String("ref").pipe(
       Argument.withDescription("Compare against the merge base with this ref."),
       Argument.optional,
+    ),
+    baseTree: Flag.String("base-tree").pipe(
+      Flag.withDescription(
+        "Compare the working tree directly against this commit's tree instead of a merge base, for a sync delta.",
+      ),
+      Flag.optional,
     ),
     concurrency: Flag.Int("concurrency").pipe(
       Flag.withDescription(

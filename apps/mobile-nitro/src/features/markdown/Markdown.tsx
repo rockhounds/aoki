@@ -1,4 +1,4 @@
-import type { CodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplates";
+import type { CodexArtifactTemplate } from "@aoki/shared/codexArtifactTemplates";
 import { msg } from "gt-i18n";
 import { T3MarkdownView } from "app-t3markdown";
 import { memo, type ReactNode, useCallback, useLayoutEffect, useState } from "react";

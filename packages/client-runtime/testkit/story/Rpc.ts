@@ -1,21 +1,21 @@
-import { ClientActivityReportInput } from "@t3tools/contracts/background";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+import { ClientActivityReportInput } from "@aoki/contracts/background";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { WS_METHODS } from "@aoki/contracts/rpc";
 import {
   ServerConfig,
   ServerConfigStreamEvent,
   compactProviderModelCapabilities,
   type ServerConfig as ServerConfigType,
   type ServerConfigStreamEvent as ServerConfigStreamEventType,
-} from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS, encodeSparseServerSettings } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, encodeSparseServerSettings } from "@aoki/contracts/settings";
 import {
   offersSocketZstd,
   type OpenSocketFrameDecoder,
   SOCKET_FRAME_CODECS_QUERY_PARAM,
   SOCKET_ZSTD_ACCEPTED,
-} from "@t3tools/shared/socketFrameCodec";
-import { splitSocketFrame } from "@t3tools/shared/socketFrameParts";
+} from "@aoki/shared/socketFrameCodec";
+import { splitSocketFrame } from "@aoki/shared/socketFrameParts";
 import { expect } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

@@ -4,8 +4,8 @@ import {
   type SettingsTextDrafts,
   withSentTexts,
   withSettingsTextDraft,
-} from "@t3tools/client-runtime/settings-text-drafts";
-import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/settings-text-drafts";
+import type { ServerSettingsPatch } from "@aoki/contracts/settings";
 import { useEffect, useEffectEvent, useState } from "react";
 
 export type WorktreeTextKey = "branchNamePrefix" | "branchNameInstructions" | "worktreesDirectory";
@@ -63,7 +63,7 @@ export type WorktreeTexts = ReturnType<typeof useWorktreeTexts>;
 export function SaveTextsOnLeave(props: { readonly save: () => void }) {
   // Android Back hides the keyboard without ending editing, and then only unmounts.
   const save = useEffectEvent(props.save);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- saves typed text to server settings when the page unmounts
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- saves typed text to server settings when the page unmounts
   useEffect(() => () => save(), []);
   return null;
 }

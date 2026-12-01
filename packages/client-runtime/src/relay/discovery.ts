@@ -1,15 +1,12 @@
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import type {
   RelayClientEnvironmentRecord,
   RelayEnvironmentStatusResponse,
-} from "@t3tools/contracts/relay";
-import { decodeRelayJwt } from "@t3tools/shared/relayJwt";
-import {
-  RelayEnvironmentConnectScope,
-  RelayEnvironmentStatusScope,
-} from "@t3tools/contracts/relay";
+} from "@aoki/contracts/relay";
+import { decodeRelayJwt } from "@aoki/shared/relayJwt";
+import { RelayEnvironmentConnectScope, RelayEnvironmentStatusScope } from "@aoki/contracts/relay";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -58,7 +55,7 @@ export class RelayEnvironmentDiscovery extends Context.Service<
     /** Asks about the tunnel of one listed machine, also while it is connected another way. */
     readonly check: (environmentId: EnvironmentId) => Effect.Effect<void>;
   }
->()("@t3tools/client-runtime/relay/discovery/RelayEnvironmentDiscovery") {}
+>()("@aoki/client-runtime/relay/discovery/RelayEnvironmentDiscovery") {}
 
 export const EMPTY_RELAY_ENVIRONMENT_DISCOVERY_STATE: RelayEnvironmentDiscoveryState = {
   environments: new Map(),

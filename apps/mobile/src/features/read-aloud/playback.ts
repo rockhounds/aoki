@@ -4,10 +4,10 @@ import {
   createReadAloudController,
   createSystemSpeech,
   type SpeechPlayback,
-} from "@t3tools/client-runtime/read-aloud";
-import { speakSpeechMath } from "@t3tools/client-runtime/voice-input";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
-import type { SpeakMath } from "@t3tools/shared/read-aloud";
+} from "@aoki/client-runtime/read-aloud";
+import { speakSpeechMath } from "@aoki/client-runtime/voice-input";
+import { markdownMathRanges } from "@aoki/shared/markdownMath";
+import type { SpeakMath } from "@aoki/shared/read-aloud";
 import { getLocale, getMessages } from "gt-react-native";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { createAudioPlayer } from "expo-audio";
@@ -15,8 +15,8 @@ import { File, Paths } from "expo-file-system";
 import * as Speech from "expo-speech";
 import * as Option from "effect/Option";
 import { AppState, Platform } from "react-native";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ReadAloudSettings } from "@t3tools/contracts/readAloud";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ReadAloudSettings } from "@aoki/contracts/readAloud";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { mobilePreferencesAtom } from "../../state/preferences";
 import { environmentSession } from "../../state/session";
@@ -232,7 +232,7 @@ export const readAloudController = createReadAloudController(
       play: async () => {
         if (pauseInBackground(settings)) return;
         if (settings.backgroundPlayback)
-          player.setActiveForLockScreen(true, { title: "T3 Code", artist: "Read aloud" });
+          player.setActiveForLockScreen(true, { title: "Aoki", artist: "Read aloud" });
         if (!(await session.play())) throw new Error("Finish recording before reading aloud.");
       },
       pause: () => session.pause(),

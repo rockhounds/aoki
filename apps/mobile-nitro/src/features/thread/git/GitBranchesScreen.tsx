@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { resolveCheckoutBranch } from "@t3tools/client-runtime/checkout-branch";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { appendBranchPageCursor, summarizeBranchRefPages } from "@t3tools/client-runtime/state/vcs";
-import { trimAsciiWhitespace } from "@t3tools/contracts/baseSchemas";
-import { sanitizeNewRefName } from "@t3tools/shared/git";
+import { resolveCheckoutBranch } from "@aoki/client-runtime/checkout-branch";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { appendBranchPageCursor, summarizeBranchRefPages } from "@aoki/client-runtime/state/vcs";
+import { trimAsciiWhitespace } from "@aoki/contracts/baseSchemas";
+import { sanitizeNewRefName } from "@aoki/shared/git";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { useEffect, useMemo, useState } from "react";

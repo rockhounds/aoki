@@ -6,16 +6,16 @@ import {
   ProviderSessionId,
   ProviderThreadId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2ProviderSession,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { ProviderSetupError, type ProviderAuthState } from "@t3tools/contracts/providerSetup";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { WindowsShellEnvironment } from "@t3tools/shared/shell";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { ProviderSetupError, type ProviderAuthState } from "@aoki/contracts/providerSetup";
+import type { ServerProvider } from "@aoki/contracts/server";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { WindowsShellEnvironment } from "@aoki/shared/shell";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -27,8 +27,8 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import * as ProviderSessionManager from "../orchestration-v2/ProviderSessionManager.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
-import { AcpProviderCapabilities } from "@t3tools/provider-acp/server/adapter";
-import type { ProviderInstance } from "@t3tools/provider-core/server/driver";
+import { AcpProviderCapabilities } from "@aoki/provider-acp/server/adapter";
+import type { ProviderInstance } from "@aoki/provider-core/server/driver";
 import * as ProviderAuthService from "./ProviderAuthService.ts";
 import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
 import { makeProviderSession, makeThread } from "../../testkit/PersistenceFixtures.ts";

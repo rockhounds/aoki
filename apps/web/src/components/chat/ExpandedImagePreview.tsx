@@ -2,25 +2,25 @@ import {
   AssetSourceControlMediaUrlValidationError,
   type AssetCreateUrlResult,
   type AssetResource,
-} from "@t3tools/contracts/assets";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { SnapShotSource } from "@t3tools/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/contracts/assets";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { SnapShotSource } from "@aoki/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import * as Schema from "effect/Schema";
 
 import type { ComposerFileAttachment } from "../../composerDraftStore";
 import { type ChatFileAttachment, type ChatImageAttachment, isVideoAttachment } from "../../types";
-import { imageMimeType } from "@t3tools/shared/image";
-import { videoMimeType } from "@t3tools/shared/video";
+import { imageMimeType } from "@aoki/shared/image";
+import { videoMimeType } from "@aoki/shared/video";
 import { getMessages, msg } from "gt-react";
 
-import { resolveMediaSource } from "@t3tools/client-runtime/media-source";
-import { pullRequestMediaResource } from "@t3tools/client-runtime/pull-request-markdown";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
+import { resolveMediaSource } from "@aoki/client-runtime/media-source";
+import { pullRequestMediaResource } from "@aoki/client-runtime/pull-request-markdown";
+import { resolveAssetUrl } from "@aoki/client-runtime/state/assets";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import { resolveExternalWebLinkHost } from "./externalLinkContextMenu";
 import type { MediaActionSource } from "../media/MediaActions";
 import { resolveProtocolRelativeMediaUrl } from "../media/mediaContent";

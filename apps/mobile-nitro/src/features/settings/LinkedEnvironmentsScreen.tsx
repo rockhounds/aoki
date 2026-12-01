@@ -1,19 +1,15 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  type LinkDraft,
-  peerLinkStatusText,
-  renewLinkDraft,
-} from "@t3tools/client-runtime/link-form";
-import { linkedEnvironmentsUnavailable } from "@t3tools/client-runtime/link-request";
-import { peerLinkHealth } from "@t3tools/client-runtime/state/peerLinks";
+import { type LinkDraft, peerLinkStatusText, renewLinkDraft } from "@aoki/client-runtime/link-form";
+import { linkedEnvironmentsUnavailable } from "@aoki/client-runtime/link-request";
+import { peerLinkHealth } from "@aoki/client-runtime/state/peerLinks";
 import {
   atomCommandFailureMessage,
   isAtomCommandInterrupted,
   runAtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PeerLinkSummary } from "@t3tools/contracts/peerLink";
+} from "@aoki/client-runtime/state/runtime";
+import { AuthAccessReadScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { PeerLinkSummary } from "@aoki/contracts/peerLink";
 import * as DateTime from "effect/DateTime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
@@ -132,7 +128,7 @@ function LinkedEnvironments({ environmentId, environmentLabel }: SectionProps) {
         alert(
           mNow(msg`${{ label: link.label }} did not answer`),
           mNow(
-            msg`Revoke "T3 Code · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
+            msg`Revoke "Aoki · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
           ),
         );
       }

@@ -2,12 +2,12 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   pullRequestRoutingConnectionKey,
   pullRequestRoutingPermissionFor,
-} from "@t3tools/client-runtime/connection";
+} from "@aoki/client-runtime/connection";
 import {
   PULL_REQUEST_ROUTING_OPTIONS,
   routingEnvironmentLabel,
-} from "@t3tools/client-runtime/pull-request-routing-options";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/pull-request-routing-options";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { View } from "nitro-ui-renderer";

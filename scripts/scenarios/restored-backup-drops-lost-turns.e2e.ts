@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import * as NetService from "@aoki/shared/Net";
 import { expect } from "e2e";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -11,7 +11,7 @@ import { APP_DIR } from "../e2e.config.ts";
 import { SECOND_HOME } from "./second-server.ts";
 import { run } from "./shell.ts";
 import { prepareHome, SCENARIO_MACHINE_ENV, start } from "./start-app.ts";
-import { environmentId, makeState, runPromise, test, WEB } from "./t3.ts";
+import { environmentId, makeState, runPromise, test, WEB } from "./aoki.ts";
 
 const BACKUP = `${SECOND_HOME}-backup`;
 const freePort = () =>
@@ -47,7 +47,7 @@ const boot = (devUrl: string, port: number) => {
         env: {
           PATH: `${path.join(SECOND_HOME, "bin")}:${env.PATH ?? ""}`,
           HOME: env.HOME,
-          T3CODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
+          AOKI_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
           ...SCENARIO_MACHINE_ENV,
         },
         onLine: (line) => {

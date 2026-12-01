@@ -69,7 +69,7 @@ export const launchSplashHomeRowsPending = homeRows.pending;
  * Holds the splash while a list has rows to lay out. Its `onLoad` calls `settleLaunchSplashHomeRows`.
  */
 export function useLaunchSplashHold(hasRowsToLayOut: boolean, list: LaunchList = "home"): void {
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- holds the native launch splash, which is outside React, until the rows are gone or this list unmounts; a layout effect runs before the splash hides in this commit
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- holds the native launch splash, which is outside React, until the rows are gone or this list unmounts; a layout effect runs before the splash hides in this commit
   useLayoutEffect(
     () => (hasRowsToLayOut ? holdLaunchSplashForHomeRows(list) : undefined),
     [hasRowsToLayOut, list],

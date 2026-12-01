@@ -4,8 +4,8 @@ import {
   MessageId,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -54,7 +54,7 @@ describe("resolvePendingDraftBranch", () => {
     expect(resolve({ draft: untouched, defaults: worktreeDefault, branches, projectCwd })).toBe(
       "origin/main",
     );
-    // Until t3.json settles, the environment default may still be replaced.
+    // Until aoki.json settles, the environment default may still be replaced.
     expect(
       resolve({
         draft: untouched,

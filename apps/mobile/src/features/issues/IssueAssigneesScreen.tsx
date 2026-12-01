@@ -8,8 +8,8 @@ import {
   issuePicksFor,
   issueWriteAfterPicks,
   noIssuePicks,
-} from "@t3tools/client-runtime/issue-selection";
-import type { IssueAssigneeCandidate } from "@t3tools/contracts/issue";
+} from "@aoki/client-runtime/issue-selection";
+import type { IssueAssigneeCandidate } from "@aoki/contracts/issue";
 import { useMessages, msg, useGT } from "gt-react-native";
 import { useEffectEvent, useEffect, useState } from "react";
 
@@ -65,7 +65,7 @@ export function IssueAssigneesScreen({ route }: StaticScreenProps<IssueParams>) 
   const allowed = access?.assignees === true;
   const selection = issueAssigneeSelection(detail, draft);
   const candidates = view.candidates;
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- picks are sent when the sheet leaves the navigation stack, however it is dismissed
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- picks are sent when the sheet leaves the navigation stack, however it is dismissed
   useEffect(
     () =>
       navigation.addListener("beforeRemove", () => {

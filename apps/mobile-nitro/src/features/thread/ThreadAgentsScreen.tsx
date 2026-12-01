@@ -1,5 +1,5 @@
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
+import { offersLinkedEnvironments } from "@aoki/client-runtime/link-request";
 import {
   captainRequestsByThread,
   captainRequestText,
@@ -12,25 +12,25 @@ import {
   pickCaptainRequest,
   sharedCaptainModel,
   type CaptainRequest,
-} from "@t3tools/client-runtime/state/captain";
-import { scopeThreadShell, type EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import type { SubagentWorkflowGroup } from "@t3tools/client-runtime/state/subagentRuntime";
+} from "@aoki/client-runtime/state/captain";
+import { scopeThreadShell, type EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
+import type { SubagentWorkflowGroup } from "@aoki/client-runtime/state/subagentRuntime";
 import {
   deriveThreadSubagentsOverview,
   hasAnyThreadSubagents,
   type SubagentThreadTarget,
   subagentThreadTarget,
   type ThreadSubagentOverviewRow,
-} from "@t3tools/client-runtime/state/thread-subagents";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+} from "@aoki/client-runtime/state/thread-subagents";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { EnvironmentId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
 import type {
   OrchestrationV2Subagent,
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

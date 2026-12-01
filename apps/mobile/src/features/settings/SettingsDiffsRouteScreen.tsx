@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { DIFF_COLOR_SCHEMES, diffColorOverrides } from "@t3tools/client-runtime/diff-colors";
-import type { DiffColorScheme } from "@t3tools/contracts/settings";
+import { DIFF_COLOR_SCHEMES, diffColorOverrides } from "@aoki/client-runtime/diff-colors";
+import type { DiffColorScheme } from "@aoki/contracts/settings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useGT, useMessages } from "gt-react-native";
 import { View } from "react-native";

@@ -14,9 +14,9 @@ const defaultInput = {
   platform: "darwin",
   processArch: "arm64",
   appVersion: "0.0.22",
-  appPath: "/Applications/T3 Code.app/Contents/Resources/app.asar",
+  appPath: "/Applications/Aoki.app/Contents/Resources/app.asar",
   isPackaged: false,
-  resourcesPath: "/Applications/T3 Code.app/Contents/Resources",
+  resourcesPath: "/Applications/Aoki.app/Contents/Resources",
   runningUnderArm64Translation: false,
 } satisfies DesktopEnvironment.MakeDesktopEnvironmentInput;
 
@@ -69,21 +69,21 @@ describe("DesktopEnvironment", () => {
       );
       const production = yield* makeEnvironment();
 
-      assert.equal(development.stateDir, "/Users/alice/.t3/dev");
-      assert.equal(production.stateDir, "/Users/alice/.t3/userdata");
+      assert.equal(development.stateDir, "/Users/alice/.aoki/dev");
+      assert.equal(production.stateDir, "/Users/alice/.aoki/userdata");
     }),
   );
 
   // regression: #67749
-  it.effect("expands a home-relative T3CODE_HOME the way the server does", () =>
+  it.effect("expands a home-relative AOKI_HOME the way the server does", () =>
     Effect.gen(function* () {
-      const nested = yield* makeEnvironment({}, { T3CODE_HOME: "~/t3-data" });
-      const bare = yield* makeEnvironment({}, { T3CODE_HOME: "~" });
+      const nested = yield* makeEnvironment({}, { AOKI_HOME: "~/aoki-data" });
+      const bare = yield* makeEnvironment({}, { AOKI_HOME: "~" });
 
-      assert.equal(nested.stateDir, "/Users/alice/t3-data/userdata");
+      assert.equal(nested.stateDir, "/Users/alice/aoki-data/userdata");
       assert.equal(bare.stateDir, "/Users/alice/userdata");
       // The AppImage link handler starts the app with this one.
-      assert.deepEqual(nested.configuredT3Home, Option.some("/Users/alice/t3-data"));
+      assert.deepEqual(nested.configuredT3Home, Option.some("/Users/alice/aoki-data"));
     }),
   );
 

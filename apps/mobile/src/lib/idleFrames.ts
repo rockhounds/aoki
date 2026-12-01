@@ -7,6 +7,6 @@ import { requireOptionalNativeModule } from "expo";
  */
 export function enableIdleFrames(): void {
   requireOptionalNativeModule<{ enableIdleFrames?: () => void }>(
-    "T3NativeControls",
+    "AokiNativeControls",
   )?.enableIdleFrames?.();
 }

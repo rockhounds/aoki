@@ -4,11 +4,11 @@ import {
   type McpServerConfig,
   type McpServerTransport,
   type McpServerVariable,
-} from "@t3tools/contracts/agentTools";
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSettings } from "@t3tools/contracts/settings";
-import { mcpServerStartsEagerly } from "@t3tools/shared/agentTools";
-import { isWebUrl } from "@t3tools/shared/url";
+} from "@aoki/contracts/agentTools";
+import type { ProjectId } from "@aoki/contracts/baseSchemas";
+import type { ServerSettings } from "@aoki/contracts/settings";
+import { mcpServerStartsEagerly } from "@aoki/shared/agentTools";
+import { isWebUrl } from "@aoki/shared/url";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-i18n";
 
@@ -199,7 +199,7 @@ export function draftProblemCopy(problem: McpServerDraftProblem): string {
   switch (problem.field) {
     case "name":
       return problem.reason === "taken"
-        ? msg("T3 Code already has a server with this name.")
+        ? msg("Aoki already has a server with this name.")
         : msg("Use lowercase letters, digits, - and _, starting with a letter.");
     case "command":
       return msg("Enter the command that starts the server.");

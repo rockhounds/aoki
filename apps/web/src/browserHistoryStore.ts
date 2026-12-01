@@ -2,16 +2,16 @@ import {
   scopedProjectKey,
   scopedThreadKey,
   scopeProjectRef,
-} from "@t3tools/client-runtime/environment";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { INCOGNITO_BROWSER_PROFILE_ID } from "@t3tools/contracts/browserProfile";
-import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { PreviewSessionSnapshot } from "@t3tools/contracts/preview";
+} from "@aoki/client-runtime/environment";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { INCOGNITO_BROWSER_PROFILE_ID } from "@aoki/contracts/browserProfile";
+import type { ScopedProjectRef, ScopedThreadRef } from "@aoki/contracts/environment";
+import type { PreviewSessionSnapshot } from "@aoki/contracts/preview";
 import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 
-import { isWildcardHost } from "@t3tools/shared/hostClassification";
-import { normalizePreviewUrl } from "@t3tools/shared/preview";
+import { isWildcardHost } from "@aoki/shared/hostClassification";
+import { normalizePreviewUrl } from "@aoki/shared/preview";
 import {
   previewStateAtom,
   previewThreadRefsAtom,
@@ -42,7 +42,7 @@ import {
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
   type ProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
+} from "@aoki/client-runtime/state/project-grouping";
 import { buildPhysicalToLogicalProjectKeyMap } from "./sidebarProjectGrouping";
 import type { Project } from "./types";
 
@@ -174,7 +174,7 @@ export function migratePersistedBrowserHistoryState(persistedState: unknown): {
   return { byProjectKey: evictExcessProjects(byProjectKey) };
 }
 
-const BROWSER_HISTORY_STORAGE_KEY = "t3code:browser-history:v1";
+const BROWSER_HISTORY_STORAGE_KEY = "aoki:browser-history:v1";
 
 const MAX_PERSISTED_THREAD_MAPPINGS = 100;
 const PENDING_MAX_PER_THREAD = 10;

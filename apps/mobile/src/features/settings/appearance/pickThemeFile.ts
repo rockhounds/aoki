@@ -1,4 +1,4 @@
-import { MAX_THEME_FILE_BYTES } from "@t3tools/client-runtime/theme-editor";
+import { MAX_THEME_FILE_BYTES } from "@aoki/client-runtime/theme-editor";
 import { getMessages, msg } from "gt-react-native";
 
 import { beginForegroundHandoff } from "../../../lib/foreground-handoff";

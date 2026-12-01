@@ -6,9 +6,9 @@ import {
   thrownErrorMessage,
   withI18nMessage,
 } from "../errors/translatable.ts";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { DesktopUpdateChannel } from "@t3tools/contracts/ipc";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { DesktopUpdateChannel } from "@aoki/contracts/ipc";
+import { WS_METHODS } from "@aoki/contracts/rpc";
 import {
   type ServerConfig,
   type ServerFeatureFlags,
@@ -16,29 +16,26 @@ import {
   type ServerSelfUpdateProgressEvent,
   type ServerSelfUpdateResult,
   ServerSelfUpdateError,
-} from "@t3tools/contracts/server";
+} from "@aoki/contracts/server";
 import {
   type ServerSettings,
   SERVER_SETTINGS_DEFAULTS_DIGEST,
   resolveProviderInstanceEnabled,
   canReclaimDatabase,
   shouldRecommendDatabaseCompaction,
-} from "@t3tools/contracts/settings";
+} from "@aoki/contracts/settings";
 import {
   USAGE_CONTRACT_VERSION,
   UsageSummary,
   type UsageSummaryInput,
-} from "@t3tools/contracts/usage";
+} from "@aoki/contracts/usage";
 import {
   applyWorkflowRunsUpdate,
   type WorkflowRunsAboutInput,
   type WorkflowRunsSnapshot,
-} from "@t3tools/contracts/workflow";
-import { WrappedHistory, WrappedReadError } from "@t3tools/contracts/wrapped";
-import {
-  KEYBINDINGS_DEFAULTS_DIGEST,
-  mergeWithDefaultKeybindings,
-} from "@t3tools/shared/keybindings";
+} from "@aoki/contracts/workflow";
+import { WrappedHistory, WrappedReadError } from "@aoki/contracts/wrapped";
+import { KEYBINDINGS_DEFAULTS_DIGEST, mergeWithDefaultKeybindings } from "@aoki/shared/keybindings";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -345,7 +342,7 @@ export class ServerUpdateResumeTimeoutError extends Schema.TaggedError<ServerUpd
 
   get i18nMessage(): MarkedText {
     return [
-      msg`Could not confirm that the server resumed on t3@${{ version: this.targetVersion }}. Reconnect to check the update outcome.`,
+      msg`Could not confirm that the server resumed on aoki@${{ version: this.targetVersion }}. Reconnect to check the update outcome.`,
     ];
   }
 }
@@ -362,7 +359,7 @@ export class ServerUpdateProgressIncompleteError extends Schema.TaggedError<Serv
 
   get i18nMessage(): MarkedText {
     return [
-      msg`The t3@${{ version: this.targetVersion }} update ended before the server accepted the restart.`,
+      msg`The aoki@${{ version: this.targetVersion }} update ended before the server accepted the restart.`,
     ];
   }
 }
@@ -395,11 +392,11 @@ export class ServerUpdateTerminalError extends Schema.TaggedError<ServerUpdateTe
     const version = this.targetVersion;
     switch (this.status) {
       case "committed":
-        return [msg`The t3@${{ version }} update committed.`];
+        return [msg`The aoki@${{ version }} update committed.`];
       case "rolled-back":
-        return [msg`The t3@${{ version }} update rolled-back.`];
+        return [msg`The aoki@${{ version }} update rolled-back.`];
       case "failed":
-        return [msg`The t3@${{ version }} update failed.`];
+        return [msg`The aoki@${{ version }} update failed.`];
     }
   }
 }
@@ -640,7 +637,7 @@ export function serverUpdateFailureText(
 
 const MORE_INFO_TRAILER_RE = /\s+More info:\s+(https:\/\/\S+)\s*$/;
 const T3_DOCS_ORIGIN = "https://github.com";
-const T3_DOCS_PATH_PREFIX = "/pingdotgg/t3code/blob/main/docs/";
+const T3_DOCS_PATH_PREFIX = "/rockhounds/aoki/blob/main/docs/";
 
 export interface MoreInfoLinkParts {
   readonly text: string;
@@ -1375,7 +1372,7 @@ export function createServerEnvironmentAtoms<R, E>(
     ),
   );
   // A server picks an instance's installer when it is watched. Only Codex on a ChatGPT connection,
-  // which runs a download of T3 Code's own, reports its folders.
+  // which runs a download of Aoki's own, reports its folders.
   const providerInstallerAtom = Atom.family((key: string) => {
     const [environmentId, instanceId] = JSON.parse(key) as [EnvironmentId, string];
     return Atom.make((get) => {

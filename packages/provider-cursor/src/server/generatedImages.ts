@@ -34,7 +34,7 @@ export class CursorGeneratedImages<Reply extends { readonly text: string }> {
   embedIn(text: string): Effect.Effect<string> {
     if (this.paths.size === 0) return Effect.succeed(text);
     // The chat markdown pipeline is about 3 MB of heap; load it only once a turn made an image.
-    return Effect.promise(() => import("@t3tools/shared/generatedImageMarkdown")).pipe(
+    return Effect.promise(() => import("@aoki/shared/generatedImageMarkdown")).pipe(
       Effect.map(({ appendGeneratedImageEmbeds }) => {
         const embedded = appendGeneratedImageEmbeds(text, this.paths);
         this.paths.clear();

@@ -17,7 +17,7 @@ export class PageCache extends Context.Service<
       response: HttpServerResponse.HttpServerResponse,
     ) => Effect.Effect<void>;
   }
->()("@t3tools/status/PageCache") {}
+>()("@aoki/status/PageCache") {}
 
 class PageCacheError extends Schema.TaggedError<PageCacheError>()("PageCacheError", {
   operation: Schema.Literals(["read", "write"]),

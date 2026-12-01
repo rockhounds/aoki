@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
 import {
   comparePullRequestSummaries,
   reconcileThreadPullRequestSnapshots,
   type ObservedPullRequestStatus,
-} from "@t3tools/client-runtime/state/pull-requests";
-import { threadPullRequestKeyOf } from "@t3tools/client-runtime/thread-pull-requests";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestSummary } from "@t3tools/contracts/pullRequest";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+} from "@aoki/client-runtime/state/pull-requests";
+import { threadPullRequestKeyOf } from "@aoki/client-runtime/thread-pull-requests";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { PullRequestSummary } from "@aoki/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 

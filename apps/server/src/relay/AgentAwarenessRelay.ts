@@ -1,19 +1,19 @@
 import { makeForegroundWorkTracker } from "../orchestration-v2/foregroundWork.ts";
 import type { AgentAwarenessThread } from "../orchestration-v2/ProjectionStore.ts";
-import { ThreadId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { ThreadId, type EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   isListedThreadLineage,
   type OrchestrationV2DomainEvent,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ClientActivityLease } from "@t3tools/contracts/background";
-import type { Project } from "@t3tools/contracts/project";
+} from "@aoki/contracts/orchestrationV2";
+import type { ClientActivityLease } from "@aoki/contracts/background";
+import type { Project } from "@aoki/contracts/project";
 import {
   RelayApi,
   RelayAgentActivityPublishRateLimitedError,
   RelayAuthInvalidError,
   type RelayAgentActivityPublishProofPayload,
   type RelayAgentActivityState,
-} from "@t3tools/contracts/relay";
+} from "@aoki/contracts/relay";
 import {
   type SubagentRequestAwareness,
   captainMayAnswer,
@@ -21,15 +21,15 @@ import {
   subagentQuestion,
   subagentUserWait,
   turnItemCanChangeUserWait,
-} from "@t3tools/shared/agentAwareness";
+} from "@aoki/shared/agentAwareness";
 import {
   backgroundWorkHoldsCompletion,
   monitorHoldsWakeCompletion,
   turnItemUpdateCanEndBackgroundWork,
-} from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import { makeDrainableWorker } from "@t3tools/shared/DrainableWorker";
-import { withRelayClientTracing } from "@t3tools/shared/relayTracing";
-import { normalizeRelayIssuer, RELAY_ACTIVITY_PUBLISH_TYP } from "@t3tools/shared/relayJwt";
+} from "@aoki/shared/orchestrationV2PendingBackgroundWork";
+import { makeDrainableWorker } from "@aoki/shared/DrainableWorker";
+import { withRelayClientTracing } from "@aoki/shared/relayTracing";
+import { normalizeRelayIssuer, RELAY_ACTIVITY_PUBLISH_TYP } from "@aoki/shared/relayJwt";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -77,7 +77,7 @@ export class AgentAwarenessRelay extends Context.Service<
     readonly forgetLink: Effect.Effect<void>;
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
   }
->()("t3/relay/AgentAwarenessRelay") {}
+>()("aoki/relay/AgentAwarenessRelay") {}
 
 function eventThreadId(event: OrchestrationV2DomainEvent): ThreadId {
   return event.threadId;
@@ -1355,7 +1355,7 @@ export const makeWithSource = Effect.fn("AgentAwarenessRelay.makeWithSource")(fu
   });
 
   // Many environments never link, so while unlinked the retry backs off from 5
-  // s to 60 s. A linked environment keeps the 5 s retry, because `t3 connect
+  // s to 60 s. A linked environment keeps the 5 s retry, because `aoki connect
   // publish` can turn publishing on from another process. Keep this untraced:
   // an unlinked environment can retry for the lifetime of the process.
   const publishActiveThreadsWhenConfigured = Effect.fnUntraced(function* (

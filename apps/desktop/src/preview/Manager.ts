@@ -1,7 +1,7 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- FileSystem.copyFile cannot request an exclusive copy.
 import * as NodeFSP from "node:fs/promises";
 import * as NodeZlib from "node:zlib";
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@t3tools/contracts/chatAttachment";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aoki/contracts/chatAttachment";
 import {
   DesktopPreviewAnnotationVoiceEventSchema,
   DesktopPreviewRecordingInputSchema,
@@ -22,12 +22,12 @@ import {
   type DesktopPreviewRecordingInputEvent,
   type DesktopPreviewScreenshotArtifact,
   type DesktopPreviewTabDefaults,
-} from "@t3tools/contracts/ipc";
-import type { PreviewForwardedShortcut } from "@t3tools/contracts/keybindings";
-import type { PreviewAutomationLoadError } from "@t3tools/contracts/previewAutomation";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { matchesKeybindingShortcut, resolveEventKeys } from "@t3tools/shared/keybindings";
-import { normalizePreviewUrl } from "@t3tools/shared/preview";
+} from "@aoki/contracts/ipc";
+import type { PreviewForwardedShortcut } from "@aoki/contracts/keybindings";
+import type { PreviewAutomationLoadError } from "@aoki/contracts/previewAutomation";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { matchesKeybindingShortcut, resolveEventKeys } from "@aoki/shared/keybindings";
+import { normalizePreviewUrl } from "@aoki/shared/preview";
 import {
   BrowserWindow,
   app,
@@ -4343,7 +4343,7 @@ export class PreviewManager extends Context.Service<
       listener: RecordingInputListener,
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@t3tools/desktop/preview/Manager/PreviewManager") {}
+>()("@aoki/desktop/preview/Manager/PreviewManager") {}
 
 /** @public */
 export const make = Effect.gen(function* PreviewManagerMake() {

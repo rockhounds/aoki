@@ -1,5 +1,5 @@
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { ChatAttachment } from "@aoki/contracts/chatAttachment";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ContextHandoff,
@@ -9,16 +9,16 @@ import {
   type OrchestrationV2TurnItem,
   isCompactionCommandMessage,
   withMessageSenderNote,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ThreadTokenUsageSnapshot } from "@t3tools/contracts/providerRuntime";
-import { sentMessageFromToolItem } from "@t3tools/shared/toolOutput";
+} from "@aoki/contracts/orchestrationV2";
+import type { ThreadTokenUsageSnapshot } from "@aoki/contracts/providerRuntime";
+import { sentMessageFromToolItem } from "@aoki/shared/toolOutput";
 
 import * as Config from "effect/Config";
 import * as DateTime from "effect/DateTime";
 
 export const DEFAULT_HANDOFF_TOKEN_CAP = 16_000;
 const HANDOFF_BYTE_CAP = 64_000;
-export const handoffTokenCapConfig = Config.Int("T3CODE_CONTEXT_HANDOFF_TOKEN_CAP").pipe(
+export const handoffTokenCapConfig = Config.Int("AOKI_CONTEXT_HANDOFF_TOKEN_CAP").pipe(
   Config.withDefault(DEFAULT_HANDOFF_TOKEN_CAP),
   Config.map((value) => Math.max(1_024, Math.min(HANDOFF_BYTE_CAP, value))),
 );

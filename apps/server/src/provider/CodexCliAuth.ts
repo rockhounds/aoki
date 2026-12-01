@@ -1,7 +1,7 @@
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { ProviderSetupError, type ProviderAuthMethod } from "@t3tools/contracts/providerSetup";
-import * as ProviderAuthFlow from "@t3tools/provider-core/server/providerAuthFlow";
-import { oauthCallbackUrl } from "@t3tools/shared/oauthCallback";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { ProviderSetupError, type ProviderAuthMethod } from "@aoki/contracts/providerSetup";
+import * as ProviderAuthFlow from "@aoki/provider-core/server/providerAuthFlow";
+import { oauthCallbackUrl } from "@aoki/shared/oauthCallback";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

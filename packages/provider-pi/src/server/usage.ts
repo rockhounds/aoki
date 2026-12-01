@@ -4,7 +4,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
+import { expandHomePath } from "@aoki/provider-core/server/pathExpansion";
 import {
   parseTimestampMs,
   tokenCount,
@@ -12,8 +12,8 @@ import {
   type ProviderUsageReader,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@t3tools/provider-core/server/usage";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@aoki/provider-core/server/usage";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import type { PiSettings } from "../settings.ts";
 import { PI_ARGUMENTS_WITH_VALUES, resolvePiLaunchArgs } from "./mcpInjection.ts";
 
@@ -144,7 +144,7 @@ export const piUsageReader: ProviderUsageReader<PiSettings, PiUsageReaderEnv> = 
   kind: "transcripts",
   provider: "pi",
   format: piUsageFormat,
-  // T3 Code stores a Pi thread by its file, which Pi names `<timestamp>_<session id>.jsonl`.
+  // Aoki stores a Pi thread by its file, which Pi names `<timestamp>_<session id>.jsonl`.
   sessionIdOf: (file) => /(?:^|[\\/])[^\\/_]*_([^\\/]+)\.jsonl$/u.exec(file)?.[1],
   // Pi model IDs are `<provider>/<rate model>`.
   rateModel: (model) => model.slice(model.indexOf("/") + 1),

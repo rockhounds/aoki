@@ -1,11 +1,11 @@
 import { environmentPresentations } from "../../../state/presentation";
 import { useAtomValue } from "@effect/atom-react";
 import { type StaticScreenProps, useNavigation } from "@react-navigation/native";
-import { toServerClock } from "@t3tools/client-runtime/clock";
+import { toServerClock } from "@aoki/client-runtime/clock";
 import {
   createdPairingLinksAtom,
   rememberCreatedPairingLink,
-} from "@t3tools/client-runtime/created-pairing-links";
+} from "@aoki/client-runtime/created-pairing-links";
 import {
   delegatableScopes,
   matchingPairingScopePreset,
@@ -14,16 +14,16 @@ import {
   pairingScopeHint,
   selectedPairingScopes,
   togglePairingScopeSelection,
-} from "@t3tools/client-runtime/environment-access";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { rereadAuthAccess } from "@t3tools/client-runtime/state/auth";
+} from "@aoki/client-runtime/environment-access";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { rereadAuthAccess } from "@aoki/client-runtime/state/auth";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessWriteScope, type AuthGrantScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { AUTH_SCOPE_OPTIONS } from "@t3tools/shared/authScopeOptions";
+} from "@aoki/client-runtime/state/runtime";
+import { AuthAccessWriteScope, type AuthGrantScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { AUTH_SCOPE_OPTIONS } from "@aoki/shared/authScopeOptions";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";

@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@aoki/client-runtime/environment";
 import {
   CAPTAIN_THREAD_GROUPS,
   captainRequestsByThread,
@@ -13,21 +13,21 @@ import {
   type CaptainRequest,
   type CaptainThreadGroup,
   type CaptainThreadModel,
-} from "@t3tools/client-runtime/state/captain";
-import { formatSubagentDisplayTitle } from "@t3tools/client-runtime/state/subagent-display";
-import { promptTitle } from "@t3tools/client-runtime/state/subagentRuntime";
+} from "@aoki/client-runtime/state/captain";
+import { formatSubagentDisplayTitle } from "@aoki/client-runtime/state/subagent-display";
+import { promptTitle } from "@aoki/client-runtime/state/subagentRuntime";
 import {
   deriveThreadSubagentsOverview,
   type ThreadSubagentOverviewRow,
-} from "@t3tools/client-runtime/state/thread-subagents";
-import type { SideThreadOpenIntent } from "@t3tools/client-runtime/side-thread";
-import { threadFamilyRead } from "@t3tools/client-runtime/state/threads";
-import { resolveThreadCurrentPullRequestLink } from "@t3tools/client-runtime/thread-pull-requests";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
-import { foldSearchQuery } from "@t3tools/shared/paletteSearch";
+} from "@aoki/client-runtime/state/thread-subagents";
+import type { SideThreadOpenIntent } from "@aoki/client-runtime/side-thread";
+import { threadFamilyRead } from "@aoki/client-runtime/state/threads";
+import { resolveThreadCurrentPullRequestLink } from "@aoki/client-runtime/thread-pull-requests";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
+import { foldSearchQuery } from "@aoki/shared/paletteSearch";
 import { useNavigate } from "@tanstack/react-router";
 import * as DateTime from "effect/DateTime";
 import { part, plural, T, useGT, useMessages, Var } from "gt-react";

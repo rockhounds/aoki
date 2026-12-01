@@ -2,8 +2,8 @@ import {
   type EnvironmentMachineKind,
   type ExecutionEnvironmentDescriptor,
   ENVIRONMENT_NAME_MAX_LENGTH,
-} from "@t3tools/contracts/environment";
-import { sliceCodeUnits, trimToCodeUnits } from "@t3tools/shared/String";
+} from "@aoki/contracts/environment";
+import { sliceCodeUnits, trimToCodeUnits } from "@aoki/shared/String";
 import { mSource, msg, type M, type Msg } from "gt-i18n";
 
 export const ENVIRONMENT_MACHINE_KIND_LABELS: Record<EnvironmentMachineKind, string | Msg> = {
@@ -31,7 +31,7 @@ export function environmentRenameLock(
 ): string | null {
   if (environment === null) return resolve(msg("Connect to this environment to rename it."));
   if (environment.capabilities.environmentName !== true)
-    return resolve(msg("Update T3 Code on this environment to rename it."));
+    return resolve(msg("Update Aoki on this environment to rename it."));
   return canWriteSettings ? null : resolve(NO_PERMISSION);
 }
 

@@ -1,29 +1,26 @@
-import {
-  getPromptControlledTraits,
-  getTraitSelectChange,
-} from "@t3tools/client-runtime/model-traits";
+import { getPromptControlledTraits, getTraitSelectChange } from "@aoki/client-runtime/model-traits";
 import { Menu } from "../../components/ui/Menu";
 import { T, msg, useGT, useLocale, useMessages, plural, part } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { createV5StackNavigator as createNativeStackNavigator } from "../../native/createV5StackNavigator";
 import { useSheetStackOptions } from "../layout/nested-stacks";
-import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@t3tools/contracts/model";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import type { EnvironmentId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@aoki/contracts/model";
+import type { ServerProvider } from "@aoki/contracts/server";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
+import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
 import {
   modelPreferencesMigrationPatch,
   resolveModelFavoriteSlug,
   resolveModelPreferences,
-} from "@t3tools/shared/serverSettings";
+} from "@aoki/shared/serverSettings";
 import {
   createModelFavoriteWrites,
   favoriteModelPatch,
   shownModelFavorites,
-} from "@t3tools/client-runtime/provider-models";
+} from "@aoki/client-runtime/provider-models";
 import type { LegendListRenderItemProps } from "@legendapp/list/react-native";
 import { RegistryContext, useAtomMount, useAtomValue } from "@effect/atom-react";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
@@ -31,7 +28,7 @@ import {
   getProviderOptionCurrentLabel,
   getProviderOptionCurrentValue,
   normalizeSelectionOptions,
-} from "@t3tools/shared/model";
+} from "@aoki/shared/model";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { type NativeStackNavigationProp } from "@react-navigation/native-stack";
 import * as Haptics from "expo-haptics";
@@ -73,9 +70,9 @@ import {
   type ModelOption,
   type ProviderGroup,
 } from "../../lib/modelOptions";
-import { withStoredModelOptions } from "@t3tools/client-runtime/model-option-memory";
-import { textGenerationConfig } from "@t3tools/client-runtime/settings-models";
-import { groupModelsBySubProvider } from "@t3tools/client-runtime/providerSubProviders";
+import { withStoredModelOptions } from "@aoki/client-runtime/model-option-memory";
+import { textGenerationConfig } from "@aoki/client-runtime/settings-models";
+import { groupModelsBySubProvider } from "@aoki/client-runtime/providerSubProviders";
 import { applyProviderOptionSelection } from "../../lib/providerOptions";
 import { resolveProviderOptionDescriptors } from "../../lib/providerOptions";
 import {
@@ -99,7 +96,7 @@ import { selectThreadModel } from "../../state/thread-model-selection";
 import { useThreadSelection } from "../../state/use-thread-selection";
 import { useSelectedThreadWorktree } from "../../state/use-selected-thread-worktree";
 import { providerWorkspaceSnapshotRefresh } from "../../state/provider-workspace-snapshot-refresh";
-import { threadProviderSwitchAwaitsWorktree } from "@t3tools/client-runtime/state/thread-workflows";
+import { threadProviderSwitchAwaitsWorktree } from "@aoki/client-runtime/state/thread-workflows";
 import { threadAllowsProviderSwitch } from "../../state/thread-provider-switching";
 import { environmentServerConfigsAtom, serverEnvironment } from "../../state/server";
 import { mobilePreferencesAtom } from "../../state/preferences";
@@ -130,7 +127,7 @@ import {
   searchCatalogModels,
   providerSectionIsCollapsed,
 } from "./thread-settings-sheet-state";
-import { formatProviderUpdateRequiredNotice } from "@t3tools/client-runtime/providerUpdateRequiredModels";
+import { formatProviderUpdateRequiredNotice } from "@aoki/client-runtime/providerUpdateRequiredModels";
 import type { MessageResolver } from "../../i18n/messages";
 
 /** Keep measured size changes stable; let catalog mutations return underflowing filtered lists to the top. */
@@ -164,17 +161,17 @@ function ProviderHeader(props: {
     <>
       {props.detail ? (
         <View className="min-w-0 flex-1 py-1">
-          <Text className="text-sm font-t3-medium text-foreground-muted">{props.label}</Text>
+          <Text className="text-sm font-aoki-medium text-foreground-muted">{props.label}</Text>
           <Text className="text-xs text-foreground-muted">{props.detail}</Text>
         </View>
       ) : (
-        <Text className="text-sm font-t3-medium text-foreground-muted">{props.label}</Text>
+        <Text className="text-sm font-aoki-medium text-foreground-muted">{props.label}</Text>
       )}
       {props.collapsible ? (
         <>
           <View className="flex-1" />
           {props.collapsed ? (
-            <Text className="text-2xs font-t3-medium text-foreground-muted">
+            <Text className="text-2xs font-aoki-medium text-foreground-muted">
               {props.modelCount}
             </Text>
           ) : null}
@@ -427,7 +424,7 @@ function ThreadSettingsSessionProvider(
     { favorites: legacyFavorites },
   );
   const saveSettings = useAtomCommand(serverEnvironment.updateSettings, "model favorites update");
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- writes the one-time legacy model favorites migration to server settings once per connection
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- writes the one-time legacy model favorites migration to server settings once per connection
   useEffect(() => {
     if (
       !props.environmentId ||
@@ -749,7 +746,7 @@ function NoModelRow({ choice }: { readonly choice: NoModelChoice }) {
       <Text
         className={cn(
           "min-w-0 flex-1 text-base text-foreground",
-          choice.selected ? "font-t3-semibold" : "font-t3-medium",
+          choice.selected ? "font-aoki-semibold" : "font-aoki-medium",
         )}
         numberOfLines={1}
       >
@@ -919,7 +916,7 @@ function ThreadSettingsOptionsItem(props: {
     <View className="px-[10px] pt-[10px] pb-[12px]">
       <ChatGptSharingStatus provider={selectedProvider} />
       <View className="mb-1.5 flex-row items-center gap-1.5 pl-1.5">
-        <Text className="text-xs font-t3-semibold text-foreground-muted">
+        <Text className="text-xs font-aoki-semibold text-foreground-muted">
           <T>Options</T>
         </Text>
         {props.showModel && session.currentModelLabel ? (
@@ -1146,7 +1143,7 @@ function ThreadSettingsMainContent(props: {
     if (config?.environment.capabilities.modelCatalogRefresh !== true) return;
     void refreshProvidersCommand({ environmentId, input: { modelCatalogOnly: true } });
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- asks the server for newly released models when the model list opens
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- asks the server for newly released models when the model list opens
   useEffect(() => {
     refreshModelCatalog();
   }, []);
@@ -1222,7 +1219,10 @@ function ThreadSettingsMainContent(props: {
               type="monochrome"
             />
           )}
-          <Text className="shrink text-xs font-t3-semibold text-foreground-muted" numberOfLines={1}>
+          <Text
+            className="shrink text-xs font-aoki-semibold text-foreground-muted"
+            numberOfLines={1}
+          >
             {item.group?.providerLabel ??
               gt({ context: "section heading for favorite models" })`Favorites`}
           </Text>
@@ -1284,7 +1284,7 @@ function ThreadSettingsMainContent(props: {
       <View className="flex-1" onLayout={(event) => setHeight(event.nativeEvent.layout.height)}>
         <View className="flex-1">
           {
-            // oxlint-disable-next-line t3code/require-registered-list-scroll -- Sheet content; sheets sit outside workspace columns and keep their own header handling.
+            // oxlint-disable-next-line aoki/require-registered-list-scroll -- Sheet content; sheets sit outside workspace columns and keep their own header handling.
             <AnimatedLegendList
               alwaysBounceVertical
               automaticallyAdjustsScrollIndicatorInsets

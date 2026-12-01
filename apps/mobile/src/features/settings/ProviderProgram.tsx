@@ -1,13 +1,13 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { hasManagedProgram, providerProgram } from "@t3tools/client-runtime/provider-install";
-import { providerVersionRow } from "@t3tools/client-runtime/provider-page-text";
-import { providerVersionState } from "@t3tools/client-runtime/provider-update";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { hasManagedProgram, providerProgram } from "@aoki/client-runtime/provider-install";
+import { providerVersionRow } from "@aoki/client-runtime/provider-page-text";
+import { providerVersionState } from "@aoki/client-runtime/provider-update";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@aoki/client-runtime/state/runtime";
+import type { ServerProvider } from "@aoki/contracts/server";
 import { useGT, useMessages } from "gt-react-native";
 import { type ReactNode, useRef, useState } from "react";
 
@@ -121,7 +121,7 @@ export function ProviderVersionSection({
   );
 }
 
-/** The program T3 Code downloads for a provider: its state, replacing it and removing it. */
+/** The program Aoki downloads for a provider: its state, replacing it and removing it. */
 export function ProviderProgramSection({
   environment,
   provider,

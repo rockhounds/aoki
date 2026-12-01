@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import { describe, expect, it, vi } from "vite-plus/test";
 import {
   buildAppShortcutItems,

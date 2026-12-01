@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { buildRemoteOpenUrl, EditorId } from "@t3tools/contracts/editor";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { buildRemoteOpenUrl, EditorId } from "@aoki/contracts/editor";
 import { T, useGT, useMessages } from "gt-react";
 import { memo, use, useRef, useState } from "react";
 import { BackgroundThreadContext } from "./backgroundThread";

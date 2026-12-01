@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { isStaleProcessSignalMessage } from "@t3tools/client-runtime/process-signal";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
+import { isStaleProcessSignalMessage } from "@aoki/client-runtime/process-signal";
 import { ProcessSignalActions } from "./ProcessSignalActions";
-import { AuthEnvironmentMaintainScope } from "@t3tools/contracts/auth";
-import type { BackgroundBooleanState } from "@t3tools/contracts/background";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { AuthEnvironmentMaintainScope } from "@aoki/contracts/auth";
+import type { BackgroundBooleanState } from "@aoki/contracts/background";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import type {
   ResourceAttributionEntry,
   ResourceTelemetryAggregate,
@@ -14,8 +14,8 @@ import type {
   ResourceTelemetryProcessSummary,
   ResourceTelemetrySourceHealth,
   ResourceTelemetrySourceStatus,
-} from "@t3tools/contracts/resourceTelemetry";
-import type { ServerProcessSignal } from "@t3tools/contracts/server";
+} from "@aoki/contracts/resourceTelemetry";
+import type { ServerProcessSignal } from "@aoki/contracts/server";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import {
   ActivityIcon,
@@ -36,7 +36,7 @@ import { useContext, useRef, useState, type ReactNode } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import { mSource, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
 
@@ -113,7 +113,7 @@ function categoryLabel(
     case "resource-monitor":
       return resolve(msg("Monitor"));
     case "unknown-t3":
-      return resolve(msg("T3 process"));
+      return resolve(msg("Aoki process"));
   }
 }
 
@@ -993,7 +993,7 @@ function ResourceTelemetryDiagnosticsBody({
           toastManager.add({
             type: "info",
             title: gt`Process already exited`,
-            description: gt`The process is not a child of the T3 Server. It might already have exited.`,
+            description: gt`The process is not a child of the Aoki Server. It might already have exited.`,
           });
           return;
         }
@@ -1104,7 +1104,7 @@ function ResourceTelemetryDiagnosticsBody({
           <div className="flex flex-col gap-3 border-b border-border/60 bg-linear-to-r from-muted/45 via-muted/20 to-transparent px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div>
               <div className="text-3xs font-semibold uppercase tracking-widest text-muted-foreground/70">
-                <T>T3 system footprint</T>
+                <T>Aoki system footprint</T>
               </div>
               <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted-foreground">
                 <T>
@@ -1443,7 +1443,7 @@ function ResourceTelemetryDiagnosticsBody({
           <div className="bg-muted/15 px-4 py-3 text-2xs leading-relaxed text-muted-foreground sm:px-5">
             <T>
               Native counters identify which process is reading or writing. These application-level
-              counters identify known T3 operations so process spikes can be correlated with
+              counters identify known Aoki operations so process spikes can be correlated with
               specific persistence and logging paths.
             </T>
           </div>

@@ -4,8 +4,8 @@ import {
   DesktopBrowserCommand,
   DesktopBrowserEvent,
   type DesktopBrowserEvent as DesktopBrowserEventType,
-} from "@t3tools/contracts/desktopBrowser";
-import type { PreviewAutomationLoadError } from "@t3tools/contracts/previewAutomation";
+} from "@aoki/contracts/desktopBrowser";
+import type { PreviewAutomationLoadError } from "@aoki/contracts/previewAutomation";
 import * as Context from "effect/Context";
 import * as NodePath from "node:path";
 import * as Effect from "effect/Effect";
@@ -285,7 +285,7 @@ export class DesktopBrowserHost extends Context.Service<
       readonly size: { readonly width: number; readonly height: number } | null;
     }>;
   }
->()("@t3tools/desktop/preview/DesktopBrowserHost") {}
+>()("@aoki/desktop/preview/DesktopBrowserHost") {}
 
 export const make = Effect.gen(function* () {
   const outbox = yield* PubSub.unbounded<DesktopBrowserEventType>();

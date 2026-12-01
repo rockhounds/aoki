@@ -1,13 +1,13 @@
-import type { AcpRegistrySearchAgent } from "@t3tools/contracts/acpRegistry";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { AcpRegistrySearchAgent } from "@aoki/contracts/acpRegistry";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   ProviderDriverKind,
   type ProviderInstanceConfig,
   ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import { SecretProviderId } from "@t3tools/contracts/secretReference";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/providerInstance";
+import { SecretProviderId } from "@aoki/contracts/secretReference";
+import type { ServerProvider } from "@aoki/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { mSource } from "gt-i18n";

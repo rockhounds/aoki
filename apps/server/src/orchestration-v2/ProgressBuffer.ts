@@ -1,7 +1,7 @@
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@aoki/shared/nodeSqliteClient";
 import * as Cause from "effect/Cause";
-import type { RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2StoredEvent } from "@t3tools/contracts/orchestrationV2";
+import type { RunId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2StoredEvent } from "@aoki/contracts/orchestrationV2";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -17,7 +17,7 @@ import type { TurnItemPositionStoreV2Shape } from "./TurnItemPositionStore.ts";
 export class ProgressRejected extends Schema.TaggedError<ProgressRejected>()("ProgressRejected", {
   cause: Schema.Defect(),
 }) {}
-export const publishedHead = Context.Reference<number | undefined>("t3/progress/head", {
+export const publishedHead = Context.Reference<number | undefined>("aoki/progress/head", {
   defaultValue: () => undefined,
 });
 type Stored = OrchestrationV2StoredEvent;
@@ -29,10 +29,10 @@ type Buffer = Effect.Success<ReturnType<typeof make>>;
 const buffers = new WeakMap<SqlClient.SqlClient, Buffer>();
 const forDatabase = (sql: SqlClient.SqlClient) => buffers.get(sql);
 
-export const writing = Context.Reference<boolean>("t3/progress/writing", {
+export const writing = Context.Reference<boolean>("aoki/progress/writing", {
   defaultValue: () => false,
 });
-export const view = Context.Reference<ReadonlyArray<Stored> | undefined>("t3/progress/view", {
+export const view = Context.Reference<ReadonlyArray<Stored> | undefined>("aoki/progress/view", {
   defaultValue: () => undefined,
 });
 
@@ -62,7 +62,7 @@ export const make = Effect.fn("ProgressBuffer.make")(function* (
   commit: <E>(save: Effect.Effect<void, E>) => Effect.Effect<void, E | SqlError.SqlError>,
 ) {
   const sql = yield* SqlClient.SqlClient;
-  const windowMs = yield* Config.Int("T3CODE_PROGRESS_WINDOW_MS").pipe(
+  const windowMs = yield* Config.Int("AOKI_PROGRESS_WINDOW_MS").pipe(
     Config.withDefault(10_000),
     Effect.orDie,
   );

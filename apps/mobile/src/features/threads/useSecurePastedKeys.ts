@@ -1,12 +1,12 @@
-import { leadingBoundary } from "@t3tools/client-runtime/composer-editor/inline-context-references";
+import { leadingBoundary } from "@aoki/client-runtime/composer-editor/inline-context-references";
 import {
   pastedSecretReference,
   pastedSecretReferenceFiles,
   pastedSecretsInEdit,
   removePastedSecrets,
   uniquePastedSecretName,
-} from "@t3tools/client-runtime/secret-request";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/secret-request";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import { useGT } from "gt-react-native";
 import { useRef } from "react";
 

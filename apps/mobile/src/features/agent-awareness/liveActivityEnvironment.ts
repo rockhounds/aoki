@@ -1,4 +1,4 @@
-import { liveActivityEnvironmentId } from "@t3tools/client-runtime/state/thread-alert-kinds";
+import { liveActivityEnvironmentId } from "@aoki/client-runtime/state/thread-alert-kinds";
 import * as Atom from "effect/reactivity/Atom";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { environmentCatalog } from "../../connection/catalog";

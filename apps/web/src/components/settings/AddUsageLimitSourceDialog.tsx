@@ -1,4 +1,4 @@
-import { secretForUrl } from "@t3tools/client-runtime/secret-request";
+import { secretForUrl } from "@aoki/client-runtime/secret-request";
 import {
   type UsageSourceKind,
   usageSourceId,
@@ -8,12 +8,12 @@ import {
   usageSourceUrlProblem,
   usageSourceUrlTaken,
   usageSourceWithUrl,
-} from "@t3tools/client-runtime/usage-sources";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { SecretReference } from "@t3tools/contracts/secretReference";
-import type { UnifiedSettings, UsageLimitSourceConfig } from "@t3tools/contracts/settings";
-import { isSecretReference } from "@t3tools/contracts/settingsSecretValue";
-import type { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
+} from "@aoki/client-runtime/usage-sources";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { SecretReference } from "@aoki/contracts/secretReference";
+import type { UnifiedSettings, UsageLimitSourceConfig } from "@aoki/contracts/settings";
+import { isSecretReference } from "@aoki/contracts/settingsSecretValue";
+import type { UsageLimitSourceId } from "@aoki/contracts/usageLimitSourceId";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useId, useState } from "react";
 

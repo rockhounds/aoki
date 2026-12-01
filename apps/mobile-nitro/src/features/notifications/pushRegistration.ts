@@ -1,15 +1,15 @@
-import { ManagedRelay } from "@t3tools/client-runtime/relay";
-import { createRuntimeCommand, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { ManagedRelay } from "@aoki/client-runtime/relay";
+import { createRuntimeCommand, runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import {
   liveActivityEnvironmentId,
   resolveThreadAlertKinds,
-} from "@t3tools/client-runtime/state/thread-alert-kinds";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/state/thread-alert-kinds";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import type {
   RelayAgentActivitySnapshotResponse,
   RelayDeviceRegistrationRequest,
   RelayLiveActivityRegistrationRequest,
-} from "@t3tools/contracts/relay";
+} from "@aoki/contracts/relay";
 import * as Effect from "effect/Effect";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
@@ -189,7 +189,7 @@ async function registerOnce(overrideLiveActivities?: boolean): Promise<boolean> 
   const payload: RelayDeviceRegistrationRequest = isAndroid
     ? {
         deviceId,
-        // oxlint-disable-next-line t3code/no-untranslated-copy -- stored by the relay as the device's name
+        // oxlint-disable-next-line aoki/no-untranslated-copy -- stored by the relay as the device's name
         label: build.deviceName.trim() || "Android device",
         platform: "android",
         androidApiLevel: Number.isFinite(parsedMajor) ? Math.max(parsedMajor, 24) : 26,
@@ -204,7 +204,7 @@ async function registerOnce(overrideLiveActivities?: boolean): Promise<boolean> 
       }
     : {
         deviceId,
-        // oxlint-disable-next-line t3code/no-untranslated-copy -- stored by the relay as the device's name
+        // oxlint-disable-next-line aoki/no-untranslated-copy -- stored by the relay as the device's name
         label: build.deviceName.trim() || "iOS device",
         platform: "ios",
         iosMajorVersion: Number.isFinite(parsedMajor) ? Math.max(parsedMajor, 18) : 18,
@@ -505,7 +505,7 @@ export function armLiveActivityForLocalWork(input: {
       const nowIso = new Date().toISOString();
       const props = {
         text: agentActivityText(1, m),
-        title: "T3 Code",
+        title: "Aoki",
         subtitle: m(msg("Agent work in progress")),
         activeCount: 1,
         updatedAt: nowIso,

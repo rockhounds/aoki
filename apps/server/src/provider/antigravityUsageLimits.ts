@@ -1,13 +1,13 @@
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { ProviderDriverKind } from "@aoki/contracts/providerInstance";
 import type {
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
-} from "@t3tools/contracts/providerUsageLimits";
-import type { AntigravitySettings } from "@t3tools/contracts/settings";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { compareSemverVersions } from "@t3tools/shared/semver";
-import { resolveSpawnCommand } from "@t3tools/shared/shell";
-import { sortUsageWindows } from "@t3tools/shared/usageLimits";
+} from "@aoki/contracts/providerUsageLimits";
+import type { AntigravitySettings } from "@aoki/contracts/settings";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { compareSemverVersions } from "@aoki/shared/semver";
+import { resolveSpawnCommand } from "@aoki/shared/shell";
+import { sortUsageWindows } from "@aoki/shared/usageLimits";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -20,11 +20,8 @@ import type * as Scope from "effect/Scope";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { collectUint8StreamText } from "@t3tools/provider-core/server/collectStreamText";
-import {
-  clampPercent,
-  makeUnavailableUsageLimits,
-} from "@t3tools/provider-core/server/usageLimits";
+import { collectUint8StreamText } from "@aoki/provider-core/server/collectStreamText";
+import { clampPercent, makeUnavailableUsageLimits } from "@aoki/provider-core/server/usageLimits";
 
 import {
   antigravityUsageEnvironment,
@@ -248,7 +245,7 @@ export const makeAntigravityUsageProbe = Effect.fn("makeAntigravityUsageProbe")(
         message: UPDATE_MESSAGE,
       });
     }
-    const usageHome = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-usage-" });
+    const usageHome = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-agy-usage-" });
     const logFile = path.join(usageHome, "usage.log");
     const dir = path.join(usageHome, ".gemini", "antigravity-cli");
     yield* fs.makeDirectory(dir, { recursive: true, mode: 0o700 });

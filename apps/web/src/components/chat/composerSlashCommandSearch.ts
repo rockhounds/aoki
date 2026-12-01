@@ -1,10 +1,10 @@
-import { isInlineComposerCommand } from "@t3tools/client-runtime/composer-editor/trigger-continuation";
-import { foldSearchText } from "@t3tools/shared/path";
+import { isInlineComposerCommand } from "@aoki/client-runtime/composer-editor/trigger-continuation";
+import { foldSearchText } from "@aoki/shared/path";
 import {
   insertRankedSearchResult,
   normalizeSearchQuery,
   scoreQueryMatch,
-} from "@t3tools/shared/searchRanking";
+} from "@aoki/shared/searchRanking";
 
 import type { ComposerCommandItem } from "./ComposerCommandMenu";
 import { scoreProviderSkill } from "../../providerSkillSearch";

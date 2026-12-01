@@ -26,7 +26,7 @@ import {
   type IssueViewerPermissions,
   type StandaloneIssueTrackerDescriptor,
   IssueTrackerKind as IssueTrackerKindSchema,
-} from "@t3tools/contracts/issue";
+} from "@aoki/contracts/issue";
 import type { IssueLink } from "../shared/definition.ts";
 
 /**

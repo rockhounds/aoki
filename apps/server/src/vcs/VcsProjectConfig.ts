@@ -6,8 +6,8 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { VcsDriverKind, type VcsDriverKind as VcsDriverKindType } from "@t3tools/contracts/vcs";
-import { fromLenientJson } from "@t3tools/shared/schemaJson";
+import { VcsDriverKind, type VcsDriverKind as VcsDriverKindType } from "@aoki/contracts/vcs";
+import { fromLenientJson } from "@aoki/shared/schemaJson";
 
 const ProjectVcsConfig = Schema.Struct({
   vcs: Schema.optional(
@@ -48,7 +48,7 @@ export class VcsProjectConfig extends Context.Service<
       input: VcsProjectConfigResolveInput,
     ) => Effect.Effect<VcsDriverKindType | "auto">;
   }
->()("t3/vcs/VcsProjectConfig") {}
+>()("aoki/vcs/VcsProjectConfig") {}
 
 function configuredKind(config: ProjectVcsConfigFile): VcsDriverKindType | "auto" {
   return config.vcs?.kind ?? config.vcsKind ?? "auto";
@@ -74,7 +74,7 @@ export const make = Effect.gen(function* () {
     for (let parent = path.dirname(cwd); parent !== folders.at(-1); parent = path.dirname(parent)) {
       folders.push(parent);
     }
-    const candidates = folders.map((folder) => path.join(folder, ".t3code", "vcs.json"));
+    const candidates = folders.map((folder) => path.join(folder, ".aoki", "vcs.json"));
     // Every checkpoint and status asks this, so a deep folder must not wait once per level.
     const found = yield* Effect.forEach(
       candidates,

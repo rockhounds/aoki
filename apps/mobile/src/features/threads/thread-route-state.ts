@@ -1,4 +1,4 @@
-import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
+import type { ThreadGroup } from "@aoki/contracts/orchestrationV2";
 
 export type NewTaskDraftRouteParams = {
   readonly requestId?: string;

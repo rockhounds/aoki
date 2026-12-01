@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import {
   AssetSourceControlMediaUrlValidationError,
   SOURCE_CONTROL_MEDIA_ASSET,
-} from "@t3tools/contracts/assets";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/assets";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
@@ -90,8 +90,8 @@ describe("resolveMarkdownMediaPreview", () => {
   });
 
   it.each([
-    ["t3code:", "https:"],
-    ["t3code-dev:", "https:"],
+    ["aoki:", "https:"],
+    ["aoki-dev:", "https:"],
     ["http:", "http:"],
     ["https:", "https:"],
   ])(

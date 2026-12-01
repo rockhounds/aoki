@@ -1,21 +1,21 @@
-import { resolveModelShortName } from "@t3tools/client-runtime/provider-clients";
+import { resolveModelShortName } from "@aoki/client-runtime/provider-clients";
 import {
   createProviderInstanceBadgeResolver,
   type ProviderInstanceBadge,
   resolveProviderInstanceDisplayName,
-} from "@t3tools/client-runtime/state/provider-instance-display";
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
-import { isManagedDriverAllowed } from "@t3tools/contracts/managedPolicy";
-import type { ModelCapabilities, ProviderOptionSelection } from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { isProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import { resolveReportedProviderEnabled } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/state/provider-instance-display";
+import type { ProjectId } from "@aoki/contracts/baseSchemas";
+import { isManagedDriverAllowed } from "@aoki/contracts/managedPolicy";
+import type { ModelCapabilities, ProviderOptionSelection } from "@aoki/contracts/model";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { isProviderDriverKind } from "@aoki/contracts/providerInstance";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
+import type { ServerConfig } from "@aoki/contracts/server";
+import { resolveReportedProviderEnabled } from "@aoki/contracts/settings";
 import {
   compatibleProviderOptionSelections,
   getProviderOptionDescriptors,
-} from "@t3tools/shared/model";
+} from "@aoki/shared/model";
 
 export type ModelOption = {
   readonly key: string;

@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { canShareWithGuest } from "@t3tools/client-runtime/state/guest-share";
-import { threadErrorText } from "@t3tools/client-runtime/state/threads";
+import { canShareWithGuest } from "@aoki/client-runtime/state/guest-share";
+import { threadErrorText } from "@aoki/client-runtime/state/threads";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadGuestShare } from "@t3tools/contracts/guestShare";
+} from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ThreadGuestShare } from "@aoki/contracts/guestShare";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-i18n";
 import { useEffect, useState } from "react";

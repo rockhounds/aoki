@@ -1,6 +1,6 @@
-import type { ReviewDiffFileStat } from "@t3tools/contracts/review";
-import { filePreviewEncoding } from "@t3tools/shared/filePreview";
-import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
+import type { ReviewDiffFileStat } from "@aoki/contracts/review";
+import { filePreviewEncoding } from "@aoki/shared/filePreview";
+import { quoteGitPatchPath } from "@aoki/shared/gitPatchPath";
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch, type StructuredPatchHunk } from "diff";
 
 export function decodeUtf16(bytes: Uint8Array) {

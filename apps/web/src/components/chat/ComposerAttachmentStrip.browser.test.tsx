@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import { expect, it } from "vite-plus/test";
 import { cdp } from "vite-plus/test/browser";
 

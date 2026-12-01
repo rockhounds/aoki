@@ -6,10 +6,10 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as OtlpExporter from "effect/observability/OtlpExporter";
 import * as OtlpSerialization from "effect/observability/OtlpSerialization";
 
-import { settleAsyncResult, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { safeErrorLogAttributes } from "@t3tools/client-runtime/errors";
+import { settleAsyncResult, squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
+import { safeErrorLogAttributes } from "@aoki/client-runtime/errors";
 import { resolvePrimaryEnvironmentHttpUrl } from "../environments/primary";
-import { releaseResourceAttributes } from "@t3tools/shared/releaseResource";
+import { releaseResourceAttributes } from "@aoki/shared/releaseResource";
 import { browserTraceUploadAtom } from "../state/browserTraceUpload";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { makeBrowserTraceExporter } from "./browserTraceExporter";
@@ -46,13 +46,13 @@ const browserResourceAttributes = (): Record<string, unknown> => {
 };
 
 const CLIENT_TRACING_RESOURCE = {
-  serviceName: "t3code-web",
+  serviceName: "aoki-web",
   attributes: {
-    "service.namespace": "t3code",
+    "service.namespace": "aoki",
     "service.instance.id": ClientTracer.serviceInstanceId,
     ...releaseResourceAttributes(RELEASE_CHANNEL),
     "service.runtime": "t3-web",
-    "t3code.client.surface": isElectron ? "desktop" : "web",
+    "aoki.client.surface": isElectron ? "desktop" : "web",
     "service.version": APP_VERSION,
     ...browserResourceAttributes(),
   },

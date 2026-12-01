@@ -1,13 +1,13 @@
 import {
   environmentWriteFailure,
   writeToEnvironments,
-} from "@t3tools/client-runtime/environment-matrix";
+} from "@aoki/client-runtime/environment-matrix";
 import {
   PHONE_ALERT_HOLD_DESCRIPTION,
   phoneAlertHoldTargets,
-} from "@t3tools/client-runtime/phone-alert-hold";
-import { scopedSwitch } from "@t3tools/client-runtime/scoped-switch";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+} from "@aoki/client-runtime/phone-alert-hold";
+import { scopedSwitch } from "@aoki/client-runtime/scoped-switch";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
 import { useMessages } from "gt-react";
 import { useState } from "react";
 

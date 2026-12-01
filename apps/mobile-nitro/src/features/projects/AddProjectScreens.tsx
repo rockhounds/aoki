@@ -1,4 +1,4 @@
-import { sourceControlProviderName } from "@t3tools/client-runtime/source-control-clients";
+import { sourceControlProviderName } from "@aoki/client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import {
   addProjectRemoteSourceLabel,
@@ -26,25 +26,22 @@ import {
   resolveAddProjectEnvironment,
   resolveAddProjectPath,
   sortAddProjectProviderSources,
-} from "@t3tools/client-runtime/operations/projects";
+} from "@aoki/client-runtime/operations/projects";
 import {
   filterFilesystemBrowseEntries,
   getFilesystemBrowsePath,
-} from "@t3tools/client-runtime/state/filesystem";
+} from "@aoki/client-runtime/state/filesystem";
 import {
   appendBrowsePathSegment,
   inferProjectTitleFromPath,
   isExplicitRelativeProjectPath,
   isWindowsPlatform,
-} from "@t3tools/client-runtime/state/projects";
-import { executeAtomQuery, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-} from "@t3tools/contracts/auth";
-import { CommandId, ProjectId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import { resolvePastedPath } from "@t3tools/shared/path";
+} from "@aoki/client-runtime/state/projects";
+import { executeAtomQuery, runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aoki/contracts/auth";
+import { CommandId, ProjectId, type EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
+import { resolvePastedPath } from "@aoki/shared/path";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

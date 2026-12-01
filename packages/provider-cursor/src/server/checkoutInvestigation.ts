@@ -10,10 +10,10 @@ import type {
   SDKModel,
   ToolName,
 } from "@cursor/sdk";
-import { collectUint8StreamText } from "@t3tools/provider-core/server/collectStreamText";
-import { toJsonSchemaObject } from "@t3tools/provider-core/server/textGenerationUtils";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { resolveSpawnCommand } from "@t3tools/shared/shell";
+import { collectUint8StreamText } from "@aoki/provider-core/server/collectStreamText";
+import { toJsonSchemaObject } from "@aoki/provider-core/server/textGenerationUtils";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { resolveSpawnCommand } from "@aoki/shared/shell";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as ChildProcess from "effect/process/ChildProcess";

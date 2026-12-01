@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { AuthMcpClientAccess } from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
-import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
+import type { AuthMcpClientAccess } from "@aoki/contracts/auth";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@aoki/contracts/environment";
+import { EnvironmentHttpApi } from "@aoki/contracts/environmentHttp";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -167,7 +167,7 @@ export const servePeer = <E, R, E2 = never, R2 = never>(
         .listSessions()
         .pipe(
           Effect.map((sessions) =>
-            sessions.filter((session) => session.client.label?.startsWith("T3 Code · ")),
+            sessions.filter((session) => session.client.label?.startsWith("Aoki · ")),
           ),
         ),
     };

@@ -1,7 +1,7 @@
 import * as NodeEvents from "node:events";
 import { assert, it } from "@effect/vitest";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { DesktopThreadNotification } from "@t3tools/contracts/ipc";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { DesktopThreadNotification } from "@aoki/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

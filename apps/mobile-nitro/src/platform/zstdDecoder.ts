@@ -1,4 +1,4 @@
-import { SocketZstdDecoder } from "@t3tools/client-runtime/rpc";
+import { SocketZstdDecoder } from "@aoki/client-runtime/rpc";
 import { T3ZstdDecoder } from "app-t3platform";
 import * as Layer from "effect/Layer";
 

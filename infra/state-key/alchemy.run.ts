@@ -6,7 +6,7 @@ import * as RemovalPolicy from "alchemy/RemovalPolicy";
 import * as Effect from "effect/Effect";
 
 /** The KMS alias the relay and task-cache stacks pass to `AWS.stateEncryption`. */
-export const STATE_KEY_ALIAS = "alias/t3code-alchemy-state";
+export const STATE_KEY_ALIAS = "alias/aoki-alchemy-state";
 
 const REPOSITORY = "pingdotgg/t3code";
 const GITHUB_OIDC_HOST = "token.actions.githubusercontent.com";
@@ -32,7 +32,7 @@ export default Alchemy.Stack(
   Effect.gen(function* () {
     // Losing the key loses every sealed secret, so it can never be planned away.
     const key = yield* AWS.KMS.Key("StateKey", {
-      description: "Encrypts secrets in T3 Code's Alchemy state (client-side, per-stage data keys)",
+      description: "Encrypts secrets in Aoki's Alchemy state (client-side, per-stage data keys)",
       enableKeyRotation: true,
       deletionWindow: "30 days",
     }).pipe(RemovalPolicy.protect());
@@ -51,7 +51,7 @@ export default Alchemy.Stack(
       Object.entries(DEPLOY_ENVIRONMENTS),
       ([environment, { stack, stage }]) =>
         AWS.IAM.Role(`StateRole-${environment}`, {
-          roleName: `t3code-alchemy-state-${environment}`,
+          roleName: `aoki-alchemy-state-${environment}`,
           description: `Opens Alchemy state for ${stack}/${stage} from the ${environment} GitHub environment`,
           maxSessionDuration: "1 hour",
           assumeRolePolicyDocument: {

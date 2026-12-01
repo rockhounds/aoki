@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting } from "@t3tools/contracts/preview";
+import type { PreviewViewportSetting } from "@aoki/contracts/preview";
 
 export async function commitViewportAndAspectRatio(
   setting: PreviewViewportSetting,

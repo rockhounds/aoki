@@ -1,13 +1,13 @@
 import {
   makeQueuedRunEditStore,
   resolveQueuedEditExit,
-} from "@t3tools/client-runtime/queued-run-edit";
-import type { EnvironmentId, MessageId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/queued-run-edit";
+import type { EnvironmentId, MessageId, RunId, ThreadId } from "@aoki/contracts/baseSchemas";
 import type {
   ChatAttachment,
   ChatFileAttachment,
   ChatImageAttachment,
-} from "@t3tools/contracts/chatAttachment";
+} from "@aoki/contracts/chatAttachment";
 import type {
   ComposerContextId,
   ComposerContextRecord,
@@ -16,22 +16,22 @@ import type {
   PreviewAnnotationContextRecord,
   ResponseContextRecord,
   ThreadContextRecord,
-} from "@t3tools/contracts/composerContext";
-import type { PreviewAnnotationPayload } from "@t3tools/contracts/ipc";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { collectComposerPromptInlineTokens } from "@t3tools/client-runtime/composer-editor/mentions";
+} from "@aoki/contracts/composerContext";
+import type { PreviewAnnotationPayload } from "@aoki/contracts/ipc";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { collectComposerPromptInlineTokens } from "@aoki/client-runtime/composer-editor/mentions";
 import {
   collectInlineContextIds,
   formatInlineContextReference,
   producerIdFromComposerContextId,
   removeInlineContextReference,
   type ComposerContextReference,
-} from "@t3tools/client-runtime/composer-editor/inline-context-references";
+} from "@aoki/client-runtime/composer-editor/inline-context-references";
 import {
   replaceComposerContextReferences,
   toComposerContextId,
-} from "@t3tools/shared/composerContextReferences";
-import { restoreTrailingTokenSpace } from "@t3tools/shared/composerInlineTokens";
+} from "@aoki/shared/composerContextReferences";
+import { restoreTrailingTokenSpace } from "@aoki/shared/composerInlineTokens";
 import * as Equal from "effect/Equal";
 import {
   composerDraftHasUserContent,

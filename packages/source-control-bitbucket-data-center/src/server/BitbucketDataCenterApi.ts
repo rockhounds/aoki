@@ -1,15 +1,15 @@
-import { trimAsciiWhitespace } from "@t3tools/contracts/baseSchemas";
-import { requireSettingsSecretLiteral } from "@t3tools/contracts/settingsSecretValue";
-import type { SourceControlProviderInfo } from "@t3tools/contracts/sourceControl";
-import { collectUint8StreamText } from "@t3tools/provider-core/server/collectStreamText";
-import * as SourceControlHost from "@t3tools/source-control-core/server/SourceControlHost";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
+import { trimAsciiWhitespace } from "@aoki/contracts/baseSchemas";
+import { requireSettingsSecretLiteral } from "@aoki/contracts/settingsSecretValue";
+import type { SourceControlProviderInfo } from "@aoki/contracts/sourceControl";
+import { collectUint8StreamText } from "@aoki/provider-core/server/collectStreamText";
+import * as SourceControlHost from "@aoki/source-control-core/server/SourceControlHost";
+import * as SourceControlRateLimit from "@aoki/source-control-core/server/SourceControlRateLimit";
 import {
   parseGitRemoteHost,
   readSourceControlHostSettings,
-} from "@t3tools/source-control-core/shared/definition";
-import { decodeGitRemotePathSeparators } from "@t3tools/shared/git";
-import { isSshRemoteUrl } from "@t3tools/shared/sourceControl";
+} from "@aoki/source-control-core/shared/definition";
+import { decodeGitRemotePathSeparators } from "@aoki/shared/git";
+import { isSshRemoteUrl } from "@aoki/shared/sourceControl";
 import * as Cache from "effect/Cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -143,7 +143,7 @@ export class BitbucketDataCenterApi extends Context.Service<
       remoteUrl: string,
     ) => Effect.Effect<SourceControlProviderInfo | null, BitbucketDataCenterError>;
   }
->()("@t3tools/source-control-bitbucket-data-center/server/BitbucketDataCenterApi") {}
+>()("@aoki/source-control-bitbucket-data-center/server/BitbucketDataCenterApi") {}
 
 /** The server URL as saved, tolerating a missing scheme and trailing slashes. */
 function normalizeBaseUrl(value: string): string | null {
@@ -435,7 +435,7 @@ export const make = Effect.gen(function* () {
             operation,
             reason: "failed",
             detail:
-              "Bitbucket sent a response T3 Code could not read. Check that the server URL in Settings is the address of Bitbucket itself.",
+              "Bitbucket sent a response Aoki could not read. Check that the server URL in Settings is the address of Bitbucket itself.",
             cause,
           }),
       ),

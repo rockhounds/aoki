@@ -1,6 +1,6 @@
-import { type SettingAccess, settingAvailability } from "@t3tools/client-runtime/setting-switch";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
+import { type SettingAccess, settingAvailability } from "@aoki/client-runtime/setting-switch";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
+import type { ServerSettingsPatch } from "@aoki/contracts/settings";
 
 import { useMessages } from "../../i18n/messages.ts";
 import { useEnvironmentsWithScope } from "../../state/server.ts";

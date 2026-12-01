@@ -1,5 +1,5 @@
-import { captainLinkOffer, linkForCaptain } from "@t3tools/client-runtime/state/captain-moves";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { captainLinkOffer, linkForCaptain } from "@aoki/client-runtime/state/captain-moves";
+import { squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
 import * as Result from "effect/Result";
 import { useGT, useMessages } from "gt-react";
 import { useState } from "react";

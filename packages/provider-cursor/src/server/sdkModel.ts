@@ -3,12 +3,12 @@ import type {
   ModelParameterValue,
   SDKModel,
 } from "@cursor/sdk";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { ServerProviderModel } from "@aoki/contracts/server";
 import {
   compatibleProviderOptionSelections,
   getProviderOptionCurrentValue,
-} from "@t3tools/shared/model";
+} from "@aoki/shared/model";
 
 const CURSOR_SDK_PARAMETER_TO_PROVIDER_OPTION: Readonly<Record<string, string>> = {
   context: "contextWindow",

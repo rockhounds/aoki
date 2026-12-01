@@ -1,5 +1,5 @@
-import { TEXT_SETTINGS } from "@t3tools/client-runtime/settings-text";
-import { sourceControlProviderName } from "@t3tools/client-runtime/source-control-clients";
+import { TEXT_SETTINGS } from "@aoki/client-runtime/settings-text";
+import { sourceControlProviderName } from "@aoki/client-runtime/source-control-clients";
 import { msg } from "gt-i18n";
 import type { ComponentType } from "react";
 import { Platform } from "nitro-ui-core";

@@ -1,9 +1,9 @@
-import { AuthOrchestrationReadScope } from "@t3tools/contracts/auth";
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
-import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
-import { OrchestrationV2ThreadBoundedSnapshot } from "@t3tools/contracts/orchestrationV2";
-import { dedupeHistoryPageBodies } from "@t3tools/shared/orchestrationV2DedupedBodies";
+import { AuthOrchestrationReadScope } from "@aoki/contracts/auth";
+import type { ThreadId } from "@aoki/contracts/baseSchemas";
+import { EnvironmentHttpApi } from "@aoki/contracts/environmentHttp";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
+import { OrchestrationV2ThreadBoundedSnapshot } from "@aoki/contracts/orchestrationV2";
+import { dedupeHistoryPageBodies } from "@aoki/shared/orchestrationV2DedupedBodies";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as RcMap from "effect/RcMap";

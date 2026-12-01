@@ -5,16 +5,16 @@ import {
   RunAttemptId,
   RunId,
   type ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   type OrchestrationV2ProviderThread,
   type ProviderReplayTranscript,
   ProviderReplayEntry,
-} from "@t3tools/contracts/orchestrationV2";
-import { type ProviderInstanceId, ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestrationV2";
+import { type ProviderInstanceId, ProviderDriverKind } from "@aoki/contracts/providerInstance";
 import type * as DateTime from "effect/DateTime";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -24,9 +24,9 @@ import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
-import type { ProviderReplayGate } from "@t3tools/provider-testing/replayGate";
-import { ACP_PROTOCOL, type AcpAdapterRuntimeInput } from "@t3tools/provider-acp/server/adapter";
+import * as AcpSessionRuntime from "@aoki/provider-acp/server/AcpSessionRuntime";
+import type { ProviderReplayGate } from "@aoki/provider-testing/replayGate";
+import { ACP_PROTOCOL, type AcpAdapterRuntimeInput } from "@aoki/provider-acp/server/adapter";
 
 export const AcpReplayTranscript = Schema.Struct({
   provider: ProviderDriverKind,

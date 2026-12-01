@@ -8,8 +8,8 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2DomainEvent,
@@ -18,9 +18,9 @@ import type {
   OrchestrationV2Run,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
 import * as DateTime from "effect/DateTime";
 
 import { CodexProviderCapabilities } from "../src/orchestration-v2/Adapters/CodexAdapterSupport.ts";

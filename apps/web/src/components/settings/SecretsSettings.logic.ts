@@ -1,16 +1,13 @@
-import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@t3tools/contracts/device";
+import { EasDeviceHostConfig, SimlockDeviceHostConfig } from "@aoki/contracts/device";
 import {
   type ServerSettings,
   TextGeneratorConfig,
   UsageLimitSourceConfig,
-} from "@t3tools/contracts/settings";
-import {
-  isSecretReference,
-  secretReferencesInSettings,
-} from "@t3tools/contracts/settingsSecretValue";
-import { CLOUD_SPEECH_LABELS, CloudSpeechProvider } from "@t3tools/contracts/speech";
-import { getProviderClient } from "@t3tools/client-runtime/provider-clients";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+} from "@aoki/contracts/settings";
+import { isSecretReference, secretReferencesInSettings } from "@aoki/contracts/settingsSecretValue";
+import { CLOUD_SPEECH_LABELS, CloudSpeechProvider } from "@aoki/contracts/speech";
+import { getProviderClient } from "@aoki/client-runtime/provider-clients";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
@@ -18,7 +15,7 @@ import type { MessageResolver } from "../../i18n/messages";
 import {
   deriveProviderSettingsFields,
   type SettingsFormDefinition,
-} from "@t3tools/client-runtime/provider-settings-form";
+} from "@aoki/client-runtime/provider-settings-form";
 
 type SecretUseSettings = Pick<
   ServerSettings,

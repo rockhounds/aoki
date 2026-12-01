@@ -2,13 +2,13 @@ import { useAtomValue } from "@effect/atom-react";
 import type {
   EnvironmentConnectionPresentation,
   EnvironmentPresentation,
-} from "@t3tools/client-runtime/connection";
+} from "@aoki/client-runtime/connection";
 import {
   createEnvironmentPresentationAtoms,
   createEnvironmentSummaryAtoms,
-} from "@t3tools/client-runtime/state/presentation";
-import { createMcpFailuresAtom } from "@t3tools/client-runtime/tools-settings";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/state/presentation";
+import { createMcpFailuresAtom } from "@aoki/client-runtime/tools-settings";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "../connection/catalog";

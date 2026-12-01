@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSettings, UsageLimitSourceConfig } from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
-import { isMachineLocalUrlHost } from "@t3tools/shared/hostClassification";
-import { parseUrl } from "@t3tools/shared/url";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ServerSettings, UsageLimitSourceConfig } from "@aoki/contracts/settings";
+import { UsageLimitSourceId } from "@aoki/contracts/usageLimitSourceId";
+import { isMachineLocalUrlHost } from "@aoki/shared/hostClassification";
+import { parseUrl } from "@aoki/shared/url";
 import { type M, mSource, msg } from "gt-i18n";
 
 import {

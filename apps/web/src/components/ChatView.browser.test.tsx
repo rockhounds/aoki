@@ -1,16 +1,12 @@
-import { recordServerClock } from "@t3tools/client-runtime/clock";
-import {
-  scopeProjectRef,
-  scopeThreadRef,
-  scopedThreadKey,
-} from "@t3tools/client-runtime/environment";
+import { recordServerClock } from "@aoki/client-runtime/clock";
+import { scopeProjectRef, scopeThreadRef, scopedThreadKey } from "@aoki/client-runtime/environment";
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,
   BearerConnectionRegistration,
   BearerConnectionTarget,
-} from "@t3tools/client-runtime/connection";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/connection";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import {
   EnvironmentId,
   EventId,
@@ -20,31 +16,27 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import type {
-  DesktopSnapShot,
-  DesktopSnapShotEvent,
-  DesktopSnapShotId,
-} from "@t3tools/contracts/ipc";
+} from "@aoki/contracts/baseSchemas";
+import type { DesktopSnapShot, DesktopSnapShotEvent, DesktopSnapShotId } from "@aoki/contracts/ipc";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2ProviderThread,
   type OrchestrationV2ThreadLaunchInput,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
-import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { WS_METHODS } from "@aoki/contracts/rpc";
+import { DEFAULT_CLIENT_SETTINGS } from "@aoki/contracts/settings";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextFragment,
-} from "@t3tools/shared/composerContextClipboard";
+} from "@aoki/shared/composerContextClipboard";
 import {
   HTML_RENDER_SELECTION_SCRIPT,
   injectHtmlRenderBootstrap,
-} from "@t3tools/shared/htmlRender";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
-import { serializeAssistantCitation } from "@t3tools/shared/assistantCitations";
-import { formatComposerContextReference } from "@t3tools/shared/composerContextReferences";
+} from "@aoki/shared/htmlRender";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aoki/shared/keybindings";
+import { serializeAssistantCitation } from "@aoki/shared/assistantCitations";
+import { formatComposerContextReference } from "@aoki/shared/composerContextReferences";
 import type * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
@@ -397,7 +389,7 @@ it("a waiting send follows Auto balance to another machine, but not a project sw
 
   using _files = answerRpc(WS_METHODS.projectsReadFile, () =>
     Effect.succeed({
-      relativePath: "t3.json",
+      relativePath: "aoki.json",
       contents: "",
       byteLength: 0,
       truncated: false,
@@ -1412,7 +1404,7 @@ it("a delegated thread names its source by the environment's current name in bot
   // The source was renamed after it delegated, and this client is connected to it.
   const delegated = {
     ...threadWithHistory("thread-delegated", 1),
-    linkOrigin: { sessionId: "session-source", label: "T3 Code · old-name", access: "full-access" },
+    linkOrigin: { sessionId: "session-source", label: "Aoki · old-name", access: "full-access" },
     delegatedFrom: {
       environmentId: ENVIRONMENT_ID,
       threadId: ThreadId.make("parent"),
@@ -1841,7 +1833,7 @@ async function openBootstrapThread(codex: Record<string, unknown>) {
   return stack.move();
 }
 
-// `t3` in a folder makes one empty thread there on Codex, whether or not Codex is installed.
+// `aoki` in a folder makes one empty thread there on Codex, whether or not Codex is installed.
 it("the empty thread the server made on Codex uses the agent that is set up", async () => {
   await using _app = await openBootstrapThread({
     ...CODEX_PROVIDER,

@@ -19,10 +19,10 @@ import type {
   IssueLinkedPullRequest,
   IssueState,
   IssueTemplate,
-} from "@t3tools/contracts/issue";
-import type { PullRequestState } from "@t3tools/contracts/pullRequest";
-import { decodeJsonResult } from "@t3tools/shared/schemaJson";
-import type { TrackerIssueSummary } from "@t3tools/source-control-core/server/IssueTracker";
+} from "@aoki/contracts/issue";
+import type { PullRequestState } from "@aoki/contracts/pullRequest";
+import { decodeJsonResult } from "@aoki/shared/schemaJson";
+import type { TrackerIssueSummary } from "@aoki/source-control-core/server/IssueTracker";
 
 /** GitLab's ceiling on `per_page`, which is what every bounded read asks for. */
 export const PAGE_SIZE = 100;

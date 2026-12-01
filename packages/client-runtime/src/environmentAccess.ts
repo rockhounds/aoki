@@ -19,15 +19,15 @@ import {
   AuthTerminalReadScope,
   type ServerAuthSessionMethod,
   sessionGrantsScope,
-} from "@t3tools/contracts/auth";
-import type { AuthSessionId, EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { AdvertisedEndpoint } from "@t3tools/contracts/remoteAccess";
-import type { ServerDirectEndpoint } from "@t3tools/contracts/server";
-import { createAdvertisedEndpoint } from "@t3tools/shared/advertisedEndpoint";
-import { isLocalLoopbackHost, isWildcardHost } from "@t3tools/shared/hostClassification";
-import { setPairingTokenOnUrl } from "@t3tools/shared/remote";
-import { parseUrl } from "@t3tools/shared/url";
-import { sessionPermissionsUnavailableMessage } from "@t3tools/shared/authScopeOptions";
+} from "@aoki/contracts/auth";
+import type { AuthSessionId, EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { AdvertisedEndpoint } from "@aoki/contracts/remoteAccess";
+import type { ServerDirectEndpoint } from "@aoki/contracts/server";
+import { createAdvertisedEndpoint } from "@aoki/shared/advertisedEndpoint";
+import { isLocalLoopbackHost, isWildcardHost } from "@aoki/shared/hostClassification";
+import { setPairingTokenOnUrl } from "@aoki/shared/remote";
+import { parseUrl } from "@aoki/shared/url";
+import { sessionPermissionsUnavailableMessage } from "@aoki/shared/authScopeOptions";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, part as gtPart, plural, type M } from "gt-i18n";
 
@@ -497,7 +497,7 @@ export function resolveAdvertisedEndpointPairingUrl(
 
 /** Whether `url` names the same machine on another device, rather than that device itself. */
 function namesThisMachineElsewhere(url: URL): boolean {
-  // The packaged desktop window loads from t3code://app, which no other device can open.
+  // The packaged desktop window loads from aoki://app, which no other device can open.
   if (
     (url.protocol !== "http:" && url.protocol !== "https:") ||
     isLocalLoopbackHost(url.hostname) ||

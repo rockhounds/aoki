@@ -1,15 +1,15 @@
-import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
-import { availableScratchWorkspaceRoot } from "@t3tools/client-runtime/operations/projects";
+import type { EnvironmentConnectionPhase } from "@aoki/client-runtime/connection";
+import { availableScratchWorkspaceRoot } from "@aoki/client-runtime/operations/projects";
 import {
   findSameRepositoryFolderProject,
   isPickableProjectMember,
   isRepositoryRootProject,
-} from "@t3tools/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { repositoryGroupingKeyOf } from "@t3tools/contracts/environment";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import { fileBasename, foldLatinDiacritics } from "@t3tools/shared/path";
+} from "@aoki/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@aoki/client-runtime/state/shell";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { repositoryGroupingKeyOf } from "@aoki/contracts/environment";
+import type { ServerConfig } from "@aoki/contracts/server";
+import { fileBasename, foldLatinDiacritics } from "@aoki/shared/path";
 
 import { scopedProjectKey } from "../../lib/scopedEntities";
 import type { HomeProjectScope } from "../home/homeThreadList";

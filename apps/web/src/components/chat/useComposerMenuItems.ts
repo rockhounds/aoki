@@ -1,32 +1,32 @@
-import { projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
+import { projectPanelPath } from "@aoki/client-runtime/project-entry-path";
 import { msg, useGT, useMessages } from "gt-react";
 import {
   legacyThreadPullRequestKey,
   threadPullRequestKeyOf,
-} from "@t3tools/client-runtime/thread-pull-requests";
+} from "@aoki/client-runtime/thread-pull-requests";
 import {
   matchComposerEnvironmentItems,
   matchComposerProjectItems,
   matchComposerThreadItems,
-} from "@t3tools/client-runtime/composerThreadItems";
+} from "@aoki/client-runtime/composerThreadItems";
 import {
   composerSearchQuery,
   settleComposerSearch,
-} from "@t3tools/client-runtime/composer-editor/trigger-continuation";
+} from "@aoki/client-runtime/composer-editor/trigger-continuation";
 import { useAtomValue } from "@effect/atom-react";
 import { useState } from "react";
-import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { PullRequestListInput } from "@t3tools/contracts/pullRequest";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+import type { EnvironmentId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { PullRequestListInput } from "@aoki/contracts/pullRequest";
+import type { ServerProvider } from "@aoki/contracts/server";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
 import {
   composerPullRequestsFromLinks,
   filterComposerPullRequestMatches,
   withLinkedComposerPullRequestsFirst,
-} from "@t3tools/shared/composerPullRequestMatches";
-import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
-import { matchesPullRequestQuery } from "@t3tools/shared/pullRequestComposerTrigger";
+} from "@aoki/shared/composerPullRequestMatches";
+import { formatProviderSkillDisplayName } from "@aoki/shared/inlineSkills";
+import { matchesPullRequestQuery } from "@aoki/shared/pullRequestComposerTrigger";
 
 import type { ComposerTrigger } from "../../composer-logic";
 import type { DraftId } from "../../composerDraftStore";
@@ -35,7 +35,7 @@ import {
   dedupeSlashMenuItems,
   getProviderSkillsForSlashMenu,
   getProviderSlashCommandsForSlashMenu,
-} from "@t3tools/client-runtime/providerSkills";
+} from "@aoki/client-runtime/providerSkills";
 import { searchProviderSkills } from "../../providerSkillSearch";
 import { useProjects, useVisibleThreadShells } from "~/state/entities";
 import { useEnvironmentIdentities, useEnvironmentMachines } from "~/state/environments";
@@ -68,7 +68,7 @@ const BTW_COMMAND_DESCRIPTION = msg("Same as /side");
 const FORK_COMMAND_DESCRIPTION = msg("Fork from the last response");
 const CLEAR_COMMAND_DESCRIPTION = msg("Start a fresh session; earlier messages stay visible");
 const CAPTAIN_COMMAND_DESCRIPTION = msg("Make this thread a captain that runs other threads");
-const WRAPPED_COMMAND_DESCRIPTION = msg("Open your T3 Code Wrapped 2026");
+const WRAPPED_COMMAND_DESCRIPTION = msg("Open your Aoki Wrapped 2026");
 const EMPTY_PULL_REQUEST_LIST_TARGETS: ReadonlyArray<EnvironmentQueryTarget<PullRequestListInput>> =
   [];
 
@@ -392,7 +392,7 @@ export function useComposerMenuItems({
           skill.description ??
           (skill.scope ? gt`${{ scope: skill.scope }} skill` : ""),
       }));
-      // T3's `/clear` replaces the provider's, which would clear a session T3 still treats as live.
+      // Aoki's `/clear` replaces the provider's, which would clear a session Aoki still treats as live.
       const visibleProviderSlashCommandItems = providerSlashCommandItems.filter(
         (item) =>
           (item.command.name !== "compact" || compactSlashCommandAvailable) &&

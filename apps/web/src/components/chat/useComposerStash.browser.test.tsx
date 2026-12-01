@@ -1,6 +1,6 @@
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@t3tools/contracts/chatAttachment";
-import { toKindScopedComposerContextId } from "@t3tools/shared/composerContextReferences";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aoki/contracts/chatAttachment";
+import { toKindScopedComposerContextId } from "@aoki/shared/composerContextReferences";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../test/render";

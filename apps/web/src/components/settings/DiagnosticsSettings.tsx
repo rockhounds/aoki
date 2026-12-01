@@ -1,18 +1,15 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { isStaleProcessSignalMessage } from "@t3tools/client-runtime/process-signal";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
+import { isStaleProcessSignalMessage } from "@aoki/client-runtime/process-signal";
 
 import { ProcessSignalActions } from "./ProcessSignalActions";
-import { resolveUsageAccess } from "@t3tools/client-runtime/state/usage-access";
+import { resolveUsageAccess } from "@aoki/client-runtime/state/usage-access";
 import { environmentSession } from "../../state/session";
-import {
-  AuthOrchestrationOperateScope,
-  AuthEnvironmentMaintainScope,
-} from "@t3tools/contracts/auth";
+import { AuthOrchestrationOperateScope, AuthEnvironmentMaintainScope } from "@aoki/contracts/auth";
 import type {
   ServerProcessDiagnosticsEntry,
   ServerProcessResourceHistorySummary,
   ServerProcessSignal,
-} from "@t3tools/contracts/server";
+} from "@aoki/contracts/server";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import {
@@ -26,7 +23,7 @@ import {
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import { useRef, useState, type ReactNode } from "react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useFormattingLocale } from "../../i18n/I18nProvider";
@@ -940,7 +937,7 @@ function DiagnosticsSettingsBody() {
         toastManager.add({
           type: "info",
           title: gt`Process already exited`,
-          description: gt`The process is not a child of the T3 Server. It might already have exited.`,
+          description: gt`The process is not a child of the Aoki server. It might already have exited.`,
         });
         return;
       }
@@ -1071,7 +1068,7 @@ function DiagnosticsSettingsBody() {
           <StatBlock
             label={gt`CPU Time`}
             value={resourceData ? formatCpuTime(resourceData.totalCpuSecondsApprox, m) : "..."}
-            tooltip={gt`Approximate active CPU time for the T3 server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.`}
+            tooltip={gt`Approximate active CPU time for the Aoki server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.`}
           />
           <StatBlock
             label={gt`Samples`}

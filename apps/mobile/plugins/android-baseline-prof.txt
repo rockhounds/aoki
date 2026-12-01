@@ -1,4 +1,4 @@
-# T3 Code Android cold-start Baseline Profile
+# Aoki Android cold-start Baseline Profile
 # Derived from cold-start ART profiles captured on Galaxy S25 Ultra (Android 16).
 # Neither React Native nor Expo ships library baseline profiles; covering their
 # cold-start packages plus Compose and Kotlin reflection lets Play Store cloud
@@ -35,8 +35,8 @@ Lexpo/modules/updates/**;
 HSPLexpo/modules/updates/**;->**(**)**
 Lexpo/modules/appmetrics/**;
 HSPLexpo/modules/appmetrics/**;->**(**)**
-Lexpo/modules/t3nativecontrols/**;
-HSPLexpo/modules/t3nativecontrols/**;->**(**)**
+Lexpo/modules/aokinativecontrols/**;
+HSPLexpo/modules/aokinativecontrols/**;->**(**)**
 Lexpo/modules/sqlite/**;
 HSPLexpo/modules/sqlite/**;->**(**)**
 Lexpo/modules/splashscreen/**;

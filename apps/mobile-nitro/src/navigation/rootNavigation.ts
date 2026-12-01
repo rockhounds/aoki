@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import { sameChangeRequestRoute } from "@t3tools/client-runtime/change-request-routes";
+import { sameChangeRequestRoute } from "@aoki/client-runtime/change-request-routes";
 import {
   EnvironmentId,
   ProjectId,
   ThreadId,
   TurnItemId,
   type ScheduledTaskId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import type { ComponentRef } from "react";

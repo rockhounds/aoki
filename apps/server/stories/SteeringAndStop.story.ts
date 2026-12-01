@@ -4,11 +4,11 @@ import {
   RunAttemptId,
   RuntimeRequestId,
   ScheduledTaskId,
-} from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
 
 describe("Spec: Steering & Completion Races", () => {

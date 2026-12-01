@@ -1,5 +1,5 @@
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { DeviceServiceState } from "@t3tools/contracts/device";
+import { ThreadId } from "@aoki/contracts/baseSchemas";
+import type { DeviceServiceState } from "@aoki/contracts/device";
 import { describe, expect, it } from "vite-plus/test";
 import { selectedThreadDevicePreview, threadDevicePreviews } from "./threadDevicePreviews.ts";
 

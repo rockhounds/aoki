@@ -1,5 +1,5 @@
-import { runEach, runIsolated } from "@t3tools/client-runtime/platform";
-import type { BackgroundActivity } from "@t3tools/client-runtime/rpc";
+import { runEach, runIsolated } from "@aoki/client-runtime/platform";
+import type { BackgroundActivity } from "@aoki/client-runtime/rpc";
 import * as Atom from "effect/reactivity/Atom";
 
 /**

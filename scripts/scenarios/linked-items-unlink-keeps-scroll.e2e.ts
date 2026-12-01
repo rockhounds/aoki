@@ -1,13 +1,13 @@
 /// <reference lib="dom" />
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import { CommandId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { IssueTrackerKind } from "@t3tools/contracts/issue";
+import { CommandId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { IssueTrackerKind } from "@aoki/contracts/issue";
 import { expect } from "e2e";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 const uuid = Effect.flatMap(SecureRandom.SecureRandom, (random) => random.uuidV4());
 

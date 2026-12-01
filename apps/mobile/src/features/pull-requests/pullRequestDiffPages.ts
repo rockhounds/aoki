@@ -1,8 +1,8 @@
-import { orderDiffFilesForReview } from "@t3tools/client-runtime/diff-file-order";
-import type { ChangeRequestTerminology } from "@t3tools/client-runtime/source-control-clients";
+import { orderDiffFilesForReview } from "@aoki/client-runtime/diff-file-order";
+import type { ChangeRequestTerminology } from "@aoki/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { withheldDiffFile } from "@t3tools/client-runtime/withheld-diff-file";
-import type { PullRequestDiffResult } from "@t3tools/contracts/pullRequest";
+import { withheldDiffFile } from "@aoki/client-runtime/withheld-diff-file";
+import type { PullRequestDiffResult } from "@aoki/contracts/pullRequest";
 import { mSource, msg, select } from "gt-react-native";
 
 import type { MessageResolver } from "../../i18n/messages";

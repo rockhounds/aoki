@@ -1,5 +1,5 @@
-import type { AppLinkContext } from "@t3tools/client-runtime/app-links";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { AppLinkContext } from "@aoki/client-runtime/app-links";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 
 export interface NativeMarkdownTextStyle {
   readonly selectionColor?: string;

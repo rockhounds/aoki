@@ -1,22 +1,22 @@
-import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as AcpRegistryRuntimeCoordinator from "@aoki/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
 import {
   defaultProviderContinuationIdentity,
   type ProviderInstance,
-} from "@t3tools/provider-core/server/driver";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenanceResolver";
-import { fromRunner } from "@t3tools/provider-core/server/textGenerationOperations";
+} from "@aoki/provider-core/server/driver";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@aoki/provider-core/server/maintenanceResolver";
+import { fromRunner } from "@aoki/provider-core/server/textGenerationOperations";
 import { assert, it } from "@effect/vitest";
-import { AcpRegistryOperationError } from "@t3tools/contracts/acpRegistry";
+import { AcpRegistryOperationError } from "@aoki/contracts/acpRegistry";
 import {
   MessageId,
   ProjectId,
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProvider } from "@aoki/contracts/server";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -217,7 +217,7 @@ it.effect(
         disableProvider: unsupported,
       });
 
-      const baseLayer = makeMcpTestBaseLayer({ prefix: "t3-acp-sessions-" });
+      const baseLayer = makeMcpTestBaseLayer({ prefix: "aoki-acp-sessions-" });
       const depsLayer = Layer.mergeAll(
         AcpRegistryRuntimeCoordinator.layer,
         Layer.succeed(
@@ -340,7 +340,7 @@ it.effect(
           })
           .pipe(Effect.flip);
         assert.strictEqual(ownershipRefusal._tag, "AcpRegistryOperationError");
-        assert.include(ownershipRefusal.message, "Delete the imported T3 thread");
+        assert.include(ownershipRefusal.message, "Delete the imported Aoki thread");
         assert.deepEqual(deleted, []);
 
         const unownedDeletion = yield* acpSessions.deleteSession({

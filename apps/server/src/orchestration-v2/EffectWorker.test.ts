@@ -12,16 +12,16 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
-import type { UsageLimitSourceSnapshot } from "@t3tools/contracts/providerUsageLimits";
+} from "@aoki/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { UsageLimitSourceId } from "@aoki/contracts/usageLimitSourceId";
+import type { UsageLimitSourceSnapshot } from "@aoki/contracts/providerUsageLimits";
 import * as PubSub from "effect/PubSub";
 import * as Stream from "effect/Stream";
 import * as UsageLimitSources from "../usage/UsageLimitSources.ts";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { applyUsageLimitsUpdate } from "@t3tools/provider-core/server/usageLimits";
-import { VcsProcessExitError } from "@t3tools/contracts/vcs";
+import type { ServerProvider } from "@aoki/contracts/server";
+import { applyUsageLimitsUpdate } from "@aoki/provider-core/server/usageLimits";
+import { VcsProcessExitError } from "@aoki/contracts/vcs";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -101,7 +101,7 @@ function makeExecutorLayer(input: {
       Layer.provide(ProviderTurnControlService.layer),
       Layer.provide(McpAppModelContext.layer.pipe(Layer.provide(layerDatabase))),
       Layer.provide(baseRuntime),
-      Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-effect-worker-" })),
+      Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-effect-worker-" })),
       Layer.provide(NodeServices.layer),
     ),
     Layer.succeed(

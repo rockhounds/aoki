@@ -1,23 +1,17 @@
 // Agent steps as threads: a step's turn is an ordinary thread turn that was asked for a result.
-import {
-  CommandId,
-  MessageId,
-  ProjectId,
-  ThreadId,
-  type RunId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { ServerSettings as ServerSettingsValues } from "@t3tools/contracts/settings";
+import { CommandId, MessageId, ProjectId, ThreadId, type RunId } from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProvider } from "@aoki/contracts/server";
+import type { ServerSettings as ServerSettingsValues } from "@aoki/contracts/settings";
 import {
   SUBAGENT_RESULT_TURN_ITEM_TYPES,
   subagentResultForRun,
-} from "@t3tools/provider-core/server/subagentProjection";
-import { latestRootProviderFailure } from "@t3tools/shared/orchestrationV2ThreadError";
-import { firstListedModel, replaceHiddenModel } from "@t3tools/shared/listedModels";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
+} from "@aoki/provider-core/server/subagentProjection";
+import { latestRootProviderFailure } from "@aoki/shared/orchestrationV2ThreadError";
+import { firstListedModel, replaceHiddenModel } from "@aoki/shared/listedModels";
+import { resolveProjectSettings } from "@aoki/shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@aoki/shared/usageLimits";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -48,7 +42,7 @@ import {
 } from "./WorkflowAgents.ts";
 import { noteReference } from "./runReferences.ts";
 import { type IssueAddress, linkedPullRequestReferences, WorkflowForge } from "./WorkflowForge.ts";
-import { withoutRoutineSpans } from "@t3tools/shared/observability";
+import { withoutRoutineSpans } from "@aoki/shared/observability";
 
 // A turn can run for hours. Each look is bounded so a wait that lost its event is asked again.
 const WAIT_SLICE = Duration.minutes(10);

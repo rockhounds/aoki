@@ -9,23 +9,20 @@ import {
   ProjectId,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import {
-  GUEST_RESOLVED_MESSAGE_LIMIT,
-  type ThreadGuestMessage,
-} from "@t3tools/contracts/guestShare";
+} from "@aoki/contracts/baseSchemas";
+import { GUEST_RESOLVED_MESSAGE_LIMIT, type ThreadGuestMessage } from "@aoki/contracts/guestShare";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2DomainEvent,
   OrchestrationV2Run,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Layer from "effect/Layer";
 import * as Result from "effect/Result";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as EffectOutbox from "../orchestration-v2/EffectOutbox.ts";

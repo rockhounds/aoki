@@ -1,10 +1,10 @@
-import { type CaptainGroupOffer, makeCaptain } from "@t3tools/client-runtime/state/captain";
+import { type CaptainGroupOffer, makeCaptain } from "@aoki/client-runtime/state/captain";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import { msg, useMessages } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";

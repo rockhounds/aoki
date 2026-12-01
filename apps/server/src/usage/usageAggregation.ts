@@ -7,10 +7,10 @@ import type {
   UsageModelSelector,
   UsageResolution,
   UsageTokenTotals,
-} from "@t3tools/contracts/usage";
+} from "@aoki/contracts/usage";
 
-import { EMPTY_TOTALS, type UsageRecord } from "@t3tools/provider-core/server/usage";
-import { formatUsageDay } from "@t3tools/shared/usageFormat";
+import { EMPTY_TOTALS, type UsageRecord } from "@aoki/provider-core/server/usage";
+import { formatUsageDay } from "@aoki/shared/usageFormat";
 import { lookupRate, priceUsageWithCacheSavings, type RateTable } from "./usagePricing.ts";
 
 function makeDayFormatter(timeZone: string): (timestampMs: number) => string | null {
@@ -127,9 +127,9 @@ export interface AggregateOptions {
   readonly resolution?: UsageResolution;
   readonly sinceTimeMs?: number;
   readonly untilTimeMs?: number;
-  /** Sessions T3 Code ran, by the provider's own id. Claude's subagents carry their parent's. */
+  /** Sessions Aoki ran, by the provider's own id. Claude's subagents carry their parent's. */
   readonly t3Sessions?: ReadonlySet<string>;
-  /** Ids derived from what T3 Code stores. They count only for their own provider's records. */
+  /** Ids derived from what Aoki stores. They count only for their own provider's records. */
   readonly t3ProviderSessions?: ReadonlyMap<UsageRecord["provider"], ReadonlySet<string>>;
 }
 
@@ -503,8 +503,8 @@ interface Contribution {
   record: UsageRecord;
   /** Null when the first copy fell outside the window. */
   readonly bucket: MutableBucket | null;
-  /** A fork copies records under its own session, so any copy T3 Code ran counts for all. */
-  ranByT3: boolean;
+  /** A fork copies records under its own session, so any copy Aoki ran counts for all. */
+  ranByAoki: boolean;
 }
 
 /** Deduplicates across the whole scan; Claude copies records into resumed/forked transcripts. */
@@ -546,7 +546,7 @@ export class UsageAggregator {
       const held = this.#seen.get(record.dedupeKey);
       if (held !== undefined) {
         if (held.bucket !== null) {
-          held.ranByT3 ||= this.#ranByT3(record.provider, sessionId);
+          held.ranByAoki ||= this.#ranByAoki(record.provider, sessionId);
           held.record =
             record.provider === "grok"
               ? smallestGrokCopy(held.record, record)
@@ -561,21 +561,21 @@ export class UsageAggregator {
       this.#seen.set(record.dedupeKey, {
         record,
         bucket,
-        ranByT3: this.#ranByT3(record.provider, sessionId),
+        ranByAoki: this.#ranByAoki(record.provider, sessionId),
       });
     }
     if (bucket === null) return false;
     // Keyed usage is counted in finish(), once all its copies are merged.
     if (record.dedupeKey === null)
-      this.#accumulate(bucket, record, this.#ranByT3(record.provider, sessionId));
+      this.#accumulate(bucket, record, this.#ranByAoki(record.provider, sessionId));
     if (sessionId.length > 0) bucket.sessions.add(sessionId);
     return true;
   }
 
-  /** Another session has this same record. It adds no usage, but T3 Code may have run that one. */
+  /** Another session has this same record. It adds no usage, but Aoki may have run that one. */
   addCopy(dedupeKey: string, sessionId: string): void {
     const held = this.#seen.get(dedupeKey);
-    if (held !== undefined) held.ranByT3 ||= this.#ranByT3(held.record.provider, sessionId);
+    if (held !== undefined) held.ranByAoki ||= this.#ranByAoki(held.record.provider, sessionId);
   }
 
   addPreAggregated(entry: PreAggregatedDayBucket, sourcePath?: string): boolean {
@@ -595,7 +595,7 @@ export class UsageAggregator {
     totals.reasoningTokens += entry.totals.reasoningTokens;
     bucket.costUsd += entry.costUsd;
     // A file holds one session, or forks of one.
-    if (entry.sessionIds.some((id) => this.#ranByT3(entry.provider, id))) {
+    if (entry.sessionIds.some((id) => this.#ranByAoki(entry.provider, id))) {
       bucket.t3CostUsd += entry.costUsd;
     }
     if (entry.categoryCostUsd !== null) {
@@ -649,7 +649,7 @@ export class UsageAggregator {
     return this.#bucketFor(day, hourIndex, record.provider, record.model, source);
   }
 
-  #ranByT3(provider: UsageRecord["provider"], sessionId: string): boolean {
+  #ranByAoki(provider: UsageRecord["provider"], sessionId: string): boolean {
     const { t3Sessions, t3ProviderSessions } = this.#options;
     return (
       t3Sessions?.has(sessionId) === true ||
@@ -657,10 +657,10 @@ export class UsageAggregator {
     );
   }
 
-  #accumulate(bucket: MutableBucket, record: UsageRecord, ranByT3: boolean): void {
+  #accumulate(bucket: MutableBucket, record: UsageRecord, ranByAoki: boolean): void {
     const before = bucket.costUsd;
     accumulateRecord(bucket, record, this.#options.rates, this.#options.priceOverrides);
-    if (ranByT3) bucket.t3CostUsd += bucket.costUsd - before;
+    if (ranByAoki) bucket.t3CostUsd += bucket.costUsd - before;
   }
 
   // Aliases use the target's rate. Only an unpriced target goes through the provider's own rate naming.
@@ -723,8 +723,8 @@ export class UsageAggregator {
   }
 
   finish(): AggregateResult {
-    for (const { record, bucket, ranByT3 } of this.#seen.values()) {
-      if (bucket !== null) this.#accumulate(bucket, record, ranByT3);
+    for (const { record, bucket, ranByAoki } of this.#seen.values()) {
+      if (bucket !== null) this.#accumulate(bucket, record, ranByAoki);
     }
     this.#seen.clear();
     const buckets: UsageBucket[] = [];

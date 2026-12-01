@@ -1,6 +1,6 @@
-import type { AssetCreateUrlInput } from "@t3tools/contracts/assets";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+import type { AssetCreateUrlInput } from "@aoki/contracts/assets";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { WS_METHODS } from "@aoki/contracts/rpc";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -40,7 +40,7 @@ export class AssetUrlMinter extends Context.Service<
       EnvironmentSupervisor.EnvironmentSupervisor
     >;
   }
->()("@t3tools/client-runtime/state/assetUrlMinter") {}
+>()("@aoki/client-runtime/state/assetUrlMinter") {}
 
 const make = Effect.sync(() => {
   const limits = new Map<

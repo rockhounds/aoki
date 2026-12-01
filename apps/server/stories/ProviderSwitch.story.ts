@@ -1,8 +1,8 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderSessionId, ScheduledTaskId, type ThreadId } from "@t3tools/contracts/baseSchemas";
-import { ChatAttachmentId, ChatFileAttachment } from "@t3tools/contracts/chatAttachment";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import { ProviderSessionId, ScheduledTaskId, type ThreadId } from "@aoki/contracts/baseSchemas";
+import { ChatAttachmentId, ChatFileAttachment } from "@aoki/contracts/chatAttachment";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as ProviderRegistry from "../src/provider/ProviderRegistry.ts";
 import type { ProviderEventBuilder } from "../testkit/story/ProviderEvents.ts";
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
@@ -1341,7 +1341,7 @@ describe("Regressions: Provider Switch & Fork Recovery", () => {
           claude: { driver: "claudeAgent", commands: ["git/hello"], scriptEnsureThread: true },
         },
       });
-      // `git/removed` is still in T3 Code's cached list, but the provider no longer has it.
+      // `git/removed` is still in Aoki's cached list, but the provider no longer has it.
       const cachedCommands = Effect.provideServiceEffect(
         ProviderRegistry.ProviderRegistry,
         Effect.map(ProviderRegistry.ProviderRegistry, (registry) => ({

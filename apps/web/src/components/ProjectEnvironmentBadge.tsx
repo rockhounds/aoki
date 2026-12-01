@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@aoki/contracts/environment";
 import { T, useGT } from "gt-react";
 
 import type { SidebarProjectSnapshot } from "~/sidebarProjectGrouping";

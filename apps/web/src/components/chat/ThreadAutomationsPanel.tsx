@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages, Var } from "gt-react";
@@ -7,14 +7,14 @@ import type { MessageResolver } from "~/i18n/messages";
 import { CalendarClockIcon, PencilIcon, PlayIcon, Settings2Icon } from "lucide-react";
 import { useState } from "react";
 import { textDirection } from "~/textDirection";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { type ScheduledTask, reportedScheduledRunStatus } from "@t3tools/contracts/scheduledTask";
-import type { TimestampFormat } from "@t3tools/contracts/settings";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { type ScheduledTask, reportedScheduledRunStatus } from "@aoki/contracts/scheduledTask";
+import type { TimestampFormat } from "@aoki/contracts/settings";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 
 import { ThreadDetailsSection } from "./ThreadDetailsSection";
 import { useClientSettings } from "../../hooks/useSettings";

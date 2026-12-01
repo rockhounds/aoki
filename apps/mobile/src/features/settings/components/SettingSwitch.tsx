@@ -1,6 +1,6 @@
-import { scopedSwitch } from "@t3tools/client-runtime/scoped-switch";
-import { settingSwitchTargets } from "@t3tools/client-runtime/setting-switch";
-import type { ServerSettings, ServerSettingsPatch } from "@t3tools/contracts/settings";
+import { scopedSwitch } from "@aoki/client-runtime/scoped-switch";
+import { settingSwitchTargets } from "@aoki/client-runtime/setting-switch";
+import type { ServerSettings, ServerSettingsPatch } from "@aoki/contracts/settings";
 import { useMessages } from "gt-react-native";
 import { type ComponentProps, useState } from "react";
 

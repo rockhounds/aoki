@@ -1,7 +1,7 @@
 import { RecentEvents } from "./RecentEvents.ts";
 import { describe, expect, it } from "@effect/vitest";
-import type { ApplicationStoredEvent } from "@t3tools/contracts/applicationEvent";
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ApplicationStoredEvent } from "@aoki/contracts/applicationEvent";
+import { ThreadId } from "@aoki/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 
 import { makeShellChangeLog, shellReplayFromChanges } from "./ShellChangeLog.ts";

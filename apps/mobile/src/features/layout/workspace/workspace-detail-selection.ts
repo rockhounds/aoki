@@ -1,4 +1,4 @@
-import { sameChangeRequestRoute } from "@t3tools/client-runtime/change-request-routes";
+import { sameChangeRequestRoute } from "@aoki/client-runtime/change-request-routes";
 import type {
   NavigationAction,
   ParamListBase,

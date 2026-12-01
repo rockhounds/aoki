@@ -5,20 +5,20 @@ import {
   ThreadId,
   ProjectId,
   trimAsciiWhitespace,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   linkOriginIsFenced,
   type OrchestrationV2ThreadLaunchWorkspaceStrategy,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   OrchestratorMcpFailure,
   orchestratorMcpOutsideLaunchNext,
-} from "@t3tools/contracts/orchestratorMcp";
-import type { Project as ProjectRecord } from "@t3tools/contracts/project";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/t3ProjectFile";
-import type { TaskFolderError } from "@t3tools/contracts/workspaceFolders";
+} from "@aoki/contracts/orchestratorMcp";
+import type { Project as ProjectRecord } from "@aoki/contracts/project";
+import type { ServerProvider } from "@aoki/contracts/server";
+import { AOKI_PROJECT_FILE_NAME } from "@aoki/contracts/aokiProjectFile";
+import type { TaskFolderError } from "@aoki/contracts/workspaceFolders";
 import type * as Tool from "effect/ai/Tool";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -42,14 +42,14 @@ import * as WorkspacePaths from "../../../workspace/WorkspacePaths.ts";
 import * as ServerSettings from "../../../serverSettings.ts";
 import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
 import * as DateTime from "effect/DateTime";
-import { firstListedModel, replaceHiddenModel } from "@t3tools/shared/listedModels";
-import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
+import { firstListedModel, replaceHiddenModel } from "@aoki/shared/listedModels";
+import { resolveNewThreadModelSelection } from "@aoki/shared/usageLimits";
 import {
   resolveProjectFileBackedSetting,
   resolveProjectSettings,
-} from "@t3tools/shared/projectSettings";
-import { resolveProjectScripts } from "@t3tools/shared/projectScripts";
-import { parseT3ProjectFile } from "@t3tools/shared/t3ProjectFile";
+} from "@aoki/shared/projectSettings";
+import { resolveProjectScripts } from "@aoki/shared/projectScripts";
+import { parseAokiProjectFile } from "@aoki/shared/aokiProjectFile";
 import {
   providerOptionDescriptors,
   refuseAgentModePick,
@@ -144,18 +144,18 @@ const projectWorktreePath = Effect.fn("mcp.assertProjectWorktree")(function* (
   });
 });
 
-/** The composer falls back to the project's t3.json when no setting picks the mode. */
+/** The composer falls back to the project's aoki.json when no setting picks the mode. */
 const projectFileThreadEnvMode = Effect.fn("mcp.projectFileThreadEnvMode")(function* (
   workspaceRoot: string,
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
   const contents = yield* fileSystem
-    .readFileString(`${workspaceRoot}/${T3_PROJECT_FILE_NAME}`)
+    .readFileString(`${workspaceRoot}/${AOKI_PROJECT_FILE_NAME}`)
     .pipe(Effect.orElseSucceed(() => null));
   return resolveProjectFileBackedSetting(
     "defaultThreadEnvMode",
     null,
-    contents === null ? null : parseT3ProjectFile(contents),
+    contents === null ? null : parseAokiProjectFile(contents),
   ).value;
 });
 

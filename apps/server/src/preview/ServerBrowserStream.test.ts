@@ -8,12 +8,12 @@ import {
   AuthOrchestrationReadScope,
   AuthPreviewOperateScope,
   type AuthEnvironmentScope,
-} from "@t3tools/contracts/auth";
+} from "@aoki/contracts/auth";
 import {
   PREVIEW_STREAM_HOST_SETUP_CLOSE_CODE,
   PREVIEW_STREAM_UNAVAILABLE_CLOSE_CODE,
   PreviewStreamHostSetup,
-} from "@t3tools/contracts/preview";
+} from "@aoki/contracts/preview";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -41,7 +41,7 @@ const platformLayer = NodeHttpPlatform.layer.pipe(Layer.provideMerge(NodeService
 const makeRealAuthLayer = () => {
   const layerNode = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer);
   const layerConfig = ServerConfig.layerTest(process.cwd(), {
-    prefix: "t3-preview-stream-auth-",
+    prefix: "aoki-preview-stream-auth-",
   }).pipe(Layer.provide(layerNode));
   const layerDatabase = SqlitePersistence.layerMemory;
   const layerSecretStore = ServerSecretStore.layer.pipe(
@@ -490,13 +490,13 @@ it.effect.each([
   { error: new PreviewBrowserHost.PreviewBrowserRootError(), need: "nonroot" },
   {
     error: new PreviewBrowserHost.PreviewBrowserSandboxError({
-      setupCommand: "sudo t3 browser setup",
+      setupCommand: "sudo aoki browser setup",
     }),
     need: "sandbox",
   },
   {
     error: new PreviewBrowserHost.PreviewBrowserLibrariesError({
-      setupCommand: "sudo t3 browser setup",
+      setupCommand: "sudo aoki browser setup",
       libraries: ["libnss3.so"],
     }),
     need: "libraries",
@@ -504,11 +504,11 @@ it.effect.each([
   {
     error: new PreviewBrowserHost.PreviewBrowserLibrariesError({
       setupCommand:
-        "sudo /home/a-long-username/.local/share/t3code/bin/t3 browser setup --base-dir /home/a-long-username/.t3",
+        "sudo /home/a-long-username/.local/share/aoki/bin/aoki browser setup --base-dir /home/a-long-username/.aoki",
       libraries: ["libnss3.so"],
     }),
     need: "libraries",
-    command: "sudo npx t3 browser setup",
+    command: "sudo npx aoki browser setup",
   },
 ])("gives viewers recovery guidance ($need)", ({ error, need, command }) =>
   Effect.gen(function* () {
@@ -558,7 +558,7 @@ it.effect.each([
     expect(code).toBe(PREVIEW_STREAM_HOST_SETUP_CLOSE_CODE);
     expect(yield* decodeHostSetup(reason)).toEqual({
       need,
-      command: command ?? "sudo t3 browser setup",
+      command: command ?? "sudo aoki browser setup",
     });
     expect(messages.map((message) => JSON.parse(message))).toEqual([
       {

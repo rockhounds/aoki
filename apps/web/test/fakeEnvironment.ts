@@ -1,7 +1,7 @@
 // An in-process environment for app render scenarios: a fetch stub for its HTTP API and a
 // session that answers the shell, thread and config subscriptions from fixtures. Other RPCs
 // stay pending so nothing retries on timers. Everything above the wire is the app's own.
-import { AuthStandardClientScopes } from "@t3tools/contracts/auth";
+import { AuthStandardClientScopes } from "@aoki/contracts/auth";
 import {
   EnvironmentId,
   MessageId,
@@ -9,15 +9,15 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   ExecutionEnvironmentDescriptor,
   ORCHESTRATION_PROTOCOL_VERSION,
-} from "@t3tools/contracts/environment";
-import type { VcsStatusStreamEvent } from "@t3tools/contracts/git";
-import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+} from "@aoki/contracts/environment";
+import type { VcsStatusStreamEvent } from "@aoki/contracts/git";
+import type { ResolvedKeybindingsConfig } from "@aoki/contracts/keybindings";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
 import {
   OrchestrationV2DispatchCommandError,
   ORCHESTRATION_V2_WS_METHODS,
@@ -31,19 +31,19 @@ import {
   type OrchestrationV2ThreadShell,
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { WS_METHODS, WsRpcGroup } from "@t3tools/contracts/rpc";
-import { ServerConfig } from "@t3tools/contracts/server";
-import type { TerminalMetadataStreamEvent } from "@t3tools/contracts/terminal";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { WS_METHODS, WsRpcGroup } from "@aoki/contracts/rpc";
+import { ServerConfig } from "@aoki/contracts/server";
+import type { TerminalMetadataStreamEvent } from "@aoki/contracts/terminal";
 import type {
   ConnectionAttemptError,
   ConnectionCatalogEntry,
   EnvironmentConnectionLease,
   RouteCheck,
-} from "@t3tools/client-runtime/connection";
-import type { WsRpcProtocolClient } from "@t3tools/client-runtime/rpc";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
+} from "@aoki/client-runtime/connection";
+import type { WsRpcProtocolClient } from "@aoki/client-runtime/rpc";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aoki/shared/keybindings";
 import { APP_VERSION } from "~/branding";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -127,13 +127,13 @@ const makeServerConfig = (
     auth,
     cwd: "/workspace/render",
     ...(scratchWorkspaceRoot !== undefined ? { scratchWorkspaceRoot } : {}),
-    keybindingsConfigPath: "/workspace/.t3/keybindings.json",
+    keybindingsConfigPath: "/workspace/.aoki/keybindings.json",
     keybindings: [],
     issues: [],
     providers,
     availableEditors: [],
     observability: {
-      logsDirectoryPath: "/workspace/.t3/logs",
+      logsDirectoryPath: "/workspace/.aoki/logs",
       localTracingEnabled: false,
       otlpTracesEnabled: false,
       otlpMetricsEnabled: false,

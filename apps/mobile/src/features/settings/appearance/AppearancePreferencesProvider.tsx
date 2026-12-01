@@ -8,9 +8,9 @@ import {
 } from "../../../lib/androidNavigationStyle";
 
 import { useAtomValue } from "@effect/atom-react";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { withMobileTheme } from "@t3tools/client-runtime/theme-editor";
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
+import { squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
+import { withMobileTheme } from "@aoki/client-runtime/theme-editor";
+import type { ThemeDefinition } from "@aoki/shared/themePalettes";
 import * as Atom from "effect/reactivity/Atom";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 

@@ -1,7 +1,7 @@
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
-import type { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
-import { withRelayClientTracing } from "@t3tools/shared/relayTracing";
+import type { ExecutionEnvironmentDescriptor } from "@aoki/contracts/environment";
+import { withRelayClientTracing } from "@aoki/shared/relayTracing";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -68,7 +68,7 @@ export class ConnectionResolver extends Context.Service<
       ConnectionAttemptError
     >;
   }
->()("@t3tools/client-runtime/connection/resolver/ConnectionResolver") {}
+>()("@aoki/client-runtime/connection/resolver/ConnectionResolver") {}
 
 type HeadersOrTicketOr<A> = A | RemoteEnvironmentAuthorization.HeadersOrTicket<A>;
 export type PreparedSocket = HeadersOrTicketOr<PreparedConnection>;

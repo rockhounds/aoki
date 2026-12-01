@@ -1,5 +1,5 @@
-import { enabledEnvironmentIds } from "@t3tools/client-runtime/state/connections";
-import { groupUpdates } from "@t3tools/client-runtime/state/grouped-updates";
+import { enabledEnvironmentIds } from "@aoki/client-runtime/state/connections";
+import { groupUpdates } from "@aoki/client-runtime/state/grouped-updates";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "../connection/catalog";

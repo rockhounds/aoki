@@ -10,7 +10,7 @@ import {
   ProjectId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   type OrchestrationV2DomainEvent,
   type OrchestrationV2Subagent,
@@ -18,14 +18,14 @@ import {
   type OrchestrationV2ThreadStreamItem,
   OrchestrationV2TurnItem,
   OrchestrationV2TurnItemJson,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 
-import { restoreSubagentBodies } from "@t3tools/shared/orchestrationV2DedupedBodies";
-import { resolveT3McpSummaryAction } from "@t3tools/shared/t3McpToolPresentation";
+import { restoreSubagentBodies } from "@aoki/shared/orchestrationV2DedupedBodies";
+import { resolveAokiMcpSummaryAction } from "@aoki/shared/aokiMcpToolPresentation";
 import { coalesceLiveUpdatedEvents } from "./ThreadLiveEventCoalescer.ts";
 import {
   compactHistoryPageForWire,
@@ -159,7 +159,10 @@ describe("orchestration V2 wire projection", () => {
     const action = (input: unknown) => {
       const item = projectTurnItemForWire({ ...base, toolName, input });
       expect(JSON.stringify(item)).not.toContain(scheduledTaskId);
-      return resolveT3McpSummaryAction(toolName, item.type === "dynamic_tool" ? item.input : null);
+      return resolveAokiMcpSummaryAction(
+        toolName,
+        item.type === "dynamic_tool" ? item.input : null,
+      );
     };
     expect(action({ prompt, scheduledTaskId })).toBe("schedule-update");
     expect(action({ args: { prompt, scheduledTaskId } })).toBe("schedule-update");

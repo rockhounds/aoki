@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopUpdateState } from "@t3tools/contracts/ipc";
+import type { DesktopBridge, DesktopUpdateState } from "@aoki/contracts/ipc";
 import { expect, it } from "vite-plus/test";
 
 import "~/index.css";

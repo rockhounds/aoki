@@ -1,12 +1,12 @@
-import { findProjectOnChangeRequestHost } from "@t3tools/client-runtime/change-request-links";
+import { findProjectOnChangeRequestHost } from "@aoki/client-runtime/change-request-links";
 import {
   mergePullRequestLists,
   type MergedPullRequestList,
-} from "@t3tools/client-runtime/pull-request-list-merge";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+} from "@aoki/client-runtime/pull-request-list-merge";
+import type { EnvironmentProject } from "@aoki/client-runtime/state/shell";
+import { scopeProjectRef } from "@aoki/client-runtime/environment";
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
 import {
   applyPullRequestSummaryEdits,
   acceptsObservedMergeability,
@@ -18,12 +18,12 @@ import {
   pullRequestPendingEditsFor,
   pullRequestHostAnswer,
   type PullRequestPendingEdit,
-} from "@t3tools/client-runtime/state/pull-requests";
-import { isAwaitingAnswer } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/pull-requests";
+import { isAwaitingAnswer } from "@aoki/client-runtime/state/runtime";
 
 export { newestPullRequestSummary };
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@t3tools/contracts/environment";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@aoki/contracts/environment";
 import {
   PullRequestListResult,
   PullRequestOperationError,
@@ -38,13 +38,13 @@ import {
   type PullRequestListEntry,
   type PullRequestRef,
   type PullRequestSummary,
-} from "@t3tools/contracts/pullRequest";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+} from "@aoki/contracts/pullRequest";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
 import {
   resolveThreadPullRequestBadge,
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
-} from "@t3tools/client-runtime/thread-pull-requests";
+} from "@aoki/client-runtime/thread-pull-requests";
 import { useMessages } from "gt-react";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";

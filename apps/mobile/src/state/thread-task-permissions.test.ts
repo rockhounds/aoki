@@ -1,4 +1,4 @@
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
 import {
   EnvironmentId,
   MessageId,
@@ -7,22 +7,22 @@ import {
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/baseSchemas";
+import type { OrchestrationMessageContext } from "@aoki/contracts/composerContext";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { OrchestrationV2ThreadProjection } from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
+import type { ServerConfig } from "@aoki/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
 import {
   v2Now,
   v2Projection,
 } from "../../../../packages/client-runtime/src/state/orchestrationV2TestFixtures";
 import type { DraftComposerImageAttachment } from "../lib/composerImages";
 import { beginQueuedRunEdit, endQueuedRunEdit } from "./queued-run-edit";
-import type { PendingThreadRequests } from "@t3tools/client-runtime/state/thread-requests";
-import { sendApprovalFeedback } from "@t3tools/client-runtime/state/thread-requests";
+import type { PendingThreadRequests } from "@aoki/client-runtime/state/thread-requests";
+import { sendApprovalFeedback } from "@aoki/client-runtime/state/thread-requests";
 import * as DateTime from "effect/DateTime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -104,8 +104,8 @@ vi.mock("gt-react-native", async (importOriginal) => {
     useMessages: () => gt.mSource,
   };
 });
-vi.mock("@t3tools/client-runtime/state/context-window", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@t3tools/client-runtime/state/context-window")>()),
+vi.mock("@aoki/client-runtime/state/context-window", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aoki/client-runtime/state/context-window")>()),
   compactBeforeSendTokens: (input: { readonly selection: ModelSelection; readonly now: string }) =>
     input.selection.model === state.compactModel && input.now >= state.compactDueAt
       ? 248_000
@@ -267,7 +267,7 @@ import {
   questionAttachmentPreparationAtom,
 } from "./question-attachments";
 import { appendComposerDraftText, composerDraftsAtom } from "./use-composer-drafts";
-import { makeThreadRequestsResolvedAnnouncer } from "@t3tools/client-runtime/state/thread-requests";
+import { makeThreadRequestsResolvedAnnouncer } from "@aoki/client-runtime/state/thread-requests";
 
 const NO_SIDE_CHATS = { startSideChat: async () => false };
 
@@ -588,7 +588,7 @@ describe("mobile task permissions", () => {
     );
   });
 
-  // `t3` in a folder makes one empty thread there on Codex, whether or not Codex is installed.
+  // `aoki` in a folder makes one empty thread there on Codex, whether or not Codex is installed.
   it("sends an empty thread's first message to an installed agent when its stored one is missing", async () => {
     state.grantedEnvironments.add("secondary");
     const claude = ProviderInstanceId.make("claudeAgent");

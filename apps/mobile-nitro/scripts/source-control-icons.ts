@@ -10,8 +10,8 @@ import {
   isMonochromeSourceControlIcon,
   sourceControlClients,
   type SourceControlIcon,
-} from "@t3tools/client-runtime/source-control-clients";
-import { VERSION_CONTROL_ICONS } from "@t3tools/client-runtime/version-control-icons";
+} from "@aoki/client-runtime/source-control-clients";
+import { VERSION_CONTROL_ICONS } from "@aoki/client-runtime/version-control-icons";
 
 // apps/mobile/src/features/settings/components/IssueTrackerSection.tsx's TRACKER_MARKS.
 const TRACKER_MARKS: Record<string, { readonly box: number; readonly path: string }> = {

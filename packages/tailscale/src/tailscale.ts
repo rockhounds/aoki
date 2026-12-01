@@ -1,8 +1,8 @@
-import { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import * as NetService from "@t3tools/shared/Net";
-import { isLocalLoopbackHost, normalizeHostname } from "@t3tools/shared/hostClassification";
+import { ExecutionEnvironmentDescriptor } from "@aoki/contracts/environment";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { writeFileStringAtomically } from "@aoki/shared/atomicWrite";
+import * as NetService from "@aoki/shared/Net";
+import { isLocalLoopbackHost, normalizeHostname } from "@aoki/shared/hostClassification";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -21,7 +21,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 export const DEFAULT_TAILSCALE_SERVE_PORT = 443;
 /**
  * Bounds `tailscale status` and `tailscale debug prefs`. Allows the 1.8-2.6 s
- * `tailscale status` has been measured at when T3 Code spawns it on Windows.
+ * `tailscale status` has been measured at when Aoki spawns it on Windows.
  * A CLI that never answers takes longer than this to fail, because the kill
  * that follows the timeout also takes time (`taskkill` on Windows).
  */

@@ -1,19 +1,19 @@
 import type { Settings as ClaudeSdkSettings } from "@anthropic-ai/claude-agent-sdk";
-import type { ServerProviderSkill } from "@t3tools/contracts/server";
-import type { ClaudeSettings } from "@t3tools/contracts/settings";
-import { directoryCandidateNames } from "@t3tools/shared/directoryEntries";
+import type { ServerProviderSkill } from "@aoki/contracts/server";
+import type { ClaudeSettings } from "@aoki/contracts/settings";
+import { directoryCandidateNames } from "@aoki/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { parseCliArgs, tokenizeCliArgs } from "@t3tools/shared/cliArgs";
-import { fromLenientJson } from "@t3tools/shared/schemaJson";
-import { SKILL_MENTION_PATTERN } from "@t3tools/shared/composerInlineTokens";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { parseCliArgs, tokenizeCliArgs } from "@aoki/shared/cliArgs";
+import { fromLenientJson } from "@aoki/shared/schemaJson";
+import { SKILL_MENTION_PATTERN } from "@aoki/shared/composerInlineTokens";
 
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
+import { expandHomePath } from "@aoki/provider-core/server/pathExpansion";
 
 import { claudeAccountConfigPath, readClaudeOauthAccount } from "../claudeResetCredits.ts";
 import { parseGitfileTarget } from "../../project/worktreeContainer.ts";
@@ -951,7 +951,7 @@ const decodeSettingsEnv = Schema.decodeUnknownEffect(
 const decodeLaunchArgSettingsEnv = Schema.decodeUnknownOption(SettingsEnv);
 
 /**
- * The `env` values T3 Code reads from Claude's user and managed settings; later files win.
+ * The `env` values Aoki reads from Claude's user and managed settings; later files win.
  * `launchArgEnv` is the `env` of `--settings`, which ranks between them.
  */
 export const readClaudeSettingsEnv = Effect.fn("readClaudeSettingsEnv")(function* (

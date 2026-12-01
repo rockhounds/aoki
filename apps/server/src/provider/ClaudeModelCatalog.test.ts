@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
 
 import { resolveProviderCatalog, type ModelManifestData } from "./ModelManifest.ts";
 import {

@@ -5,8 +5,8 @@ import * as NodeURL from "node:url";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Layer from "effect/Layer";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { AcpRegistrySettings } from "@t3tools/provider-acp-registry/settings";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { AcpRegistrySettings } from "@aoki/provider-acp-registry/settings";
 import { describe, expect, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -17,7 +17,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Schema from "effect/Schema";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@aoki/provider-acp/server/AcpSessionRuntime";
 import {
   acpRegistryProbeFailure,
   acpRegistryProbeResult,
@@ -27,11 +27,11 @@ import {
   normalizeAcpRegistryAuthMethods,
   normalizeAcpRegistryCommands,
   probeAcpRegistryConfiguration,
-} from "@t3tools/provider-acp-registry/testing";
-import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/AcpRegistrySupport";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import type { PtyExitEvent } from "@t3tools/shared/PtyAdapter";
-import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
+} from "@aoki/provider-acp-registry/testing";
+import * as AcpRegistrySupport from "@aoki/provider-acp-registry/server/AcpRegistrySupport";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import type { PtyExitEvent } from "@aoki/shared/PtyAdapter";
+import * as TestProviderHost from "@aoki/provider-testing/TestProviderHost";
 
 import * as ProcessRunner from "../processRunner.ts";
 import * as TerminalManager from "../terminal/Manager.ts";

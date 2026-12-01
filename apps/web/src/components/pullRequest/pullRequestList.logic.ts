@@ -1,12 +1,12 @@
 import {
   pullRequestAuthorPriority,
   pullRequestMergeReadinessTier,
-} from "@t3tools/client-runtime/thread-pull-requests";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+} from "@aoki/client-runtime/thread-pull-requests";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@t3tools/contracts/environment";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@aoki/contracts/environment";
 import {
   resolvePullRequestAuthorFilter,
   type PullRequestListEntry,
@@ -21,19 +21,19 @@ import {
   type PullRequestListState,
   type PullRequestState,
   type PullRequestSummary,
-} from "@t3tools/contracts/pullRequest";
-import type { ThreadPullRequestSnapshot } from "@t3tools/contracts/threadPullRequest";
+} from "@aoki/contracts/pullRequest";
+import type { ThreadPullRequestSnapshot } from "@aoki/contracts/threadPullRequest";
 
-import { isStalePullRequestReply } from "@t3tools/client-runtime/pull-request-reply";
+import { isStalePullRequestReply } from "@aoki/client-runtime/pull-request-reply";
 import {
   compareUpdateTimestamps,
   sortPullRequestsByRecency,
   type EnvironmentPullRequestEntry,
   type MergedPullRequestList,
-} from "@t3tools/client-runtime/pull-request-list-merge";
-import { toSortableTimestamp } from "@t3tools/client-runtime/state/thread-sort";
-import { resolveEventKeys, type ShortcutEventLike } from "@t3tools/shared/keybindingMatching";
-import { foldPullRequestCompletionSearch } from "@t3tools/shared/pullRequestComposerTrigger";
+} from "@aoki/client-runtime/pull-request-list-merge";
+import { toSortableTimestamp } from "@aoki/client-runtime/state/thread-sort";
+import { resolveEventKeys, type ShortcutEventLike } from "@aoki/shared/keybindingMatching";
+import { foldPullRequestCompletionSearch } from "@aoki/shared/pullRequestComposerTrigger";
 import type { PullRequestListSort } from "./pullRequestListPreferences";
 
 export interface EnvironmentPullRequestStat extends PullRequestDiffStat {

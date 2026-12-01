@@ -1,6 +1,6 @@
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { createThreadHandoffEnvironmentAtoms } from "@t3tools/client-runtime/state/peerLinks";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { offersLinkedEnvironments } from "@aoki/client-runtime/link-request";
+import { createThreadHandoffEnvironmentAtoms } from "@aoki/client-runtime/state/peerLinks";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 import { createThreadDialog } from "../components/chat/threadOverlayRetention";

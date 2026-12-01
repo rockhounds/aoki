@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -12,7 +12,7 @@ import { makeLooseCheckpointRefs } from "./gitLooseCheckpointRef.ts";
 const REF = "refs/t3/checkpoints/scope/turn/1";
 
 const layer = VcsProcess.layer.pipe(
-  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-loose-ref-config-" })),
+  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-loose-ref-config-" })),
   Layer.provideMerge(NodeServices.layer),
   Layer.provideMerge(Layer.succeed(HostProcess.Platform, "linux")),
 );
@@ -20,7 +20,7 @@ const layer = VcsProcess.layer.pipe(
 const makeRepository = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const vcsProcess = yield* VcsProcess.VcsProcess;
-  const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-loose-ref-" });
+  const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-loose-ref-" });
   const cwd = `${root}/repo`;
   const git = (...args: ReadonlyArray<string>) =>
     vcsProcess

@@ -1,12 +1,12 @@
 // Shared with the client settings form; keep schema code browser-safe.
-import { TrimmedString } from "@t3tools/contracts/baseSchemas";
-import { CustomModelSetting } from "@t3tools/contracts/model";
+import { TrimmedString } from "@aoki/contracts/baseSchemas";
+import { CustomModelSetting } from "@aoki/contracts/model";
 import {
   makeBinaryPathSetting,
   makeProviderSettingsSchema,
   secretSetting,
-} from "@t3tools/contracts/settings";
-import { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
+} from "@aoki/contracts/settings";
+import { SettingsSecretValue } from "@aoki/contracts/settingsSecretValue";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
@@ -30,7 +30,7 @@ export const OpenCodeSettings = makeProviderSettingsSchema(
       Schema.withDecodingDefault(Effect.succeed("")),
       Schema.annotateKey({
         title: "Server URL",
-        description: "Leave empty and T3 Code starts one.",
+        description: "Leave empty and Aoki starts one.",
         providerSettingsForm: {
           placeholder: "http://127.0.0.1:4096",
           clearWhenEmpty: "omit",

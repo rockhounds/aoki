@@ -14,9 +14,9 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/baseSchemas";
+import { ChatAttachment } from "@aoki/contracts/chatAttachment";
+import { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   type OrchestrationV2HistoricalMessage,
   OrchestrationV2AppThread,
@@ -33,17 +33,17 @@ import {
   OrchestrationV2RuntimeRequest,
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderMcpSignInError } from "@t3tools/contracts/provider";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderMcpSignInError } from "@aoki/contracts/provider";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import {
   ProviderApprovalDecision,
   ProviderInteractionMode,
   ProviderUserInputAnswers,
   RuntimeMode,
-} from "@t3tools/contracts/providerPolicy";
-import type { ServerProviderAuth } from "@t3tools/contracts/server";
-import type { AgentFeedbackMode, ResponseStreamingMode } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/providerPolicy";
+import type { ServerProviderAuth } from "@aoki/contracts/server";
+import type { AgentFeedbackMode, ResponseStreamingMode } from "@aoki/contracts/settings";
 import * as Context from "effect/Context";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
@@ -78,7 +78,7 @@ export const ProviderAdapterRuntimePolicy = Schema.Struct({
   sandboxPolicy: Schema.optional(Schema.Unknown),
   /**
    * The administrator's ceiling, when a managed policy sets one. `runtimeMode` is already under
-   * it; adapters use it to refuse native mode choices a user makes beside T3 Code's own.
+   * it; adapters use it to refuse native mode choices a user makes beside Aoki's own.
    */
   maxRuntimeMode: Schema.optional(RuntimeMode),
   workspace: Schema.optional(ProviderAdapterRuntimeWorkspace),
@@ -585,7 +585,7 @@ export class ProviderAdapterEventStreamError extends Schema.TaggedError<Provider
     /** Set when T3 closed the session because this thread detached from it, not the provider. */
     detachedThreadId: Schema.optional(ThreadId),
     /** Set when T3 raised this itself; unset when the adapter reported its runtime failing. */
-    raisedByT3: Schema.optional(Schema.Boolean),
+    raisedByAoki: Schema.optional(Schema.Boolean),
     cause: Schema.optional(Schema.Defect()),
   },
 ) {
@@ -1272,4 +1272,4 @@ export class ProviderAdapter extends Context.Service<
       input: ProviderAdapterOpenSessionInput,
     ) => Effect.Effect<ProviderAdapterSessionRuntime, ProviderAdapterError, Scope.Scope>;
   }
->()("@t3tools/provider-core/server/ProviderAdapter") {}
+>()("@aoki/provider-core/server/ProviderAdapter") {}

@@ -449,7 +449,7 @@ private class SwipeActionsHostView(context: Context) : NitroViewGroup(context) {
     canvas.clipPath(pillPath)
     val icon = pierreIcon(action.systemImage)
     if (icon != null) {
-      // Pierre drawables keep a 3-unit margin around their 24 grid (see T3Menu.iconParams).
+      // Pierre drawables keep a 3-unit margin around their 24 grid (see AokiMenu.iconParams).
       val half = (glyph + 2 * glyph * 3f / 24f) / 2f
       icon.setBounds((cx - half).toInt(), (cy - half).toInt(), (cx + half).toInt(), (cy + half).toInt())
       icon.setTint(iconColor)
@@ -565,7 +565,7 @@ private class SwipeActionsHostView(context: Context) : NitroViewGroup(context) {
   }
 
   private fun showMenu(action: SwipeAction, gravity: Int) {
-    T3Menu.show(
+    AokiMenu.show(
       this,
       contextMenuSections(action.menu.toList()),
       title = action.menuTitle,
@@ -635,7 +635,7 @@ private class SwipeActionsHostView(context: Context) : NitroViewGroup(context) {
   }
 
   private fun pierreIcon(systemImage: String): Drawable? {
-    val name = T3Menu.menuIcon(systemImage) ?: return null
+    val name = AokiMenu.menuIcon(systemImage) ?: return null
     return icons.getOrPut(name) {
       val id = resources.getIdentifier(name, "drawable", context.packageName)
       if (id == 0) null else resources.getDrawable(id, context.theme)?.mutate()

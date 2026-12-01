@@ -3,7 +3,7 @@ import { useNavigation } from "@react-navigation/native";
 import {
   sourceControlClients,
   sourceControlProviderSummary,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@aoki/client-runtime/source-control-clients";
 import {
   hasSourceControlHostSettings,
   type SourceControlEnvironment,
@@ -12,10 +12,10 @@ import {
   sourceControlHostState,
   sourceControlHostStatus,
   sourceControlOfferTargets,
-} from "@t3tools/client-runtime/source-control-hosts";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
-import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aoki/client-runtime/source-control-hosts";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
+import type { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import { useGT, useMessages } from "gt-react-native";
 
 import { EnvironmentMachineSymbol } from "../../../components/EnvironmentMachineSymbol";

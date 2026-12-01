@@ -1,4 +1,4 @@
-import { serverFileAttachmentLimit } from "@t3tools/client-runtime/state/attachments";
+import { serverFileAttachmentLimit } from "@aoki/client-runtime/state/attachments";
 import type { M } from "gt-react-native";
 
 import { selectIncomingShareAttachments } from "../features/sharing/incoming-share-model";

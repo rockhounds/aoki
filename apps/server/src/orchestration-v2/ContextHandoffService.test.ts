@@ -10,26 +10,26 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { ComposerContextId } from "@t3tools/contracts/composerContext";
+} from "@aoki/contracts/baseSchemas";
+import { ComposerContextId } from "@aoki/contracts/composerContext";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import * as ServerConfig from "../config.ts";
 import * as ContextHandoffService from "./ContextHandoffService.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
 import { ProjectionStoreThreadNotFoundError } from "./ProjectionStore.ts";
 
 const layerTest = ContextHandoffService.layer.pipe(
   Layer.provide(IdAllocator.layer),
   Layer.provide(NodeCrypto.layerSecureRandom),
-  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-handoff-" })),
+  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-handoff-" })),
   Layer.provide(NodeServices.layer),
 );
 

@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerConfig } from "@t3tools/contracts/server";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ServerConfig } from "@aoki/contracts/server";
 import * as Atom from "effect/reactivity/Atom";
 import { mSource, msg, part, plural, type M } from "gt-i18n";
 

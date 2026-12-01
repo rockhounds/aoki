@@ -1,4 +1,4 @@
-# T3 Code on Nitro UI
+# Aoki on Nitro UI
 
 Ship mobile changes in [both clients](../../docs/internals/18_client-parity.md).
 Nitro uses [client-runtime](../../packages/client-runtime/README.md) with native UIKit and Android hosts.
@@ -20,7 +20,7 @@ the [native fingerprint](scripts/native-fingerprint.ts) changes, including bundl
 ## Running against a dev server on another machine
 
 Relaunch the app with the **device-reachable** bundler URL (`-NitroUIDevServerURL <url>` on iOS,
-`--es NitroUIDevServerURL <url>` on Android). Follow the [device launch and pairing steps](../../.agents/skills/test-t3-mobile/SKILL.md#nitro-appsmobile-nitro).
+`--es NitroUIDevServerURL <url>` on Android). Follow the [device launch and pairing steps](../../.agents/skills/test-aoki-mobile/SKILL.md#nitro-appsmobile-nitro).
 Paste the backend pairing URL into **Add environment → Address**.
 
 ## Building

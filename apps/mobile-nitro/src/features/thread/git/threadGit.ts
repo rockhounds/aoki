@@ -1,6 +1,6 @@
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { resolveChangeRequestLinkTarget } from "@t3tools/client-runtime/change-request-links";
-import { type AtomCommandResult, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { resolveChangeRequestLinkTarget } from "@aoki/client-runtime/change-request-links";
+import { type AtomCommandResult, runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import {
   changeRequestTerminologyFor,
   createVcsStatusRevalidationAtomFamily,
@@ -10,21 +10,18 @@ import {
   type RunVcsStackedActionInput,
   type VcsActionOperation,
   vcsActionLabelText,
-} from "@t3tools/client-runtime/state/vcs";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/client-runtime/state/vcs";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import type {
   GitRunStackedActionResult,
   VcsCreateRefResult,
   VcsListRefsInput,
   VcsRef,
   VcsStatusResult,
-} from "@t3tools/contracts/git";
-import { resolveAutoFeatureBranchName, sanitizeNewRefName } from "@t3tools/shared/git";
+} from "@aoki/contracts/git";
+import { resolveAutoFeatureBranchName, sanitizeNewRefName } from "@aoki/shared/git";
 import * as Atom from "effect/reactivity/Atom";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, select } from "gt-i18n";

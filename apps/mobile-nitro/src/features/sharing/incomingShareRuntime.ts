@@ -1,7 +1,7 @@
-import { fileAttachmentTooLargeMessage } from "@t3tools/client-runtime/state/attachments";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@t3tools/contracts/chatAttachment";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { fileAttachmentTooLargeMessage } from "@aoki/client-runtime/state/attachments";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aoki/contracts/chatAttachment";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import { msg } from "gt-i18n";
 
 import { m } from "../../i18n/messages.ts";

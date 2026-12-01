@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { resolveThreadAlertKinds } from "@t3tools/client-runtime/state/thread-alert-kinds";
-import type { RelayDeviceRegistrationRequest } from "@t3tools/contracts/relay";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { resolveThreadAlertKinds } from "@aoki/client-runtime/state/thread-alert-kinds";
+import type { RelayDeviceRegistrationRequest } from "@aoki/contracts/relay";
 
 import type { Preferences } from "../../persistence/mobile-preferences";
 import { supportsAgentAwarenessPush } from "./capabilities";

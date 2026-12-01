@@ -1,5 +1,5 @@
-import { graphemePrefix } from "@t3tools/shared/graphemes";
-import type { MessageId, NodeId, RunId } from "@t3tools/contracts/baseSchemas";
+import { graphemePrefix } from "@aoki/shared/graphemes";
+import type { MessageId, NodeId, RunId } from "@aoki/contracts/baseSchemas";
 import {
   isDeliveredProviderTurn,
   latestProviderTurnForAttempt,
@@ -15,12 +15,12 @@ import {
   type OrchestrationV2RuntimeRequest,
   type OrchestrationV2Subagent,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
-import { subagentHoldsCompletion } from "@t3tools/provider-core/server/subagentProjection";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
+} from "@aoki/contracts/orchestrationV2";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
+import { subagentHoldsCompletion } from "@aoki/provider-core/server/subagentProjection";
+import { backgroundWorkHoldsCompletion } from "@aoki/shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
-import { latestRootProviderFailure, runRanAfter } from "@t3tools/shared/orchestrationV2ThreadError";
+import { latestRootProviderFailure, runRanAfter } from "@aoki/shared/orchestrationV2ThreadError";
 
 import { originalTaskId } from "./captain.ts";
 
@@ -183,7 +183,7 @@ export function restartCancelledBackgroundWorkNote(
 ): string {
   const omitted = work.length - MAX_NOTE_ENTRIES;
   return [
-    `Note: ${cause === "provider_exit" ? "the agent runtime process exited" : "the T3 server restarted"}, and this background work was cancelled before it finished. It will not report back on its own, so resume or restart what you still need and wait for its result:`,
+    `Note: ${cause === "provider_exit" ? "the agent runtime process exited" : "the Aoki server restarted"}, and this background work was cancelled before it finished. It will not report back on its own, so resume or restart what you still need and wait for its result:`,
     ...work.slice(0, MAX_NOTE_ENTRIES).map((entry) => `- ${entry.kind}: ${entry.label}`),
     ...(omitted > 0 ? [`- and ${omitted} more`] : []),
   ].join("\n");
@@ -331,7 +331,7 @@ export function pendingStoppedPullRequestWatches(input: {
 export function stoppedPullRequestWatchesNote(links: ReadonlyArray<ThreadPullRequestLink>): string {
   const omitted = links.length - MAX_NOTE_ENTRIES;
   return [
-    "Note: Stop on this thread also stopped watching these pull requests. T3 Code will not wake you on their changes unless you call watch_pull_request again:",
+    "Note: Stop on this thread also stopped watching these pull requests. Aoki will not wake you on their changes unless you call watch_pull_request again:",
     ...links.slice(0, MAX_NOTE_ENTRIES).map((link) => `- #${link.number} (${link.url})`),
     ...(omitted > 0 ? [`- and ${omitted} more`] : []),
   ].join("\n");
@@ -360,7 +360,7 @@ export function previousTurnInterruptedOnFailure(input: {
 }
 
 export const SERVER_FAILURE_INTERRUPT_NOTE =
-  "Note: T3 Code stopped your previous turn because of a server error, not because of the user. A tool call reported as rejected or interrupted by the user in that turn was cut short by that error; no person asked you to stop.";
+  "Note: Aoki stopped your previous turn because of a server error, not because of the user. A tool call reported as rejected or interrupted by the user in that turn was cut short by that error; no person asked you to stop.";
 
 type ProviderTurnState = Pick<
   OrchestrationV2ProviderTurn,

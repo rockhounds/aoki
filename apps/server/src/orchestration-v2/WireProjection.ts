@@ -1,4 +1,4 @@
-import type { CheckpointId, MessageId, NodeId } from "@t3tools/contracts/baseSchemas";
+import type { CheckpointId, MessageId, NodeId } from "@aoki/contracts/baseSchemas";
 import {
   isIntermediateCheckpointBaseline,
   type OrchestrationV2Checkpoint,
@@ -12,22 +12,22 @@ import {
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2TurnItem,
   type OrchestrationV2TurnItemStatus,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   dedupeSubagentBodies,
   dedupeTurnItemBodies,
-} from "@t3tools/shared/orchestrationV2DedupedBodies";
+} from "@aoki/shared/orchestrationV2DedupedBodies";
 import * as Predicate from "effect/Predicate";
-import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@t3tools/shared/mcpApp";
-import { resolveT3McpSummaryAction } from "@t3tools/shared/t3McpToolPresentation";
+import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@aoki/shared/mcpApp";
+import { resolveAokiMcpSummaryAction } from "@aoki/shared/aokiMcpToolPresentation";
 import {
   commandIndicatesFailure,
   compactDynamicToolOutput,
   omitToolOutputImageData,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
+} from "@aoki/shared/toolOutput";
 
-import { graphemePrefix } from "@t3tools/shared/graphemes";
+import { graphemePrefix } from "@aoki/shared/graphemes";
 
 // A checkpoint over vendored or generated trees can list 15k+ files; the card needs a prefix.
 const MAX_WIRE_CHECKPOINT_FILES = 200;
@@ -408,7 +408,7 @@ function summarizeDynamicInput(value: unknown, toolName: string | null): unknown
     summary: firstLine.length <= 160 ? firstLine : `${graphemePrefix(firstLine, 159).trimEnd()}…`,
     truncated: true,
     // Creates and edits both return an ID, and the input ID can itself be too large to keep.
-    ...(resolveT3McpSummaryAction(toolName, value) === "schedule-update"
+    ...(resolveAokiMcpSummaryAction(toolName, value) === "schedule-update"
       ? { scheduledTaskUpdate: true }
       : {}),
   };

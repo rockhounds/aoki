@@ -5,9 +5,9 @@ import {
   ATTACHMENT_UPLOAD_URL_TTL_MS,
   AttachmentUploadSigningKeyError,
   type AttachmentCreateUploadUrlInput,
-} from "@t3tools/contracts/assets";
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@t3tools/contracts/chatAttachment";
-import { isSvgAttachment } from "@t3tools/shared/image";
+} from "@aoki/contracts/assets";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aoki/contracts/chatAttachment";
+import { isSvgAttachment } from "@aoki/shared/image";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -149,7 +149,7 @@ export const validateAttachmentUploadToken = Effect.fn("AttachmentUpload.validat
 const LARGE_UPLOAD_FREE_SPACE_RESERVE_BYTES = 1024 * 1024 * 1024;
 
 export const FreeDiskBytes = Context.Reference<(directory: string) => Effect.Effect<number>>(
-  "t3/assets/AttachmentUpload/FreeDiskBytes",
+  "aoki/assets/AttachmentUpload/FreeDiskBytes",
   {
     defaultValue: () => (directory) =>
       Effect.promise(() =>

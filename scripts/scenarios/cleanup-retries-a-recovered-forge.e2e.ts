@@ -1,13 +1,13 @@
-import { CommandId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { writeFakeCli } from "@t3tools/provider-testing/fakeCli";
+import { CommandId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { writeFakeCli } from "@aoki/provider-testing/fakeCli";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { T3_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 test(
   "Retrying merged worktree cleanup reads a forge that has recovered",

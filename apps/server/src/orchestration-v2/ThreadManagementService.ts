@@ -10,13 +10,13 @@ import {
   type ProviderSessionId,
   type ScheduledTaskId,
   type TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { canonicalJsonDigest } from "@t3tools/contracts/canonicalDigest";
+} from "@aoki/contracts/baseSchemas";
+import { canonicalJsonDigest } from "@aoki/contracts/canonicalDigest";
 import {
   type ChatAttachment,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@t3tools/contracts/chatAttachment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/chatAttachment";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   type OrchestrationV2ShellThreadStatus,
   type OrchestrationV2SearchThreadInput,
@@ -44,9 +44,9 @@ import {
   isOrchestrationV2WorkActive,
   OrchestrationV2StopWorkflowError,
   OrchestrationV2ForceStopThreadError,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { resolveProjectProviderInstanceEnabled } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { resolveProjectProviderInstanceEnabled } from "@aoki/contracts/settings";
 import type {
   ActiveThreadListEntry,
   ProjectionRecordField,
@@ -57,18 +57,18 @@ import type {
 import {
   delegatedTaskProgress,
   delegatedTaskReportRuns,
-} from "@t3tools/provider-core/server/subagentProjection";
+} from "@aoki/provider-core/server/subagentProjection";
 import {
   derivePendingBackgroundWork,
   turnItemUpdateCanEndBackgroundWork,
-} from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
+} from "@aoki/shared/orchestrationV2PendingBackgroundWork";
 import {
   latestExecutedRun,
   latestUnheldRun,
   runRanAfter,
-} from "@t3tools/shared/orchestrationV2ThreadError";
-import { threadTranscriptHeader } from "@t3tools/shared/threadTranscript";
-import { AgentScope } from "@t3tools/shared/AgentScope";
+} from "@aoki/shared/orchestrationV2ThreadError";
+import { threadTranscriptHeader } from "@aoki/shared/threadTranscript";
+import { AgentScope } from "@aoki/shared/AgentScope";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -113,7 +113,7 @@ import * as LegacyV1ThreadImporter from "./legacy/LegacyV1ThreadImporter.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
 import { checkOutput, outputRequestProblem, wasCutOwingOutput } from "./runOutput.ts";
-import { routineSpan } from "@t3tools/shared/observability";
+import { routineSpan } from "@aoki/shared/observability";
 
 /** The run without lost work of runs the wait is not for, which is only recorded on it. */
 function withOwnLostWork(
@@ -129,7 +129,7 @@ function withOwnLostWork(
       };
 }
 
-/** A wake for the provider's own background work, not one of T3 Code's notices. */
+/** A wake for the provider's own background work, not one of Aoki's notices. */
 function reportsBackgroundWork(
   message: Pick<OrchestrationV2ConversationMessage, "creationSource" | "notification">,
 ): boolean {
@@ -481,12 +481,12 @@ export class ThreadManagementBackgroundWaitError extends Schema.TaggedError<Thre
         return "This thread has no live provider session.";
       case "failed":
         if (this.awaited === false) {
-          return "T3 did not record this change: the session was too busy to answer. Call `t3_background_wait` again with the same input.";
+          return "Aoki did not record this change: the session was too busy to answer. Call `t3_background_wait` again with the same input.";
         }
-        return "T3 did not record this change: the session was too busy to answer. Until a wait is recorded, this thread shows as done while the work still runs. Call `t3_background_wait` again with the same IDs before you end your turn, more than once if needed.";
+        return "Aoki did not record this change: the session was too busy to answer. Until a wait is recorded, this thread shows as done while the work still runs. Call `t3_background_wait` again with the same IDs before you end your turn, more than once if needed.";
       case "unmatched":
         if (this.unmatchedKind === "foreground_subagent") {
-          return "T3 recorded this wait, but it cannot wake you: Claude Code stops these tasks as soon as the subagent that started them ends its turn. If you are that subagent, do not end your turn yet. Wait for them within this turn, read their output, then report.";
+          return "Aoki recorded this wait, but it cannot wake you: Claude Code stops these tasks as soon as the subagent that started them ends its turn. If you are that subagent, do not end your turn yet. Wait for them within this turn, read their output, then report.";
         }
         return "None of these IDs is running background work on this thread, so this request registers no wait for them. If the task already finished, read its output now. Otherwise pass the task ID of a background command or Monitor you started. Subagent, Agent tool, and Workflow runs already keep the thread working until they finish, and delegate_task IDs don't go here either.";
     }
@@ -737,7 +737,7 @@ export interface ThreadManagementServiceShape {
 export class ThreadManagementService extends Context.Service<
   ThreadManagementService,
   ThreadManagementServiceShape
->()("t3/orchestration-v2/ThreadManagementService") {}
+>()("aoki/orchestration-v2/ThreadManagementService") {}
 
 export const ACTIVE_RUN_STATUSES = [
   "preparing",

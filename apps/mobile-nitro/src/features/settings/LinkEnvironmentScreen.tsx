@@ -1,4 +1,4 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
+import { MACHINE_SYMBOLS } from "@aoki/client-runtime/machine-symbols";
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import {
   EMPTY_LINK_DRAFT,
@@ -6,7 +6,7 @@ import {
   linkFailureMessage,
   linkFormInput,
   linkFormTarget,
-} from "@t3tools/client-runtime/link-form";
+} from "@aoki/client-runtime/link-form";
 import {
   ANOTHER_ADDRESS,
   linkDestination,
@@ -15,14 +15,14 @@ import {
   linkPairingNotice,
   linkRequestFailureMessage,
   staleLinkChoices,
-} from "@t3tools/client-runtime/link-request";
+} from "@aoki/client-runtime/link-request";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/state/runtime";
+import { AuthAccessWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Atom from "effect/reactivity/Atom";

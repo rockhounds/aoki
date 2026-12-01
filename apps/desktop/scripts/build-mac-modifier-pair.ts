@@ -11,7 +11,7 @@ import * as Flag from "effect/cli/Flag";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 
 const CLANG_TARGETS = {
   arm64: ["arm64"],

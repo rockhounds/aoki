@@ -18,7 +18,7 @@ needs a socket to test.
 
 ## Shape of a service module
 
-Follow [T3ProjectFileLoader](../../apps/server/src/project/T3ProjectFileLoader.ts). Keep imports,
+Follow [AokiProjectFileLoader](../../apps/server/src/project/AokiProjectFileLoader.ts). Keep imports,
 errors and schemas, the `Context.Service` tag with inline interface, `make` and `layer` in one
 module, in that order.
 
@@ -26,7 +26,7 @@ module, in that order.
   `import * as Effect from "effect/Effect"`, never `import { Effect } from "effect"`. Consumers use
   a service module the same way: `import * as Foo from "./Foo.ts"`, then `yield* Foo.Foo` and
   `Foo.layer`. Never `import { layer as fooLayer }`. Named imports are fine for
-  `@t3tools/contracts/*` modules and for modules used only for a pure helper, error, schema, config value, or
+  `@aoki/contracts/*` modules and for modules used only for a pure helper, error, schema, config value, or
   type. A barrel exposes a whole service module as `export * as TokenStore from "./tokenStore.ts"`,
   not as renamed `make` and `layer` exports.
 - **Interface.** No standalone `FooShape`; name the type `Foo["Service"]`.

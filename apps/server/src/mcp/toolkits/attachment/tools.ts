@@ -3,13 +3,13 @@ import {
   AgentAttachmentCreateUploadUrlInput,
   AttachmentCreateUploadUrlResult,
   AttachmentDeleteInput,
-} from "@t3tools/contracts/assets";
-import { MessageId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { OrchestrationV2RunStatus } from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/assets";
+import { MessageId, RunId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { OrchestrationV2RunStatus } from "@aoki/contracts/orchestrationV2";
 import {
   OrchestratorMcpClientRequestId,
   OrchestratorMcpFailure,
-} from "@t3tools/contracts/orchestratorMcp";
+} from "@aoki/contracts/orchestratorMcp";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as FileSystem from "effect/FileSystem";
@@ -54,7 +54,7 @@ const AttachmentSendTool = Tool.make("t3_thread_send_attachments", {
   ...shared,
   dependencies: [...shared.dependencies, DocumentText.DocumentText, Digest.Digest],
   description:
-    "Send attachments within your mode limits. Retry with the same `clientRequestId`. Success: T3 accepted it.",
+    "Send attachments within your mode limits. Retry with the same `clientRequestId`. Success: Aoki accepted it.",
   parameters: Schema.Struct({
     threadId: Schema.optional(ThreadId),
     clientRequestId: Schema.optional(OrchestratorMcpClientRequestId),

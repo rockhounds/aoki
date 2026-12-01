@@ -1,23 +1,23 @@
 import { useAtomValue } from "@effect/atom-react";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { subagentCardDetail } from "@t3tools/client-runtime/state/subagent-display";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { subagentCardDetail } from "@aoki/client-runtime/state/subagent-display";
 import {
   makeBackgroundWorkTurnItemsSelector,
   presentPendingBackgroundWork,
-} from "@t3tools/client-runtime/state/thread-execution";
+} from "@aoki/client-runtime/state/thread-execution";
 import {
   subagentThreadTarget,
   type SubagentThreadTarget,
-} from "@t3tools/client-runtime/state/thread-subagents";
-import { pullRequestAuthorPriority } from "@t3tools/client-runtime/thread-pull-requests";
-import { commandDisplayText } from "@t3tools/client-runtime/work-log/command-label";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+} from "@aoki/client-runtime/state/thread-subagents";
+import { pullRequestAuthorPriority } from "@aoki/client-runtime/thread-pull-requests";
+import { commandDisplayText } from "@aoki/client-runtime/work-log/command-label";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
 import {
   isPullRequestWatchTask,
   pullRequestWatchTaskId,
-} from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
+} from "@aoki/shared/orchestrationV2PendingBackgroundWork";
 import * as Haptics from "expo-haptics";
 import { T, Var, useGT, useMessages, plural, part } from "gt-react-native";
 import { useState, type ReactNode } from "react";
@@ -161,7 +161,7 @@ export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<Backgroun
             <View className="pb-2">
               <Text
                 accessibilityRole="header"
-                className="py-1.5 font-t3-bold text-sm"
+                className="py-1.5 font-aoki-bold text-sm"
               >{gt`Subagents`}</Text>
               {agents.map((row) => {
                 const { agent, request, item } = row;
@@ -191,7 +191,7 @@ export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<Backgroun
                     className="min-h-14 justify-center gap-0.5 py-1.5 active:opacity-60"
                   >
                     <View className="flex-row items-center gap-2">
-                      <Text numberOfLines={1} className="min-w-0 flex-1 font-t3-medium text-sm">
+                      <Text numberOfLines={1} className="min-w-0 flex-1 font-aoki-medium text-sm">
                         {title}
                       </Text>
                       {status ? (
@@ -242,7 +242,7 @@ export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<Backgroun
                             tintColorClassName="accent-foreground"
                           />
                         ) : null}
-                        <Text className="min-w-0 flex-1 font-t3-medium text-sm" numberOfLines={2}>
+                        <Text className="min-w-0 flex-1 font-aoki-medium text-sm" numberOfLines={2}>
                           {item.needsUserAction ? (
                             <T>
                               Waiting on you · <Var>{actionLabel}</Var>
@@ -282,7 +282,7 @@ export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<Backgroun
           {count > 0 ? (
             <View className={cn(rows.length > 0 && "border-t border-border pt-1")}>
               <View className="min-h-11 flex-row items-center justify-between gap-2">
-                <Text accessibilityRole="header" className="shrink font-t3-bold text-sm">
+                <Text accessibilityRole="header" className="shrink font-aoki-bold text-sm">
                   {gt`${plural({ count }, { one: part`Watching ${{ count }} pull request`, other: part`Watching ${{ count }} pull requests` })}`}
                 </Text>
                 {count > 3 ? (
@@ -415,7 +415,7 @@ function WatchRow({
     >
       {state ? <SymbolView name={state.icon} size={16} tintColorClassName={state.tint} /> : null}
       <View className="min-w-0 flex-1 gap-0.5">
-        <Text className="font-t3-medium text-sm" numberOfLines={2}>
+        <Text className="font-aoki-medium text-sm" numberOfLines={2}>
           {title}
         </Text>
         <View className="flex-row items-center gap-2">

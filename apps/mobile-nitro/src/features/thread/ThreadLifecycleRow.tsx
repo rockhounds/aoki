@@ -1,20 +1,20 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { threadLimitRecoveryOwnsSnooze } from "@t3tools/client-runtime/state/thread-execution";
+} from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
+import { threadLimitRecoveryOwnsSnooze } from "@aoki/client-runtime/state/thread-execution";
 import {
   effectiveSnoozed,
   isThreadWokeUnseen,
   snoozeRemainingLabel,
   threadWokeAt,
-} from "@t3tools/client-runtime/state/thread-settled";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/client-runtime/state/thread-settled";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { Text, View } from "nitro-ui-renderer";

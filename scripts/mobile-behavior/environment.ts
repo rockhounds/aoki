@@ -14,18 +14,18 @@ import {
   MessageId,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   ExecutionEnvironmentDescriptor,
   ORCHESTRATION_PROTOCOL_HEADER,
   ORCHESTRATION_PROTOCOL_VERSION,
-} from "@t3tools/contracts/environment";
+} from "@aoki/contracts/environment";
 import {
   OrchestrationV2ShellSnapshot,
   type OrchestrationV2ThreadProjection,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { WsRpcGroup } from "@t3tools/contracts/rpc";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { WsRpcGroup } from "@aoki/contracts/rpc";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

@@ -1,4 +1,4 @@
-import { threadPullRequestKeyOf } from "@t3tools/client-runtime/thread-pull-requests";
+import { threadPullRequestKeyOf } from "@aoki/client-runtime/thread-pull-requests";
 import {
   composerSearchQuery,
   type ComposerTriggerSnapshot,
@@ -6,22 +6,22 @@ import {
   isInlineComposerCommand,
   sameComposerTrigger,
   settleComposerSearch,
-} from "@t3tools/client-runtime/composer-editor/trigger-continuation";
+} from "@aoki/client-runtime/composer-editor/trigger-continuation";
 import * as Dialog from "../../components/ui/Dialog";
-import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { COMPOSER_CONTEXT_MAX_RECORDS } from "@t3tools/contracts/composerContext";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+import type { EnvironmentId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { COMPOSER_CONTEXT_MAX_RECORDS } from "@aoki/contracts/composerContext";
+import type { ServerProvider } from "@aoki/contracts/server";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
 import {
   type ComposerEnvironmentCandidate,
   type ComposerProjectCandidate,
   matchComposerEnvironmentItems,
   matchComposerProjectItems,
   matchComposerThreadItems,
-} from "@t3tools/client-runtime/composerThreadItems";
-import { projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
-import type { ForkLatest } from "@t3tools/client-runtime/state/composer-dispatch";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+} from "@aoki/client-runtime/composerThreadItems";
+import { projectPanelPath } from "@aoki/client-runtime/project-entry-path";
+import type { ForkLatest } from "@aoki/client-runtime/state/composer-dispatch";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/models";
 
 const EMPTY_THREAD_SHELLS: ReadonlyArray<EnvironmentThreadShell> = [];
 const EMPTY_ENVIRONMENTS: ReadonlyArray<ComposerEnvironmentCandidate> = [];
@@ -31,8 +31,8 @@ import {
   formatComposerContextReference,
   isInsideMarkdownCode,
   threadContextRecord,
-} from "@t3tools/shared/composerContextReferences";
-import { pullRequestComposerContext } from "@t3tools/client-runtime/pull-request-agent-tasks";
+} from "@aoki/shared/composerContextReferences";
+import { pullRequestComposerContext } from "@aoki/client-runtime/pull-request-agent-tasks";
 import {
   assistantCitationDraftWithinLimit,
   environmentComposerContext,
@@ -46,20 +46,20 @@ import {
   setComposerDraftContext,
   useComposerDraftSelection,
 } from "../../state/use-composer-drafts";
-import { foldSearchText } from "@t3tools/shared/path";
-import { USAGE_LIMITS_COMMAND } from "@t3tools/shared/usageLimits";
+import { foldSearchText } from "@aoki/shared/path";
+import { USAGE_LIMITS_COMMAND } from "@aoki/shared/usageLimits";
 import {
   detectComposerTrigger,
   isTriggerAtPromptStart,
   replaceTextRange,
   serializeComposerFileLink,
   type ComposerTrigger,
-} from "@t3tools/shared/composerTrigger";
+} from "@aoki/shared/composerTrigger";
 import {
   insertRankedSearchResult,
   normalizeSearchQuery,
   scoreQueryMatch,
-} from "@t3tools/shared/searchRanking";
+} from "@aoki/shared/searchRanking";
 import {
   providerSkillHasFile,
   providerSkillInstructions,
@@ -71,11 +71,11 @@ import {
   providerSkillSearchText,
   resolveProviderSkillsForCwd,
   resolveProviderSlashCommandsForCwd,
-} from "@t3tools/client-runtime/providerSkills";
+} from "@aoki/client-runtime/providerSkills";
 import {
   formatComposerModelMention,
   rankComposerModelMentions,
-} from "@t3tools/client-runtime/composer-model-mentions";
+} from "@aoki/client-runtime/composer-model-mentions";
 import { useAtomRefresh } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import { mSource, msg, useGT, useMessages } from "gt-react-native";
@@ -93,7 +93,7 @@ import type { ModelOption } from "../../lib/modelOptions";
 import type { MessageResolver } from "../../i18n/messages";
 import type { ComposerCommandItem } from "./ComposerCommandPopover";
 import { scoreSlashSkillQuery } from "./composerSlashSkillSearch";
-import { awaitAtomResult, settleAsyncResult } from "@t3tools/client-runtime/state/runtime";
+import { awaitAtomResult, settleAsyncResult } from "@aoki/client-runtime/state/runtime";
 import * as Effect from "effect/Effect";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { projectEnvironment } from "../../state/projects";
@@ -184,7 +184,7 @@ export function buildComposerSlashCommandItems(
       type: "slash-command",
       command: "wrapped",
       label: "/wrapped",
-      description: resolve(msg("Open your T3 Code Wrapped 2026")),
+      description: resolve(msg("Open your Aoki Wrapped 2026")),
     });
   }
 
@@ -432,7 +432,7 @@ export function useComposerCommandMenu({
   );
   // Every draft change rechecks a stale snapshot, including drafts written by
   // another surface (a prompt link) that never move the editor selection.
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- refreshes the provider workspace snapshot atom whenever the draft text changes from any surface
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- refreshes the provider workspace snapshot atom whenever the draft text changes from any surface
   useEffect(() => {
     refreshWorkspaceSnapshot();
   }, [

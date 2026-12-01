@@ -1,13 +1,8 @@
 /// <reference lib="dom" />
-import type {
-  IssueComment,
-  IssueCommentsPage,
-  IssueDetail,
-  IssueRef,
-} from "@t3tools/contracts/issue";
+import type { IssueComment, IssueCommentsPage, IssueDetail, IssueRef } from "@aoki/contracts/issue";
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./aoki.ts";
 
 test(
   "A page requested before refreshing an issue does not restore old comments",

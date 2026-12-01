@@ -4,9 +4,9 @@ import {
   AuthStandardClientScopes,
   MCP_PEER_LINK_SOFTWARE_ID,
   type AuthCreatePairingCredentialInput,
-} from "@t3tools/contracts/auth";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
+} from "@aoki/contracts/auth";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { EnvironmentHttpApi } from "@aoki/contracts/environmentHttp";
 import { expect, it } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";

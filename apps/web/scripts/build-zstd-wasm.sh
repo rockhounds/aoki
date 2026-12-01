@@ -4,7 +4,7 @@
 set -euo pipefail
 
 web_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-zstd_dir="${web_dir}/../mobile/modules/t3-zstd/Vendor/zstd"
+zstd_dir="${web_dir}/../mobile/modules/aoki-zstd/Vendor/zstd"
 out_dir="${web_dir}/src/connection/zstd"
 
 emcc -O3 "${out_dir}/zstdStream.c" "${zstd_dir}/zstddeclib.c" -I"${zstd_dir}/include" \

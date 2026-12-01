@@ -1,13 +1,13 @@
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { UsageModelFilter, UsageProviderKind, UsageSource } from "@t3tools/contracts/usage";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { UsageModelFilter, UsageProviderKind, UsageSource } from "@aoki/contracts/usage";
 import {
   parseTimestampMs,
   tokenCount,
   totalTokens,
   type ProviderUsageScan,
   type UsageRecord,
-} from "@t3tools/provider-core/server/usage";
-import { readOnly } from "@t3tools/shared/nodeSqliteClient";
+} from "@aoki/provider-core/server/usage";
+import { readOnly } from "@aoki/shared/nodeSqliteClient";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -42,7 +42,7 @@ interface TurnRow {
 
 const encodeIds = Schema.encodeSync(Schema.fromJsonString(Schema.Array(Schema.String)));
 
-/** The tokens T3 Code recorded for finished turns of these instances, stopped turns included. */
+/** The tokens Aoki recorded for finished turns of these instances, stopped turns included. */
 const readRecordedTurns = Effect.fn("readRecordedTurns")(function* (input: {
   readonly driver: string;
   readonly provider: UsageProviderKind;
@@ -275,7 +275,7 @@ function unreportedTurns(
 }
 
 /**
- * The turns T3 Code recorded that an account's history leaves out, with what merged environments
+ * The turns Aoki recorded that an account's history leaves out, with what merged environments
  * need to count each once. The turns get a source of their own, because merging keeps one copy
  * of an account's history but every machine's turns.
  */

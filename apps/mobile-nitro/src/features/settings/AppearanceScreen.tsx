@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { ToolCallVisibility } from "@t3tools/contracts/settings";
+import type { ToolCallVisibility } from "@aoki/contracts/settings";
 import {
   customMobileThemeId,
   findCustomMobileTheme,
@@ -8,9 +8,9 @@ import {
   type MobileThemeAppearance,
   mobileThemeAppearances,
   resolveMobileThemeIds,
-} from "@t3tools/shared/mobileTheme";
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
-import { mixThemePreviewBase } from "@t3tools/shared/themePreview";
+} from "@aoki/shared/mobileTheme";
+import type { ThemeDefinition } from "@aoki/shared/themePalettes";
+import { mixThemePreviewBase } from "@aoki/shared/themePreview";
 import { msg, type Msg } from "gt-i18n";
 import { Fragment, type ReactNode, useEffect, useState } from "react";
 import { Platform } from "nitro-ui-core";
@@ -86,7 +86,7 @@ const FONT_CHOICES: ReadonlyArray<FontChoice<MobileFontId>> = [
   {
     id: "system",
     label: msg({ context: "font choice: the device's own system font" })`System`,
-    // oxlint-disable-next-line t3code/no-untranslated-copy -- typeface names are not translated
+    // oxlint-disable-next-line aoki/no-untranslated-copy -- typeface names are not translated
     detail: Platform.OS === "ios" ? "SF Pro" : "Roboto",
   },
   { id: "dm-sans", label: msg({ context: "font choice: the DM Sans typeface name" })`DM Sans` },

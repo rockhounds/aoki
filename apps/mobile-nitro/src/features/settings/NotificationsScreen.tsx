@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   PHONE_ALERT_HOLD_DESCRIPTION,
   PHONE_ALERT_HOLD_TITLE,
   phoneAlertHoldTargets,
-} from "@t3tools/client-runtime/phone-alert-hold";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+} from "@aoki/client-runtime/phone-alert-hold";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
 import { msg } from "gt-i18n";
 import { useEffect, useRef, useState } from "react";
 import { Platform } from "nitro-ui-core";
@@ -191,7 +191,7 @@ export function NotificationsScreen() {
     }
     void alertOpenSettings(
       mNow(msg("Disable notifications")),
-      mNow(msg`Open system Settings to disable notifications for ${{ product: "T3 Code" }}.`),
+      mNow(msg`Open system Settings to disable notifications for ${{ product: "Aoki" }}.`),
     );
   };
 
@@ -374,7 +374,7 @@ export function NotificationsScreen() {
                 void showAlert(
                   mNow(msg("Couldn't open Settings")),
                   mNow(
-                    msg`Open Android Settings, select ${{ product: "T3 Code" }}, then enable Live Updates in Notifications.`,
+                    msg`Open Android Settings, select ${{ product: "Aoki" }}, then enable Live Updates in Notifications.`,
                   ),
                 );
               }

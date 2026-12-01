@@ -1,29 +1,29 @@
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@aoki/client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import {
   deriveThreadQueueWorkflowState,
   queuedRunMoves,
-} from "@t3tools/client-runtime/state/thread-workflows";
+} from "@aoki/client-runtime/state/thread-workflows";
 import {
   assistantCitationsToPlainText,
   collectAssistantCitations,
-} from "@t3tools/shared/assistantCitations";
-import { collectModelMentionsOutsideCodeBlocks } from "@t3tools/client-runtime/composer-model-mentions";
-import { isSlashCommand } from "@t3tools/shared/composerTrigger";
+} from "@aoki/shared/assistantCitations";
+import { collectModelMentionsOutsideCodeBlocks } from "@aoki/client-runtime/composer-model-mentions";
+import { isSlashCommand } from "@aoki/shared/composerTrigger";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@t3tools/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@t3tools/shared/composerInlineTokens";
-import type { EnvironmentId, MessageId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ChatAttachment as ContractChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { KeybindingShortcut } from "@t3tools/contracts/keybindings";
-import { parseGoalCommand } from "@t3tools/contracts/orchestrationV2";
-import { resolveUserMessagePresentation } from "@t3tools/client-runtime/user-message";
+} from "@aoki/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@aoki/shared/composerInlineTokens";
+import type { EnvironmentId, MessageId, RunId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ChatAttachment as ContractChatAttachment } from "@aoki/contracts/chatAttachment";
+import type { KeybindingShortcut } from "@aoki/contracts/keybindings";
+import { parseGoalCommand } from "@aoki/contracts/orchestrationV2";
+import { resolveUserMessagePresentation } from "@aoki/client-runtime/user-message";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpIcon,
@@ -37,19 +37,19 @@ import {
 } from "lucide-react";
 import * as DateTime from "effect/DateTime";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import { useId, useImperativeHandle, useState, type ReactNode, type Ref } from "react";
 
 import { useAssetUrls } from "../../assets/assetUrls";
 import { threadEnvironment } from "../../state/threads";
 import { useQuietThreadProjection } from "../../state/entities";
 import { useThreadTitle } from "../../state/threadTitles";
-import { messageSenderReference, threadReferenceRef } from "@t3tools/client-runtime/thread-origin";
+import { messageSenderReference, threadReferenceRef } from "@aoki/client-runtime/thread-origin";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { isImageAttachment, type ChatImageAttachment, type ChatMessage } from "../../types";
 import { cn } from "~/lib/utils";
 import { markdownProseDirection } from "~/textDirection";
-import { trimMessageText } from "@t3tools/shared/model";
+import { trimMessageText } from "@aoki/shared/model";
 import { formatShortcutKeyParts, formatShortcutLabel } from "../../keybindings";
 import { Button, InlineButton } from "../ui/button";
 import { Kbd, KbdGroup } from "../ui/kbd";
@@ -58,7 +58,7 @@ import { queueBusyRunAtom, useSendQueuedRun } from "./useSendQueuedRun";
 import { toastManager } from "../ui/toast";
 
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
-import type { TimestampFormat } from "@t3tools/contracts/settings";
+import type { TimestampFormat } from "@aoki/contracts/settings";
 import { AssistantCitationChip } from "./AssistantCitationChip";
 import { GuestMessageName } from "./guestMessageStyle";
 import { ModelMentionChip } from "./ModelMentionChip";
@@ -628,9 +628,9 @@ function QueuedMessage(props: {
 
   return (
     <>
-      {attribution === "t3code" ? (
+      {attribution === "aoki" ? (
         <p className="me-1 text-2xs text-muted-foreground/70">
-          <T>Sent by T3 Code</T>
+          <T>Sent by Aoki</T>
         </p>
       ) : null}
       {presentation?.guestName === undefined ? null : (

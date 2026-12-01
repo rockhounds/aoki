@@ -5,7 +5,7 @@ import type { Root, RootContent } from "mdast";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
-import { SOURCE_CONTROL_MEDIA_ASSET } from "@t3tools/contracts/assets";
+import { SOURCE_CONTROL_MEDIA_ASSET } from "@aoki/contracts/assets";
 
 import {
   makePullRequestMediaKindAtom,

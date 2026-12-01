@@ -1,10 +1,10 @@
-import { appLinkIcon } from "@t3tools/client-runtime/app-links";
-import type { CodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplates";
-import { splitCodexArtifactTemplateMarkdown } from "@t3tools/shared/codexMarkdownDirectives";
-import { fileLinkLabel } from "@t3tools/shared/fileLinks";
-import { markdownWithWholeDisplayMath, mayContainMath } from "@t3tools/shared/markdownDisplayMath";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
-import { resolveMarkdownFileIcon } from "@t3tools/shared/markdownFileIcon";
+import { appLinkIcon } from "@aoki/client-runtime/app-links";
+import type { CodexArtifactTemplate } from "@aoki/shared/codexArtifactTemplates";
+import { splitCodexArtifactTemplateMarkdown } from "@aoki/shared/codexMarkdownDirectives";
+import { fileLinkLabel } from "@aoki/shared/fileLinks";
+import { markdownWithWholeDisplayMath, mayContainMath } from "@aoki/shared/markdownDisplayMath";
+import { markdownMathRanges } from "@aoki/shared/markdownMath";
+import { resolveMarkdownFileIcon } from "@aoki/shared/markdownFileIcon";
 import {
   bareMarkdownLinkDestinationEnd,
   decodeMarkdownString,
@@ -18,18 +18,18 @@ import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
   visitMarkdownLines,
-} from "@t3tools/shared/markdownLinks";
-import { scriptNumber } from "@t3tools/shared/scriptNumber";
+} from "@aoki/shared/markdownLinks";
+import { scriptNumber } from "@aoki/shared/scriptNumber";
 import {
   markdownWithInertLinkLabels,
   markdownWithNativeAutolinks as wrapNativeAutolinks,
   mayShareUnfinishedHtmlTag,
-} from "@t3tools/shared/markdownNativeAutolinks";
+} from "@aoki/shared/markdownNativeAutolinks";
 import {
   linkProseFilePaths,
   markdownWithProseFileLinks,
-} from "@t3tools/shared/markdownProseFileLinks";
-import { createMarkdownBlockFold } from "@t3tools/shared/markdownStreamBlocks";
+} from "@aoki/shared/markdownProseFileLinks";
+import { createMarkdownBlockFold } from "@aoki/shared/markdownStreamBlocks";
 
 import { messageLinkTarget } from "../thread/messageLinks.ts";
 
@@ -1306,7 +1306,7 @@ export function inlineVideoLinks<T extends { readonly name: string }>(
     if (shared || targets.has(encoded)) {
       let suffix = 0;
       do {
-        destination = `${encoded}#t3-video-${suffix++}`;
+        destination = `${encoded}#aoki-video-${suffix++}`;
       } while (rendered.includes(destination) || targets.has(destination));
     }
     if (destination !== href) aliases.push(destination);

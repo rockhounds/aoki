@@ -1,20 +1,20 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath, type ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider, ServerProviderModel } from "@t3tools/contracts/server";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { isManagedSettingPath, type ManagedPolicySummary } from "@aoki/contracts/managedPolicy";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@aoki/contracts/server";
 import type {
   ModelPreferences,
   ServerSettings,
   ServerSettingsPatch,
-} from "@t3tools/contracts/settings";
-import type { CustomModelDefinition } from "@t3tools/shared/model";
-import { foldSearchText } from "@t3tools/shared/path";
+} from "@aoki/contracts/settings";
+import type { CustomModelDefinition } from "@aoki/shared/model";
+import { foldSearchText } from "@aoki/shared/path";
 import {
   applyServerSettingsPatch,
   modelFavoriteChanges,
   resolveModelFavoriteSlug,
   resolveModelPreferences,
-} from "@t3tools/shared/serverSettings";
+} from "@aoki/shared/serverSettings";
 import * as Cause from "effect/Cause";
 import type * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";

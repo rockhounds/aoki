@@ -2,9 +2,9 @@ import {
   type CaptainCounts,
   captainStatus,
   selectCaptainConversation,
-} from "@t3tools/client-runtime/state/captain";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadCaptain } from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/client-runtime/state/captain";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ThreadCaptain } from "@aoki/contracts/orchestrationV2";
 import { useMessages } from "gt-react";
 import { type ComponentProps, useLayoutEffect } from "react";
 import { useIncrementalTimelineEntries } from "../../hooks/useIncrementalTimelineEntries";
@@ -97,7 +97,7 @@ export function ThreadTimeline({
     nextEntries: entries,
     rememberedForActive: remembered,
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- stores the committed ready timeline in the module-level cache used during thread switches
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- stores the committed ready timeline in the module-level cache used during thread switches
   useLayoutEffect(() => {
     if (detailLoading || entries.length === 0 || timelineHasEphemeralPreviewUrls(entries)) {
       return;

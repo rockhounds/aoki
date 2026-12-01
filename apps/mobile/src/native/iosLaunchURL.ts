@@ -9,6 +9,6 @@ interface IosLaunchURLControls {
  * earlier JS instance already handled it; true on binaries without `consumeLaunchURL`.
  */
 export async function consumeIosLaunchURL(url: string): Promise<boolean> {
-  const native = requireOptionalNativeModule<IosLaunchURLControls>("T3NativeControls");
+  const native = requireOptionalNativeModule<IosLaunchURLControls>("AokiNativeControls");
   return (await native?.consumeLaunchURL?.(url)) ?? true;
 }

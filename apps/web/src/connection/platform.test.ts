@@ -1,12 +1,12 @@
-import { AuthStandardClientScopes } from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { AuthStandardClientScopes } from "@aoki/contracts/auth";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   PRIMARY_LOCAL_ENVIRONMENT_ID,
   type DesktopBridge,
   type DesktopEnvironmentBootstrap,
   type DesktopSshEnvironmentBootstrap,
   type DesktopSshEnvironmentTarget,
-} from "@t3tools/contracts/ipc";
+} from "@aoki/contracts/ipc";
 import { describe, expect, it } from "@effect/vitest";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -14,10 +14,7 @@ import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
 import * as TestClock from "effect/testing/TestClock";
 import { afterEach, vi } from "vite-plus/test";
-import {
-  ConnectionBlockedError,
-  ConnectionTransientError,
-} from "@t3tools/client-runtime/connection";
+import { ConnectionBlockedError, ConnectionTransientError } from "@aoki/client-runtime/connection";
 
 import {
   canRetainCachedPlatformRegistrationAfterRefreshFailure,
@@ -436,7 +433,7 @@ describe("desktop primary bearer refresh", () => {
       "desktop-bearer-token",
   ) {
     vi.stubGlobal("window", {
-      location: { origin: "t3code://app", href: "t3code://app/" },
+      location: { origin: "aoki://app", href: "aoki://app/" },
       desktopBridge: {
         getLocalEnvironmentEnabled: () => true,
         getLocalEnvironmentBootstraps,

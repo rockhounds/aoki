@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   pendingModelWritesAtom,
   withPendingModelWrites,
-} from "@t3tools/client-runtime/settings-save-queue";
+} from "@aoki/client-runtime/settings-save-queue";
 import { type StaticScreenProps, useNavigation } from "@react-navigation/native";
 import {
   describeModelSetting,
@@ -12,8 +12,8 @@ import {
   textGenerationConfig,
   UNSET_MODEL_LABELS,
   unsetModelSetting,
-} from "@t3tools/client-runtime/settings-models";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/client-runtime/settings-models";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import { useGT, useMessages } from "gt-react-native";
 
 import type { AppSymbolName } from "../../components/ui/AppSymbol";

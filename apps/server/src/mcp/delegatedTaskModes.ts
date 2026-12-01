@@ -1,14 +1,14 @@
-import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@aoki/contracts/model";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   OrchestratorMcpFailure,
   type OrchestratorMcpDelegateTaskInput,
   type OrchestratorMcpInteractionMode,
   type OrchestratorMcpRuntimeMode,
-} from "@t3tools/contracts/orchestratorMcp";
-import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { ACP_SESSION_MODE_OPTION_ID } from "@t3tools/provider-acp/server/sessionConfig";
-import { SLASH_COMMAND_PATTERN } from "@t3tools/shared/model";
+} from "@aoki/contracts/orchestratorMcp";
+import type { ProviderInteractionMode, RuntimeMode } from "@aoki/contracts/providerPolicy";
+import { ACP_SESSION_MODE_OPTION_ID } from "@aoki/provider-acp/server/sessionConfig";
+import { SLASH_COMMAND_PATTERN } from "@aoki/shared/model";
 import * as Effect from "effect/Effect";
 
 /** How much a runtime mode allows, narrowest first. */
@@ -120,7 +120,7 @@ export function refuseAgentModePick(input: {
     : Effect.fail(
         new OrchestratorMcpFailure({
           code: "runtime_mode_escalation_denied",
-          message: `Option ${pick.id} sets the agent's own mode, which T3 cannot hold to ${input.callerRuntimeMode}. Only a full-access caller may set it; leave it out.`,
+          message: `Option ${pick.id} sets the agent's own mode, which Aoki cannot hold to ${input.callerRuntimeMode}. Only a full-access caller may set it; leave it out.`,
         }),
       );
 }

@@ -1,15 +1,15 @@
-import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
-import type { ComposerPathSearchTarget } from "@t3tools/client-runtime/state/threads";
+import { formatProviderSkillDisplayName } from "@aoki/shared/inlineSkills";
+import type { ComposerPathSearchTarget } from "@aoki/client-runtime/state/threads";
 import {
   resolveProviderSkillSourceKind,
   type ProviderSkillSourceKind,
-} from "@t3tools/client-runtime/providerSkills";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestContextMetadata } from "@t3tools/contracts/composerContext";
-import type { EnvironmentMachineKind, ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ProjectEntry } from "@t3tools/contracts/project";
-import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProviderSkill, ServerProviderSlashCommand } from "@t3tools/contracts/server";
+} from "@aoki/client-runtime/providerSkills";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { PullRequestContextMetadata } from "@aoki/contracts/composerContext";
+import type { EnvironmentMachineKind, ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ProjectEntry } from "@aoki/contracts/project";
+import type { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProviderSkill, ServerProviderSlashCommand } from "@aoki/contracts/server";
 import {
   BlocksIcon,
   FolderIcon,
@@ -183,7 +183,7 @@ export const ComposerCommandMenu = memo(function ComposerCommandMenu(props: {
   };
 
   // Passive so the editor has published aria-controls for the new highlight in its own layout effect.
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a highlight that arrives while focus is elsewhere keeps its tooltip closed
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- a highlight that arrives while focus is elsewhere keeps its tooltip closed
   useEffect(() => {
     const list = listRef.current;
     const arrived =
@@ -204,7 +204,7 @@ export const ComposerCommandMenu = memo(function ComposerCommandMenu(props: {
     props.onDismiss();
   });
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- closes the portaled tooltip on modal/focus loss and dismisses the drawer on outside pointer down
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- closes the portaled tooltip on modal/focus loss and dismisses the drawer on outside pointer down
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
@@ -399,7 +399,7 @@ const ComposerCommandMenuItem = memo(function ComposerCommandMenuItem(props: {
   const rowRef = useRef<HTMLDivElement>(null);
   const onHighlighted = useEffectEvent(props.onHighlighted);
   // The list can mount and highlight a far row in one commit, and only then measure and place it.
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- scrolls the highlighted row's DOM node into view
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- scrolls the highlighted row's DOM node into view
   useLayoutEffect(() => {
     const row = rowRef.current;
     if (props.isActive && row) queueMicrotask(() => onHighlighted(props.item.id, row));
@@ -497,7 +497,7 @@ function ItemDescription({ item, isActive }: { item: ComposerCommandItem; isActi
   const descriptionRef = useRef<HTMLSpanElement>(null);
   const [truncated, setTruncated] = useState(false);
   const [popupMounted, setPopupMounted] = useState(false);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- measures the rendered description so only cut-off text gets a tooltip
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- measures the rendered description so only cut-off text gets a tooltip
   useLayoutEffect(() => {
     const description = descriptionRef.current;
     if (!isActive || !description) {

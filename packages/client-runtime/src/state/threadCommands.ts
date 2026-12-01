@@ -3,10 +3,10 @@ import {
   type RunId,
   type ThreadId,
   type EnvironmentId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { OrchestrationV2ShellSnapshot } from "@t3tools/contracts/orchestrationV2";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+} from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { OrchestrationV2ShellSnapshot } from "@aoki/contracts/orchestrationV2";
+import { WS_METHODS } from "@aoki/contracts/rpc";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

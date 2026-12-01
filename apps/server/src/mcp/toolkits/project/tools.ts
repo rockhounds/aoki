@@ -7,13 +7,13 @@ import {
   ThreadId,
   RunId,
   ProjectId,
-} from "@t3tools/contracts/baseSchemas";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/baseSchemas";
+import { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   OrchestrationV2DelegatedFrom,
   OrchestrationV2WorkflowOrigin,
   OrchestrationV2RunStatus,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   clampedPositiveInt,
   OrchestratorMcpClientRequestId,
@@ -22,19 +22,19 @@ import {
   OrchestratorMcpModelSelection,
   OrchestratorMcpThreadImportInput,
   OrchestratorMcpThreadImportResult,
-} from "@t3tools/contracts/orchestratorMcp";
+} from "@aoki/contracts/orchestratorMcp";
 import {
   PROJECT_TRACKED_FOLDERS_MAX,
   Project,
   ProjectCreatePayload,
   ProjectUpdatePayload,
-} from "@t3tools/contracts/project";
-import { RepositoryIdentity } from "@t3tools/contracts/environment";
-import { RuntimeMode, ProviderInteractionMode } from "@t3tools/contracts/providerPolicy";
+} from "@aoki/contracts/project";
+import { RepositoryIdentity } from "@aoki/contracts/environment";
+import { RuntimeMode, ProviderInteractionMode } from "@aoki/contracts/providerPolicy";
 import {
   SourceControlCloneRepositoryInput,
   SourceControlCloneRepositoryResult,
-} from "@t3tools/contracts/sourceControl";
+} from "@aoki/contracts/sourceControl";
 import * as FileSystem from "effect/FileSystem";
 import * as DocumentText from "../../../provider/DocumentText.ts";
 import * as ServerConfig from "../../../config.ts";
@@ -282,7 +282,7 @@ const ThreadLaunchTool = Tool.make("t3_thread_launch", {
 const ThreadImportTool = Tool.make("t3_thread_import", {
   ...shared,
   description:
-    "Create a thread here that continues a conversation handed off from another T3 Code environment. `messages` become its history; `continuationPrompt` starts its first run. A retry with the same `source` returns the same thread.",
+    "Create a thread here that continues a conversation handed off from another Aoki environment. `messages` become its history; `continuationPrompt` starts its first run. A retry with the same `source` returns the same thread.",
   parameters: OrchestratorMcpThreadImportInput,
   success: OrchestratorMcpThreadImportResult,
   dependencies: [

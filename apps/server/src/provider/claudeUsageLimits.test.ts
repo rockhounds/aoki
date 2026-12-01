@@ -1,5 +1,5 @@
-import { applyUsageLimitsUpdate } from "@t3tools/provider-core/server/usageLimits";
-import { paceOf, paceRemainingPercent } from "@t3tools/shared/usageLimits";
+import { applyUsageLimitsUpdate } from "@aoki/provider-core/server/usageLimits";
+import { paceOf, paceRemainingPercent } from "@aoki/shared/usageLimits";
 import { describe, expect, it } from "vite-plus/test";
 
 import { claudeRateLimitEventToUpdate, claudeUsageResponseToLimits } from "./claudeUsageLimits.ts";

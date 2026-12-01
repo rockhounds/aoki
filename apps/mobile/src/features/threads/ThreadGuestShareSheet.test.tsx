@@ -1,5 +1,5 @@
-import { EnvironmentId, GuestShareId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ThreadGuestShare } from "@t3tools/contracts/guestShare";
+import { EnvironmentId, GuestShareId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ThreadGuestShare } from "@aoki/contracts/guestShare";
 import * as DateTime from "effect/DateTime";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";

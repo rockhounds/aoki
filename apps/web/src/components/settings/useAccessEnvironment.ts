@@ -1,5 +1,5 @@
-import { resolveAccessEnvironmentId } from "@t3tools/client-runtime/environment-access";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { resolveAccessEnvironmentId } from "@aoki/client-runtime/environment-access";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 
 import { useEnvironments, usePrimaryEnvironmentId } from "../../state/environments";
 import { settingsScopeEnvironmentLabel } from "./settingsScopeAxis";

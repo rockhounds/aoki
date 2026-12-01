@@ -1,15 +1,12 @@
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ExecutionEnvironmentCapabilities } from "@t3tools/contracts/environment";
+import type { ProjectId } from "@aoki/contracts/baseSchemas";
+import type { ExecutionEnvironmentCapabilities } from "@aoki/contracts/environment";
 import type {
   ServerSettings,
   ServerSettingsPatch,
   WorktreeCleanup,
   WorktreeCleanupRules,
-} from "@t3tools/contracts/settings";
-import {
-  type ProjectSettingSources,
-  resolveWorktreeCleanup,
-} from "@t3tools/shared/projectSettings";
+} from "@aoki/contracts/settings";
+import { type ProjectSettingSources, resolveWorktreeCleanup } from "@aoki/shared/projectSettings";
 import { msg, type Msg, part, plural } from "gt-i18n";
 
 /** What cleanup leaves alone. */

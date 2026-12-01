@@ -1,5 +1,5 @@
-import { scheduleFiberTask } from "@t3tools/client-runtime/platform";
-import { groupUpdatesIn } from "@t3tools/client-runtime/state/grouped-updates";
+import { scheduleFiberTask } from "@aoki/client-runtime/platform";
+import { groupUpdatesIn } from "@aoki/client-runtime/state/grouped-updates";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import {

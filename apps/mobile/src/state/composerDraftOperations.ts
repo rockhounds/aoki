@@ -2,7 +2,7 @@ import {
   type AttachmentAddition,
   beginAttachmentAddition,
   endAttachmentAddition,
-} from "@t3tools/client-runtime/state/attachments";
+} from "@aoki/client-runtime/state/attachments";
 import * as Atom from "effect/reactivity/Atom";
 
 import { appAtomRegistry } from "./atom-registry";

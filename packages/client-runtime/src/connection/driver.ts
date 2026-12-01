@@ -35,7 +35,7 @@ import {
   sendsTokenInClear,
   usableRoutes,
 } from "./routes.ts";
-import type { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
+import type { ExecutionEnvironmentDescriptor } from "@aoki/contracts/environment";
 import { issueRemoteWebSocketTicket } from "../authorization/remote.ts";
 import * as RemoteEnvironmentAuthorization from "../authorization/service.ts";
 import * as RpcSession from "../rpc/session.ts";
@@ -79,7 +79,7 @@ export type RouteOrder = "responsive" | "saved" | "responsive-in-foreground";
  * "responsive-in-foreground" is for Android, which stops the timers of a closed app.
  */
 export const ConnectionRouteOrder = Context.Reference<RouteOrder>(
-  "@t3tools/client-runtime/connection/driver/ConnectionRouteOrder",
+  "@aoki/client-runtime/connection/driver/ConnectionRouteOrder",
   { defaultValue: () => "responsive" },
 );
 
@@ -146,7 +146,7 @@ export class ConnectionDriver extends Context.Service<
     /** Asks the host behind a live session to answer a fresh request on the session's own origin. */
     readonly checkHost: (prepared: PreparedConnection) => Effect.Effect<RouteCheck>;
   }
->()("@t3tools/client-runtime/connection/driver/ConnectionDriver") {}
+>()("@aoki/client-runtime/connection/driver/ConnectionDriver") {}
 
 const connectOverRoutes = Effect.fn("ConnectionDriver.connectOverRoutes")(function* <R>(
   entry: ConnectionCatalogEntry,

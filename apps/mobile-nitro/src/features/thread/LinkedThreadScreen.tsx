@@ -4,21 +4,21 @@ import {
   type LinkedThreadFailure,
   type LinkedThreadTarget,
   linkedThreadFailure,
-} from "@t3tools/client-runtime/linked-thread";
+} from "@aoki/client-runtime/linked-thread";
 import {
   toolCallLines,
   turnItemDetailRevision,
   turnItemOutputText,
-} from "@t3tools/client-runtime/work-log/item-detail";
+} from "@aoki/client-runtime/work-log/item-detail";
 import {
   buildThreadFeed,
   createThreadFeedCache,
   formatItemFullDetail,
   type ThreadFeedActivity,
   type ThreadFeedEntry,
-} from "@t3tools/client-runtime/work-log/thread-feed";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { markdownWithCodexArtifactTemplateNames } from "@t3tools/shared/codexArtifactTemplatesMarkdown";
+} from "@aoki/client-runtime/work-log/thread-feed";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { markdownWithCodexArtifactTemplateNames } from "@aoki/shared/codexArtifactTemplatesMarkdown";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";

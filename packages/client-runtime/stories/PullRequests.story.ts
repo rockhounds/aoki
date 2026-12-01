@@ -1,10 +1,10 @@
 import * as NodeV8 from "node:v8";
 import * as NodeVM from "node:vm";
 
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@t3tools/contracts/environment";
-import { IssueTrackerKind } from "@t3tools/contracts/issue";
-import { PullRequestOperationError, type PullRequestRef } from "@t3tools/contracts/pullRequest";
+import { ProjectId } from "@aoki/contracts/baseSchemas";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@aoki/contracts/environment";
+import { IssueTrackerKind } from "@aoki/contracts/issue";
+import { PullRequestOperationError, type PullRequestRef } from "@aoki/contracts/pullRequest";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 

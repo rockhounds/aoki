@@ -1,4 +1,4 @@
-import { PreviewCaptureFailure } from "@t3tools/contracts/previewCapture";
+import { PreviewCaptureFailure } from "@aoki/contracts/previewCapture";
 import * as Cause from "effect/Cause";
 import type { PreviewManagerError } from "./Manager.ts";
 

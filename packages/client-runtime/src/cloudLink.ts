@@ -1,21 +1,21 @@
-import { AuthRelayReadScope, AuthRelayWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { AuthRelayReadScope, AuthRelayWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   EnvironmentHttpBadRequestError,
   EnvironmentHttpConflictError,
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-} from "@t3tools/contracts/environmentConnectHttp";
+} from "@aoki/contracts/environmentConnectHttp";
 import {
   EnvironmentCloudEndpointUnavailableError,
   type EnvironmentCloudLinkStateResult,
-} from "@t3tools/contracts/environmentHttp";
+} from "@aoki/contracts/environmentHttp";
 import type {
   RelayEnvironmentLinkResponse,
   RelayManagedEndpointProviderKind,
-} from "@t3tools/contracts/relay";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+} from "@aoki/contracts/relay";
+import { WS_METHODS } from "@aoki/contracts/rpc";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -38,7 +38,7 @@ import {
   settlePromise,
   squashAtomCommandFailure,
 } from "./state/runtime.ts";
-import { cloudChangeReplacesLink } from "./t3ConnectState.ts";
+import { cloudChangeReplacesLink } from "./aokiConnectState.ts";
 
 export class CloudEnvironmentLinkError extends Schema.TaggedError<CloudEnvironmentLinkError>()(
   "CloudEnvironmentLinkError",
@@ -340,7 +340,7 @@ const linkEnvironmentToCloud = Effect.fn("linkEnvironment.linkEnvironmentToCloud
   const { relayUrl, m } = host;
   if (!relayUrl) {
     return yield* new CloudEnvironmentLinkError({
-      message: m(msg`${{ name: "T3CODE_RELAY_URL" }} is not configured.`),
+      message: m(msg`${{ name: "AOKI_RELAY_URL" }} is not configured.`),
     });
   }
   const managedTunnelsEnabled = (input.mode ?? "managed") === "managed";

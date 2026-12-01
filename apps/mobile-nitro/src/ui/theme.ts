@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { ProjectIconColor } from "@t3tools/contracts/project";
+import { ProjectIconColor } from "@aoki/contracts/project";
 import {
   DEFAULT_MOBILE_THEME_ID,
   findCustomMobileTheme,
@@ -11,8 +11,8 @@ import {
   type MobileThemeVariables,
   themeColorWithAlpha,
   themeColorWithContrast,
-} from "@t3tools/shared/mobileTheme";
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
+} from "@aoki/shared/mobileTheme";
+import type { ThemeDefinition } from "@aoki/shared/themePalettes";
 import { useSyncExternalStore } from "react";
 import { Platform } from "nitro-ui-core";
 import { Appearance } from "nitro-ui-renderer";

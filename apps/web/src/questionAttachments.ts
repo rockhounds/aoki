@@ -1,19 +1,19 @@
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@aoki/client-runtime/environment";
 import {
   setPendingUserInputCustomAnswer,
   type PendingUserInputDraftAnswer,
   type PendingUserInputQuestion,
-} from "@t3tools/client-runtime/state/pending-user-input";
+} from "@aoki/client-runtime/state/pending-user-input";
 import {
   onThreadRequestsResolved,
   pruneResolvedUserInputDrafts,
   resolvedQuestionDraftKeys,
   userInputDraftKey,
-} from "@t3tools/client-runtime/state/thread-requests";
-import type { EnvironmentId, RuntimeRequestId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@t3tools/contracts/chatAttachment";
-import type { ThreadContextRecord } from "@t3tools/contracts/composerContext";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/client-runtime/state/thread-requests";
+import type { EnvironmentId, RuntimeRequestId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aoki/contracts/chatAttachment";
+import type { ThreadContextRecord } from "@aoki/contracts/composerContext";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import { create } from "zustand";
 import { movePendingKeys, pendingKeyOwners } from "./components/chat/pendingKeys";
 import {

@@ -1,8 +1,8 @@
-import type { AuthMcpClientAccess } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { PeerLinkCreateInput } from "@t3tools/contracts/peerLink";
-import type { ServerConfig } from "@t3tools/contracts/server";
+import type { AuthMcpClientAccess } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { PeerLinkCreateInput } from "@aoki/contracts/peerLink";
+import type { ServerConfig } from "@aoki/contracts/server";
 import type * as Result from "effect/Result";
 import { msg, type M } from "gt-i18n";
 

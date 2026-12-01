@@ -3,7 +3,7 @@
 The [launcher](../../apps/server/src/serviceLauncher.ts) alone writes durable service state.
 Remote updates replace the child only. Preflight exact staged versions against the running
 launcher's advertised behavior. A unit file or protocol version cannot tell you whether
-migration progress extends its trial deadline. Keep local `t3 update --yes` outside T3 available
+migration progress extends its trial deadline. Keep local `aoki update --yes` outside Aoki available
 without that deadline.
 
 ## Commit and rollback

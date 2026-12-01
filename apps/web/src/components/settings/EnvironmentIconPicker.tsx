@@ -1,14 +1,11 @@
 import {
   ENVIRONMENT_MACHINE_KIND_LABELS,
   environmentIconLock,
-} from "@t3tools/client-runtime/environment-identity";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import {
-  ENVIRONMENT_MACHINE_KINDS,
-  isEnvironmentMachineKind,
-} from "@t3tools/contracts/environment";
-import { resolveEnvironmentMachineKind, type ServerConfig } from "@t3tools/contracts/server";
+} from "@aoki/client-runtime/environment-identity";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { ENVIRONMENT_MACHINE_KINDS, isEnvironmentMachineKind } from "@aoki/contracts/environment";
+import { resolveEnvironmentMachineKind, type ServerConfig } from "@aoki/contracts/server";
 import { T, useGT, useMessages } from "gt-react";
 
 import { useUpdateEnvironmentSettings } from "../../hooks/useSettings";

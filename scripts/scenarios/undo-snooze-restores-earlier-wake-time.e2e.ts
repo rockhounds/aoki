@@ -1,11 +1,11 @@
 /// <reference lib="dom" />
-import { CommandId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { CommandId, ThreadId } from "@aoki/contracts/baseSchemas";
 import { expect } from "e2e";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 test(
   "Undoing a snooze returns an already snoozed thread to its earlier wake time",
@@ -32,7 +32,7 @@ test(
     );
 
     await browser.addInitScript(() => {
-      localStorage.setItem("t3code:sidebar:snoozed-expanded", "true");
+      localStorage.setItem("aoki:sidebar:snoozed-expanded", "true");
     });
     await t3.open(awake);
     const rowSelector = `[data-sidebar-row$=":${snoozed.threadId}"]`;

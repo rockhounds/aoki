@@ -1,12 +1,12 @@
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+import { ProjectId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
 import {
   type PullRequestListInput,
   type PullRequestReviewCapabilities,
   type PullRequestReviewerCapabilities,
   PullRequestOperationError,
-} from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aoki/contracts/pullRequest";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, expect, it } from "@effect/vitest";
@@ -22,21 +22,21 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
 
-import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
-import { driver as bitbucketDriver } from "@t3tools/source-control-bitbucket/server/driver";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
+import * as FeatureFlags from "@aoki/shared/FeatureFlags";
+import { driver as bitbucketDriver } from "@aoki/source-control-bitbucket/server/driver";
+import * as SourceControlRateLimit from "@aoki/source-control-core/server/SourceControlRateLimit";
+import * as TestSourceControlHost from "@aoki/source-control-testing/TestSourceControlHost";
 import {
   fakePullRequestProvider,
   fakeSourceControlProvider,
-} from "@t3tools/source-control-testing/fakeSourceControlDriver";
+} from "@aoki/source-control-testing/fakeSourceControlDriver";
 import {
   PullRequestProviderError,
   type ProviderChangeRequest,
   type PullRequestProviderApi,
-} from "@t3tools/source-control-core/server/PullRequestProvider";
+} from "@aoki/source-control-core/server/PullRequestProvider";
 import { makePullRequestServiceHarness } from "../../testkit/PullRequestServiceHarness.ts";
 import { resolveTarget } from "./pullRequestTarget.ts";
 
@@ -546,7 +546,7 @@ it.effect("says where each repository carries on, and from nothing it has run ou
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "t3code", workspaceRoot: "/a", repository: "pingdotgg/t3code" }),
+        project({ id: "p1", title: "aoki", workspaceRoot: "/a", repository: "pingdotgg/t3code" }),
         project({ id: "p2", title: "web", workspaceRoot: "/b", repository: "acme/web" }),
       ],
       providers: [
@@ -697,7 +697,7 @@ it.effect("keeps a row already sent at the boundary instant from arriving twice"
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "t3code", workspaceRoot: "/a", repository: "pingdotgg/t3code" }),
+        project({ id: "p1", title: "aoki", workspaceRoot: "/a", repository: "pingdotgg/t3code" }),
       ],
       providers: [
         fakePullRequestProvider(SourceControlProviderKind.make("github"), {
@@ -923,10 +923,10 @@ it.effect("reads a repository once when several worktrees share it", () =>
     let calls = 0;
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "t3code", workspaceRoot: "/a", repository: "pingdotgg/t3code" }),
+        project({ id: "p1", title: "aoki", workspaceRoot: "/a", repository: "pingdotgg/t3code" }),
         project({
           id: "p2",
-          title: "t3code worktree",
+          title: "aoki worktree",
           workspaceRoot: "/b",
           repository: "PingDotGG/T3Code",
         }),
@@ -957,7 +957,7 @@ it.effect("keeps healthy repositories when one of them cannot be read", () =>
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "t3code", workspaceRoot: "/a", repository: "pingdotgg/t3code" }),
+        project({ id: "p1", title: "aoki", workspaceRoot: "/a", repository: "pingdotgg/t3code" }),
         project({ id: "p2", title: "broken", workspaceRoot: "/b", repository: "pingdotgg/broken" }),
       ],
       providers: [
@@ -1517,7 +1517,7 @@ it.effect("refuses a repository that does not belong to the requested project", 
   Effect.gen(function* () {
     const service = yield* makeService({
       projects: [
-        project({ id: "p1", title: "t3code", workspaceRoot: "/a", repository: "pingdotgg/t3code" }),
+        project({ id: "p1", title: "aoki", workspaceRoot: "/a", repository: "pingdotgg/t3code" }),
       ],
       providers: [fakePullRequestProvider(SourceControlProviderKind.make("github"))],
     });

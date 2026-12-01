@@ -1,12 +1,12 @@
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
-import { EnvironmentAuthorizationError } from "@t3tools/contracts/auth";
+import { EnvironmentAuthorizationError } from "@aoki/contracts/auth";
 import type {
   RunId,
   EnvironmentId as EnvironmentIdType,
   ThreadId as ThreadIdType,
-} from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import {
   isOrchestrationV2WorkActive,
   ORCHESTRATION_V2_WS_METHODS,
@@ -17,9 +17,9 @@ import {
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2ThreadTextDelta,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { boundedSnapshotProjection } from "@t3tools/shared/orchestrationV2BoundedSnapshot";
-import { pendingBackgroundTurnItems } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
+} from "@aoki/contracts/orchestrationV2";
+import { boundedSnapshotProjection } from "@aoki/shared/orchestrationV2BoundedSnapshot";
+import { pendingBackgroundTurnItems } from "@aoki/shared/orchestrationV2PendingBackgroundWork";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -2089,7 +2089,7 @@ export class EnvironmentThreads extends Context.Service<
      */
     readonly forget: (ref: ScopedThreadRef, deletedAt: number) => Effect.Effect<void>;
   }
->()("@t3tools/client-runtime/state/environmentThreads") {}
+>()("@aoki/client-runtime/state/environmentThreads") {}
 
 // Covers a slow phone's launch. After this the thread's fibers take their turn like any other.
 const FIRST_THREAD_LIMIT_MS = 10_000;

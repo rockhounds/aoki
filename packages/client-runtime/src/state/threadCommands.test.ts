@@ -6,14 +6,14 @@ import {
   RunId,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2Command,
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2ThreadFamily,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -859,15 +859,15 @@ describe("branch pull requests linked elsewhere", () => {
   const WORKTREE = ThreadId.make("worktree");
   const pr = (number: number) => ({
     projectId: PROJECT_ID,
-    repository: "pingdotgg/t3code",
+    repository: "pingdotgg/aoki",
     number,
-    url: `https://github.com/pingdotgg/t3code/pull/${number}`,
+    url: `https://github.com/pingdotgg/aoki/pull/${number}`,
   });
   const linkTo = (number: number) => ({
     host: "github.com",
-    repository: "pingdotgg/t3code",
+    repository: "pingdotgg/aoki",
     number,
-    url: `https://github.com/pingdotgg/t3code/pull/${number}`,
+    url: `https://github.com/pingdotgg/aoki/pull/${number}`,
     source: "manual" as const,
     linkedAt: "2026-01-01T00:00:00.000Z",
     snapshot: null,

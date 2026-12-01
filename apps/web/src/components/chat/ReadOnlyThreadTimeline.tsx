@@ -1,16 +1,16 @@
-import { deriveWorkflowAgentCounts } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
+import { deriveWorkflowAgentCounts } from "@aoki/shared/orchestrationV2PendingBackgroundWork";
 import type { LegendListRef } from "@legendapp/list/react";
 import {
   deriveRunlessWorkStartedAt,
   deriveThreadActivityRun,
   deriveThreadStructureRuntime,
-} from "@t3tools/client-runtime/state/thread-execution";
-import { createQuestionHistoryProjector } from "@t3tools/client-runtime/state/thread-requests";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/state/thread-execution";
+import { createQuestionHistoryProjector } from "@aoki/client-runtime/state/thread-requests";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2ThreadProjection,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import { useRef, useState, type ReactNode } from "react";
 
 import { useIncrementalTimelineEntries } from "~/hooks/useIncrementalTimelineEntries";

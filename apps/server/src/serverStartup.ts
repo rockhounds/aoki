@@ -1,8 +1,8 @@
 import * as NodeUtil from "node:util";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { formatHostForUrl } from "@t3tools/shared/hostClassification";
-import { PosixProbeTimeoutStart } from "@t3tools/shared/shell";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { formatHostForUrl } from "@aoki/shared/hostClassification";
+import { PosixProbeTimeoutStart } from "@aoki/shared/shell";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

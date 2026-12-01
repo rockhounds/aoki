@@ -1,10 +1,10 @@
-import { AuthPreviewOperateScope } from "@t3tools/contracts/auth";
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
-import { EnvironmentPreviewOpenUrl } from "@t3tools/contracts/environmentHttp";
-import type { BrowserLinkTarget } from "@t3tools/contracts/settings";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { AuthPreviewOperateScope } from "@aoki/contracts/auth";
+import { ThreadId } from "@aoki/contracts/baseSchemas";
+import { EnvironmentPreviewOpenUrl } from "@aoki/contracts/environmentHttp";
+import type { BrowserLinkTarget } from "@aoki/contracts/settings";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Console from "effect/Console";
-import { directoryCandidateNames } from "@t3tools/shared/directoryEntries";
+import { directoryCandidateNames } from "@aoki/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
@@ -63,10 +63,10 @@ const runStep = Effect.fn("browserSetup.runStep")(function* (
   }
 });
 
-/** Under sudo, an unspecified home uses the invoking user's ~/.t3. */
+/** Under sudo, an unspecified home uses the invoking user's ~/.aoki. */
 const setupBaseDir = Effect.fn("browserSetup.baseDir")(function* (explicit: Option.Option<string>) {
   const env = yield* HostProcess.Environment;
-  const raw = Option.getOrUndefined(explicit) ?? env.T3CODE_HOME;
+  const raw = Option.getOrUndefined(explicit) ?? env.AOKI_HOME;
   if (raw !== undefined || env.SUDO_USER === undefined) return yield* resolveBaseDir(raw);
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const entry = yield* spawner
@@ -76,7 +76,7 @@ const setupBaseDir = Effect.fn("browserSetup.baseDir")(function* (explicit: Opti
     .pipe(Effect.orElseSucceed(() => ""));
   const home = entry.trim().split(":")[5];
   const path = yield* Path.Path;
-  return home ? path.join(home, ".t3") : yield* resolveBaseDir(undefined);
+  return home ? path.join(home, ".aoki") : yield* resolveBaseDir(undefined);
 });
 
 // One `apt-cache policy` call for every name: each call loads the whole package cache, which takes about a second.
@@ -158,7 +158,7 @@ const fontAvailable = Effect.gen(function* () {
 
 const FONT_PACKAGES = ["fontconfig", "fonts-liberation"];
 const SANDBOX_UNVERIFIED =
-  "Could not verify Chrome's sandbox. Try opening a browser tab as the T3 server user.";
+  "Could not verify Chrome's sandbox. Try opening a browser tab as the Aoki server user.";
 
 // A profile on disk (even one loaded in a guest) doesn't prove the host permits Chrome's sandbox.
 const checkSandbox = Effect.fn("browserSetup.checkSandbox")(function* (
@@ -180,18 +180,18 @@ const checkSandbox = Effect.fn("browserSetup.checkSandbox")(function* (
   }
   const status = yield* child.exitStatus;
   return status._tag === "Exited" && status.code === 0
-    ? "This host is ready for T3's browser."
+    ? "This host is ready for Aoki's browser."
     : SANDBOX_UNVERIFIED;
 });
 
 const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe(
   Command.withDescription(
-    "Set up this Linux host for T3's browser: allow Chrome's sandbox and install its libraries and fonts.",
+    "Set up this Linux host for Aoki's browser: allow Chrome's sandbox and install its libraries and fonts.",
   ),
   Command.withHandler(({ baseDir }) =>
     Effect.gen(function* () {
       if ((yield* HostProcess.Platform) !== "linux") {
-        return yield* Console.log("Nothing to set up: T3's browser runs as is on this system.");
+        return yield* Console.log("Nothing to set up: Aoki's browser runs as is on this system.");
       }
       const fs = yield* FileSystem.FileSystem;
       const isRoot = (yield* HostProcess.UserId) === 0;
@@ -200,7 +200,7 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
       // sudo resets the environment, so a chosen home has to be on the command line.
       const setupCommand = yield* resolveRootCliCommand(
         PreviewBrowserHost.SETUP_SUBCOMMAND,
-        Option.isSome(baseDir) || env.T3CODE_HOME !== undefined ? ["--base-dir", baseDirPath] : [],
+        Option.isSome(baseDir) || env.AOKI_HOME !== undefined ? ["--base-dir", baseDirPath] : [],
       );
       // Root, unless sudo came from another user, is likely the server's own account.
       const sudoUser = isRoot && env.SUDO_USER !== "root" ? env.SUDO_USER : undefined;
@@ -220,15 +220,17 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
       if (!isRoot && (needsProfile || missing.length > 0 || needsFonts)) {
         if (needsProfile) {
           yield* Console.log(
-            `This host blocks the sandbox T3's browser runs in. Setup installs an AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows it.`,
+            `This host blocks the sandbox Aoki's browser runs in. Setup installs an AppArmor profile at ${PreviewBrowserHost.APPARMOR_PROFILE_PATH} that allows it.`,
           );
         }
         if (missing.length > 0) {
-          yield* Console.log(`T3's browser is missing ${missing.join(", ")}; setup installs them.`);
+          yield* Console.log(
+            `Aoki's browser is missing ${missing.join(", ")}; setup installs them.`,
+          );
         }
         if (needsFonts) {
           yield* Console.log(
-            "T3's browser needs fontconfig and system fonts; setup installs them.",
+            "Aoki's browser needs fontconfig and system fonts; setup installs them.",
           );
         }
         return yield* Console.log(`\nThis needs root. Run:\n\n  ${setupCommand}\n`);
@@ -267,12 +269,12 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
       if ((missing.length > 0 || needsFonts) && !hasApt) {
         if (missing.length > 0) {
           yield* Console.log(
-            `T3's browser is missing ${missing.join(", ")}. Install them with your package manager, then run this again.`,
+            `Aoki's browser is missing ${missing.join(", ")}. Install them with your package manager, then run this again.`,
           );
         }
         if (needsFonts) {
           yield* Console.log(
-            "T3's browser needs fontconfig and system fonts. Install them with your package manager, then run this again.",
+            "Aoki's browser needs fontconfig and system fonts. Install them with your package manager, then run this again.",
           );
         }
         return;
@@ -310,7 +312,7 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
           );
         }
         yield* Console.log(
-          "Installed the browser's fonts. Restart the T3 server if browser tabs were already open.",
+          "Installed the browser's fonts. Restart the Aoki server if browser tabs were already open.",
         );
       }
 
@@ -319,7 +321,7 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
       }
       if (Option.isNone(browser)) {
         return yield* Console.log(
-          "T3's browser installs on first use. If it then reports missing libraries, run this again.",
+          "Aoki's browser installs on first use. If it then reports missing libraries, run this again.",
         );
       }
       if (sandboxDisabled) {
@@ -358,7 +360,7 @@ export const openBrowserUrl = Effect.fn("cli.browser.open")(function* <E1, R1, E
     const opened = yield* Effect.exit(input.openInThread(ThreadId.make(threadId), input.url));
     if (Exit.isSuccess(opened) && opened.value === "app") {
       return yield* Console.error(
-        `Opened in T3 Code's browser. If the page does not load, use this URL: ${input.url}`,
+        `Opened in Aoki's browser. If the page does not load, use this URL: ${input.url}`,
       );
     }
   }
@@ -430,6 +432,6 @@ const browserOpenCommand = Command.make("open", {
 );
 
 export const browserCommand = Command.make("browser").pipe(
-  Command.withDescription("Open pages in T3's browser and set it up on this host."),
+  Command.withDescription("Open pages in Aoki's browser and set it up on this host."),
   Command.withSubcommands([browserSetupCommand, browserOpenCommand]),
 );

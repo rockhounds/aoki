@@ -51,7 +51,7 @@ export class UptimeStorageError extends Schema.TaggedError<UptimeStorageError>()
 export class Uptime extends Context.Service<
   Uptime,
   { readonly list: Effect.Effect<ReadonlyArray<ServiceUptime>, UptimeStorageError> }
->()("@t3tools/status/Uptime") {}
+>()("@aoki/status/Uptime") {}
 
 export const dayKey = (at: number) => DateTime.formatIsoDateUtc(DateTime.makeUnsafe(at));
 

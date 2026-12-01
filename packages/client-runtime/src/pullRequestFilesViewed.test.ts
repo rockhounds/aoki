@@ -1,4 +1,4 @@
-import type { PullRequestFileViewedState } from "@t3tools/contracts/pullRequest";
+import type { PullRequestFileViewedState } from "@aoki/contracts/pullRequest";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

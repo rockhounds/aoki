@@ -13,22 +13,22 @@ import * as NodeZlib from "node:zlib";
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { mergeUsage } from "@t3tools/shared/usageMerge";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { mergeUsage } from "@aoki/shared/usageMerge";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ProviderInstanceConfig,
-} from "@t3tools/contracts/providerInstance";
-import { SecretProviderId } from "@t3tools/contracts/secretReference";
+} from "@aoki/contracts/providerInstance";
+import { SecretProviderId } from "@aoki/contracts/secretReference";
 import {
   UsageDay,
   UsageReadError,
   type UsageSource,
   type UsageSummary,
   type UsageSummaryInput,
-} from "@t3tools/contracts/usage";
+} from "@aoki/contracts/usage";
 import * as Duration from "effect/Duration";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -54,17 +54,17 @@ import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as Sqlite from "../persistence/Sqlite.ts";
 import * as CodexUsageHistory from "./CodexUsageHistory.ts";
-import * as CursorAccountReader from "@t3tools/provider-cursor/server/CursorAccountReader";
-import * as CursorUsageAccounts from "@t3tools/provider-cursor/server/CursorUsageAccounts";
+import * as CursorAccountReader from "@aoki/provider-cursor/server/CursorAccountReader";
+import * as CursorUsageAccounts from "@aoki/provider-cursor/server/CursorUsageAccounts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as HostPowerMonitor from "../background/HostPowerMonitor.ts";
 import * as AntigravityUsage from "../provider/Drivers/AntigravityUsage.ts";
 import * as ProviderHostLive from "../provider/ProviderHostLive.ts";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { totalTokens, type UsageRecord } from "@t3tools/provider-core/server/usage";
+import * as ProviderHost from "@aoki/provider-core/server/ProviderHost";
+import { totalTokens, type UsageRecord } from "@aoki/provider-core/server/usage";
 import * as UsageService from "./UsageService.ts";
-import { MuseUsageHome } from "@t3tools/provider-muse/server";
+import { MuseUsageHome } from "@aoki/provider-muse/server";
 import { SCAN_CACHE_FILE_NAME } from "./usageScanCache.ts";
 import { SCAN_INDEX_FILE_NAME } from "./usageScanIndex.ts";
 
@@ -1879,7 +1879,7 @@ describe("UsageService", () => {
     }),
   );
 
-  it.effect("reads the Cursor account of an API key or T3 sign-in instead of a CLI login", () =>
+  it.effect("reads the Cursor account of an API key or Aoki sign-in instead of a CLI login", () =>
     Effect.gen(function* () {
       const { settings, home } = yield* setup;
       const signIn = new TextEncoder().encode(
@@ -3279,7 +3279,7 @@ describe("UsageService", () => {
       );
 
       let orphanedAt: number | undefined;
-      // oxlint-disable-next-line t3code/no-polling-loop-in-tests -- Fixed-count scheduler interruption matrix; each iteration exercises a different interruption point.
+      // oxlint-disable-next-line aoki/no-polling-loop-in-tests -- Fixed-count scheduler interruption matrix; each iteration exercises a different interruption point.
       for (let interruptAt = 1; interruptAt <= 31; interruptAt += 1) {
         const tasks: Array<() => void> = [];
         const dispatcher: Scheduler.SchedulerDispatcher = {
@@ -4776,15 +4776,15 @@ describe("UsageService", () => {
     }),
   );
 
-  it.effect("counts a Pi session as T3 Code's by its stored file, for Pi's records only", () =>
+  it.effect("counts a Pi session as Aoki's by its stored file, for Pi's records only", () =>
     Effect.gen(function* () {
       const { home, settings, transcript } = yield* setup;
       const dir = NodePath.join(home, "pi", "sessions", "project");
       const file = (id: string) => NodePath.join(dir, `2026-08-01T09-00-00-000Z_${id}.jsonl`);
       yield* Effect.promise(async () => {
         await NodeFSP.mkdir(dir, { recursive: true });
-        await NodeFSP.writeFile(transcript, claudeLine(1, 5, "claude-fable-5", "ran-by-t3"));
-        for (const id of ["ran-by-t3", "left-by-t3", "ran-in-terminal"]) {
+        await NodeFSP.writeFile(transcript, claudeLine(1, 5, "claude-fable-5", "ran-by-aoki"));
+        for (const id of ["ran-by-aoki", "left-by-aoki", "ran-in-terminal"]) {
           await NodeFSP.writeFile(
             file(id),
             [
@@ -4814,7 +4814,7 @@ describe("UsageService", () => {
           INSERT INTO orchestration_v2_projection_provider_threads
             (provider_thread_id, thread_id, provider, driver, status, updated_at, payload_json)
           VALUES
-            ('pi-thread', 'thread', 'my-pi', 'pi', 'idle', '2026-08-01T10:00:00Z', ${thread("ran-by-t3")}),
+            ('pi-thread', 'thread', 'my-pi', 'pi', 'idle', '2026-08-01T10:00:00Z', ${thread("ran-by-aoki")}),
             ('claude-thread', 'thread', 'claudeAgent', 'claudeAgent', 'idle', '2026-08-01T10:00:00Z', ${thread("ran-in-terminal")})
         `;
         yield* sql`INSERT INTO orchestration_v2_projection_run_attempts ${sql.insert({
@@ -4826,7 +4826,7 @@ describe("UsageService", () => {
           provider: "my-pi",
           provider_thread_id: "pi-thread",
           status: "completed",
-          payload_json: encodeUnknownJsonString({ nativeThreadId: file("left-by-t3") }),
+          payload_json: encodeUnknownJsonString({ nativeThreadId: file("left-by-aoki") }),
         })}`;
         const service = yield* UsageService.make;
         const { buckets } = yield* service.readSummary(WINDOW);

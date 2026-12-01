@@ -1,7 +1,7 @@
 import type {
   OrchestrationV2ShellSnapshot,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 

@@ -1,7 +1,7 @@
-import { LISTENER_OWNER_ENV, listenerOwner } from "@t3tools/provider-core/server/listenerOwner";
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
-import { mcpServerVariableRecord } from "@t3tools/contracts/agentTools";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import { LISTENER_OWNER_ENV, listenerOwner } from "@aoki/provider-core/server/listenerOwner";
+import type { ThreadId } from "@aoki/contracts/baseSchemas";
+import { mcpServerVariableRecord } from "@aoki/contracts/agentTools";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2ProviderFailure,
@@ -11,27 +11,24 @@ import {
   type OrchestrationV2ProviderTurn,
   type OrchestrationV2RuntimeRequest,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { parseElicitationForm } from "@t3tools/provider-acp/server/elicitationForm";
-import { providerMessageTextWithAttachmentPaths } from "@t3tools/provider-core/server/attachmentPrompt";
-import {
-  makeProviderFailure,
-  makeProviderRetryTurnItem,
-} from "@t3tools/provider-core/server/failure";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
-import { t3OrchestrationSystemPrompt } from "@t3tools/provider-core/server/orchestrationInstructions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { randomUuidV4 } from "@t3tools/provider-core/server/randomUuid";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
-import type { ManagedServerProvider } from "@t3tools/provider-core/server/snapshot";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
-import { AgentScope } from "@t3tools/shared/AgentScope";
-import { matchSkillMentions } from "@t3tools/shared/composerInlineTokens";
+} from "@aoki/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { parseElicitationForm } from "@aoki/provider-acp/server/elicitationForm";
+import { providerMessageTextWithAttachmentPaths } from "@aoki/provider-core/server/attachmentPrompt";
+import { makeProviderFailure, makeProviderRetryTurnItem } from "@aoki/provider-core/server/failure";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@aoki/provider-core/server/mcpSession";
+import { t3OrchestrationSystemPrompt } from "@aoki/provider-core/server/orchestrationInstructions";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@aoki/provider-core/server/ProviderHost";
+import { randomUuidV4 } from "@aoki/provider-core/server/randomUuid";
+import { buildRuntimeInstructions } from "@aoki/provider-core/server/runtimeInstructions";
+import type { ManagedServerProvider } from "@aoki/provider-core/server/snapshot";
+import { turnScopedSelectionTransition } from "@aoki/provider-core/server/selectionTransition";
+import { AgentScope } from "@aoki/shared/AgentScope";
+import { matchSkillMentions } from "@aoki/shared/composerInlineTokens";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -131,7 +128,7 @@ const CONSENT_OPTIONS = [
 
 // Copilot ends this with "update the plan based on this feedback and try again".
 const PLAN_REVIEW_FEEDBACK =
-  "The plan was submitted and the user will review it in T3 Code. It needs no changes now, so do not update or submit it again. Do not start on it. End your turn without calling more tools.";
+  "The plan was submitted and the user will review it in Aoki. It needs no changes now, so do not update or submit it again. Do not start on it. End your turn without calling more tools.";
 
 type RequestItem =
   | Pick<
@@ -665,7 +662,7 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
         ),
         ...workspaceEnvironment(input.runtimePolicy, options.environment),
         // PortScanner.AGENT_THREAD_ENV, as a literal because this package cannot reach apps/server.
-        T3CODE_THREAD_ID: input.threadId,
+        AOKI_THREAD_ID: input.threadId,
         [LISTENER_OWNER_ENV]: listenerOwner(input.providerSessionId),
       };
       const client = yield* sdk
@@ -2126,7 +2123,7 @@ export const makeCopilotAdapter = Effect.fn("makeCopilotAdapter")(function* (
             onElicitationRequest: async (
               request: CopilotElicitation,
             ): Promise<CopilotElicitationResult> => {
-              // T3 Code's own tools ask for approval this way, and only the user can give it.
+              // Aoki's own tools ask for approval this way, and only the user can give it.
               const own = await runPromise(
                 mcpSessions.findApprovalRequest(state.appThreadId, request.message),
               );

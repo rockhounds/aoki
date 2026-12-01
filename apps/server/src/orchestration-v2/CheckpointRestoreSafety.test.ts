@@ -13,13 +13,13 @@ import {
   ThreadId,
   TrimmedNonEmptyString,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2Subagent,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -183,7 +183,7 @@ const makeRealGitRollbackLayer = (options: {
       worktreesDir: options.worktreesDir,
     })),
   ).pipe(
-    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-restore-safety-" })),
+    Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-restore-safety-" })),
     Layer.provide(NodeServices.layer),
   );
   const vcsProcessLayer = VcsProcess.layer.pipe(Layer.provide(NodeServices.layer));
@@ -372,7 +372,7 @@ it.effect.each([
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const parent = yield* fs.realPath(
-      yield* fs.makeTempDirectoryScoped({ prefix: "t3-v2-restore-" }),
+      yield* fs.makeTempDirectoryScoped({ prefix: "aoki-v2-restore-" }),
     );
     const repoDir = path.join(parent, "repo");
     const worktreesDir = path.join(parent, "worktrees");
@@ -518,7 +518,7 @@ it.effect.each([
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const parent = yield* fs.realPath(
-      yield* fs.makeTempDirectoryScoped({ prefix: "t3-v2-restore-kept-" }),
+      yield* fs.makeTempDirectoryScoped({ prefix: "aoki-v2-restore-kept-" }),
     );
     const repoDir = path.join(parent, "repo");
     const worktreesDir = path.join(parent, "worktrees");
@@ -669,7 +669,7 @@ it.effect("counts another thread's checkpoint scope folders as shared", () =>
     const path = yield* Path.Path;
     const projections = yield* ProjectionStore.ProjectionStoreV2;
     const parent = yield* fileSystem.realPath(
-      yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-v2-restore-scope-cwd-" }),
+      yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-v2-restore-scope-cwd-" }),
     );
     const restored = path.join(parent, "restored");
     const otherWorktree = path.join(parent, "other");
@@ -711,7 +711,7 @@ it.effect("builds full thread shells only for threads in the restored worktree",
     const path = yield* Path.Path;
     const projections = yield* ProjectionStore.ProjectionStoreV2;
     const parent = yield* fileSystem.realPath(
-      yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-v2-restore-shells-" }),
+      yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-v2-restore-shells-" }),
     );
     const worktreePath = path.join(parent, "restored");
     yield* fileSystem.makeDirectory(worktreePath);
@@ -1056,7 +1056,7 @@ it.effect(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const parent = yield* fs.realPath(
-        yield* fs.makeTempDirectoryScoped({ prefix: "t3-v2-restore-leftover-" }),
+        yield* fs.makeTempDirectoryScoped({ prefix: "aoki-v2-restore-leftover-" }),
       );
       const repoDir = path.join(parent, "repo");
       const worktreesDir = path.join(parent, "worktrees");
@@ -1128,7 +1128,7 @@ it.effect.each([
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const parent = yield* fs.realPath(
-        yield* fs.makeTempDirectoryScoped({ prefix: `t3-v2-restore-${mode}-` }),
+        yield* fs.makeTempDirectoryScoped({ prefix: `aoki-v2-restore-${mode}-` }),
       );
       const repoDir = path.join(parent, "repo");
       const worktreesDir = path.join(parent, "worktrees");

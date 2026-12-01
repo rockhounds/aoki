@@ -1,7 +1,7 @@
-import { graphemePrefix } from "@t3tools/shared/graphemes";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { HTML_RENDER_COLUMN_WIDTH } from "@t3tools/shared/htmlRender";
-import type { ThemeAppearance } from "@t3tools/shared/themePalettes";
+import { graphemePrefix } from "@aoki/shared/graphemes";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { HTML_RENDER_COLUMN_WIDTH } from "@aoki/shared/htmlRender";
+import type { ThemeAppearance } from "@aoki/shared/themePalettes";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

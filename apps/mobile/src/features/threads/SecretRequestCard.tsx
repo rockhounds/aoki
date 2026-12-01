@@ -12,23 +12,23 @@ import {
   type SecretRequestItem,
   type SecretRequestReply,
   type SecretRequestSource,
-} from "@t3tools/client-runtime/secret-request";
+} from "@aoki/client-runtime/secret-request";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
-import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2ProjectedTurnItem } from "@t3tools/contracts/orchestrationV2";
-import type { SecretProviderId } from "@t3tools/contracts/secretReference";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/state/runtime";
+import { hasFeatureFlag } from "@aoki/client-runtime/state/server";
+import { AuthProvidersManageScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2ProjectedTurnItem } from "@aoki/contracts/orchestrationV2";
+import type { SecretProviderId } from "@aoki/contracts/secretReference";
+import type { ServerSettings } from "@aoki/contracts/settings";
 import {
   POP_DIRECTIONAL_ISOLATE,
   textDirection,
   textDirectionIsolate,
   withTextDirectionMark,
-} from "@t3tools/shared/textDirection";
+} from "@aoki/shared/textDirection";
 import { useAtomValue } from "@effect/atom-react";
 import { useGT, useMessages } from "gt-react-native";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -162,7 +162,7 @@ function PendingSecretRequestForm(props: {
     return true;
   });
   const requestKey = `${props.environmentId}\u0000${item.threadId}`;
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- register the mounted request as a paste target for this thread
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- register the mounted request as a paste target for this thread
   useEffect(() => {
     const requests = pendingRequests.get(requestKey) ?? new Set<FillSecret>();
     const take: FillSecret = (value, consume) => fill(value, consume);
@@ -215,7 +215,7 @@ function PendingSecretRequestForm(props: {
     <View className="mb-3 gap-3 rounded-[20px] border border-border bg-card-alt p-4">
       <View className="gap-1">
         <Text
-          className="font-t3-bold text-base text-foreground"
+          className="font-aoki-bold text-base text-foreground"
           numberOfLines={1}
           style={{ writingDirection: textDirection(item.label) }}
         >
@@ -301,7 +301,7 @@ function PendingSecretRequestForm(props: {
           return multiple ? (
             <View key={input.key} className="gap-1.5">
               <Text
-                className="font-t3-medium text-sm text-foreground-muted"
+                className="font-aoki-medium text-sm text-foreground-muted"
                 style={{ writingDirection: input.labelDirection }}
               >
                 {withTextDirectionMark(input.label, input.labelDirection)}

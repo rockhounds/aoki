@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 
-import { ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
+import { ThreadId, TurnItemId } from "@aoki/contracts/baseSchemas";
 import {
   TOOL_STOPPED_AWAITING_APPROVAL,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { compactDynamicToolOutput } from "@t3tools/shared/toolOutput";
+} from "@aoki/contracts/orchestrationV2";
+import { compactDynamicToolOutput } from "@aoki/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 import { mSource, type M } from "gt-i18n";
 
@@ -237,7 +237,7 @@ describe("resolveWorkEntryToolPresentation", () => {
     expect(workEntryDisplayIndicatesToolFailure(childFailure)).toBe(false);
   });
   it.each(["merged", "closed"])("does not claim a watch on a pull request already %s", (state) => {
-    const input = { url: "https://github.com/pingdotgg/t3code/pull/12" };
+    const input = { url: "https://github.com/pingdotgg/aoki/pull/12" };
     // Clients only receive the compact form of a tool's output.
     const watchCall = (output: Record<string, unknown>) =>
       resolveWorkEntryToolPresentation({

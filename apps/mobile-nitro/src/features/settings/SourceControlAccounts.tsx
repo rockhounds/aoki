@@ -8,16 +8,16 @@ import {
   newOverrideAccount,
   projectAccountChoice,
   ruledForge,
-} from "@t3tools/client-runtime/source-control-accounts";
+} from "@aoki/client-runtime/source-control-accounts";
 import {
   readHostCredentialSettings,
   type SourceControlDefinition,
   type SourceControlHostCredentials,
-} from "@t3tools/client-runtime/source-control-clients";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSettings, ServerSettingsPatch } from "@t3tools/contracts/settings";
-import type { SourceControlProviderAuth } from "@t3tools/contracts/sourceControl";
+} from "@aoki/client-runtime/source-control-clients";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ServerSettings, ServerSettingsPatch } from "@aoki/contracts/settings";
+import type { SourceControlProviderAuth } from "@aoki/contracts/sourceControl";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { type ReactNode, useState } from "react";

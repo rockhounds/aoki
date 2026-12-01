@@ -1,17 +1,17 @@
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
 import type {
   OrchestrationV2ThreadShell,
   OrchestrationV2TurnItemStatus,
   OrchestrationV2Subagent,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@aoki/contracts/orchestrationV2";
+import type { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProvider } from "@aoki/contracts/server";
 import {
   resolveSubagentMetadata,
   subagentCardPreview,
-} from "@t3tools/client-runtime/state/subagent-display";
-import { formatSelectedEffort } from "@t3tools/client-runtime/state/thread-execution";
-import { resolveSelectableModel } from "@t3tools/shared/model";
+} from "@aoki/client-runtime/state/subagent-display";
+import { formatSelectedEffort } from "@aoki/client-runtime/state/thread-execution";
+import { resolveSelectableModel } from "@aoki/shared/model";
 import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
 import { useGT, useMessages } from "gt-react";
 import type { ReactNode } from "react";

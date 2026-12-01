@@ -1,4 +1,4 @@
-import type { ClockStore } from "@t3tools/client-runtime/clock";
+import type { ClockStore } from "@aoki/client-runtime/clock";
 
 import { isWindowInView, subscribeWindowInView } from "./documentActivity";
 

@@ -1,8 +1,8 @@
 import {
   splitPullRequestBody,
   type PullRequestBodySegment,
-} from "@t3tools/client-runtime/pull-request-markdown";
-import { markdownTaskMarkerOffset } from "@t3tools/shared/markdownTaskList";
+} from "@aoki/client-runtime/pull-request-markdown";
+import { markdownTaskMarkerOffset } from "@aoki/shared/markdownTaskList";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import { useProject } from "../../state/entities";
@@ -17,12 +17,12 @@ import { createContext, useContext, useMemo, useState } from "react";
 import {
   changeRequestReferenceAutolinker,
   resolveRelativeArtifactLink,
-} from "@t3tools/client-runtime/pull-request-references";
+} from "@aoki/client-runtime/pull-request-references";
 import {
   changeRequestMediaHost,
   sourceControlClients,
   type ReferenceAutolink,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@aoki/client-runtime/source-control-clients";
 import { nativePullRequestMarkdown } from "./pullRequestAutolinks";
 
 import { tryOpenWebLink } from "../../lib/openExternalUrl";

@@ -6,12 +6,12 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";
 
-import type { OtlpEndpointSource, ServerTelemetryStatus } from "@t3tools/contracts/server";
+import type { OtlpEndpointSource, ServerTelemetryStatus } from "@aoki/contracts/server";
 import {
   DEFAULT_TELEMETRY_TIER,
   isTelemetryTier,
   type TelemetryTier,
-} from "@t3tools/contracts/settings";
+} from "@aoki/contracts/settings";
 
 import { OtlpHeadersFromString, OtlpProtocol, type SignalExport } from "./observability.ts";
 
@@ -82,8 +82,8 @@ const flag = (
   );
 
 // `Config.Boolean`'s literals, which effect does not export on their own.
-const T3CODE_TRUE = ["true", "yes", "on", "1", "y"];
-const T3CODE_FALSE = ["false", "no", "off", "0", "n"];
+const AOKI_TRUE = ["true", "yes", "on", "1", "y"];
+const AOKI_FALSE = ["false", "no", "off", "0", "n"];
 
 const RESOURCE_ATTRIBUTES = "OTEL_RESOURCE_ATTRIBUTES";
 
@@ -182,7 +182,7 @@ const exporter = (name: string): Config.Config<Setting<Exporter>> =>
         ? { value }
         : {
             value,
-            warning: `${name} names ${ignored.join(", ")}, which T3 Code does not export to, so ${ignored.length === 1 ? "it was" : "they were"} ignored`,
+            warning: `${name} names ${ignored.join(", ")}, which Aoki does not export to, so ${ignored.length === 1 ? "it was" : "they were"} ignored`,
           };
     }),
   );
@@ -259,10 +259,10 @@ const endpointSignal = (name: OtlpSignalName, own: Settings, generic: Settings):
 
 const sdkFlags = {
   t3: flag(
-    "T3CODE_OTEL_SDK_DISABLED",
-    T3CODE_TRUE,
-    T3CODE_FALSE,
-    (value) => `T3CODE_OTEL_SDK_DISABLED=${value} is not a yes or a no and was ignored`,
+    "AOKI_OTEL_SDK_DISABLED",
+    AOKI_TRUE,
+    AOKI_FALSE,
+    (value) => `AOKI_OTEL_SDK_DISABLED=${value} is not a yes or a no and was ignored`,
   ),
   // OTEL booleans are true only for case-insensitive true; warn on unrecognized values.
   spec: flag(
@@ -270,7 +270,7 @@ const sdkFlags = {
     ["true"],
     ["false"],
     (value) =>
-      `OTEL_SDK_DISABLED=${value} was read as false; the OpenTelemetry specification recognizes only the string true, so use OTEL_SDK_DISABLED=true or T3CODE_OTEL_SDK_DISABLED to say it any other way`,
+      `OTEL_SDK_DISABLED=${value} was read as false; the OpenTelemetry specification recognizes only the string true, so use OTEL_SDK_DISABLED=true or AOKI_OTEL_SDK_DISABLED to say it any other way`,
   ),
 };
 
@@ -308,8 +308,8 @@ export const load: Effect.Effect<OtelEnvironment> = Config.all({
     if (disabled) {
       warnings.push(
         t3.value
-          ? "T3CODE_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it"
-          : "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set T3CODE_OTEL_SDK_DISABLED=false to export anyway",
+          ? "AOKI_OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it"
+          : "OTEL_SDK_DISABLED is set, so no telemetry is exported, whatever configured it; set AOKI_OTEL_SDK_DISABLED=false to export anyway",
       );
     }
     return {
@@ -341,7 +341,7 @@ const CI_VARIABLES = [
   "APPVEYOR",
 ] as const;
 
-/** CI runs are not installs, so telemetry is off there unless a T3 Code variable says otherwise. */
+/** CI runs are not installs, so telemetry is off there unless an Aoki variable says otherwise. */
 const isCiEnvironment = (env: Readonly<Record<string, string | undefined>>) =>
   CI_VARIABLES.some((name) => {
     const value = env[name]?.trim().toLowerCase();
@@ -350,7 +350,7 @@ const isCiEnvironment = (env: Readonly<Record<string, string | undefined>>) =>
 
 /**
  * The tier a host runs at and what locks it. Precedence: managed policy, `DO_NOT_TRACK`,
- * `T3CODE_TELEMETRY_ENABLED=false`, `T3CODE_TELEMETRY_TIER`, `T3CODE_TELEMETRY_ENABLED=true`,
+ * `AOKI_TELEMETRY_ENABLED=false`, `AOKI_TELEMETRY_TIER`, `AOKI_TELEMETRY_ENABLED=true`,
  * CI detection, then the saved choice. An opt-out always wins over an opt-in.
  */
 export function resolveTelemetryStatus(input: {
@@ -376,16 +376,16 @@ export function resolveTelemetryStatus(input: {
   if (input.deniedByPolicy !== undefined) {
     return locked("off", input.deniedByPolicy.trim(), "managed_policy");
   }
-  if (T3CODE_TRUE.includes(read("DO_NOT_TRACK"))) return locked("off", "DO_NOT_TRACK");
-  const enabled = read("T3CODE_TELEMETRY_ENABLED");
-  if (T3CODE_FALSE.includes(enabled)) return locked("off", "T3CODE_TELEMETRY_ENABLED");
-  const tier = read("T3CODE_TELEMETRY_TIER");
+  if (AOKI_TRUE.includes(read("DO_NOT_TRACK"))) return locked("off", "DO_NOT_TRACK");
+  const enabled = read("AOKI_TELEMETRY_ENABLED");
+  if (AOKI_FALSE.includes(enabled)) return locked("off", "AOKI_TELEMETRY_ENABLED");
+  const tier = read("AOKI_TELEMETRY_TIER");
   // A value we cannot read may be an opt-out, so it never turns telemetry on.
-  if (tier !== "") return locked(isTelemetryTier(tier) ? tier : "off", "T3CODE_TELEMETRY_TIER");
-  if (T3CODE_TRUE.includes(enabled)) {
+  if (tier !== "") return locked(isTelemetryTier(tier) ? tier : "off", "AOKI_TELEMETRY_TIER");
+  if (AOKI_TRUE.includes(enabled)) {
     return locked(
       configuredTier === "off" ? "minimal" : configuredTier,
-      "T3CODE_TELEMETRY_ENABLED",
+      "AOKI_TELEMETRY_ENABLED",
     );
   }
   if (isCiEnvironment(input.env)) return locked("off", "CI");
@@ -433,7 +433,7 @@ export const resolveSignalEndpoint = (
       url: t3Url,
       export: t3.export,
       source: "environment",
-      variable: `T3CODE_OTLP_${signal.toUpperCase()}_URL`,
+      variable: `AOKI_OTLP_${signal.toUpperCase()}_URL`,
     };
   }
   return OtelSignal.$match(otel[signal], {
@@ -451,7 +451,7 @@ export const resolveSignalEndpoint = (
       const url = blankAsUnset(fallback.bootstrapUrl) ?? settingsUrl;
       if (url === undefined) return undefined;
       if (url !== settingsUrl) return { url, export: t3.export, source: "bootstrap" };
-      // A saved endpoint is not the operator's, so it does not get their T3CODE_OTLP_HEADERS.
+      // A saved endpoint is not the operator's, so it does not get their AOKI_OTLP_HEADERS.
       return { url, export: { ...t3.export, headers: undefined }, source: "settings" };
     },
   });

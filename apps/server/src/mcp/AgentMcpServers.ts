@@ -6,20 +6,20 @@ import {
   type AgentMcpServer,
   type AgentMcpServerSource,
   McpServerTransport,
-} from "@t3tools/contracts/agentTools";
+} from "@aoki/contracts/agentTools";
 import {
   ProviderDriverKind,
   type ProviderInstanceConfig,
   type ProviderInstanceConfigMap,
-} from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/providerInstance";
 import {
   ClaudeSettings,
   CodexSettings,
   resolveProviderInstanceEnabled,
-} from "@t3tools/contracts/settings";
-import { expandHomeVariable } from "@t3tools/provider-core/server/pathExpansion";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { workspaceRelativeFilePath } from "@t3tools/shared/path";
+} from "@aoki/contracts/settings";
+import { expandHomeVariable } from "@aoki/provider-core/server/pathExpansion";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { workspaceRelativeFilePath } from "@aoki/shared/path";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -386,7 +386,7 @@ export class AgentMcpServers extends Context.Service<
      */
     readonly list: Effect.Effect<{ readonly servers: ReadonlyArray<AgentMcpServer> }>;
   }
->()("t3/mcp/AgentMcpServers") {}
+>()("aoki/mcp/AgentMcpServers") {}
 
 const make = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;

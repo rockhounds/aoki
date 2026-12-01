@@ -1,21 +1,21 @@
-import { ConnectionTransientError } from "@t3tools/client-runtime/connection";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
+import { ConnectionTransientError } from "@aoki/client-runtime/connection";
+import { resolveAssetUrl } from "@aoki/client-runtime/state/assets";
 import {
   isAssetAttachmentNotFoundFailure,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
-} from "@t3tools/client-runtime/state/attachments";
-import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/attachments";
+import { runAtomCommand, squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
 import { msg } from "gt-react-native";
-import { translatableDetail, translatableError } from "@t3tools/client-runtime/errors";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { translatableDetail, translatableError } from "@aoki/client-runtime/errors";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   type ChatFileAttachment,
   type ChatImageAttachment,
   type UploadChatImageAttachment,
   PROVIDER_SEND_TURN_SUPPORTED_IMAGE_MIME_TYPES,
-} from "@t3tools/contracts/chatAttachment";
+} from "@aoki/contracts/chatAttachment";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
@@ -31,13 +31,13 @@ import {
   type DraftComposerAttachment,
   type DraftComposerImageAttachment,
 } from "./composerImages";
-import { imageMimeType } from "@t3tools/shared/image";
+import { imageMimeType } from "@aoki/shared/image";
 import { uuidv4 } from "./uuid";
 import {
   attachmentUploadAdvice,
   attachmentUploadError,
   type AttachmentUploadError,
-} from "@t3tools/client-runtime/state/attachment-uploads";
+} from "@aoki/client-runtime/state/attachment-uploads";
 
 export type UploadedMobileAttachment =
   | UploadChatImageAttachment

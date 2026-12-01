@@ -6,7 +6,7 @@ import {
   serverConfigDigest,
   StoredOrchestrationThreadSnapshot,
   writeHomeShell,
-} from "@t3tools/client-runtime/platform";
+} from "@aoki/client-runtime/platform";
 import {
   CommandId,
   EnvironmentId,
@@ -17,16 +17,16 @@ import {
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   type OrchestrationV2ShellSnapshot,
   type OrchestrationV2ThreadDetailSnapshot,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { serverConfigSnapshotDigest } from "@t3tools/contracts/server";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
-import { sameQuietThread } from "@t3tools/client-runtime/state/threads";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { serverConfigSnapshotDigest } from "@aoki/contracts/server";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
+import { sameQuietThread } from "@aoki/client-runtime/state/threads";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

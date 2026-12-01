@@ -1,4 +1,4 @@
-import { toAsciiDigits } from "@t3tools/client-runtime/ascii-digits";
+import { toAsciiDigits } from "@aoki/client-runtime/ascii-digits";
 import type { InputEvent } from "react";
 
 /**

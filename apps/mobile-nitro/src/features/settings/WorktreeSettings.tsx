@@ -5,14 +5,14 @@ import {
   type WorktreeCleanupAgeRule,
   worktreeCleanupAgeLabel,
   worktreeCleanupAges,
-} from "@t3tools/client-runtime/worktree-cleanup-settings";
-import { settingSwitch } from "@t3tools/client-runtime/scoped-switch";
+} from "@aoki/client-runtime/worktree-cleanup-settings";
+import { settingSwitch } from "@aoki/client-runtime/scoped-switch";
 import type {
   BranchNamingMode,
   ServerSettingsPatch,
   WorktreeCleanupRules,
-} from "@t3tools/contracts/settings";
-import { resolveWorktreeCleanup } from "@t3tools/shared/projectSettings";
+} from "@aoki/contracts/settings";
+import { resolveWorktreeCleanup } from "@aoki/shared/projectSettings";
 import { type Msg, msg } from "gt-i18n";
 import type { ReactNode } from "react";
 
@@ -38,7 +38,7 @@ export function WorktreeLocationRow(props: {
       placeholder={
         field.mixed
           ? m(msg({ context: "values differ across targets" })`Mixed`)
-          : m(msg({ context: "worktrees go in the T3 home folder" })`Default`)
+          : m(msg({ context: "worktrees go in the Aoki home folder" })`Default`)
       }
       verbatim
       disabled={props.disabled}
@@ -88,7 +88,7 @@ export function BranchNamesSection(props: {
     props.managed ??
     (mode === "static"
       ? m(
-          msg`Use ${{ short: "t3" }} or ${{ slash: "t3/" }} for ${{ example: "t3/add-search" }}. Leave empty for no prefix.`,
+          msg`Use ${{ short: "t3" }} or ${{ slash: "aoki/" }} for ${{ example: "aoki/add-search" }}. Leave empty for no prefix.`,
         )
       : mode === "custom"
         ? m(msg("Append instructions to the naming prompt."))

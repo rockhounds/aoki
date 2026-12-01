@@ -1,21 +1,21 @@
 import type { FileDiffMetadata, SelectedLineRange, SelectionSide } from "@pierre/diffs";
 import type { TextDocument } from "@pierre/diffs/edit";
-import { PullRequestContextMetadata } from "@t3tools/contracts/composerContext";
-import type { PullRequestReviewPosition } from "@t3tools/contracts/pullRequest";
+import { PullRequestContextMetadata } from "@aoki/contracts/composerContext";
+import type { PullRequestReviewPosition } from "@aoki/contracts/pullRequest";
 import * as Schema from "effect/Schema";
-import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
+import { quoteGitPatchPath } from "@aoki/shared/gitPatchPath";
 import {
   type DiffExcerptLine,
   diffChangeMarker,
   findDiffExcerpt,
   formatDiffExcerpt,
-} from "@t3tools/shared/diffExcerpt";
+} from "@aoki/shared/diffExcerpt";
 import {
   FILE_COMMENT_SECTION_TITLE,
   inferReviewCommentFenceLanguage,
   isFileReviewSectionId,
   resolveReviewCommentSectionTitle,
-} from "@t3tools/shared/reviewCommentFormat";
+} from "@aoki/shared/reviewCommentFormat";
 
 import { isLineInFileDiff } from "./components/pullRequest/pullRequestDiff.logic";
 
@@ -126,7 +126,7 @@ export function buildFileReviewComment(input: {
     filePath: input.filePath,
     startIndex: startLine - 1,
     endIndex: endLine - 1,
-    // oxlint-disable-next-line t3code/no-untranslated-copy -- stored in the review comment record sent to the agent
+    // oxlint-disable-next-line aoki/no-untranslated-copy -- stored in the review comment record sent to the agent
     rangeLabel: startLine === endLine ? `L${startLine}` : `L${startLine} to L${endLine}`,
     text: trimmedText,
     diff: fileCommentDiff(input.contents, startLine, endLine),

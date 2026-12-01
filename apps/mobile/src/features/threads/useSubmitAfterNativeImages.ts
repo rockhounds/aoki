@@ -1,10 +1,10 @@
 import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
-import type { ActiveTurnComposerAction } from "@t3tools/client-runtime/state/composer-dispatch";
+import type { ActiveTurnComposerAction } from "@aoki/client-runtime/state/composer-dispatch";
 
 import {
   hasNewApproval,
   type ThreadPendingApproval,
-} from "@t3tools/client-runtime/state/thread-requests";
+} from "@aoki/client-runtime/state/thread-requests";
 
 type Approvals = ReadonlyArray<Pick<ThreadPendingApproval, "requestId">>;
 type HeldSend = {
@@ -133,7 +133,7 @@ export function useSubmitAfterNativeImages(props: {
     if (send.approvals && hasNewApproval(send.approvals, props.approvals ?? NO_APPROVALS)) return;
     props.onSubmit(send.followUp);
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- submit from the render containing both the transcript and imported paste
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- submit from the render containing both the transcript and imported paste
   useEffect(() => {
     if (released && !props.blocked) sendReleased(released);
   }, [released, props.blocked]);

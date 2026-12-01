@@ -1,6 +1,6 @@
-import { TextGenerationError } from "@t3tools/contracts/git";
-import { ProviderSetupError } from "@t3tools/contracts/providerSetup";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
+import { TextGenerationError } from "@aoki/contracts/git";
+import { ProviderSetupError } from "@aoki/contracts/providerSetup";
+import type { ServerProviderModel } from "@aoki/contracts/server";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -22,8 +22,8 @@ import {
   ANTIGRAVITY_SIGN_IN_REQUIRED_MESSAGE,
   isAntigravitySignInRequiredError,
 } from "../provider/antigravityAuthSupport.ts";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
-import * as TextGenerationOperations from "@t3tools/provider-core/server/textGenerationOperations";
+import type * as AcpSessionRuntime from "@aoki/provider-acp/server/AcpSessionRuntime";
+import * as TextGenerationOperations from "@aoki/provider-core/server/textGenerationOperations";
 
 import { isAntigravityTextGenerationAvailable } from "../provider/acp/AntigravityConfig.ts";
 export { isAntigravityTextGenerationAvailable };

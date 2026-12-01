@@ -48,7 +48,7 @@ export function ColorRow(props: ColorRowProps) {
     saving.current = false;
     if (last.current === null) setPicked(null);
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- saves a color that has not rested yet when the page closes
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- saves a color that has not rested yet when the page closes
   useEffect(
     () => () => {
       if (timer.current !== null) clearTimeout(timer.current);

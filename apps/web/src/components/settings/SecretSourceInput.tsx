@@ -1,11 +1,11 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { SecretReference, type SecretProviderId } from "@t3tools/contracts/secretReference";
-import type { SecretProviderConfig, SecretProviderKind } from "@t3tools/contracts/settings";
-import { builtInSecretProviderDefinitions } from "@t3tools/secret-provider-definitions/registry";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { SecretReference, type SecretProviderId } from "@aoki/contracts/secretReference";
+import type { SecretProviderConfig, SecretProviderKind } from "@aoki/contracts/settings";
+import { builtInSecretProviderDefinitions } from "@aoki/secret-provider-definitions/registry";
 import {
   invalidSecretReferenceText,
   supportsSecretReferences,
-} from "@t3tools/client-runtime/secret-request";
+} from "@aoki/client-runtime/secret-request";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

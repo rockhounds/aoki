@@ -3,8 +3,8 @@ import * as NodeChildProcess from "node:child_process";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { WindowsPathRegistry, type WindowsPathReader } from "@t3tools/shared/shell";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { WindowsPathRegistry, type WindowsPathReader } from "@aoki/shared/shell";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -34,7 +34,7 @@ const environmentFor = (
     baseDir: input.baseDir,
     stateDir: path.join(input.baseDir, "userdata"),
     desktopSettingsPath: path.join(input.baseDir, "userdata", "desktop-settings.json"),
-    serverRoot: "/opt/T3 Code/resources/app.asar",
+    serverRoot: "/opt/Aoki/resources/app.asar",
     appImagePath: Option.none(),
   } as unknown as DesktopEnvironment.DesktopEnvironment["Service"]);
 
@@ -56,7 +56,7 @@ const commandIn = (
   Effect.gen(function* () {
     const path = yield* Path.Path;
     const fs = yield* FileSystem.FileSystem;
-    const baseDir = input.baseDir ?? path.join(input.home, ".t3");
+    const baseDir = input.baseDir ?? path.join(input.home, ".aoki");
     yield* fs.makeDirectory(path.join(baseDir, "userdata"), { recursive: true });
     const make = DesktopCliCommand.make.pipe(
       Effect.provideService(
@@ -145,7 +145,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
       const command = yield* commandIn({ home, env });
-      const link = path.join(home, ".local", "bin", "t3");
+      const link = path.join(home, ".local", "bin", "aoki");
 
       expect(yield* command.state).toEqual({
         supported: true,
@@ -157,9 +157,9 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       expect((yield* command.state).installedPath).toBe(link);
       const installed = yield* command.install;
       expect(installed.installedPath).toBe(link);
-      expect(installed.launcherPath).toBe(path.join(home, ".t3", "bin", "t3"));
+      expect(installed.launcherPath).toBe(path.join(home, ".aoki", "bin", "aoki"));
       expect(installed.pathSetup).toEqual({ file: "~/.zshrc", added: false });
-      expect(yield* fs.readLink(link)).toBe(path.join(home, ".t3", "bin", "t3"));
+      expect(yield* fs.readLink(link)).toBe(path.join(home, ".aoki", "bin", "aoki"));
       expect((yield* command.install).installedPath).toBe(link);
 
       // Add to PATH appends one line, once, and keeps a final line with no newline intact.
@@ -173,12 +173,12 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       yield* Effect.all([command.addToPath, command.addToPath], { concurrency: "unbounded" });
       expect((yield* command.addToPath).pathSetup).toEqual({ file: "~/.zshrc", added: true });
       expect(yield* fs.readFileString(zshrc)).toBe(
-        '# mine\n# Added by T3 Code\nexport PATH="$PATH:$HOME/.local/bin"\n',
+        '# mine\n# Added by Aoki\nexport PATH="$PATH:$HOME/.local/bin"\n',
       );
 
       expect((yield* command.uninstall).installedPath).toBeNull();
       expect(yield* fs.exists(link)).toBe(false);
-      expect(yield* fs.exists(path.join(home, ".t3", "bin", "t3"))).toBe(true);
+      expect(yield* fs.exists(path.join(home, ".aoki", "bin", "aoki"))).toBe(true);
       // Removed stays removed: first launch never installs again.
       yield* command.installOnFirstLaunch;
       expect(yield* fs.exists(link)).toBe(false);
@@ -189,25 +189,25 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       yield* later.install;
       yield* later.uninstall;
       yield* later.installOnFirstLaunch;
-      expect(yield* fs.exists(path.join(laterHome, ".local", "bin", "t3"))).toBe(false);
+      expect(yield* fs.exists(path.join(laterHome, ".local", "bin", "aoki"))).toBe(false);
 
-      // An app that ran before left its settings or launcher. Its user may have removed t3 or
+      // An app that ran before left its settings or launcher. Its user may have removed aoki or
       // chosen another, so first launch leaves it to Settings, where Install still works.
-      for (const left of ["userdata/desktop-settings.json", "bin/t3"]) {
+      for (const left of ["userdata/desktop-settings.json", "bin/aoki"]) {
         const upgradedHome = yield* fs.makeTempDirectoryScoped();
-        const leftFile = path.join(upgradedHome, ".t3", left);
+        const leftFile = path.join(upgradedHome, ".aoki", left);
         yield* fs.makeDirectory(path.dirname(leftFile), { recursive: true });
         yield* fs.writeFileString(leftFile, `#!/bin/sh\n# ${DesktopCliShim.MARKER}\n`);
         const upgraded = yield* commandIn({ home: upgradedHome, env });
         yield* upgraded.installOnFirstLaunch;
-        const upgradedLink = path.join(upgradedHome, ".local", "bin", "t3");
+        const upgradedLink = path.join(upgradedHome, ".local", "bin", "aoki");
         expect(yield* fs.exists(upgradedLink)).toBe(false);
         expect((yield* upgraded.install).installedPath).toBe(upgradedLink);
       }
     }),
   );
 
-  it.effect("finds and removes only the current T3 home's links", () =>
+  it.effect("finds and removes only the current Aoki home's links", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
@@ -220,80 +220,80 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       const second = yield* commandIn({ home, env });
 
       yield* first.install;
-      // While the first home is offline its dangling link still occupies ~/.local/bin/t3.
+      // While the first home is offline its dangling link still occupies ~/.local/bin/aoki.
       yield* fs.rename(firstHome, `${firstHome}.offline`);
       const installed = yield* second.install;
       yield* fs.rename(`${firstHome}.offline`, firstHome);
 
-      const link = path.join(bin, "t3");
+      const link = path.join(bin, "aoki");
       expect(yield* second.state).toMatchObject({ installedPath: link, onPath: true });
       env.PATH = `${localBin}:${bin}`;
       expect(yield* second.state).toMatchObject({
         installedPath: link,
-        shadowedBy: path.join(localBin, "t3"),
+        shadowedBy: path.join(localBin, "aoki"),
       });
       yield* first.uninstall;
-      expect(yield* fs.exists(path.join(localBin, "t3"))).toBe(false);
+      expect(yield* fs.exists(path.join(localBin, "aoki"))).toBe(false);
       expect(yield* fs.readLink(link)).toBe(installed.launcherPath);
       expect(yield* second.state).toMatchObject({ installedPath: link, onPath: true });
 
       // Explicit Install can still take over the remaining link in place.
       expect((yield* first.install).installedPath).toBe(link);
-      expect(yield* fs.readLink(link)).toBe(path.join(firstHome, "bin", "t3"));
+      expect(yield* fs.readLink(link)).toBe(path.join(firstHome, "bin", "aoki"));
     }),
   );
 
-  it.effect("never replaces or removes a t3 it did not create", () =>
+  it.effect("never replaces or removes an aoki it did not create", () =>
     Effect.gen(function* () {
       const env: NodeJS.ProcessEnv = { PATH: "", SHELL: "/bin/zsh" };
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
       const command = yield* commandIn({ home, env });
-      const theirs = path.join(home, ".local", "bin", "t3");
+      const theirs = path.join(home, ".local", "bin", "aoki");
       yield* fs.makeDirectory(path.dirname(theirs), { recursive: true });
-      yield* fs.writeFileString(theirs, "npm's t3\n");
+      yield* fs.writeFileString(theirs, "npm's aoki\n");
       yield* fs.makeDirectory(path.join(home, "bin"), { recursive: true });
-      yield* fs.symlink(path.join(home, "gone"), path.join(home, "bin", "t3"));
+      yield* fs.symlink(path.join(home, "gone"), path.join(home, "bin", "aoki"));
 
       const error = yield* Effect.flip(command.install);
-      expect(error.message).toContain("Another t3 command is already in");
+      expect(error.message).toContain("Another aoki command is already in");
       yield* command.uninstall;
-      expect(yield* fs.readFileString(theirs)).toBe("npm's t3\n");
-      expect(yield* fs.readLink(path.join(home, "bin", "t3"))).toBe(path.join(home, "gone"));
+      expect(yield* fs.readFileString(theirs)).toBe("npm's aoki\n");
+      expect(yield* fs.readLink(path.join(home, "bin", "aoki"))).toBe(path.join(home, "gone"));
 
-      // A fresh install beside someone else's t3 (even off PATH or a dangling link) adds no second
-      // t3 in ~/bin.
+      // A fresh install beside someone else's aoki (even off PATH or a dangling link) adds no second
+      // aoki in ~/bin.
       for (const dangling of [false, true]) {
         const besideHome = yield* fs.makeTempDirectoryScoped();
-        const other = path.join(besideHome, ".local", "bin", "t3");
+        const other = path.join(besideHome, ".local", "bin", "aoki");
         yield* fs.makeDirectory(path.dirname(other), { recursive: true });
         yield* dangling
           ? fs.symlink(path.join(besideHome, "gone"), other)
-          : fs.writeFileString(other, "npm's t3\n");
+          : fs.writeFileString(other, "npm's aoki\n");
         yield* (yield* commandIn({ home: besideHome })).installOnFirstLaunch;
-        expect(yield* fs.exists(path.join(besideHome, "bin", "t3"))).toBe(false);
+        expect(yield* fs.exists(path.join(besideHome, "bin", "aoki"))).toBe(false);
       }
 
-      const launcher = path.join(home, ".t3", "bin", "t3");
-      yield* fs.writeFileString(launcher, "npm's t3\n");
+      const launcher = path.join(home, ".aoki", "bin", "aoki");
+      yield* fs.writeFileString(launcher, "npm's aoki\n");
       env.PATH = path.dirname(launcher);
       expect(yield* command.state).toMatchObject({ onPath: false, shadowedBy: launcher });
       expect((yield* Effect.flip(command.install)).message).toContain("Could not set up");
       yield* command.uninstall;
-      expect(yield* fs.readFileString(launcher)).toBe("npm's t3\n");
+      expect(yield* fs.readFileString(launcher)).toBe("npm's aoki\n");
     }),
   );
 
-  it.effect("warns about another t3 first on Windows PATH without installing behind it", () =>
+  it.effect("warns about another aoki first on Windows PATH without installing behind it", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
       const other = path.join(home, "other-cli");
-      const foreign = path.join(other, "t3.cmd");
+      const foreign = path.join(other, "aoki.cmd");
       yield* fs.makeDirectory(other);
-      yield* fs.writeFileString(foreign, "@echo off\r\necho other t3\r\n");
+      yield* fs.writeFileString(foreign, "@echo off\r\necho other aoki\r\n");
       const env = { PATH: other, PATHEXT: ".COM;.EXE;.BAT;.CMD" };
       const { registry, spawner } = fakePowerShell(other);
       const command = yield* commandIn(
@@ -310,7 +310,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       });
       expect((yield* Effect.flip(command.install)).message).toContain(foreign);
       expect(registry).toMatchObject({ path: other, writes: 0 });
-      expect(yield* fs.readFileString(foreign)).toContain("other t3");
+      expect(yield* fs.readFileString(foreign)).toContain("other aoki");
 
       // Shell discovery can put a folder on the desktop's PATH that no new terminal has, so when the
       // native read fails that PATH blocks nothing.
@@ -323,7 +323,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       );
       expect((yield* unread.state).shadowedBy).toBeUndefined();
       expect(yield* unread.install).toMatchObject({ onPath: true });
-      expect(offPath.registry.path).toBe(path.join(home, ".t3", "bin"));
+      expect(offPath.registry.path).toBe(path.join(home, ".aoki", "bin"));
       const installed = yield* unread.state;
       expect(installed).toMatchObject({ onPath: true });
       expect(installed.shadowedBy).toBeUndefined();
@@ -336,7 +336,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
       const other = path.join(home, "other-cli");
-      const foreign = path.join(other, "t3.cmd");
+      const foreign = path.join(other, "aoki.cmd");
       const env = { PATH: "", PATHEXT: ".COM;.EXE;.BAT;.CMD" };
       const { registry, spawner } = fakePowerShell("");
       let machinePath = "";
@@ -353,10 +353,10 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       const installed = yield* command.install;
       const launcher = installed.installedPath!;
       expect(installed.onPath).toBe(true);
-      expect(launcher).toBe(path.join(home, ".t3", "bin", "t3.cmd"));
+      expect(launcher).toBe(path.join(home, ".aoki", "bin", "aoki.cmd"));
       const launcherDir = path.dirname(launcher);
       yield* fs.makeDirectory(other);
-      yield* fs.writeFileString(foreign, "@echo off\r\necho other t3\r\n");
+      yield* fs.writeFileString(foreign, "@echo off\r\necho other aoki\r\n");
       // The desktop still holds its old PATH, but new terminals see the other CLI on machine PATH.
       env.PATH = launcherDir;
       machinePath = other;
@@ -373,7 +373,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       expect(yield* command.state).toMatchObject({ onPath: false, shadowedBy: foreign });
       yield* command.uninstall;
       expect(registry.path).toBe(other);
-      expect(yield* fs.readFileString(foreign)).toContain("other t3");
+      expect(yield* fs.readFileString(foreign)).toContain("other aoki");
     }),
   );
 
@@ -393,8 +393,8 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
 
       registry.failReads = false;
       const launcherDir = DesktopCliShim.launcherPath(
-        environmentFor(path, { home, baseDir: `${home}/.t3`, platform: "win32" }),
-      ).replace(/[\\/]t3\.cmd$/, "");
+        environmentFor(path, { home, baseDir: `${home}/.aoki`, platform: "win32" }),
+      ).replace(/[\\/]aoki\.cmd$/, "");
       yield* command.install;
       expect(registry.path).toBe(`${userPath};${launcherDir}`);
       yield* command.uninstall;
@@ -423,8 +423,8 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
       const path = yield* Path.Path;
       const home = yield* fs.makeTempDirectoryScoped();
       const launcherDir = DesktopCliShim.launcherPath(
-        environmentFor(path, { home, baseDir: `${home}/.t3`, platform: "win32" }),
-      ).replace(/[\\/]t3\.cmd$/, "");
+        environmentFor(path, { home, baseDir: `${home}/.aoki`, platform: "win32" }),
+      ).replace(/[\\/]aoki\.cmd$/, "");
       const native = { path: "C:\\Tools", fail: false };
       const store: DesktopCliCommand.WindowsUserPathStoreService = {
         read: async () => {
@@ -456,7 +456,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
     Effect.gen(function* () {
       if ((yield* HostProcess.Platform) !== "win32") return;
       // A throwaway HKCU subkey, never the real HKCU\Environment.
-      const subKey = `Software\\T3CodeCliPathTest_${yield* Random.nextIntBetween(0, 0xffffff)}`;
+      const subKey = `Software\\AokiCliPathTest_${yield* Random.nextIntBetween(0, 0xffffff)}`;
       const koffi = yield* Effect.promise(() => import("koffi"));
       const deleteKey = koffi
         .load("advapi32.dll")
@@ -469,7 +469,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
     }),
   );
   it.effect.skipIf(!hasPosixShell)(
-    "in WSL-only mode installs t3 in the distro, where it follows the backend's runtime",
+    "in WSL-only mode installs aoki in the distro, where it follows the backend's runtime",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -494,7 +494,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
           );
         });
         const command = yield* commandIn({ home, platform: "win32", wslOnly: "Ubuntu" }, spawner);
-        const installed = `${linuxHome}/.local/bin/t3`;
+        const installed = `${linuxHome}/.local/bin/aoki`;
         const runT3 = () =>
           NodeChildProcess.spawnSync(installed, ["--version"], {
             env: distroEnv,
@@ -512,20 +512,20 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
         expect(wslArgs[0]).toEqual(["-d", "Ubuntu", "--exec", "sh", "-s"]);
         expect(runT3()).toMatchObject({ status: 127 });
 
-        // A link to the launcher earlier on PATH is the launcher, not another t3.
+        // A link to the launcher earlier on PATH is the launcher, not another aoki.
         yield* fs.makeDirectory(aliasDir);
-        yield* fs.symlink(installed, `${aliasDir}/t3`);
+        yield* fs.symlink(installed, `${aliasDir}/aoki`);
         expect(yield* command.state).toMatchObject({ installedPath: installed, onPath: true });
         expect(yield* command.install).toMatchObject({ installedPath: installed, onPath: true });
         yield* fs.remove(aliasDir, { recursive: true });
 
         // Each app version stages a new runtime and prunes old ones; the backend moves `current`.
-        const runtimes = path.join(linuxHome, ".t3", "wsl-runtime");
+        const runtimes = path.join(linuxHome, ".aoki", "wsl-runtime");
         for (const id of ["sha256-old", "sha256-new"]) {
           yield* fs.makeDirectory(path.join(runtimes, id), { recursive: true });
           yield* fs.writeFileString(
-            path.join(runtimes, id, "t3"),
-            `#!/bin/sh\necho "$0 $* via $T3CODE_CLI_PATH"\n`,
+            path.join(runtimes, id, "aoki"),
+            `#!/bin/sh\necho "$0 $* via $AOKI_CLI_PATH"\n`,
             { mode: 0o755 },
           );
           yield* fs.remove(path.join(runtimes, "current")).pipe(Effect.ignore);
@@ -534,17 +534,17 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
         yield* fs.remove(path.join(runtimes, "sha256-old"), { recursive: true });
         // Pruning spares a runtime only while a process names its real folder.
         expect(runT3().stdout).toBe(
-          `${path.join(yield* fs.realPath(runtimes), "sha256-new", "t3")} --version via ${installed}\n`,
+          `${path.join(yield* fs.realPath(runtimes), "sha256-new", "aoki")} --version via ${installed}\n`,
         );
 
-        const theirs = path.join(linuxHome, "bin", "t3");
+        const theirs = path.join(linuxHome, "bin", "aoki");
         yield* fs.makeDirectory(path.dirname(theirs), { recursive: true });
-        yield* fs.writeFileString(theirs, "npm's t3\n");
+        yield* fs.writeFileString(theirs, "npm's aoki\n");
         expect(yield* command.uninstall).toMatchObject({ installedPath: null, onPath: false });
         expect(yield* fs.exists(installed)).toBe(false);
-        expect(yield* fs.readFileString(theirs)).toBe("npm's t3\n");
+        expect(yield* fs.readFileString(theirs)).toBe("npm's aoki\n");
         // The launcher the Windows command uses is never written in WSL-only mode.
-        expect(yield* fs.exists(path.join(home, ".t3", "bin", "t3.cmd"))).toBe(false);
+        expect(yield* fs.exists(path.join(home, ".aoki", "bin", "aoki.cmd"))).toBe(false);
       }),
   );
   it.effect.skipIf(!hasPosixShell)(
@@ -554,7 +554,7 @@ it.layer(NodeServices.layer)("DesktopCliCommand", (it) => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const home = yield* fs.makeTempDirectoryScoped();
-        const launcher = path.join(home, ".t3", "bin", "t3.cmd");
+        const launcher = path.join(home, ".aoki", "bin", "aoki.cmd");
         yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
         yield* fs.writeFileString(launcher, "");
         // A distro that fails to start prints nothing.

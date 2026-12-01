@@ -2,7 +2,7 @@ import * as DocumentText from "../provider/DocumentText.ts";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { AuthMcpClientAccess } from "@t3tools/contracts/auth";
+import type { AuthMcpClientAccess } from "@aoki/contracts/auth";
 import {
   EnvironmentId,
   EventId,
@@ -12,17 +12,17 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { managedPolicyDeniedMessage } from "@t3tools/contracts/managedPolicy";
+} from "@aoki/contracts/baseSchemas";
+import { managedPolicyDeniedMessage } from "@aoki/contracts/managedPolicy";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2Run,
-} from "@t3tools/contracts/orchestrationV2";
-import { OrchestratorMcpThreadListItem } from "@t3tools/contracts/orchestratorMcp";
-import { Project } from "@t3tools/contracts/project";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { SourceControlCloneRepositoryInput } from "@t3tools/contracts/sourceControl";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+} from "@aoki/contracts/orchestrationV2";
+import { OrchestratorMcpThreadListItem } from "@aoki/contracts/orchestratorMcp";
+import { Project } from "@aoki/contracts/project";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { SourceControlCloneRepositoryInput } from "@aoki/contracts/sourceControl";
+import * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
 import { expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -157,7 +157,7 @@ const wrapBoxThreads = (seen: Ref.Ref<Seen>, linkSession: Ref.Ref<string>) =>
           : Ref.get(linkSession).pipe(
               Effect.map((sessionId) => ({
                 ...thread,
-                linkOrigin: { sessionId, label: "T3 Code · Laptop" },
+                linkOrigin: { sessionId, label: "Aoki · Laptop" },
               })),
             );
       return ThreadManagement.ThreadManagementService.of({
@@ -415,7 +415,7 @@ const seedBoxState = Layer.effectDiscard(
       payload: {
         projectId: boxProject,
         title: "t3code",
-        workspaceRoot: "/box/t3code",
+        workspaceRoot: "/box/aoki",
         defaultModelSelection: null,
         scripts: [],
         createdAt: "2026-10-18T00:00:00.000Z",
@@ -466,7 +466,7 @@ const layerNamedProjectsRoot = Layer.effect(
 const serveBox = (seen: Ref.Ref<Seen>, linkSession: Ref.Ref<string>) =>
   Effect.gen(function* () {
     const layerConfig = ServerConfig.layerTest(process.cwd(), {
-      prefix: "t3-peer-forwarding-box-",
+      prefix: "aoki-peer-forwarding-box-",
     }).pipe(Layer.provide(NodeServices.layer));
     const layerBoxSecrets = ServerSecretStore.layer.pipe(
       Layer.provideMerge(layerConfig),
@@ -536,7 +536,7 @@ const seedLaptopThreads = Layer.effectDiscard(
           runtimeMode: "full-access",
         }),
         // Work another environment's link started on this laptop.
-        linkOrigin: { sessionId: "session:desk", label: "T3 Code · Desk" },
+        linkOrigin: { sessionId: "session:desk", label: "Aoki · Desk" },
       },
     ];
     yield* eventSink.write({
@@ -721,7 +721,7 @@ it.effect("an agent here works on a linked environment's threads within its own 
         environmentId: box.environmentId,
       });
       expect(projects.structuredContent).toEqual({
-        projects: [{ id: boxProject, title: "t3code", workspaceRoot: "/box/t3code" }],
+        projects: [{ id: boxProject, title: "t3code", workspaceRoot: "/box/aoki" }],
         nextCursor: null,
       });
       expect(JSON.stringify(threads.structuredContent)).not.toMatch(
@@ -1013,8 +1013,8 @@ it.effect("brings a repository to a linked environment, only through full access
   Effect.scoped(
     Effect.gen(function* () {
       const { a, b, seen } = yield* setupLinked("full-access");
-      const clone = { repository: "pingdotgg/t3code", destinationPath: "/home/box/t3code" };
-      const register = { title: "t3code", workspaceRoot: "/home/box/t3code" };
+      const clone = { repository: "pingdotgg/t3code", destinationPath: "/home/box/aoki" };
+      const register = { title: "aoki", workspaceRoot: "/home/box/aoki" };
 
       const cloned = yield* a.call("thread:laptop-full", "t3_project_clone", {
         environmentId: box.environmentId,

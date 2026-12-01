@@ -1,5 +1,5 @@
-import type { DevicePlatform } from "@t3tools/contracts/device";
-import type { PreviewViewportSetting } from "@t3tools/contracts/preview";
+import type { DevicePlatform } from "@aoki/contracts/device";
+import type { PreviewViewportSetting } from "@aoki/contracts/preview";
 
 import type { BrowserSurfaceContentPresentation } from "~/browser/browserSurfaceStore";
 import {
@@ -8,7 +8,7 @@ import {
 } from "~/browser/browserViewportLayout";
 import type { PreviewMiniPlayerPosition, PreviewMiniPlayerSize } from "~/previewMiniPlayerStore";
 
-import type { DeviceScreenSize } from "@t3tools/client-runtime/device/stream";
+import type { DeviceScreenSize } from "@aoki/client-runtime/device/stream";
 
 export const PREVIEW_MINI_PLAYER_EDGE_GAP = 12;
 export const PREVIEW_MINI_PLAYER_CORNER_RADIUS = 12;

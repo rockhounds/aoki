@@ -1,26 +1,26 @@
-import type { GuideDiffFocus } from "@t3tools/client-runtime/review-guide-tour";
-import type { ScheduledTaskTemplate } from "@t3tools/client-runtime/scheduled-task-templates";
-import type { IssueCandidatesTarget } from "@t3tools/client-runtime/state/issues";
-import type { TextSettingKey } from "@t3tools/client-runtime/settings-text";
-import type { DefaultBranchConfirmableAction } from "@t3tools/client-runtime/state/vcs";
-import type { AssetResource } from "@t3tools/contracts/assets";
+import type { GuideDiffFocus } from "@aoki/client-runtime/review-guide-tour";
+import type { ScheduledTaskTemplate } from "@aoki/client-runtime/scheduled-task-templates";
+import type { IssueCandidatesTarget } from "@aoki/client-runtime/state/issues";
+import type { TextSettingKey } from "@aoki/client-runtime/settings-text";
+import type { DefaultBranchConfirmableAction } from "@aoki/client-runtime/state/vcs";
+import type { AssetResource } from "@aoki/contracts/assets";
 import type {
   EnvironmentId,
   MessageId,
   ProjectId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import type { IssueListEntry } from "@t3tools/contracts/issue";
-import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/baseSchemas";
+import type { IssueListEntry } from "@aoki/contracts/issue";
+import type { ThreadGroup } from "@aoki/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import type {
   PullRequestActor,
   PullRequestListEntry,
   PullRequestReviewPosition,
   PullRequestSummary,
-} from "@t3tools/contracts/pullRequest";
-import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aoki/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 
 /** The root stack: just the tabs. `Tabs` params open a screen in a tab's stack. */
 export type RootRoutes = {

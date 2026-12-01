@@ -1,9 +1,9 @@
-import type { McpServerName, McpServerProjectOverride } from "@t3tools/contracts/agentTools";
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
-import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProjectScript } from "@t3tools/contracts/project";
+import type { McpServerName, McpServerProjectOverride } from "@aoki/contracts/agentTools";
+import { ProjectId } from "@aoki/contracts/baseSchemas";
+import type { ManagedPolicySummary } from "@aoki/contracts/managedPolicy";
+import { PROVIDER_DISPLAY_NAMES } from "@aoki/contracts/model";
+import { ModelSelection } from "@aoki/contracts/modelSelection";
+import { ProjectScript } from "@aoki/contracts/project";
 import {
   type ProviderInstanceConfig,
   type ProviderInstanceMutation,
@@ -11,8 +11,8 @@ import {
   isProviderDriverKind,
   ProviderDriverKind,
   ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { SecretReference } from "@t3tools/contracts/secretReference";
+} from "@aoki/contracts/providerInstance";
+import type { SecretReference } from "@aoki/contracts/secretReference";
 import {
   DEFAULT_SERVER_SETTINGS,
   keepUnknownOverrideKeys,
@@ -24,8 +24,8 @@ import {
   globalIdleCompaction,
   withIdleCompaction,
   type ServerSettingsPatch,
-} from "@t3tools/contracts/settings";
-import { isSecretReference } from "@t3tools/contracts/settingsSecretValue";
+} from "@aoki/contracts/settings";
+import { isSecretReference } from "@aoki/contracts/settingsSecretValue";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -33,7 +33,7 @@ import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";
 import * as Effect from "effect/Effect";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@aoki/shared/nodeSqliteClient";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -48,20 +48,20 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import { redactConfiguredUrl } from "@t3tools/shared/httpObservability";
-import { resolveSymlinkTarget } from "@t3tools/shared/symlink";
-import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
+import { writeFileStringAtomically } from "@aoki/shared/atomicWrite";
+import { redactConfiguredUrl } from "@aoki/shared/httpObservability";
+import { resolveSymlinkTarget } from "@aoki/shared/symlink";
+import { isAgentMcpServerOff } from "@aoki/shared/agentTools";
 import * as ServerConfig from "./config.ts";
-import { type DeepPartial, deepMerge } from "@t3tools/shared/Struct";
-import { fromJsonStringPretty, fromLenientJson } from "@t3tools/shared/schemaJson";
+import { type DeepPartial, deepMerge } from "@aoki/shared/Struct";
+import { fromJsonStringPretty, fromLenientJson } from "@aoki/shared/schemaJson";
 import {
   applyServerSettingsPatch,
   setProjectMcpServer,
   deriveLegacyProjectOverrides,
   fallbackTextGenerationModelSelection,
   isModelSelectionProviderEnabled,
-} from "@t3tools/shared/serverSettings";
+} from "@aoki/shared/serverSettings";
 import * as ServerSecretStore from "./auth/ServerSecretStore.ts";
 import * as ManagedPolicy from "./policy/ManagedPolicy.ts";
 import { secretProviderDefinitions } from "./secrets/secretProviderDefinitions.ts";
@@ -90,7 +90,7 @@ import {
 export {
   resolveReviewGuideModelSelection,
   resolveSourceControlWriterModelSelection,
-} from "@t3tools/shared/serverSettings";
+} from "@aoki/shared/serverSettings";
 
 const encodeServerSettings = Schema.encodeEffect(ServerSettings);
 const encodeSparseServerSettings = Schema.encodeUnknownEffect(ServerSettings);
@@ -443,7 +443,7 @@ export class ServerSettingsService extends Context.Service<
     /** Subscribe before reading a snapshot to retain changes before lazy stream startup. */
     readonly subscribeChanges: Effect.Effect<Stream.Stream<ServerSettings>, never, Scope.Scope>;
   }
->()("t3/serverSettings/ServerSettingsService") {
+>()("aoki/serverSettings/ServerSettingsService") {
   static readonly layerTest = (
     overrides: DeepPartial<ServerSettings> = {},
     managedPolicy?: ManagedPolicySummary,
@@ -1316,7 +1316,7 @@ const make = Effect.gen(function* () {
           : mapSettingsSecrets(settings, (secret) =>
               moved.has(secret.secretName) ? { value: "", redacted: true } : secret,
             );
-      // MCP values written into the file stay as written: T3 Code never rewrites a value it was given.
+      // MCP values written into the file stay as written: Aoki never rewrites a value it was given.
       // A redacted value with nothing stored (a server renamed by hand) shows as empty, so the
       // file stops claiming a secret the server can't send. A failed read counts as stored.
       const stored = new Set<string>();

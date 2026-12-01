@@ -1,4 +1,4 @@
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ThreadId } from "@aoki/contracts/baseSchemas";
 import * as Context from "effect/Context";
 
 import * as Effect from "effect/Effect";
@@ -35,7 +35,7 @@ export class ProjectionReplay extends Context.Service<
     readonly verify: Effect.Effect<ProjectionReplayVerification, ProjectionReplayError>;
     readonly rebuild: Effect.Effect<ProjectionReplayVerification, ProjectionReplayError>;
   }
->()("t3/testkit/ProjectionReplay") {}
+>()("aoki/testkit/ProjectionReplay") {}
 
 type ProjectionMetadataRow = {
   readonly last_sequence: number;

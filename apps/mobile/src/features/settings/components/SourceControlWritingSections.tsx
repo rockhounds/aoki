@@ -2,15 +2,15 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   pendingModelWritesAtom,
   withPendingModelWrites,
-} from "@t3tools/client-runtime/settings-save-queue";
-import { scopedSettingsAreMixed } from "@t3tools/client-runtime/scoped-settings";
+} from "@aoki/client-runtime/settings-save-queue";
+import { scopedSettingsAreMixed } from "@aoki/client-runtime/scoped-settings";
 import {
   modelSettingName,
   SOURCE_CONTROL_WRITING_STYLES,
   type SourceControlModelSetting,
   uniformWritingStyle,
-} from "@t3tools/client-runtime/source-control-writing";
-import { SourceControlWritingStyleMode } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/source-control-writing";
+import { SourceControlWritingStyleMode } from "@aoki/contracts/settings";
 import { useNavigation } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";
 

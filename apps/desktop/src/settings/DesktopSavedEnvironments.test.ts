@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PersistedSavedEnvironmentRecord } from "@t3tools/contracts/ipc";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { PersistedSavedEnvironmentRecord } from "@aoki/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Base64 from "effect/encoding/Base64";
 import * as FileSystem from "effect/FileSystem";
@@ -118,7 +118,7 @@ function layer(
     runningUnderArm64Translation: false,
   }).pipe(
     Layer.provide(
-      Layer.mergeAll(NodeServices.layer, DesktopConfig.layerTest({ T3CODE_HOME: baseDir })),
+      Layer.mergeAll(NodeServices.layer, DesktopConfig.layerTest({ AOKI_HOME: baseDir })),
     ),
   );
 

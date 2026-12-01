@@ -1,8 +1,8 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@t3tools/contracts/settings";
-import { applyServerSettingsPatch, resolveModelPreferences } from "@t3tools/shared/serverSettings";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProviderModel } from "@aoki/contracts/server";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aoki/contracts/settings";
+import { applyServerSettingsPatch, resolveModelPreferences } from "@aoki/shared/serverSettings";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

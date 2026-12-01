@@ -1,6 +1,6 @@
-import { readPlainHttpUrl } from "@t3tools/shared/url";
+import { readPlainHttpUrl } from "@aoki/shared/url";
 
-export * from "@t3tools/shared/advertisedEndpoint";
+export * from "@aoki/shared/advertisedEndpoint";
 
 const PLAIN_PATHNAME = /^(?:\/(?!\.)[\w.-]+)+$/;
 

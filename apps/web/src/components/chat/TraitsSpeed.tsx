@@ -1,7 +1,7 @@
-import { serviceTierSpeed } from "@t3tools/client-runtime/model-traits";
-import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
-import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import { getProviderOptionCurrentValue } from "@t3tools/shared/model";
+import { serviceTierSpeed } from "@aoki/client-runtime/model-traits";
+import type { ProviderOptionDescriptor } from "@aoki/contracts/model";
+import type { ProviderDriverKind } from "@aoki/contracts/providerInstance";
+import { getProviderOptionCurrentValue } from "@aoki/shared/model";
 import { mSource, msg, T } from "gt-react";
 import { ZapIcon } from "lucide-react";
 import type { MessageResolver } from "~/i18n/messages";

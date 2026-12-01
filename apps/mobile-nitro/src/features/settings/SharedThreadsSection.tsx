@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { AccessEnvironment } from "@t3tools/client-runtime/access-matrix";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import type { AccessEnvironment } from "@aoki/client-runtime/access-matrix";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   createSharedThreadsAtom,
   type SharedThread,
   sharedThreadDetails,
   sharedThreadLine,
   type UnreadSharedThreads,
-} from "@t3tools/client-runtime/shared-threads";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/shared-threads";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import { msg } from "gt-i18n";
 
 import { useMessages } from "../../i18n/messages.ts";

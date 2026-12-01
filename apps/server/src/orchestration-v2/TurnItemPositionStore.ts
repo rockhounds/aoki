@@ -1,6 +1,6 @@
-import { RunId, ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
-import { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
-import { CAPTAIN_ROLE_ITEM_PREFIX } from "@t3tools/shared/toolOutput";
+import { RunId, ThreadId, TurnItemId } from "@aoki/contracts/baseSchemas";
+import { OrchestrationV2TurnItem } from "@aoki/contracts/orchestrationV2";
+import { CAPTAIN_ROLE_ITEM_PREFIX } from "@aoki/shared/toolOutput";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -19,7 +19,7 @@ export class TurnItemPositionStoreError extends Schema.TaggedError<TurnItemPosit
 // The publication lane owns the undo log. A rollback gives back item assignments,
 // never a range's high-water mark.
 export const Undo = Context.Reference<Array<() => void> | undefined>(
-  "t3/TurnItemPositionStore/Undo",
+  "aoki/TurnItemPositionStore/Undo",
   { defaultValue: () => undefined },
 );
 
@@ -51,7 +51,7 @@ export interface TurnItemPositionStoreV2Shape {
 export class TurnItemPositionStoreV2 extends Context.Service<
   TurnItemPositionStoreV2,
   TurnItemPositionStoreV2Shape
->()("t3/orchestration-v2/TurnItemPositionStore/TurnItemPositionStoreV2") {}
+>()("aoki/orchestration-v2/TurnItemPositionStore/TurnItemPositionStoreV2") {}
 
 export const positionInput = (
   item: OrchestrationV2TurnItem,

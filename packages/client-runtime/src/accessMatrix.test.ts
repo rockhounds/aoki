@@ -3,8 +3,8 @@ import type {
   AuthClientSession,
   AuthConnectDevice,
   AuthSessionState,
-} from "@t3tools/contracts/auth";
-import { AuthSessionId, EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/auth";
+import { AuthSessionId, EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
@@ -131,7 +131,7 @@ describe("access clients", () => {
   });
 
   it("shows a linked machine as one only for a session from that sign-in, and never joins them", () => {
-    const client = { label: "T3 Code · cups", deviceType: "bot" as const };
+    const client = { label: "Aoki · cups", deviceType: "bot" as const };
     const environments = [
       environment("mac", [
         session("mine", OWN, { current: true }),
@@ -149,8 +149,8 @@ describe("access clients", () => {
         places.map((p) => p.sessions.length),
       ]),
     ).toEqual([
+      ["Aoki · cups", null, [1]],
       ["cups", "laptop", [1, 1]],
-      ["T3 Code · cups", null, [1]],
     ]);
     expect(otherClientsRevocationCopy(environments, mSource).message).toContain(
       "Links from other machines stop working: cups.",

@@ -9,7 +9,7 @@ import {
   DPOP_MAX_CLOCK_SKEW_SECONDS,
   DpopVerificationFailureCode,
   verifyDpopProof,
-} from "@t3tools/shared/dpop";
+} from "@aoki/shared/dpop";
 import * as RelayDb from "../db.ts";
 import { relayDpopProofs } from "../persistence/schema.ts";
 
@@ -83,7 +83,7 @@ export class DpopProofReplay extends Context.Service<
     }) => Effect.Effect<boolean, DpopProofReplayPersistenceError>;
     readonly pruneExpired: Effect.Effect<void, DpopProofReplayPersistenceError>;
   }
->()("t3code-relay/auth/DpopProofs/DpopProofReplay") {}
+>()("aoki-relay/auth/DpopProofs/DpopProofReplay") {}
 
 // How long a recorded proof outlives its expiry. Far longer than a relay request can run, so a slow
 // write cannot outlive its cleanup. Stored in `expires_at` so that every version's cleanup keeps the

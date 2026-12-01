@@ -1,5 +1,5 @@
-import { AuthFilesystemReadScope, type AuthSessionState } from "@t3tools/contracts/auth";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { AuthFilesystemReadScope, type AuthSessionState } from "@aoki/contracts/auth";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { beforeEach, expect, it, vi } from "vite-plus/test";
 
@@ -44,12 +44,12 @@ vi.mock("../connection/runtime", () => ({ connectionAtomRuntime: {} }));
 vi.mock("../connection/catalog", () => ({
   environmentCatalog: { sessionGenerationAtom: () => null },
 }));
-vi.mock("@t3tools/client-runtime/state/assets", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@t3tools/client-runtime/state/assets")>()),
+vi.mock("@aoki/client-runtime/state/assets", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aoki/client-runtime/state/assets")>()),
   createAssetEnvironmentAtoms: () => ({ createUrl: state.assetQuery }),
 }));
-vi.mock("@t3tools/client-runtime/state/runtime", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@t3tools/client-runtime/state/runtime")>()),
+vi.mock("@aoki/client-runtime/state/runtime", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aoki/client-runtime/state/runtime")>()),
   executeAtomQuery: state.executeQuery,
 }));
 vi.mock("./use-atom-query-runner", () => ({ useAtomQueryRunner: () => state.mint }));

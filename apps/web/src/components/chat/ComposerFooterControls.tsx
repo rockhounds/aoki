@@ -1,7 +1,7 @@
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { createModelSelection, normalizeSelectionOptions } from "@t3tools/shared/model";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
+import { createModelSelection, normalizeSelectionOptions } from "@aoki/shared/model";
 import { T, useGT, useMessages } from "gt-react";
 import { type ComponentProps, memo, use, useId, useRef, useState } from "react";
 

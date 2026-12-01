@@ -4,13 +4,13 @@ import {
   ManagedRelay,
   type ManagedRelaySessionInput,
   setManagedRelaySession,
-} from "@t3tools/client-runtime/relay";
+} from "@aoki/client-runtime/relay";
 import {
   reportAtomCommandResult,
   runAtomCommand,
   settleAsyncResult,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import * as Effect from "effect/Effect";
 
 import { runtime } from "../../lib/runtime";

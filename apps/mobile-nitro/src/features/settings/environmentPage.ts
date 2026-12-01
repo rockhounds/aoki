@@ -1,4 +1,4 @@
-import type { EnvironmentPresentation } from "@t3tools/client-runtime/connection";
+import type { EnvironmentPresentation } from "@aoki/client-runtime/connection";
 import { createContext, use } from "react";
 import type { ViewRef } from "nitro-ui-renderer";
 

@@ -1,7 +1,7 @@
-import { presentThreadShell } from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId, ThreadId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { RuntimeMode, ProviderInteractionMode } from "@t3tools/contracts/providerPolicy";
+import { presentThreadShell } from "@aoki/client-runtime/state/shell";
+import type { EnvironmentId, ThreadId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { RuntimeMode, ProviderInteractionMode } from "@aoki/contracts/providerPolicy";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg } from "gt-react-native";
 

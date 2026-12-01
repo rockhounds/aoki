@@ -1,4 +1,4 @@
-import type { CaptainLinkNeed } from "@t3tools/client-runtime/state/captain-moves";
+import type { CaptainLinkNeed } from "@aoki/client-runtime/state/captain-moves";
 import { create } from "zustand";
 
 interface CaptainLinkRequest extends CaptainLinkNeed {

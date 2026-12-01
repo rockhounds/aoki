@@ -1,4 +1,4 @@
-import type { PullRequestFilesViewedResult } from "@t3tools/contracts/pullRequest";
+import type { PullRequestFilesViewedResult } from "@aoki/contracts/pullRequest";
 
 /** Completed server reads of one change request's Viewed marks, numbered from 1. */
 export interface FilesViewedReads {

@@ -4,9 +4,9 @@ import {
   isSharedAddressSpaceHost,
   isTailnetHost,
   normalizeHostname,
-} from "@t3tools/shared/hostClassification";
-import { parseUrl, readPlainHttpUrl } from "@t3tools/shared/url";
-import type { DesktopSshEnvironmentTarget } from "@t3tools/contracts/ipc";
+} from "@aoki/shared/hostClassification";
+import { parseUrl, readPlainHttpUrl } from "@aoki/shared/url";
+import type { DesktopSshEnvironmentTarget } from "@aoki/contracts/ipc";
 import * as Option from "effect/Option";
 
 import {

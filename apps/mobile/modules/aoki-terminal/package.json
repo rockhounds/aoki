@@ -1,0 +1,17 @@
+{
+  "name": "@aoki/mobile-terminal-native",
+  "version": "0.0.0",
+  "private": true,
+  "expo-module": {
+    "ios": {
+      "modules": [
+        "AokiTerminalModule"
+      ]
+    },
+    "android": {
+      "modules": [
+        "expo.modules.aokiterminal.AokiTerminalModule"
+      ]
+    }
+  }
+}

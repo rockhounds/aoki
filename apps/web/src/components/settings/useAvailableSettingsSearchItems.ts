@@ -1,8 +1,8 @@
 import { useMessages } from "gt-react";
-import { hiddenSettingsVisible } from "@t3tools/client-runtime/hidden-settings";
-import { phoneAlertHoldTargets } from "@t3tools/client-runtime/phone-alert-hold";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
-import { AuthEnvironmentMaintainScope } from "@t3tools/contracts/auth";
+import { hiddenSettingsVisible } from "@aoki/client-runtime/hidden-settings";
+import { phoneAlertHoldTargets } from "@aoki/client-runtime/phone-alert-hold";
+import { hasFeatureFlag } from "@aoki/client-runtime/state/server";
+import { AuthEnvironmentMaintainScope } from "@aoki/contracts/auth";
 
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
@@ -15,7 +15,7 @@ import { useEnvironmentQuery } from "~/state/query";
 import { useEnvironmentScope } from "~/state/session";
 import { useHiddenSettingsState } from "./useHiddenSettings";
 import { isWslSettingsRowVisible } from "./ConnectionsSettings.logic";
-import { isProviderSettingsEnvironmentAvailable } from "@t3tools/client-runtime/provider-instance-settings";
+import { isProviderSettingsEnvironmentAvailable } from "@aoki/client-runtime/provider-instance-settings";
 import {
   filterAvailableSettingsSearchItems,
   getThreadAutoSettlementSearchAvailability,

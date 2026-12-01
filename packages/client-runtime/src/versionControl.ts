@@ -1,8 +1,5 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type {
-  SourceControlDiscoveryResult,
-  VcsDiscoveryItem,
-} from "@t3tools/contracts/sourceControl";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { SourceControlDiscoveryResult, VcsDiscoveryItem } from "@aoki/contracts/sourceControl";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type M, msg, type Msg } from "gt-i18n";

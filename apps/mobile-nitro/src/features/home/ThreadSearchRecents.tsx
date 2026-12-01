@@ -1,4 +1,4 @@
-import { recentSearchesDismissed } from "@t3tools/client-runtime/search-query-history";
+import { recentSearchesDismissed } from "@aoki/client-runtime/search-query-history";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";

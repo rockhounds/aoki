@@ -1,14 +1,11 @@
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@t3tools/client-runtime/state/pull-requests";
-import { scopedProjectKey } from "@t3tools/client-runtime/environment";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-} from "@t3tools/contracts/auth";
-import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestDetailView } from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@aoki/client-runtime/state/pull-requests";
+import { scopedProjectKey } from "@aoki/client-runtime/environment";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aoki/contracts/auth";
+import { EnvironmentId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { PullRequestDetailView } from "@aoki/contracts/pullRequest";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 import { ToastProvider } from "~/components/ui/toast";
@@ -28,7 +25,7 @@ const { command, executeQuery, newThread, permissions, prepareThread, reads, sho
   }),
 );
 
-vi.mock(import("@t3tools/client-runtime/state/runtime"), async (original) => ({
+vi.mock(import("@aoki/client-runtime/state/runtime"), async (original) => ({
   ...(await original()),
   executeAtomQuery: ((...args: unknown[]) => executeQuery(...args)) as never,
 }));

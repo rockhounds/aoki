@@ -3,16 +3,16 @@
 import {
   RelayConnectionRegistration,
   RelayConnectionTarget,
-} from "@t3tools/client-runtime/connection";
-import { type EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { RelayClientEnvironmentRecord } from "@t3tools/contracts/relay";
-import { usageAccessPromptKey } from "@t3tools/client-runtime/state/usage-access";
+} from "@aoki/client-runtime/connection";
+import { type EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { RelayClientEnvironmentRecord } from "@aoki/contracts/relay";
+import { usageAccessPromptKey } from "@aoki/client-runtime/state/usage-access";
 import {
   connectableWrappedEnvironments,
   deduplicateWrappedEnvironments,
   type EnvironmentWrappedStatus,
-} from "@t3tools/client-runtime/state/wrapped";
-import { WRAPPED_MIN_PROMPTS, type WrappedReport } from "@t3tools/shared/wrappedReport";
+} from "@aoki/client-runtime/state/wrapped";
+import { WRAPPED_MIN_PROMPTS, type WrappedReport } from "@aoki/shared/wrappedReport";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
@@ -32,13 +32,13 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { useWrapped } from "../../state/wrapped";
 import { useNavigateToMainApp } from "../sidebar/mainAppLocation";
 import { UsageAccessDialog } from "../usage/UsageAccessDialog";
-import { T3_WORDMARK_PATH, T3_WORDMARK_VIEWBOX } from "../t3WordmarkPath";
+import { AOKI_WORDMARK_PATH, AOKI_WORDMARK_VIEWBOX } from "../aokiWordmarkPath";
 import { Button } from "../ui/button";
 import { ENDING } from "./slides";
 import { cssVars } from "./stage";
 import { WrappedStory } from "./WrappedStory";
 
-const MARK_BOX = `${T3_WORDMARK_VIEWBOX.x} ${T3_WORDMARK_VIEWBOX.y} ${T3_WORDMARK_VIEWBOX.width} ${T3_WORDMARK_VIEWBOX.height}`;
+const MARK_BOX = `${AOKI_WORDMARK_VIEWBOX.x} ${AOKI_WORDMARK_VIEWBOX.y} ${AOKI_WORDMARK_VIEWBOX.width} ${AOKI_WORDMARK_VIEWBOX.height}`;
 
 const START_CSS = `
 .wr-mark{animation:wrMark 720ms cubic-bezier(.22,1,.36,1) both}
@@ -56,7 +56,7 @@ function Mark({ className }: { readonly className: string }) {
       aria-hidden="true"
       className={cn("block h-[clamp(132px,33vh,420px)] w-auto max-w-full fill-current", className)}
     >
-      <path d={T3_WORDMARK_PATH} />
+      <path d={AOKI_WORDMARK_PATH} />
     </svg>
   );
 }
@@ -120,7 +120,7 @@ function Machine({ env }: { readonly env: EnvironmentWrappedStatus }) {
     ready: null,
     loading: gt`reading…`,
     offline: gt`offline`,
-    outdated: gt`update T3 Code there`,
+    outdated: gt`update Aoki there`,
     denied: gt`no access to its history`,
     failed: gt`could not be read`,
   }[env.status];
@@ -186,7 +186,7 @@ function StartPage({
   const look = useEffectEvent(() => {
     if (!relay.refreshing && !relay.offline) void refresh();
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- look for the account's machines once, on opening
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- look for the account's machines once, on opening
   useEffect(() => look(), []);
 
   const connect = async ({ environmentId, label }: RelayClientEnvironmentRecord) => {
@@ -258,7 +258,7 @@ function StartPage({
       start();
     }
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Enter and Escape work wherever focus is
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- Enter and Escape work wherever focus is
   useEffect(() => {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -267,7 +267,7 @@ function StartPage({
   return (
     <>
       <StartSlide
-        title={isTooFew ? <T>Not enough prompts.</T> : <T>Your year in T3 Code.</T>}
+        title={isTooFew ? <T>Not enough prompts.</T> : <T>Your year in Aoki.</T>}
         machines={
           <>
             {machines.map((env) => (

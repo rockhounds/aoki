@@ -1,11 +1,11 @@
 import "~/index.css";
 
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import type {
   PreviewStreamControl,
   PreviewStreamEvents,
   PreviewStreamInput,
-} from "@t3tools/client-runtime/preview/server-browser-stream";
+} from "@aoki/client-runtime/preview/server-browser-stream";
 import { createPortal } from "react-dom";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
@@ -23,7 +23,7 @@ const mocks = vi.hoisted(() => ({
   painted: null as (() => void) | null,
 }));
 
-vi.mock(import("@t3tools/client-runtime/preview/server-browser-stream"), async (original) => ({
+vi.mock(import("@aoki/client-runtime/preview/server-browser-stream"), async (original) => ({
   ...(await original()),
   createPreviewStreamClient: mocks.createClient as never,
   createPreviewFramePainter: (_canvas, onPainted) => {

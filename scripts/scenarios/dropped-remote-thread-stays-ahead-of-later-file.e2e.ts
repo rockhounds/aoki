@@ -2,7 +2,7 @@
 import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, test, WEB } from "./t3.ts";
+import { makeState, test, WEB } from "./aoki.ts";
 
 test(
   "A thread dropped from an unlinked environment stays ahead of a file attached while it loads",

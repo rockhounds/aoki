@@ -8,14 +8,14 @@ import {
   RelayConnectionTarget,
   SshConnectionProfile,
   SshConnectionTarget,
-} from "@t3tools/client-runtime/connection";
+} from "@aoki/client-runtime/connection";
 import {
   ConnectionCatalogDocument as RuntimeConnectionCatalogDocument,
   type ConnectionCatalogDocument as RuntimeConnectionCatalogDocumentType,
-} from "@t3tools/client-runtime/platform";
-import type { PersistedSavedEnvironmentRecord } from "@t3tools/contracts/ipc";
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import { fromLenientJson } from "@t3tools/shared/schemaJson";
+} from "@aoki/client-runtime/platform";
+import type { PersistedSavedEnvironmentRecord } from "@aoki/contracts/ipc";
+import { writeFileStringAtomically } from "@aoki/shared/atomicWrite";
+import { fromLenientJson } from "@aoki/shared/schemaJson";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -169,7 +169,7 @@ export class DesktopConnectionCatalogStore extends Context.Service<
       DesktopConnectionCatalogStoreWriteError | DesktopConnectionCatalogStoreProtectionError
     >;
   }
->()("@t3tools/desktop/app/DesktopConnectionCatalogStore") {}
+>()("@aoki/desktop/app/DesktopConnectionCatalogStore") {}
 
 function decodeSecretBytes(
   catalogPath: string,

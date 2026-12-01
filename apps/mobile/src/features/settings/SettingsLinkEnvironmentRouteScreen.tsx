@@ -6,7 +6,7 @@ import {
   linkFailureMessage,
   linkFormInput,
   linkFormTarget,
-} from "@t3tools/client-runtime/link-form";
+} from "@aoki/client-runtime/link-form";
 import {
   ANOTHER_ADDRESS,
   linkDestination,
@@ -15,13 +15,13 @@ import {
   linkPairingNotice,
   linkRequestFailureMessage,
   staleLinkChoices,
-} from "@t3tools/client-runtime/link-request";
+} from "@aoki/client-runtime/link-request";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/state/runtime";
+import { AuthAccessWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import { useGT, useMessages } from "gt-react-native";

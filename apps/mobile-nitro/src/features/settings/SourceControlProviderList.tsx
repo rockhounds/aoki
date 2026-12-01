@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
-import { sourceControlProviderSummary } from "@t3tools/client-runtime/source-control-clients";
+import { MACHINE_SYMBOLS } from "@aoki/client-runtime/machine-symbols";
+import { sourceControlProviderSummary } from "@aoki/client-runtime/source-control-clients";
 import {
   hasSourceControlHostSettings,
   type SourceControlEnvironment,
@@ -9,11 +9,11 @@ import {
   sourceControlHostState,
   sourceControlHostStatus,
   sourceControlOfferTargets,
-} from "@t3tools/client-runtime/source-control-hosts";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
-import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aoki/client-runtime/source-control-hosts";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
+import type { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";

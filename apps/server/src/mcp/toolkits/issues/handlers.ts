@@ -1,13 +1,13 @@
-import { AuthSourceControlWriteScope, mcpClientScopes } from "@t3tools/contracts/auth";
-import type { ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { AuthSourceControlWriteScope, mcpClientScopes } from "@aoki/contracts/auth";
+import type { ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
 import {
   IssueOperationError,
   threadIssueKeysEqual,
   type IssueDetail,
   type IssueRef,
-} from "@t3tools/contracts/issue";
-import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+} from "@aoki/contracts/issue";
+import type { OrchestrationV2ThreadShell } from "@aoki/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@aoki/contracts/orchestratorMcp";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

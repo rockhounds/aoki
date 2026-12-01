@@ -1,4 +1,4 @@
-import { advanceSourceContentsRevision } from "@t3tools/client-runtime/file-preview";
+import { advanceSourceContentsRevision } from "@aoki/client-runtime/file-preview";
 import { useMemo, useState } from "react";
 
 import { resolveHighlightLanguage } from "../../lib/highlightLanguage.ts";

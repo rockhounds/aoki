@@ -7,33 +7,33 @@ import {
   issueTrackerBindings,
   issueTrackerScopeOptions,
   issueTrackerSummary,
-} from "@t3tools/client-runtime/state/issue-trackers";
+} from "@aoki/client-runtime/state/issue-trackers";
 import {
   type MatrixEnvironment,
   writeToEnvironments,
-} from "@t3tools/client-runtime/environment-matrix";
-import { issueTrackerSaveFailure } from "@t3tools/client-runtime/issue-tracker-hosts";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/environment-matrix";
+import { issueTrackerSaveFailure } from "@aoki/client-runtime/issue-tracker-hosts";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import {
   readHostCredentialSettings,
   sourceControlClients,
   type SourceControlAppSignIn,
   type SourceControlDefinition,
   sourceControlProviderName,
-} from "@t3tools/client-runtime/source-control-clients";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+} from "@aoki/client-runtime/source-control-clients";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
 import {
   hasSourceControlHostSettings,
   sourceControlItemStatus,
-} from "@t3tools/client-runtime/source-control-hosts";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { IssueTrackerConnection, IssueTrackerConnectionList } from "@t3tools/contracts/issue";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aoki/client-runtime/source-control-hosts";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { IssueTrackerConnection, IssueTrackerConnectionList } from "@aoki/contracts/issue";
+import { isManagedSettingPath } from "@aoki/contracts/managedPolicy";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
 import type {
   SourceControlProviderKind,
   SourceControlSignInPrompt,
-} from "@t3tools/contracts/sourceControl";
+} from "@aoki/contracts/sourceControl";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";

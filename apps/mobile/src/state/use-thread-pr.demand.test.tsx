@@ -1,8 +1,8 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestRef } from "@t3tools/contracts/pullRequest";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import { EnvironmentId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { PullRequestRef } from "@aoki/contracts/pullRequest";
+import { WS_METHODS } from "@aoki/contracts/rpc";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
 import {
   EnvironmentRegistry,
   EnvironmentSupervisor,
@@ -11,8 +11,8 @@ import {
   type SupervisorConnectionState,
   type PreparedConnection,
   type ConnectionCatalogEntry,
-} from "@t3tools/client-runtime/connection";
-import type { RpcSession } from "@t3tools/client-runtime/rpc";
+} from "@aoki/client-runtime/connection";
+import type { RpcSession } from "@aoki/client-runtime/rpc";
 import * as Effect from "effect/Effect";
 import * as Latch from "effect/Latch";
 import * as Option from "effect/Option";
@@ -45,7 +45,7 @@ vi.mock("../lib/launchSettled", () => ({ whenLaunchFresh: () => Promise.resolve(
 vi.mock("../connection/runtime", async () => {
   const { Atom } = await import("effect/reactivity");
   const Layer = await import("effect/Layer");
-  const { EnvironmentRegistry } = await import("@t3tools/client-runtime/connection");
+  const { EnvironmentRegistry } = await import("@aoki/client-runtime/connection");
   return {
     connectionAtomRuntime: Atom.runtime(
       Layer.suspend(() =>

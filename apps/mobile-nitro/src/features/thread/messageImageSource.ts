@@ -1,21 +1,18 @@
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@t3tools/client-runtime/markdown-images";
-import { mediaReferenceFileName, mediaUrlReference } from "@t3tools/client-runtime/media-reference";
-import { resolveMediaSource } from "@t3tools/client-runtime/media-source";
-import type { AssetResource } from "@t3tools/contracts/assets";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/markdown-images";
+import { mediaReferenceFileName, mediaUrlReference } from "@aoki/client-runtime/media-reference";
+import { resolveMediaSource } from "@aoki/client-runtime/media-source";
+import type { AssetResource } from "@aoki/contracts/assets";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
-} from "@t3tools/shared/markdownLinks";
-import { splitFilePathPosition } from "@t3tools/shared/fileLinks";
-import {
-  audioMimeTypeFromExtension,
-  mediaMimeTypeFromExtension,
-} from "@t3tools/shared/mediaPreview";
-import { fileBasename } from "@t3tools/shared/path";
+} from "@aoki/shared/markdownLinks";
+import { splitFilePathPosition } from "@aoki/shared/fileLinks";
+import { audioMimeTypeFromExtension, mediaMimeTypeFromExtension } from "@aoki/shared/mediaPreview";
+import { fileBasename } from "@aoki/shared/path";
 
 import type { ImageGalleryItem } from "../files/FilePreviews.tsx";
 import { forgeMediaSource } from "../forge/forgeMediaSource.ts";

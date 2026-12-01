@@ -1,8 +1,8 @@
-import type { RepositoryIdentity } from "@t3tools/contracts/environment";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
-import { buildNewThreadLink } from "@t3tools/shared/promptLinks";
+import type { RepositoryIdentity } from "@aoki/contracts/environment";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
+import { buildNewThreadLink } from "@aoki/shared/promptLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

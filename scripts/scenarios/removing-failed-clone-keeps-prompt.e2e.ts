@@ -2,7 +2,7 @@
 import * as NodeHttp from "node:http";
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./aoki.ts";
 
 test(
   "Removing a project whose clone failed keeps the unsent prompt",

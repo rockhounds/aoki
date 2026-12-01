@@ -2,12 +2,12 @@ import type {
   PullRequestInvolvement,
   PullRequestListFilters,
   PullRequestListResult,
-} from "@t3tools/contracts/pullRequest";
+} from "@aoki/contracts/pullRequest";
 import {
   sortPullRequestsByRecency,
   type EnvironmentPullRequestEntry,
-} from "@t3tools/client-runtime/pull-request-list-merge";
-import { matchesPullRequestQuery } from "@t3tools/shared/pullRequestComposerTrigger";
+} from "@aoki/client-runtime/pull-request-list-merge";
+import { matchesPullRequestQuery } from "@aoki/shared/pullRequestComposerTrigger";
 
 import type { PullRequestTabStatusSeed } from "~/components/RightPanelTabs";
 import { pullRequestSurfaceId } from "~/rightPanelStore";

@@ -1,6 +1,6 @@
 import { unified } from "unified";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { markdownWithInertLinkLabels } from "@t3tools/shared/markdownNativeAutolinks";
+import { markdownWithInertLinkLabels } from "@aoki/shared/markdownNativeAutolinks";
 
 import { ENRICHED_INLINE_FILE_LINK_REGEX } from "./enrichedLinkPresentation";
 import {

@@ -1,15 +1,12 @@
 import { uuidv4 } from "../../lib/uuid";
 import * as Dialog from "../../components/ui/Dialog";
 import { useNavigation } from "@react-navigation/native";
-import { atomCommandFailureMessage } from "@t3tools/client-runtime/state/runtime";
-import { vcsActionLabelText } from "@t3tools/client-runtime/state/vcs";
+import { atomCommandFailureMessage } from "@aoki/client-runtime/state/runtime";
+import { vcsActionLabelText } from "@aoki/client-runtime/state/vcs";
 import { useGT, useMessages } from "gt-react-native";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { AuthFilesystemReadScope, AuthSourceControlWriteScope } from "@t3tools/contracts/auth";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+import { AuthFilesystemReadScope, AuthSourceControlWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
 import { useEnvironmentQuery } from "../../state/query";
 import { useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/use-atom-command";

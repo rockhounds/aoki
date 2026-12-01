@@ -1,11 +1,11 @@
 /// <reference lib="dom" />
-import { ProjectSnapshot } from "@t3tools/contracts/project";
+import { ProjectSnapshot } from "@aoki/contracts/project";
 import type {
   PullRequestDetail,
   PullRequestActivity,
   PullRequestPreview,
-} from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aoki/contracts/pullRequest";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -15,7 +15,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import { T3_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { environmentId, makeState, runPromise, test, WEB } from "./t3.ts";
+import { environmentId, makeState, runPromise, test, WEB } from "./aoki.ts";
 
 test(
   "An earlier pull request lookup leaves the newer link selected",

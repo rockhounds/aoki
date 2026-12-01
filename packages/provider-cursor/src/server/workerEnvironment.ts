@@ -1,7 +1,7 @@
-import type { ProviderInstanceEnvironment } from "@t3tools/contracts/providerInstance";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import type { ProviderInstanceEnvironment } from "@aoki/contracts/providerInstance";
+import { mergeProviderInstanceEnvironment } from "@aoki/provider-core/server/instanceEnvironment";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
@@ -20,7 +20,7 @@ const SDK_CREDENTIAL =
   /^(?:CURSOR|GROK_BUILD)_(?:API_KEY|API_KEY_FILE|AUTH_TOKEN|AUTH_TOKEN_FILE|SERVICE_ACCOUNT_KEY)$/iu;
 
 /** Tells a worker started with another home to keep agents' history under the host's. */
-export const CURSOR_STORE_HOME_ENV = "T3CODE_CURSOR_STORE_HOME";
+export const CURSOR_STORE_HOME_ENV = "AOKI_CURSOR_STORE_HOME";
 
 const homeVariable = (platform: NodeJS.Platform) => (platform === "win32" ? "USERPROFILE" : "HOME");
 

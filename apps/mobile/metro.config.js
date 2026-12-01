@@ -7,7 +7,7 @@ const config = require("./metro.base.js");
 
 const workspaceRoot = path.resolve(__dirname, "../..");
 const generatedLicenseModuleRoot =
-  config.resolver.extraNodeModules["@t3tools/mobile-third-party-licenses"];
+  config.resolver.extraNodeModules["@aoki/mobile-third-party-licenses"];
 const licenseGeneratorSource = path.join(
   workspaceRoot,
   "scripts",
@@ -50,7 +50,7 @@ async function generateMobileThirdPartyLicenses() {
 // The commit this JavaScript comes from. Not in app.config.ts: the native fingerprint hashes that,
 // so every commit would need its own store build.
 async function generateBuildInfo() {
-  const directory = config.resolver.extraNodeModules["@t3tools/mobile-build-info"];
+  const directory = config.resolver.extraNodeModules["@aoki/mobile-build-info"];
   // EAS builds run in a copy of the project without its Git data.
   const commit =
     process.env.EAS_BUILD_GIT_COMMIT_HASH ||

@@ -1,10 +1,10 @@
 import { PermissionChecklist, PermissionContinueButton } from "../permissions/PermissionChecklist";
 import { usePermissionStatus } from "../permissions/usePermissionStatus";
-import { browserImportFailureMessage } from "@t3tools/client-runtime/contract-labels";
+import { browserImportFailureMessage } from "@aoki/client-runtime/contract-labels";
 import type {
   BROWSER_IMPORT_FAILURE_COPY,
   BrowserImportSource,
-} from "@t3tools/contracts/browserImport";
+} from "@aoki/contracts/browserImport";
 import { ArrowDownIcon, ArrowRightIcon, CheckIcon, HardDriveIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
@@ -293,13 +293,13 @@ function FullDiskAccessStep({
       <DialogHeader>
         <DialogTitle>
           <T>
-            Let T3 Code read <Var>{source.name}</Var>&rsquo;s cookies
+            Let Aoki read <Var>{source.name}</Var>&rsquo;s cookies
           </T>
         </DialogTitle>
         <DialogDescription>
           <T>
-            To import cookies from <Var>{source.name}</Var>, T3 Code needs Full Disk Access. Turn it
-            on in System Settings, then come back to finish the import. You can revoke it again once
+            To import cookies from <Var>{source.name}</Var>, Aoki needs Full Disk Access. Turn it on
+            in System Settings, then come back to finish the import. You can revoke it again once
             the import is done.
           </T>
         </DialogDescription>
@@ -331,8 +331,8 @@ function FullDiskAccessStep({
         {!permission.isReady(["fullDiskAccess"]) ? (
           <p className="mt-3 text-xs text-muted-foreground">
             {stillRequired
-              ? gt`Access is still required. Quit and reopen T3 Code if you just allowed it, then retry the import.`
-              : gt`If access doesn't update after you allow it, quit and reopen T3 Code, then retry the import.`}
+              ? gt`Access is still required. Quit and reopen Aoki if you just allowed it, then retry the import.`
+              : gt`If access doesn't update after you allow it, quit and reopen Aoki, then retry the import.`}
           </p>
         ) : null}
       </DialogPanel>

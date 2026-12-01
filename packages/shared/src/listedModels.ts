@@ -1,12 +1,9 @@
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
-import {
-  isManagedDriverAllowed,
-  type ManagedPolicySummary,
-} from "@t3tools/contracts/managedPolicy";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { isProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { resolveReportedProviderEnabled, type ServerSettings } from "@t3tools/contracts/settings";
+import type { ProjectId } from "@aoki/contracts/baseSchemas";
+import { isManagedDriverAllowed, type ManagedPolicySummary } from "@aoki/contracts/managedPolicy";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { isProviderDriverKind } from "@aoki/contracts/providerInstance";
+import type { ServerProvider } from "@aoki/contracts/server";
+import { resolveReportedProviderEnabled, type ServerSettings } from "@aoki/contracts/settings";
 import { readCustomModelEntries } from "./model.ts";
 
 export type ModelListSource = {

@@ -1,4 +1,4 @@
-import type { ScopedSwitch } from "@t3tools/client-runtime/scoped-switch";
+import type { ScopedSwitch } from "@aoki/client-runtime/scoped-switch";
 import { useGT } from "gt-react-native";
 import { Pressable, View } from "react-native";
 

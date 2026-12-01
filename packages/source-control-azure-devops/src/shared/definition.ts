@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import { canonicalRepositoryPath } from "@t3tools/shared/git";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
+import { canonicalRepositoryPath } from "@aoki/shared/git";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -10,7 +10,7 @@ import {
   parseCommitPath,
   remoteWebOrigin,
   repositoryUrlFromPagePath,
-} from "@t3tools/source-control-core/shared/definition";
+} from "@aoki/source-control-core/shared/definition";
 import { azureDevOpsAttachment } from "./azureDevOpsMedia.ts";
 import { icon } from "./icon.ts";
 

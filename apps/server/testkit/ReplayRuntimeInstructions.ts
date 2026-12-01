@@ -1,7 +1,7 @@
-import type { ProviderReplayTranscript } from "@t3tools/contracts/orchestrationV2";
-import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import type { ProviderReplayTranscript } from "@aoki/contracts/orchestrationV2";
+import type { ProviderDriverKind } from "@aoki/contracts/providerInstance";
 
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
+import { buildRuntimeInstructions } from "@aoki/provider-core/server/runtimeInstructions";
 
 export function materializeReplayTranscriptRuntimeInstructions(
   transcript: ProviderReplayTranscript,

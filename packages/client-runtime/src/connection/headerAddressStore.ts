@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 
@@ -13,6 +13,6 @@ export const HeaderAddressStore = Context.Reference<{
     httpBaseUrl: string,
     opens: boolean,
   ) => Effect.Effect<void>;
-}>("@t3tools/client-runtime/connection/headerAddressStore/HeaderAddressStore", {
+}>("@aoki/client-runtime/connection/headerAddressStore/HeaderAddressStore", {
   defaultValue: () => ({ load: Effect.succeed([]), set: () => Effect.void }),
 });

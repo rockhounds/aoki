@@ -5,31 +5,31 @@ import {
   trimAsciiWhitespace,
   type ProjectId,
   type ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { GitCommandError } from "@t3tools/contracts/git";
+} from "@aoki/contracts/baseSchemas";
+import { GitCommandError } from "@aoki/contracts/git";
 import {
   OrchestrationV2AppThreadJson,
   OrchestrationV2ProviderSessionJson,
   type OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   StorageCleanupReportEntry,
   type ServerSettings,
   type ServerSettingsError,
   type WorktreeCleanupRules,
   type StorageCleanupReport,
-} from "@t3tools/contracts/settings";
-import type { TaskFolder } from "@t3tools/contracts/workspaceFolders";
+} from "@aoki/contracts/settings";
+import type { TaskFolder } from "@aoki/contracts/workspaceFolders";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import { usageLimitNoticeResetAt } from "@t3tools/shared/orchestrationV2ThreadError";
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import { unquoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
-import { resolveWorktreeCleanup } from "@t3tools/shared/projectSettings";
-import { resolveWorktreeT3Home } from "@t3tools/shared/devHome";
-import { makeDrainableWorker } from "@t3tools/shared/DrainableWorker";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import { usageLimitNoticeResetAt } from "@aoki/shared/orchestrationV2ThreadError";
+import { writeFileStringAtomically } from "@aoki/shared/atomicWrite";
+import { unquoteGitPatchPath } from "@aoki/shared/gitPatchPath";
+import { resolveWorktreeCleanup } from "@aoki/shared/projectSettings";
+import { resolveWorktreeT3Home } from "@aoki/shared/devHome";
+import { makeDrainableWorker } from "@aoki/shared/DrainableWorker";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Layer from "effect/Layer";
@@ -87,9 +87,9 @@ import {
 } from "./vcs/worktreeRemoval.ts";
 import * as TaskFolders from "./workspace/TaskFolders.ts";
 import { withWorkspaceLease } from "./workspace/workspaceLease.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
-import { isNetworkPath, isWslSharePath } from "@t3tools/shared/path";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import * as NodeSqliteClient from "@aoki/shared/nodeSqliteClient";
+import { isNetworkPath, isWslSharePath } from "@aoki/shared/path";
 
 const decodeCleanupThread = Schema.decodeUnknownEffect(
   Schema.fromJsonString(OrchestrationV2AppThreadJson),
@@ -373,7 +373,7 @@ export class StorageCleanup extends Context.Service<
     readonly reports: Stream.Stream<StorageCleanupReport | null>;
     readonly drain: Effect.Effect<void>;
   }
->()("t3/storageCleanup") {}
+>()("aoki/storageCleanup") {}
 
 const make = Effect.gen(function* () {
   const config = yield* ServerConfig.ServerConfig;

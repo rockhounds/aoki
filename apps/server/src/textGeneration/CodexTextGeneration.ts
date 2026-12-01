@@ -8,34 +8,34 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { TextGenerationError } from "@t3tools/contracts/git";
-import { DEFAULT_TEXT_GENERATION_REASONING_EFFORT } from "@t3tools/contracts/model";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { CodexSettings } from "@t3tools/contracts/settings";
-import { resolveSpawnCommand } from "@t3tools/shared/shell";
-import { compareSemverVersions, parseSemver } from "@t3tools/shared/semver";
+import { TextGenerationError } from "@aoki/contracts/git";
+import { DEFAULT_TEXT_GENERATION_REASONING_EFFORT } from "@aoki/contracts/model";
+import type { ServerProvider } from "@aoki/contracts/server";
+import type { CodexSettings } from "@aoki/contracts/settings";
+import { resolveSpawnCommand } from "@aoki/shared/shell";
+import { compareSemverVersions, parseSemver } from "@aoki/shared/semver";
 
 import { resolveAttachmentPath } from "../attachmentStore.ts";
 import * as ServerConfig from "../config.ts";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
+import { expandHomePath } from "@aoki/provider-core/server/pathExpansion";
 import {
   codexExecLaunchArgs,
   codexMcpListLaunchArgs,
   resolveCodexLaunchArgs,
 } from "../provider/codexLaunchArgs.ts";
 import { codexAppServerEnvironment, probeCodexCliVersion } from "../provider/CodexProvider.ts";
-import * as TextGenerationOperations from "@t3tools/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@aoki/provider-core/server/textGenerationOperations";
 import {
   normalizeCliError,
   toJsonSchemaObject,
-} from "@t3tools/provider-core/server/textGenerationUtils";
+} from "@aoki/provider-core/server/textGenerationUtils";
 import {
   codexModelFamily,
   getModelSelectionStringOptionValue,
   readCustomModelEntries,
-} from "@t3tools/shared/model";
+} from "@aoki/shared/model";
 import { getCodexServiceTierOptionValue } from "../codexModelOptions.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 
 const CODEX_TIMEOUT_MS = 180_000;
 const CODEX_MCP_LIST_TIMEOUT_MS = 10_000;
@@ -99,7 +99,7 @@ export const makeCodexTextGeneration = Effect.fn("makeCodexTextGeneration")(func
   }),
   resolveRuntime?: Effect.Effect<
     import("../provider/CodexManagedRuntime.ts").CodexEffectiveRuntime,
-    import("@t3tools/contracts/providerSetup").ProviderSetupError,
+    import("@aoki/contracts/providerSetup").ProviderSetupError,
     Scope.Scope
   >,
 ) {
@@ -135,7 +135,7 @@ export const makeCodexTextGeneration = Effect.fn("makeCodexTextGeneration")(func
   ): Effect.Effect<string, TextGenerationError> =>
     fileSystem
       .makeTempFile({
-        prefix: `t3code-${prefix}-${process.pid}-`,
+        prefix: `aoki-${prefix}-${process.pid}-`,
       })
       .pipe(
         // Codex cannot open a path that runs through a symlinked temp directory (Arch's /tmp),

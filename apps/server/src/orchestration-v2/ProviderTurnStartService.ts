@@ -7,8 +7,8 @@ import {
   type CheckpointId,
   type MessageId,
   type ProviderTurnId,
-} from "@t3tools/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@t3tools/contracts/chatAttachment";
+} from "@aoki/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@aoki/contracts/chatAttachment";
 import {
   WORKSPACE_MISSING_ERROR_CODE,
   missingWorkspaceMessage,
@@ -28,17 +28,17 @@ import {
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
   RUN_STOPPED_BY_USER_REASON,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   classifyCodexManagedError,
   isCodexRejectedAudioInput,
 } from "../provider/CodexManagedErrors.ts";
-import { INDEFINITE_SNOOZE_UNTIL } from "@t3tools/contracts/settings";
-import { runRanAfter } from "@t3tools/shared/orchestrationV2ThreadError";
-import { DEFAULT_VARIANT_CHOICE_ID, modelSelectionsEqual } from "@t3tools/shared/model";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
-import { projectComposerContextForProvider } from "@t3tools/shared/composerContextReferences";
-import { expandAssistantCitationsForProvider } from "@t3tools/shared/assistantCitations";
+import { INDEFINITE_SNOOZE_UNTIL } from "@aoki/contracts/settings";
+import { runRanAfter } from "@aoki/shared/orchestrationV2ThreadError";
+import { DEFAULT_VARIANT_CHOICE_ID, modelSelectionsEqual } from "@aoki/shared/model";
+import { resolveAokiMcpToolId } from "@aoki/shared/aokiMcpToolPresentation";
+import { projectComposerContextForProvider } from "@aoki/shared/composerContextReferences";
+import { expandAssistantCitationsForProvider } from "@aoki/shared/assistantCitations";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -108,7 +108,7 @@ import {
   contextUsageForHandoff,
   historicalMessage,
   latestNativeContextUsage,
-} from "@t3tools/provider-core/server/handoffBudget";
+} from "@aoki/provider-core/server/handoffBudget";
 import {
   defersInlineContext,
   deliverContextHandoffs,
@@ -118,19 +118,19 @@ import {
   withInlineContext,
 } from "./ContextHandoffDelivery.ts";
 import { isProviderCommand, outputInstructions } from "./runOutput.ts";
-import { canSuggestPrompt } from "@t3tools/provider-core/server/promptSuggestion";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import { canSuggestPrompt } from "@aoki/provider-core/server/promptSuggestion";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
 import { joinWaitingSteers, restartSteerPrompt } from "./restartSteerPrompt.ts";
 import * as ProjectStore from "./ProjectStore.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
-import { unsentManualContinuationSource } from "@t3tools/shared/orchestrationV2ManualContinuation";
+import { unsentManualContinuationSource } from "@aoki/shared/orchestrationV2ManualContinuation";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import {
   ContextHandoffBackgroundWorkError,
   knownProviderFailureMessage,
   makeProviderFailure,
-} from "@t3tools/provider-core/server/failure";
+} from "@aoki/provider-core/server/failure";
 import { SNOOZED_WAKE_NOTE } from "./pullRequestWatch.ts";
 import * as RunExecutionService from "./RunExecutionService.ts";
 import * as RuntimePolicy from "./RuntimePolicy.ts";
@@ -518,7 +518,7 @@ export const isProviderTurnStartRunStateMissingError = Schema.is(
 const RESUME_PROMPT = "Continue where you left off.";
 
 const START_GAVE_UP_MESSAGE =
-  "T3 Code could not start this turn. Send the message again; if it keeps failing, check the server logs.";
+  "Aoki could not start this turn. Send the message again; if it keeps failing, check the server logs.";
 
 const startFailureMessage = (error: Error): string => {
   const nestedCause = "cause" in error ? error.cause : undefined;
@@ -554,7 +554,7 @@ export interface ProviderTurnStartServiceV2Shape {
 export class ProviderTurnStartServiceV2 extends Context.Service<
   ProviderTurnStartServiceV2,
   ProviderTurnStartServiceV2Shape
->()("t3/orchestration-v2/ProviderTurnStartService/ProviderTurnStartServiceV2") {}
+>()("aoki/orchestration-v2/ProviderTurnStartService/ProviderTurnStartServiceV2") {}
 
 export const layer: Layer.Layer<
   ProviderTurnStartServiceV2,
@@ -721,7 +721,7 @@ export const layer: Layer.Layer<
                 (candidate.providerTurnId === null ||
                   candidate.providerTurnId === providerTurnId) &&
                 candidate.toolNonExecutionKind !== "declined" &&
-                resolveT3McpToolId(candidate.toolName) === "t3_worktree_handoff" &&
+                resolveAokiMcpToolId(candidate.toolName) === "t3_worktree_handoff" &&
                 (!Predicate.hasProperty(candidate.input, "branch") ||
                   candidate.input.branch === thread.branch),
             );

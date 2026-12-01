@@ -1,5 +1,5 @@
-import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedProjectRef } from "@t3tools/contracts/environment";
+import type { EnvironmentId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedProjectRef } from "@aoki/contracts/environment";
 import {
   isListedThreadLineage,
   isOlderSettledDelegatedShell,
@@ -10,7 +10,7 @@ import {
   type OrchestrationV2SearchThreadsInput,
   type OrchestrationV2ThreadFamily,
   type OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

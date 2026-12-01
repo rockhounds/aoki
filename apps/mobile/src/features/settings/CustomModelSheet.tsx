@@ -18,10 +18,10 @@ import {
   withOption,
   withOptionPreset,
   withoutOption,
-} from "@t3tools/client-runtime/custom-model-editor";
-import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
-import type { CustomModelDefinition } from "@t3tools/shared/model";
+} from "@aoki/client-runtime/custom-model-editor";
+import type { ProviderDriverKind } from "@aoki/contracts/providerInstance";
+import type { ServerProviderModel } from "@aoki/contracts/server";
+import type { CustomModelDefinition } from "@aoki/shared/model";
 import { type Msg, useGT, useMessages } from "gt-react-native";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Keyboard, View } from "react-native";
@@ -127,7 +127,7 @@ export function CustomModelSheet(props: {
   const remove = (slug: string) => store(customModels.filter((entry) => entry.slug !== slug));
   // The environment can change while the question is open, and again during the save.
   const latest = useRef({ remove, onRemoved: props.onRemoved });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the native alert calls back later, and must act on the models of that moment
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- the native alert calls back later, and must act on the models of that moment
   useLayoutEffect(() => {
     latest.current = { remove, onRemoved: props.onRemoved };
   });

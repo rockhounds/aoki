@@ -1,4 +1,4 @@
-import type { VcsListRefsResult } from "@t3tools/contracts/git";
+import type { VcsListRefsResult } from "@aoki/contracts/git";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it } from "vite-plus/test";

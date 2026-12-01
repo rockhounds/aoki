@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
+import { managedCapabilityDenial } from "@aoki/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import {
   ChevronRightIcon,
@@ -12,13 +12,13 @@ import {
 } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
-import { AuthRelayWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { AuthRelayWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   connectReachabilityHelpUrl,
   formatConnectReachable,
-} from "@t3tools/contracts/environmentHttp";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aoki/contracts/environmentHttp";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
 import {
   connectionRoutes,
   hasSavedBearerRoute,
@@ -28,7 +28,7 @@ import {
   environmentMcpUrl,
   localEnvironmentMcpUrl,
   type ConnectionCatalogEntry,
-} from "@t3tools/client-runtime/connection";
+} from "@aoki/client-runtime/connection";
 import * as Option from "effect/Option";
 import { mSource, msg, T, useGT, useMessages, plural, part } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
@@ -66,12 +66,12 @@ import {
 } from "~/versionSkew";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
 import { useT3ConnectTurnOn } from "~/cloud/useT3ConnectTurnOn";
-import { accessSettingTarget, tunnelOffQuestion } from "@t3tools/client-runtime/access-settings";
+import { accessSettingTarget, tunnelOffQuestion } from "@aoki/client-runtime/access-settings";
 import { requestConfirmDialog } from "~/confirmDialog";
 import { useAccessSettingsEnvironment } from "./AccessSettingsSection";
 import { useCloudLinkController } from "~/cloud/useCloudLinkController";
 import { useCloudLinkStatePoll, usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
-import { t3ConnectMcpUrl } from "@t3tools/client-runtime/t3-connect-state";
+import { t3ConnectMcpUrl } from "@aoki/client-runtime/aoki-connect-state";
 import { useManagedTunnelUsage } from "~/cloud/managedRelayState";
 import { useT3ConnectAccountPage } from "../clerk/T3ConnectAccountPages";
 import { TunnelLimitAlert, TunnelUsageMeter, TunnelUsageMeterSkeleton } from "../cloud/TunnelUsage";
@@ -419,7 +419,7 @@ export function SavedBackendListRow({
         <OutdatedServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a T3 server inside sentences such as {serverLabel} updated",
+            context: "names an Aoki server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           fromVersion={lastDescriptor?.serverVersion}
           targetVersion={APP_VERSION}
@@ -431,7 +431,7 @@ export function SavedBackendListRow({
         <ServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a T3 server inside sentences such as {serverLabel} updated",
+            context: "names an Aoki server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           selfUpdate={resolveServerSelfUpdateCapability(environment.serverConfig)}
           installation={environment.serverConfig?.environment.capabilities.serverInstallation}
@@ -822,7 +822,7 @@ function ConfiguredCloudLinkRow({
   const refreshOnOpen = useEffectEvent(() => {
     if (!cloudLinkState.isPending) cloudLinkState.refresh();
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- refreshes the cloud link state once when this row opens
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- refreshes the cloud link state once when this row opens
   useEffect(() => {
     refreshOnOpen();
   }, []);
@@ -974,12 +974,12 @@ function ConfiguredCloudLinkRow({
       ) : linkRevoked ? (
         <SettingsRow
           title={setting("t3-connect").title}
-          description={gt`This environment was removed from T3 Connect. Run \`t3 connect link\` on the host to link it again.`}
+          description={gt`This environment was removed from T3 Connect. Run \`aoki connect link\` on the host to link it again.`}
         />
       ) : (
         <SettingsRow
           title={setting("t3-connect").title}
-          description={gt`Run \`t3 connect link\` on the host, then restart T3 Code there.`}
+          description={gt`Run \`aoki connect link\` on the host, then restart Aoki there.`}
         />
       )}
       {signedOut && showSwitch ? null : (

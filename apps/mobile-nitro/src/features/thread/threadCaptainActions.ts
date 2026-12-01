@@ -1,24 +1,24 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   type CaptainGroupOffer,
   makeCaptain,
   moveThreadsWithOneUndo,
-} from "@t3tools/client-runtime/state/captain";
+} from "@aoki/client-runtime/state/captain";
 import {
   captainClaimEnvironments,
   captainLinkDraft,
   type CaptainLinkNeed,
   type CaptainMove,
   offerCaptainLinkWithAlert,
-} from "@t3tools/client-runtime/state/captain-moves";
-import { linkableMachines } from "@t3tools/client-runtime/link-request";
+} from "@aoki/client-runtime/state/captain-moves";
+import { linkableMachines } from "@aoki/client-runtime/link-request";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import * as Result from "effect/Result";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";

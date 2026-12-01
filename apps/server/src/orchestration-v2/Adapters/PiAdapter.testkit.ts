@@ -4,11 +4,11 @@ import {
   ProviderReplayEntry,
   type ProviderReplayTranscript,
   type ProviderReplayEntry as ProviderReplayEntryType,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   ProviderInstanceId,
   type ResolvedProviderInstanceEnvironment,
-} from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/providerInstance";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -19,14 +19,14 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import type { ProviderReplayGate } from "@t3tools/provider-testing/replayGate";
-import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapterDriver";
+import type { ProviderReplayGate } from "@aoki/provider-testing/replayGate";
+import * as TestProviderHost from "@aoki/provider-testing/TestProviderHost";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import { ProviderAdapterDriverCreateError } from "@aoki/provider-core/server/adapterDriver";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import type { OrchestratorV2ProviderReplayHarness } from "../../../testkit/ProviderReplayHarness.ts";
-import { PI_PROVIDER, PiAdapterDriver } from "@t3tools/provider-pi/server";
-import { PiDriver } from "@t3tools/provider-pi/server/driver";
+import { PI_PROVIDER, PiAdapterDriver } from "@aoki/provider-pi/server";
+import { PiDriver } from "@aoki/provider-pi/server/driver";
 
 export const PI_RPC_REPLAY_PROTOCOL = "pi.rpc-jsonl";
 export const PI_REPLAY_ANY = "<any>";

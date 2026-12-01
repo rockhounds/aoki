@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 test(
   "Going back from an unsent draft reveals the reopened thread in the sidebar",
@@ -41,7 +41,7 @@ test(
 
     const threadRow = browser.locator(`[data-sidebar-row$=":${thread.threadId}"]`);
     await threadRow.waitFor({ timeout: 120_000 });
-    await screen.getByRole("link", "T3 Code home").click();
+    await screen.getByRole("link", "Aoki home").click();
     await browser.locator("[data-draft-project-trigger]").waitFor();
 
     await screen.getByRole("combobox", "Projects", { exact: true }).click();

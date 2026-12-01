@@ -1,12 +1,12 @@
-import { toServerClock } from "@t3tools/client-runtime/clock";
-import type { ThreadStructure } from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { toServerClock } from "@aoki/client-runtime/clock";
+import type { ThreadStructure } from "@aoki/client-runtime/state/shell";
+import type { EnvironmentId, RunId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import {
   pendingWorktreeSetupStage,
   WORKTREE_SETUP_STAGE_ORDER,
   type WorktreeSetupSnapshot,
-} from "@t3tools/contracts/worktreeSetup";
+} from "@aoki/contracts/worktreeSetup";
 import { useState } from "react";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { useThreadStructureValue } from "../../state/entities";
@@ -24,7 +24,7 @@ import {
   resolveWorktreeSetupProgress,
   type HeldWorktreeSetup,
 } from "../ChatView.logic";
-import { worktreeSetupAgentStarted } from "@t3tools/client-runtime/worktree-setup";
+import { worktreeSetupAgentStarted } from "@aoki/client-runtime/worktree-setup";
 
 // Share in-flight preparation retries across ChatView instances.
 const retryingWorkspacePreparationRunIds = new Set<RunId>();

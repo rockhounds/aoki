@@ -2,7 +2,7 @@ import * as Path from "effect/Path";
 import * as CodexSampleUsage from "../../usage/CodexSampleUsage.ts";
 import { ServerConfig } from "../../config.ts";
 import * as ServerSettings from "../../serverSettings.ts";
-import { historyResponseItems } from "@t3tools/provider-core/server/handoffBudget";
+import { historyResponseItems } from "@aoki/provider-core/server/handoffBudget";
 import { recordCodexSteers } from "./CodexSteerReceipts.ts";
 import {
   makeProviderTextDeltaCoalescer,
@@ -21,19 +21,19 @@ import {
   ScheduledTaskId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   TOOL_STOPPED_AWAITING_APPROVAL,
   type OrchestrationV2ProviderThread,
   type OrchestrationV2ProviderTurn,
   type OrchestrationV2RuntimeRequest,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ProviderApprovalDecision } from "@t3tools/contracts/providerPolicy";
-import { ProviderSetupError } from "@t3tools/contracts/providerSetup";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
-import { CodexSettings, ServerSettingsError } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ProviderApprovalDecision } from "@aoki/contracts/providerPolicy";
+import { ProviderSetupError } from "@aoki/contracts/providerSetup";
+import type { ServerProviderModel } from "@aoki/contracts/server";
+import { CodexSettings, ServerSettingsError } from "@aoki/contracts/settings";
 import { assert, describe, it } from "@effect/vitest";
 import * as CodexError from "effect-codex-app-server/errors";
 import * as CodexSchema from "effect-codex-app-server/schema";
@@ -55,18 +55,18 @@ import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import { PROMPT_SUGGESTION_INSTRUCTION } from "@t3tools/provider-core/server/promptSuggestion";
+import * as AdapterHarness from "@aoki/provider-testing/adapterHarness";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import * as ProviderEventLoggers from "@aoki/provider-core/server/ProviderEventLoggers";
+import { PROMPT_SUGGESTION_INSTRUCTION } from "@aoki/provider-core/server/promptSuggestion";
 import {
   expandAssistantCitationsForProvider,
   serializeAssistantCitation,
-} from "@t3tools/shared/assistantCitations";
-import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@t3tools/shared/mcpApp";
+} from "@aoki/shared/assistantCitations";
+import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@aoki/shared/mcpApp";
 
 import { resolveAttachmentPath, resolveAttachmentPathById } from "../../attachmentStore.ts";
 import { agentTools } from "../../mcp/resolveAgentTools.ts";
@@ -285,7 +285,7 @@ describe("CodexAdapter runtime policy", () => {
       }),
   );
 
-  it.effect("derives concrete Codex turn policies from every T3 runtime mode", () =>
+  it.effect("derives concrete Codex turn policies from every Aoki runtime mode", () =>
     Effect.gen(function* () {
       const build = (
         runtimeMode: "approval-required" | "auto-accept-edits" | "auto" | "full-access",
@@ -354,7 +354,7 @@ describe("CodexAdapter runtime policy", () => {
       });
       assert.deepEqual((yield* build("approval-required")).sandboxPolicy, { type: "readOnly" });
       assert.deepEqual((yield* build("full-access")).sandboxPolicy, { type: "dangerFullAccess" });
-      // The folder list reaches the model without T3 Code's MCP tools.
+      // The folder list reaches the model without Aoki's MCP tools.
       assert.deepEqual(Object.keys(autoAcceptEdits.additionalContext ?? {}), ["t3_code_workspace"]);
       assert.include(
         autoAcceptEdits.additionalContext?.["t3_code_workspace"]?.value,
@@ -430,7 +430,7 @@ describe("CodexAdapter native protocol logging", () => {
             payload: {
               id: requestId,
               method: "thread/start",
-              params: { config: { "shell_environment_policy.set.T3CODE_THREAD_ID": appThreadId } },
+              params: { config: { "shell_environment_policy.set.AOKI_THREAD_ID": appThreadId } },
             },
           });
           yield* protocolLogger({
@@ -677,7 +677,7 @@ const CODEX_TEST_RUNTIME_POLICY = ProviderAdapter.ProviderAdapterRuntimePolicy.m
   interactionMode: "default",
   cwd: "/workspace",
 });
-const T3_THREAD_ENV_KEY = "shell_environment_policy.set.T3CODE_THREAD_ID";
+const T3_THREAD_ENV_KEY = "shell_environment_policy.set.AOKI_THREAD_ID";
 const threadEnvOf = (params: unknown) =>
   Predicate.hasProperty(params, "config") && Predicate.hasProperty(params.config, T3_THREAD_ENV_KEY)
     ? params.config[T3_THREAD_ENV_KEY]
@@ -910,7 +910,7 @@ describe("CodexAdapter session lifecycle & initialize", () => {
       assert.instanceOf(failure.cause, ProviderSetupError);
       assert.equal(
         failure.cause.message,
-        "Codex 0.144.3 does not work with this T3 Code release. Update Codex to >=0.159.0, then retry.",
+        "Codex 0.144.3 does not work with this Aoki release. Update Codex to >=0.159.0, then retry.",
       );
     }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
   );
@@ -1063,7 +1063,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
       expectedOwn: false,
     },
   ])(
-    "shows approval from $serverName (asked=$asked, mode=$runtimeMode) as T3 Code's own: $expectedOwn",
+    "shows approval from $serverName (asked=$asked, mode=$runtimeMode) as Aoki's own: $expectedOwn",
     ({ serverName, asked, runtimeMode, decision, expectedOwn }) =>
       Effect.gen(function* () {
         const message = "Push tools and run this repository's hook file .husky/pre-push?";
@@ -1090,7 +1090,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
         const ownAsked = asked
           ? yield* sessions.recordApprovalRequest(harness.defaultThreadId, { message, pushHooks })
           : undefined;
-        // Another call's request answered while this one waits leaves this one T3 Code's own.
+        // Another call's request answered while this one waits leaves this one Aoki's own.
         const unrelated = yield* sessions.recordApprovalRequest(harness.defaultThreadId, {
           message: "Push docs and run this repository's hook file .husky/pre-push?",
         });
@@ -1488,7 +1488,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
   );
 
   // Pull request watch updates and delegated task results wake the parent this way.
-  it.effect("marks a T3 notification wake as not typed by the user", () =>
+  it.effect("marks an Aoki notification wake as not typed by the user", () =>
     Effect.gen(function* () {
       const { thread, controller } = yield* openCodexHarness();
       const turn = yield* thread.startTurn("Update on pull request #1", {
@@ -2046,7 +2046,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
                 args: ["shared.js"],
                 env: [
                   { name: "SOURCE", value: "pilot", sensitive: false },
-                  { name: "T3CODE_THREAD_ID", value: "stale", sensitive: false },
+                  { name: "AOKI_THREAD_ID", value: "stale", sensitive: false },
                 ],
               },
             },
@@ -2132,21 +2132,21 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
       const config = startParams?.config ?? {};
       assert.equal(config[T3_THREAD_ENV_KEY], `thread-${scenario}`);
       // Codex finds a server's saved tools by its env, so one that changes per load loses them.
-      assert.notProperty(config, "mcp_servers.envprobe.env.T3CODE_LISTENER_OWNER");
+      assert.notProperty(config, "mcp_servers.envprobe.env.AOKI_LISTENER_OWNER");
       // A gateway that only gets a browser server's package as an argument is another server.
       for (const name of ["envprobe", "gateway", "wrapped"])
-        assert.equal(config[`mcp_servers.${name}.env.T3CODE_THREAD_ID`], `thread-${scenario}`);
-      assert.equal(config["mcp_servers.envprobe.env.T3CODE_MCP_SERVER"], "1");
+        assert.equal(config[`mcp_servers.${name}.env.AOKI_THREAD_ID`], `thread-${scenario}`);
+      assert.equal(config["mcp_servers.envprobe.env.AOKI_MCP_SERVER"], "1");
       // Codex finds a server's saved tools by its env, so a browser server's is the same in every
       // thread. The start limit is what differs, or Codex could share the browser.
-      assert.notProperty(config, "mcp_servers.playwright.env.T3CODE_THREAD_ID");
+      assert.notProperty(config, "mcp_servers.playwright.env.AOKI_THREAD_ID");
       const playwrightLimit = Number(config["mcp_servers.playwright.startup_timeout_sec"]);
       assert.isTrue(playwrightLimit > 60 && playwrightLimit < 61);
       const devtools = config["mcp_servers.devtools"] as {
         readonly env: unknown;
         readonly startup_timeout_sec: number;
       };
-      assert.deepEqual(devtools.env, { T3CODE_MCP_SERVER: "1" });
+      assert.deepEqual(devtools.env, { AOKI_MCP_SERVER: "1" });
       assert.isTrue(devtools.startup_timeout_sec > 30 && devtools.startup_timeout_sec < 31);
       // Threads with the same limit could share a browser. A string hash gave these two the same.
       for (const id of [
@@ -2165,12 +2165,12 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
       assert.deepEqual(config["mcp_servers.shared"], {
         command: "node",
         args: ["shared.js"],
-        env: { SOURCE: "pilot", T3CODE_THREAD_ID: `thread-${scenario}`, T3CODE_MCP_SERVER: "1" },
+        env: { SOURCE: "pilot", AOKI_THREAD_ID: `thread-${scenario}`, AOKI_MCP_SERVER: "1" },
       });
       assert.deepEqual(config["mcp_servers.managed"], {
         command: "node",
         args: [],
-        env: { T3CODE_THREAD_ID: `thread-${scenario}`, T3CODE_MCP_SERVER: "1" },
+        env: { AOKI_THREAD_ID: `thread-${scenario}`, AOKI_MCP_SERVER: "1" },
       });
       // Codex merges entries of one name and refuses a command with a URL, so its own one stays.
       assert.notProperty(config, "mcp_servers.switched");
@@ -2996,7 +2996,7 @@ describe("CodexAdapter compaction, hooks, audio, effort & thread resume", () => 
     { userAgent: "T3 Code/0.156.1", restores: true },
     { userAgent: "T3 Code/0.171.0", restores: false },
   ])(
-    "handles T3 context restoration after compaction on $userAgent (restores=$restores)",
+    "handles Aoki context restoration after compaction on $userAgent (restores=$restores)",
     ({ userAgent, restores }) =>
       Effect.gen(function* () {
         const wireOrder: Array<string> = [];
@@ -3302,7 +3302,7 @@ describe("CodexAdapter compaction, hooks, audio, effort & thread resume", () => 
                 const mk = (id: string) => ({
                   type: itemType,
                   id,
-                  ...(itemType === "webSearch" ? { query: "T3 Code", action: null } : {}),
+                  ...(itemType === "webSearch" ? { query: "Aoki", action: null } : {}),
                 });
                 yield* controller.emitItem({
                   phase: "started",
@@ -3957,7 +3957,7 @@ describe("CodexAdapter compaction, hooks, audio, effort & thread resume", () => 
       assert.isString(load);
       const resumed = yield* thread.resume();
       assert.equal(harness.session.listenerLoadId?.(resumed), load);
-      const ownerKey = "shell_environment_policy.set.T3CODE_LISTENER_OWNER";
+      const ownerKey = "shell_environment_policy.set.AOKI_LISTENER_OWNER";
       const owner = `${encodeURIComponent(harness.session.providerSessionId)}/${load}`;
       for (const request of controller.requests()) {
         if (request.method === "thread/start" || request.method === "thread/resume") {
@@ -6722,7 +6722,7 @@ describe("CodexAdapter background commands, Stop containment & MCP apps", () => 
       const item = harness.turnItems().findLast((entry) => entry.type === "dynamic_tool");
       assert.equal(item?.status, "failed");
       assert.deepEqual(item?.output, {
-        error: "The turn ended before T3 Code could deliver the audio.",
+        error: "The turn ended before Aoki could deliver the audio.",
       });
       assert.isEmpty(harness.eventsOf("message.updated"));
       assert.isFalse(yield* hasPendingBackgroundWork);
@@ -6780,7 +6780,7 @@ describe("CodexAdapter background commands, Stop containment & MCP apps", () => 
         .flatMap((item) =>
           item.type === "dynamic_tool" && item.status === "failed" ? [item.output] : [],
         );
-      const notice = { error: "T3 Code could not save the generated audio." };
+      const notice = { error: "Aoki could not save the generated audio." };
       assert.deepEqual(failures, [[{ type: "text", text: "Quota exceeded" }], notice, notice]);
       assert.isEmpty(harness.eventsOf("message.updated"));
     }).pipe(

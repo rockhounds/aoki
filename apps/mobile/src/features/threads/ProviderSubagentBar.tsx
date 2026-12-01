@@ -1,10 +1,10 @@
-import { toServerClock } from "@t3tools/client-runtime/clock";
+import { toServerClock } from "@aoki/client-runtime/clock";
 import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
-} from "@t3tools/client-runtime/state/thread-execution";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { isOrchestrationV2WorkActive } from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/client-runtime/state/thread-execution";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { isOrchestrationV2WorkActive } from "@aoki/contracts/orchestrationV2";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { View } from "react-native";
@@ -54,7 +54,7 @@ export function ProviderSubagentBar(props: {
               size={16}
             />
           ) : null}
-          <Text numberOfLines={1} className="min-w-0 shrink font-t3-bold text-sm text-foreground">
+          <Text numberOfLines={1} className="min-w-0 shrink font-aoki-bold text-sm text-foreground">
             {props.modelLabel}
           </Text>
           {props.effortLabel === null ? null : (

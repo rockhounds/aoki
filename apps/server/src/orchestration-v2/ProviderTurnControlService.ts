@@ -1,5 +1,5 @@
-import { projectComposerContextForProvider } from "@t3tools/shared/composerContextReferences";
-import { Quiescence } from "@t3tools/shared/Quiescence";
+import { projectComposerContextForProvider } from "@aoki/shared/composerContextReferences";
+import { Quiescence } from "@aoki/shared/Quiescence";
 import {
   MessageId,
   ProviderSessionId,
@@ -8,9 +8,9 @@ import {
   RunAttemptId,
   ThreadId,
   type NodeId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { withMessageSenderNote } from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { withMessageSenderNote } from "@aoki/contracts/orchestrationV2";
 import type * as DateTime from "effect/DateTime";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -20,7 +20,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as ServerConfig from "../config.ts";
 import * as McpAppModelContext from "../mcpApps/McpAppModelContext.ts";
 import * as EventSink from "./EventSink.ts";
@@ -111,7 +111,7 @@ export interface ProviderTurnControlServiceV2Shape {
 export class ProviderTurnControlServiceV2 extends Context.Service<
   ProviderTurnControlServiceV2,
   ProviderTurnControlServiceV2Shape
->()("t3/orchestration-v2/ProviderTurnControlService/ProviderTurnControlServiceV2") {}
+>()("aoki/orchestration-v2/ProviderTurnControlService/ProviderTurnControlServiceV2") {}
 
 export const layer: Layer.Layer<
   ProviderTurnControlServiceV2,

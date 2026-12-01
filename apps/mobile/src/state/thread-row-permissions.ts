@@ -1,16 +1,16 @@
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { sessionDeniesScope } from "@t3tools/client-runtime/state/session";
+import { offersLinkedEnvironments } from "@aoki/client-runtime/link-request";
+import { sessionDeniesScope } from "@aoki/client-runtime/state/session";
 import {
   AuthOrchestrationOperateScope,
   sessionGrantsScope,
   type AuthSessionState,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerConfig } from "@t3tools/contracts/server";
+} from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ServerConfig } from "@aoki/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
-import { canShareWithGuest } from "@t3tools/client-runtime/state/guest-share";
+import { canShareWithGuest } from "@aoki/client-runtime/state/guest-share";
 
 export interface ThreadRowPermissions {
   readonly canOperateThread: boolean;
@@ -19,7 +19,7 @@ export interface ThreadRowPermissions {
   readonly canMoveThreads: boolean;
   /** The machine has Thread groups on and this connection may change its threads. */
   readonly canGroupThreads: boolean;
-  /** The machine has T3 Captains on, so its threads can become captains. */
+  /** The machine has Aoki Captains on, so its threads can become captains. */
   readonly captainsEnabled: boolean;
 }
 

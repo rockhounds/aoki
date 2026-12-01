@@ -12,23 +12,23 @@ import * as Result from "effect/Result";
 import * as Semaphore from "effect/Semaphore";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 
-import type { RepositoryIdentity } from "@t3tools/contracts/environment";
+import type { RepositoryIdentity } from "@aoki/contracts/environment";
 import {
   PullRequestOperationError,
   type PullRequestDetail,
   type PullRequestRef,
   type PullRequestStack,
-} from "@t3tools/contracts/pullRequest";
+} from "@aoki/contracts/pullRequest";
 import type {
   PullRequestReviewGuide,
   PullRequestReviewGuideResult,
   PullRequestReviewGuideRun,
-} from "@t3tools/contracts/pullRequestReviewGuide";
-import type { ThreadPullRequestKey } from "@t3tools/contracts/threadPullRequest";
-import type { ReviewGuideStackLayer } from "@t3tools/provider-core/server/textGeneration";
-import { withoutRemoteUrlCredentials } from "@t3tools/shared/cloneUrl";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
+} from "@aoki/contracts/pullRequestReviewGuide";
+import type { ThreadPullRequestKey } from "@aoki/contracts/threadPullRequest";
+import type { ReviewGuideStackLayer } from "@aoki/provider-core/server/textGeneration";
+import { withoutRemoteUrlCredentials } from "@aoki/shared/cloneUrl";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { resolveProjectSettings } from "@aoki/shared/projectSettings";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 
 import * as ServerConfig from "../config.ts";
@@ -74,7 +74,7 @@ export class PullRequestReviewGuideService extends Context.Service<
       PullRequestService.PullRequestError
     >;
   }
->()("t3/pullRequest/PullRequestReviewGuideService") {}
+>()("aoki/pullRequest/PullRequestReviewGuideService") {}
 
 const keyString = (key: ThreadPullRequestKey) => `${key.host}/${key.repository}#${key.number}`;
 

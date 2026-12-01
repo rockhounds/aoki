@@ -1,4 +1,4 @@
-import type { AuthEnvironmentScope } from "@t3tools/contracts/auth";
+import type { AuthEnvironmentScope } from "@aoki/contracts/auth";
 import {
   AuthSessionId,
   CheckpointId,
@@ -12,17 +12,17 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@t3tools/contracts/chatAttachment";
+} from "@aoki/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@aoki/contracts/chatAttachment";
 import {
   ORCHESTRATION_PROTOCOL_HEADER,
   ORCHESTRATION_PROTOCOL_VERSION_TEXT,
-} from "@t3tools/contracts/environment";
+} from "@aoki/contracts/environment";
 import {
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
-} from "@t3tools/contracts/environmentHttp";
+} from "@aoki/contracts/environmentHttp";
 import {
   OrchestrationV2AppThread,
   OrchestrationV2ConversationMessage,
@@ -35,12 +35,12 @@ import {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2TurnItem,
   OrchestrationV2ThreadTranscript,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import { expect, it } from "@effect/vitest";
-import { boundedSnapshotProjection } from "@t3tools/shared/orchestrationV2BoundedSnapshot";
-import { restoreHistoryPageBodies } from "@t3tools/shared/orchestrationV2DedupedBodies";
-import { threadTranscriptHeader } from "@t3tools/shared/threadTranscript";
+import { boundedSnapshotProjection } from "@aoki/shared/orchestrationV2BoundedSnapshot";
+import { restoreHistoryPageBodies } from "@aoki/shared/orchestrationV2DedupedBodies";
+import { threadTranscriptHeader } from "@aoki/shared/threadTranscript";
 import * as Effect from "effect/Effect";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

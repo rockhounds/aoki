@@ -13,12 +13,12 @@ import {
   revokeDevice,
   revokeOnEnvironments,
   waitingDevicesNote,
-} from "@t3tools/client-runtime/access-matrix";
-import { toServerClock } from "@t3tools/client-runtime/clock";
-import { forgetEndedPairingLinks } from "@t3tools/client-runtime/created-pairing-links";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/access-matrix";
+import { toServerClock } from "@aoki/client-runtime/clock";
+import { forgetEndedPairingLinks } from "@aoki/client-runtime/created-pairing-links";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { AuthAccessWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { getMessages, msg, useMessages } from "gt-react-native";
 import { useEffect } from "react";
@@ -78,7 +78,7 @@ export function useAccessClients(everywhere = false) {
 /** Drops the codes of links made here that were used, revoked or have expired. */
 export function useForgetEndedPairingLinks(nowMs: number) {
   const environments = useAtomValue(accessEnvironmentsAtom);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the server ends a link, and its code must then leave memory
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- the server ends a link, and its code must then leave memory
   useEffect(() => {
     forgetEndedPairingLinks(appAtomRegistry, (environmentId) => {
       const readable = environments.some(

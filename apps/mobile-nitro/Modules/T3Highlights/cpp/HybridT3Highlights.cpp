@@ -1,10 +1,10 @@
-// apps/mobile's modules/t3-highlights/cpp/HybridT3Highlights.cpp, on nitro-core's value ArrayBuffer.
+// apps/mobile's modules/aoki-highlights/cpp/HybridT3Highlights.cpp, on nitro-core's value ArrayBuffer.
 #include "HybridT3Highlights.hpp"
 
 #include <cstdint>
 #include <mutex>
 
-#include "t3_highlights.h"
+#include "aoki_highlights.h"
 
 namespace margelo::nitro::app::t3highlights {
 
@@ -24,7 +24,7 @@ std::optional<ArrayBuffer> HybridT3Highlights::tokenize(const std::string& sourc
 
   std::lock_guard lock(lexerMutex);
   const uint32_t* records = nullptr;
-  const int64_t count = t3_highlights_tokenize(reinterpret_cast<const uint8_t*>(source.data()),
+  const int64_t count = aoki_highlights_tokenize(reinterpret_cast<const uint8_t*>(source.data()),
                                                source.size(), languageId, &records);
   if (count < 0) return std::nullopt;
   const auto byteCount = static_cast<size_t>(count) * sizeof(uint32_t);

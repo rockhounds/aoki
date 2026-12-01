@@ -1,11 +1,11 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { isManagedSettingPath } from "@aoki/contracts/managedPolicy";
+import type { ServerSettings } from "@aoki/contracts/settings";
 import type {
   SourceControlDiscoveryResult,
   SourceControlProviderDiscoveryItem,
   SourceControlProviderKind,
-} from "@t3tools/contracts/sourceControl";
+} from "@aoki/contracts/sourceControl";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type M, msg, type Msg } from "gt-i18n";

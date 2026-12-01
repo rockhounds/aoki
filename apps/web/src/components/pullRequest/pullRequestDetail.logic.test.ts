@@ -1,20 +1,20 @@
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
+import { ProjectId } from "@aoki/contracts/baseSchemas";
 import type {
   PullRequestCheck,
   PullRequestComment,
   PullRequestDetail,
   PullRequestDetailView,
   PullRequestReviewThread,
-} from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+} from "@aoki/contracts/pullRequest";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it } from "vite-plus/test";
 import {
   formatComposerContextReference,
   projectComposerContextForProvider,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aoki/shared/composerContextReferences";
 import {
   reviewCommentContextLabel,
   reviewCommentContextRecord,

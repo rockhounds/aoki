@@ -10,12 +10,12 @@ import {
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
-import type { OrchestrationV2Run } from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+} from "@aoki/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@aoki/contracts/environment";
+import type { OrchestrationV2Run } from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
 import { assert, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -108,7 +108,7 @@ const makeMachine = Effect.fn(function* (
     Layer.provideMerge(Layer.succeedContext(linking)),
     Layer.provideMerge(layerThreads),
     Layer.provideMerge(
-      ServerConfig.layerTest(process.cwd(), { prefix: "t3-captain-claims-" }).pipe(
+      ServerConfig.layerTest(process.cwd(), { prefix: "aoki-captain-claims-" }).pipe(
         Layer.provide(NodeServices.layer),
       ),
     ),

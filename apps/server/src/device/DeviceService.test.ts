@@ -1,23 +1,23 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ThreadId } from "@aoki/contracts/baseSchemas";
 import {
   DeviceId,
   DeviceOperationError,
   LOCAL_DEVICE_HOST_ID,
   type DeviceSummary,
   type SshDeviceHostConfig,
-} from "@t3tools/contracts/device";
-import type { ServerSettings as Settings } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/device";
+import type { ServerSettings as Settings } from "@aoki/contracts/settings";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NetService from "@t3tools/shared/Net";
+import * as NetService from "@aoki/shared/Net";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
-import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@aoki/secret-provider-core/server/SecretResolver";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as PubSub from "effect/PubSub";
@@ -35,7 +35,7 @@ import * as ProcessRunner from "../processRunner.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as DeviceHost from "./DeviceHost.ts";
 import { makeDeviceHubOperations } from "./DeviceHubOperations.ts";
-import { NodeRuntimeUnavailableError } from "@t3tools/shared/nodeRuntime";
+import { NodeRuntimeUnavailableError } from "@aoki/shared/nodeRuntime";
 
 import * as DeviceService from "./DeviceService.ts";
 import { agentDeviceSession, releaseAgentDeviceSession } from "./AgentDeviceTarget.ts";
@@ -1448,7 +1448,7 @@ it.effect("a failed tool update reports a safe exit failure", () =>
       Layer.mergeAll(
         ServerSettings.layerTest({ enableDeviceSupport: true }),
         layerSecretResolver,
-        ServerConfig.layerTest(process.cwd(), { prefix: "t3-device-update-" }),
+        ServerConfig.layerTest(process.cwd(), { prefix: "aoki-device-update-" }),
         NodeCrypto.layer,
         NetService.layer,
       ).pipe(Layer.provideMerge(NodeServices.layer)),
@@ -1734,13 +1734,13 @@ describe("locating a device id across hosts", () => {
 
   it.effect("opens a running emulator by its AVD name when it booted before open refreshed", () =>
     withHosts(
-      [listingHost(macMini, [{ id: "emulator-5554", name: "T3_Agent_Fold_API37" }])],
+      [listingHost(macMini, [{ id: "emulator-5554", name: "Aoki_Agent_Fold_API37" }])],
       (service) =>
         Effect.gen(function* () {
           const opened = yield* service.open({
             threadId,
             hostId: "mac-mini",
-            deviceId: DeviceId.make("T3_Agent_Fold_API37"),
+            deviceId: DeviceId.make("Aoki_Agent_Fold_API37"),
             platform: "android",
           });
           expect(opened).toMatchObject({

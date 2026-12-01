@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import * as Updates from "expo-updates";
 // Metro namespace imports evaluate unrelated React Native getters, including unavailable native modules.
 import { AppState } from "react-native";
@@ -10,7 +10,7 @@ import {
   reportAtomCommandResult,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 
 export type AppUpdateCheckState =
   | "idle"
@@ -439,7 +439,7 @@ async function defaultFlushPendingWrites(): Promise<void> {
 async function defaultHasUnsavedDictation(): Promise<boolean> {
   const [{ voiceInputBlocksSubmission }, { appAtomRegistry }, { voiceInputAtom }] =
     await Promise.all([
-      import("@t3tools/client-runtime/voice-input"),
+      import("@aoki/client-runtime/voice-input"),
       import("../../state/atom-registry"),
       import("../voice-input/VoiceInputProvider"),
     ]);

@@ -2,18 +2,18 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   type EnvironmentUpdateCheck,
   environmentUpdateView,
-} from "@t3tools/client-runtime/environment-page";
-import { managedUpdatesDenial } from "@t3tools/client-runtime/contract-labels";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+} from "@aoki/client-runtime/environment-page";
+import { managedUpdatesDenial } from "@aoki/client-runtime/contract-labels";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthEnvironmentMaintainScope, sessionGrantsScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { sessionPermissionsUnavailableMessage } from "@t3tools/shared/authScopeOptions";
+} from "@aoki/client-runtime/state/runtime";
+import { AuthEnvironmentMaintainScope, sessionGrantsScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { sessionPermissionsUnavailableMessage } from "@aoki/shared/authScopeOptions";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -34,7 +34,7 @@ const failureText = (result: Extract<AtomCommandResult<unknown, unknown>, { _tag
   errorDisplayMessage(squashAtomCommandFailure(result), mNow) ??
   mNow(msg("The action could not be completed. Try again."));
 
-/** An environment's T3 Code version. Looks for a newer one once, when the page opens. */
+/** An environment's Aoki version. Looks for a newer one once, when the page opens. */
 export function useEnvironmentUpdate(input: {
   readonly environmentId: EnvironmentId;
   readonly label: string;
@@ -95,10 +95,10 @@ export function useEnvironmentUpdate(input: {
       message:
         desktop && !outdated
           ? m(
-              msg`Install ${{ product: "T3 Code" }} ${{ version: targetVersion }}. The desktop app will close and relaunch. Running threads may be interrupted.`,
+              msg`Install ${{ product: "Aoki" }} ${{ version: targetVersion }}. The desktop app will close and relaunch. Running threads may be interrupted.`,
             )
           : m(
-              msg`Install ${{ product: "T3 Code" }} ${{ version: targetVersion }}. The server will restart and reconnect. Running threads may be interrupted.`,
+              msg`Install ${{ product: "Aoki" }} ${{ version: targetVersion }}. The server will restart and reconnect. Running threads may be interrupted.`,
             ),
       confirmTitle: m(msg({ context: "verb, install an update" })`Update`),
     });

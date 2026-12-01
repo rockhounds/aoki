@@ -1,17 +1,17 @@
-import { CommandId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { DEFAULT_MODEL } from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { Project } from "@t3tools/contracts/project";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { DEFAULT_PROVIDER_INTERACTION_MODE } from "@t3tools/contracts/providerPolicy";
-import { sendingTelemetryTier } from "@t3tools/contracts/server";
+import { CommandId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { DEFAULT_MODEL } from "@aoki/contracts/model";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { Project } from "@aoki/contracts/project";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { DEFAULT_PROVIDER_INTERACTION_MODE } from "@aoki/contracts/providerPolicy";
+import { sendingTelemetryTier } from "@aoki/contracts/server";
 import {
   DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL,
   DEFAULT_SERVER_SETTINGS,
   resolveProviderInstanceEnabled,
-} from "@t3tools/contracts/settings";
-import { replaceHiddenModel } from "@t3tools/shared/listedModels";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
+} from "@aoki/contracts/settings";
+import { replaceHiddenModel } from "@aoki/shared/listedModels";
+import { resolveProjectSettings } from "@aoki/shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Console from "effect/Console";
 import * as Clock from "effect/Clock";
@@ -90,7 +90,7 @@ export class ServerRuntimeStartup extends Context.Service<
       effect: Effect.Effect<A, E>,
     ) => Effect.Effect<A, E | ServerRuntimeStartupError>;
   }
->()("t3/serverRuntimeStartup") {}
+>()("aoki/serverRuntimeStartup") {}
 
 interface QueuedCommand {
   readonly run: Effect.Effect<void, never>;
@@ -435,7 +435,7 @@ const resolveAutoBootstrapWelcomeTargets = Effect.gen(function* () {
 
 /** Prints the one-time admin pairing URL to stdout only; logger records reach trace files and collectors. */
 export const announceStartupPairingUrl = (pairingUrl: string) =>
-  Effect.logInfo("Authentication required. Open T3 Code using the pairing URL.").pipe(
+  Effect.logInfo("Authentication required. Open Aoki using the pairing URL.").pipe(
     Effect.andThen(Console.log(`  pairingUrl: ${pairingUrl}`)),
   );
 

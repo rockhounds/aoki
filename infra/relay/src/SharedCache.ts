@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
-const CACHE_NAME = "t3code-relay";
+const CACHE_NAME = "aoki-relay";
 // Postgres answers in about 15 ms, so waiting longer than this for the cache is never worth it.
 const CACHE_TIMEOUT = "250 millis";
 
@@ -18,7 +18,7 @@ export class SharedCache extends Context.Service<
     readonly get: (key: string) => Effect.Effect<string | undefined>;
     readonly put: (key: string, value: string, ttlSeconds: number) => Effect.Effect<void>;
   }
->()("t3code-relay/SharedCache") {}
+>()("aoki-relay/SharedCache") {}
 
 class SharedCacheError extends Schema.TaggedError<SharedCacheError>()("SharedCacheError", {
   operation: Schema.Literals(["read", "write"]),

@@ -1,8 +1,5 @@
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type {
-  TaskFolderError,
-  WorktreeLayoutCommandKind,
-} from "@t3tools/contracts/workspaceFolders";
+import type { ProjectId } from "@aoki/contracts/baseSchemas";
+import type { TaskFolderError, WorktreeLayoutCommandKind } from "@aoki/contracts/workspaceFolders";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -26,7 +23,7 @@ export class LayoutCommandApprovalWrites extends Context.Service<
       readonly command: string | null;
     }) => Effect.Effect<void, TaskFolderError>;
   }
->()("t3/workspace/LayoutCommandApprovalWrites") {}
+>()("aoki/workspace/LayoutCommandApprovalWrites") {}
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

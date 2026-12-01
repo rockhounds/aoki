@@ -7,14 +7,14 @@ import {
   type ProjectId,
   type RunId,
   type ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { canonicalJsonDigest } from "@t3tools/contracts/canonicalDigest";
-import { repositoryGroupingKeyOf } from "@t3tools/contracts/environment";
+} from "@aoki/contracts/baseSchemas";
+import { canonicalJsonDigest } from "@aoki/contracts/canonicalDigest";
+import { repositoryGroupingKeyOf } from "@aoki/contracts/environment";
 import {
   ORCHESTRATION_V2_BACKGROUND_WORK_RUNNING_CODE,
   type OrchestrationV2RemoteTaskChild,
   type OrchestrationV2Subagent,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   MAX_DELEGATION_CLAIMS_RELEASED,
   OrchestratorMcpCapabilitiesInput,
@@ -29,8 +29,8 @@ import {
   type OrchestratorMcpThreadSendInput,
   type OrchestratorMcpThreadSendResult,
   type OrchestratorMcpThreadTimelineItem,
-} from "@t3tools/contracts/orchestratorMcp";
-import { type ProviderInstanceId, ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestratorMcp";
+import { type ProviderInstanceId, ProviderDriverKind } from "@aoki/contracts/providerInstance";
 import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -44,10 +44,10 @@ import * as Schedule from "effect/Schedule";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as Tool from "effect/ai/Tool";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import { withExecutedModelNote } from "@t3tools/provider-core/server/subagentProjection";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { projectsWithRepository } from "@t3tools/shared/repositoryProjects";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import { withExecutedModelNote } from "@aoki/provider-core/server/subagentProjection";
+import * as KeyedLock from "@aoki/shared/KeyedLock";
+import { projectsWithRepository } from "@aoki/shared/repositoryProjects";
 
 import * as ToolFailures from "../mcp/ToolFailures.ts";
 import * as McpInvocationContext from "../mcp/McpInvocationContext.ts";
@@ -95,7 +95,7 @@ const FOLLOW_MAX_BACKOFF = Duration.minutes(5);
 const FOLLOW_MAX_DEFECTS = 3;
 /** How a follower retries; tests step it by hand. */
 export const FollowRetrySchedule = Context.Reference<Schedule.Schedule<unknown>>(
-  "t3/peer/RemoteDelegation/FollowRetrySchedule",
+  "aoki/peer/RemoteDelegation/FollowRetrySchedule",
   {
     defaultValue: () =>
       Schedule.exponential(Duration.seconds(2)).pipe(
@@ -110,7 +110,7 @@ export const FollowRetrySchedule = Context.Reference<Schedule.Schedule<unknown>>
 const CLAIM_MIN_AGE_MS = 60 * 60 * 1_000;
 /** How the recovery of false claims retries what it could not finish; tests step it by hand. */
 export const ClaimRecoveryRetrySchedule = Context.Reference<Schedule.Schedule<unknown>>(
-  "t3/peer/RemoteDelegation/ClaimRecoveryRetrySchedule",
+  "aoki/peer/RemoteDelegation/ClaimRecoveryRetrySchedule",
   {
     defaultValue: () =>
       Schedule.exponential(Duration.minutes(5)).pipe(
@@ -205,7 +205,7 @@ export class RemoteDelegation extends Context.Service<
      */
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
   }
->()("t3/peer/RemoteDelegation") {}
+>()("aoki/peer/RemoteDelegation") {}
 
 /** The other side refused because the thread there runs above this caller's modes. */
 const isModeRefusal = (error: OrchestratorMcpFailure) =>
@@ -347,7 +347,7 @@ const make = Effect.gen(function* () {
         .pipe(
           Effect.mapError(
             () =>
-              // oxlint-disable-next-line t3code/require-error-cause -- MCP wire failure with no cause field; any failed read is reported as thread not found
+              // oxlint-disable-next-line aoki/require-error-cause -- MCP wire failure with no cause field; any failed read is reported as thread not found
               new OrchestratorMcpFailure({
                 code: "thread_not_found",
                 message: "The calling thread was not found.",

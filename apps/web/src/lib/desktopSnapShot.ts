@@ -1,6 +1,6 @@
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { DesktopBridge } from "@t3tools/contracts/ipc";
+import { scopedThreadKey } from "@aoki/client-runtime/environment";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { DesktopBridge } from "@aoki/contracts/ipc";
 
 import { composerTargetKey, type DraftId, useComposerDraftStore } from "../composerDraftStore";
 

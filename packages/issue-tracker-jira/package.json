@@ -1,13 +1,13 @@
 {
-  "name": "@t3tools/issue-tracker-jira",
+  "name": "@aoki/issue-tracker-jira",
   "private": true,
   "type": "module",
   "exports": {
     "./server/driver": "./src/server/driver.ts"
   },
   "dependencies": {
-    "@t3tools/contracts": "workspace:*",
-    "@t3tools/source-control-core": "workspace:*",
+    "@aoki/contracts": "workspace:*",
+    "@aoki/source-control-core": "workspace:*",
     "effect": "catalog:",
     "remark-gfm": "catalog:",
     "remark-parse": "catalog:",

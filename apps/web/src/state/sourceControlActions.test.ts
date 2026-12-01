@@ -1,9 +1,6 @@
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-} from "@t3tools/contracts/auth";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aoki/contracts/auth";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";

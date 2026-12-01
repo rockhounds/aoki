@@ -4,8 +4,8 @@ import {
   type SettingsTextDrafts,
   withSentTexts,
   withSettingsTextDraft,
-} from "@t3tools/client-runtime/settings-text-drafts";
-import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/settings-text-drafts";
+import type { ServerSettingsPatch } from "@aoki/contracts/settings";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export type WorktreeTextKey = "branchNamePrefix" | "branchNameInstructions" | "worktreesDirectory";

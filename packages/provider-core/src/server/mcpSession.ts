@@ -1,7 +1,7 @@
-import type { ResolvedMcpServer, ThreadToolOverrides } from "@t3tools/contracts/agentTools";
-import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2AppThread } from "@t3tools/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ResolvedMcpServer, ThreadToolOverrides } from "@aoki/contracts/agentTools";
+import type { EnvironmentId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2AppThread } from "@aoki/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import * as Effect from "effect/Effect";
 
 /**
@@ -99,7 +99,7 @@ export interface McpProviderSessionConfig {
 }
 
 /**
- * A captain only talks and coordinates. Its brief is all it hears from T3 Code, so adapters leave
+ * A captain only talks and coordinates. Its brief is all it hears from Aoki, so adapters leave
  * the general instructions out, and the agent's own tools too where the provider can.
  */
 export const isCaptainSession = (

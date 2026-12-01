@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   setThemeDraftAdvanced,
   setThemeDraftColor,
@@ -8,8 +8,8 @@ import {
   themeDraftProblem,
   themeDraftSections,
   themeFromDraft,
-} from "@t3tools/client-runtime/theme-editor";
-import { customMobileThemeId, type MobileThemeAppearance } from "@t3tools/shared/mobileTheme";
+} from "@aoki/client-runtime/theme-editor";
+import { customMobileThemeId, type MobileThemeAppearance } from "@aoki/shared/mobileTheme";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";

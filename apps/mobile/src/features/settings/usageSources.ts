@@ -1,5 +1,5 @@
-import type { saveUsageSource } from "@t3tools/client-runtime/usage-sources";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import type { saveUsageSource } from "@aoki/client-runtime/usage-sources";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
 
 import { appAtomRegistry } from "../../state/atom-registry";
 import { serverEnvironment } from "../../state/server";

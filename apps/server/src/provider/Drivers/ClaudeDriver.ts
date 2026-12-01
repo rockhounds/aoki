@@ -1,6 +1,6 @@
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { ClaudeSettings } from "@t3tools/contracts/settings";
+import { ProviderDriverKind } from "@aoki/contracts/providerInstance";
+import type { ServerProvider } from "@aoki/contracts/server";
+import { ClaudeSettings } from "@aoki/contracts/settings";
 import * as Cache from "effect/Cache";
 import type * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -21,16 +21,16 @@ import {
   applyUsageLimitsUpdate,
   makeUnavailableUsageLimits,
   usageCredentialKeys,
-} from "@t3tools/provider-core/server/usageLimits";
+} from "@aoki/provider-core/server/usageLimits";
 
 import { makeClaudeTextGeneration } from "../../textGeneration/ClaudeTextGeneration.ts";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@aoki/provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@aoki/provider-core/server/ProviderHost";
 import * as ServerConfig from "../../config.ts";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import { makeLazyProviderAdapter } from "@t3tools/provider-core/server/lazyAdapter";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+import { expandHomePath } from "@aoki/provider-core/server/pathExpansion";
+import * as ProviderEventLoggers from "@aoki/provider-core/server/ProviderEventLoggers";
+import { makeLazyProviderAdapter } from "@aoki/provider-core/server/lazyAdapter";
+import { turnScopedSelectionTransition } from "@aoki/provider-core/server/selectionTransition";
 import {
   ClaudeAgentSdkQueryRunnerError,
   ClaudeProviderCapabilities,
@@ -50,8 +50,8 @@ import {
   type ClaudeCapabilitiesProbe,
   usesOauthToken,
 } from "../ClaudeProvider.ts";
-import { makeManagedServerProvider } from "@t3tools/provider-core/server/managedProvider";
-import * as ModelCatalog from "@t3tools/provider-core/server/ModelCatalog";
+import { makeManagedServerProvider } from "@aoki/provider-core/server/managedProvider";
+import * as ModelCatalog from "@aoki/provider-core/server/ModelCatalog";
 import {
   resolveClaudeModelCatalog,
   scopeClaudeUpgradeMessageToChannel,
@@ -64,14 +64,14 @@ import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@t3tools/provider-core/server/driver";
-import { withInstanceIdentity } from "@t3tools/provider-core/server/instanceIdentity";
-import { enrichProviderSnapshotWithVersionAdvisory } from "@t3tools/provider-core/server/maintenanceResolver";
+} from "@aoki/provider-core/server/driver";
+import { withInstanceIdentity } from "@aoki/provider-core/server/instanceIdentity";
+import { enrichProviderSnapshotWithVersionAdvisory } from "@aoki/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@t3tools/provider-core/server/snapshotSettings";
+} from "@aoki/provider-core/server/snapshotSettings";
 import {
   makeClaudeCapabilitiesCacheKey,
   makeClaudeContinuationGroupKey,
@@ -82,7 +82,7 @@ import {
   resolveClaudeHomePath,
 } from "./ClaudeHome.ts";
 import { makeClaudeAuth } from "../ClaudeAuth.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import { makeClaudeMaintenanceResolution } from "./ClaudeMaintenance.ts";
 import {
   claudeLaunchArgSettingsScope,

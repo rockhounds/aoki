@@ -4,7 +4,7 @@
 
 Generic [ACP](../user/providers-acp.md) follows the spec. No per-agent branches, private APIs or
 vendor credential and history readers. Report violations upstream with a minimal transcript and
-spec section. Fix misleading T3 permission claims here.
+spec section. Fix misleading Aoki permission claims here.
 
 A dedicated driver needs explicit maintainer approval. Precedent grants no exception.
 Reserve [ACP flavors](../../packages/provider-acp) for first-party extensions and native
@@ -15,7 +15,7 @@ Use `ProviderHost` instead of importing the server. Keep client exports browser 
 
 - Isolate caches, sessions and credentials by instance. Strip unconfigured ambient credentials.
   Scope native IDs to session and thread. Route late updates by subagent. Never settle its parent.
-- Pass the thread's authenticated T3 MCP server to the provider. Keep turns running if it's unreachable.
+- Pass the thread's authenticated Aoki MCP server to the provider. Keep turns running if it's unreachable.
 - [Shared processes](../../packages/provider-acp/src/server/SharedAcpProcess.ts) must isolate cwd,
   MCP credentials, cancellation and cleanup. Never put thread credentials in shared env.
   Give `agy` a private process for MCP commands because it keeps them alive past session close.
@@ -32,5 +32,5 @@ Use `ProviderHost` instead of importing the server. Keep client exports browser 
   short rate limit apart, keep the ordinary failure class and set `rateLimited` on the event.
 - Bump `updatedAt` on every [manifest](../../apps/server/src/provider/model-manifest.json) edit.
   Replay real recordings through orchestration. Register every adapter in `adapterContract`.
-- A captain only talks and coordinates. Leave out T3's general instructions and remove the agent's own
+- A captain only talks and coordinates. Leave out Aoki's general instructions and remove the agent's own
   tools where the provider allows it. Never narrow the modes of the threads it runs.

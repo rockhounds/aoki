@@ -1,9 +1,9 @@
 import * as NodeDgram from "node:dgram";
 
-import type { RelayManagedEndpointRuntimeConfig } from "@t3tools/contracts/relay";
-import { RotatingFileSink, RotatingFileSinkError } from "@t3tools/shared/logging";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as RelayClient from "@t3tools/shared/relayClient";
+import type { RelayManagedEndpointRuntimeConfig } from "@aoki/contracts/relay";
+import { RotatingFileSink, RotatingFileSinkError } from "@aoki/shared/logging";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import * as RelayClient from "@aoki/shared/relayClient";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
@@ -114,7 +114,7 @@ export class CloudManagedEndpointRuntime extends Context.Service<
     readonly tunnelWanted: Stream.Stream<boolean>;
     readonly withLinkStateLock: <A, E, R>(effect: Effect.Effect<A, E, R>) => Effect.Effect<A, E, R>;
   }
->()("t3/cloud/ManagedEndpointRuntime/CloudManagedEndpointRuntime") {}
+>()("aoki/cloud/ManagedEndpointRuntime/CloudManagedEndpointRuntime") {}
 
 interface ActiveConnector {
   readonly child: ChildProcessSpawner.ChildProcessHandle;
@@ -295,7 +295,7 @@ const readTunnelEdgeRouteSource = Effect.promise<string | null>(async () => {
  * and on Windows.
  */
 export const TunnelEdgeRouteSource = Context.Reference<Effect.Effect<string | null>>(
-  "t3/cloud/ManagedEndpointRuntime/TunnelEdgeRouteSource",
+  "aoki/cloud/ManagedEndpointRuntime/TunnelEdgeRouteSource",
   {
     // Not tried on Windows yet: the UDP bind may make its firewall ask the user.
     defaultValue: () =>

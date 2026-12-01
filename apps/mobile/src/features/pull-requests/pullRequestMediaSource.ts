@@ -1,19 +1,19 @@
 import {
   AssetSourceControlMediaUrlValidationError,
   type AssetResource,
-} from "@t3tools/contracts/assets";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/assets";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Schema from "effect/Schema";
-import { pullRequestMediaResource } from "@t3tools/client-runtime/pull-request-markdown";
+import { pullRequestMediaResource } from "@aoki/client-runtime/pull-request-markdown";
 import {
   resolveChangeRequestMediaUrl,
   withHttpsScheme,
-} from "@t3tools/client-runtime/pull-request-references";
+} from "@aoki/client-runtime/pull-request-references";
 import type { FilePreviewItem } from "../../components/ui/FilePreviewModal.types";
 import type { AssetUrlState } from "../../state/asset-url-state";
 
 import { markdownImageSources } from "../../lib/markdownImageSources";
-import { videoMimeType } from "@t3tools/shared/video";
+import { videoMimeType } from "@aoki/shared/video";
 
 export interface PullRequestMediaLocation {
   readonly environmentId: EnvironmentId;

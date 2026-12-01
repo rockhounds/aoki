@@ -1,18 +1,15 @@
 import { useAtomValue } from "@effect/atom-react";
-import { handoffTargetProjects } from "@t3tools/client-runtime/handoff-request";
+import { handoffTargetProjects } from "@aoki/client-runtime/handoff-request";
 import {
   getCloneDirectoryName,
   projectSubdirectory,
-} from "@t3tools/client-runtime/operations/projects";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId, TurnItemId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadHandoffProjectChoice } from "@t3tools/contracts/rpc";
-import { withoutRemoteUrlCredentials } from "@t3tools/shared/cloneUrl";
-import { projectsWithRepository } from "@t3tools/shared/repositoryProjects";
+} from "@aoki/client-runtime/operations/projects";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId, ProjectId, TurnItemId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ThreadHandoffProjectChoice } from "@aoki/contracts/rpc";
+import { withoutRemoteUrlCredentials } from "@aoki/shared/cloneUrl";
+import { projectsWithRepository } from "@aoki/shared/repositoryProjects";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

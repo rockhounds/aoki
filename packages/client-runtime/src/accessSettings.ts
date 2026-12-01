@@ -2,20 +2,20 @@ import {
   AuthRelayConfigureScope,
   AuthRelayReadScope,
   AuthRelayWriteScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   connectReachabilityHelpUrl,
   type EnvironmentCloudLinkStateResult,
-} from "@t3tools/contracts/environmentHttp";
+} from "@aoki/contracts/environmentHttp";
 import {
   allowsPreviewTunnel,
   isManagedSettingPath,
   managedCapabilityDenial,
   type ManagedPolicySummary,
-} from "@t3tools/contracts/managedPolicy";
-import type { RelayManagedEndpointProviderKind } from "@t3tools/contracts/relay";
-import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/managedPolicy";
+import type { RelayManagedEndpointProviderKind } from "@aoki/contracts/relay";
+import type { ServerSettingsPatch } from "@aoki/contracts/settings";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -42,7 +42,7 @@ import {
 import { managedRelaySessionAtom } from "./relay/index.ts";
 import type { SwitchTarget } from "./scopedSwitch.ts";
 import { type AtomCommand, type AtomCommandResult, runAtomCommand } from "./state/runtime.ts";
-import { cloudChangeReplacesLink, isManagedTunnelActive } from "./t3ConnectState.ts";
+import { cloudChangeReplacesLink, isManagedTunnelActive } from "./aokiConnectState.ts";
 
 export type AccessSettingId = "approval" | "tunnel" | "preview" | "activity" | "webhooks";
 

@@ -1,9 +1,9 @@
 import {
   pullRequestRepositoryKey,
   type AssignableProject,
-} from "@t3tools/client-runtime/pull-request-list-merge";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
+} from "@aoki/client-runtime/pull-request-list-merge";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@aoki/contracts/environment";
 
 export interface PickableEnvironment {
   readonly environmentId: EnvironmentId;

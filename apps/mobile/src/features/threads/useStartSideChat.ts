@@ -1,13 +1,13 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import type { StartThreadTurnInput } from "@t3tools/client-runtime/operations";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import type { StartThreadTurnInput } from "@aoki/client-runtime/operations";
 import {
   isAtomCommandInterrupted,
   isAtomCommandOutcomeUnknown,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import { threadRuntimeIsActive } from "@t3tools/client-runtime/state/models";
+} from "@aoki/client-runtime/state/runtime";
+import { threadRuntimeIsActive } from "@aoki/client-runtime/state/models";
 import {
   FORGET_SIDE_CHAT_ATTEMPT,
   FORGET_SIDE_CHAT_WARNING,
@@ -15,11 +15,11 @@ import {
   makeUnconfirmedSideChatForks,
   sideChatHasStarted,
   sideChatTurnKey,
-} from "@t3tools/client-runtime/unconfirmed-side-chat-fork";
-import { CommandId, MessageId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+} from "@aoki/client-runtime/unconfirmed-side-chat-fork";
+import { CommandId, MessageId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
 import * as SecureStore from "expo-secure-store";
 import { useMessages, msg, useGT } from "gt-react-native";
 
@@ -101,7 +101,7 @@ export function useStartSideChat() {
         threadTitle: title,
         projectTitle:
           appAtomRegistry.get(environmentServerConfigsAtom).get(source.environmentId)?.environment
-            .label ?? "T3 Code",
+            .label ?? "Aoki",
       });
 
     if (reused?.messageId !== undefined) {

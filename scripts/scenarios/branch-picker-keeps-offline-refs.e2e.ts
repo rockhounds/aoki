@@ -2,7 +2,7 @@ import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
 import { run } from "./shell.ts";
-import { makeState, runPromise, test, WEB } from "./t3.ts";
+import { makeState, runPromise, test, WEB } from "./aoki.ts";
 
 test(
   "Opening the branch picker offline keeps branches available after reload",
@@ -13,7 +13,7 @@ test(
     // Read in a readwrite transaction so earlier app writes to the store have committed.
     const topicSaved = () =>
       browser.evaluate(async () => {
-        const open = indexedDB.open("t3code:connection-runtime");
+        const open = indexedDB.open("aoki:connection-runtime");
         await new Promise((resolve) => (open.onsuccess = resolve));
         const tx = open.result.transaction("vcs-refs", "readwrite");
         const all = tx.objectStore("vcs-refs").getAll();

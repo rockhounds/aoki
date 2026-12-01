@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { parseScopedThreadKey, scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { PREVIEW_STREAM_BASE_PATH } from "@t3tools/client-runtime/preview/server-browser-stream";
-import { createPreviewEnvironmentAtoms } from "@t3tools/client-runtime/state/preview";
-import { resolveDeviceHubAccess } from "@t3tools/client-runtime/state/deviceHubAccess";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { parseScopedThreadKey, scopedThreadKey } from "@aoki/client-runtime/environment";
+import { PREVIEW_STREAM_BASE_PATH } from "@aoki/client-runtime/preview/server-browser-stream";
+import { createPreviewEnvironmentAtoms } from "@aoki/client-runtime/state/preview";
+import { resolveDeviceHubAccess } from "@aoki/client-runtime/state/deviceHubAccess";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import type {
   PreviewEvent,
   PreviewListResult,
   PreviewSessionSnapshot,
-} from "@t3tools/contracts/preview";
+} from "@aoki/contracts/preview";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

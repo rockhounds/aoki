@@ -1,4 +1,4 @@
-import { loneVideoFrame } from "@t3tools/client-runtime/lone-video-frame";
+import { loneVideoFrame } from "@aoki/client-runtime/lone-video-frame";
 import type { VideoPlayerView as NativeVideoPlayerView } from "app-t3uikit";
 import { msg } from "gt-i18n";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";

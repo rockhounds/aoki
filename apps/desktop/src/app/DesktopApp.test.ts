@@ -12,7 +12,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as NetService from "@t3tools/shared/Net";
+import * as NetService from "@aoki/shared/Net";
 import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
@@ -440,7 +440,7 @@ it.effect.each(["Turn off and open", "Quit"])(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-desktop-service-" });
+      const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-desktop-service-" });
       const stateDir = path.join(baseDir, "userdata");
       yield* fs.makeDirectory(stateDir);
       yield* fs.writeFileString(
@@ -484,7 +484,7 @@ it.effect("waits for a starting background service that records itself after 11 
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-desktop-service-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-desktop-service-" });
     const stateDir = path.join(baseDir, "userdata");
     yield* fs.makeDirectory(stateDir);
     const lock = new NodeSqlite.DatabaseSync(path.join(stateDir, "server-owner.sqlite"));

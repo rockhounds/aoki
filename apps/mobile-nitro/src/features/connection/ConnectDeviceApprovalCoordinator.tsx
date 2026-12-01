@@ -1,16 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
-import { deviceRowKey } from "@t3tools/client-runtime/access-matrix";
+import { deviceRowKey } from "@aoki/client-runtime/access-matrix";
 import {
   mergeUnseenConnectDevices,
   unseenConnectDevices,
-} from "@t3tools/client-runtime/connect-device-notices";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/connect-device-notices";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthConnectDevice,
   type AuthPairingLink,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, part, plural } from "gt-i18n";
 import { Fragment, useEffect, useRef } from "react";

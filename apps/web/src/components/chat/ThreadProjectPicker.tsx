@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+import { scopeProjectRef } from "@aoki/client-runtime/environment";
 import {
   isMoveThreadTarget,
   pickableProjectGroups,
-} from "@t3tools/client-runtime/state/project-grouping";
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/state/project-grouping";
+import type { ProjectId } from "@aoki/contracts/baseSchemas";
 import { T, useGT, useMessages } from "gt-react";
 import { FolderIcon } from "lucide-react";
 import { useState } from "react";

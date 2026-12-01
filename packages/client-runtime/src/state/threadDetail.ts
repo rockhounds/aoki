@@ -1,8 +1,8 @@
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import type {
   OrchestrationV2ConversationMessage,
   OrchestrationV2ThreadProjection,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -24,7 +24,7 @@ import { changedWorkflowAgents } from "./subagentRuntime.ts";
 import {
   deriveWorkflowAgentCounts,
   type WorkflowAgentCounts,
-} from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
+} from "@aoki/shared/orchestrationV2PendingBackgroundWork";
 import {
   deriveUsageLimitNoticeRows,
   presentRunStop,

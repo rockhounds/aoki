@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { updateServers, updateServersResultText, type UpdatableMachine } from "./updateServers.ts";

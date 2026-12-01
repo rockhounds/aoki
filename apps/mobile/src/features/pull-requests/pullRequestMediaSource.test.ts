@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { AssetSourceControlMediaUrlValidationError } from "@t3tools/contracts/assets";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { AssetSourceControlMediaUrlValidationError } from "@aoki/contracts/assets";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import { filePreviewGallery } from "../../lib/filePreviewGallery";
 import {
   pullRequestImageGallery,

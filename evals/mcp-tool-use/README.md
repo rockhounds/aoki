@@ -1,6 +1,6 @@
 # MCP tool use
 
-Check how Claude and Codex use T3 tools in replayed threads. The [runner](run.ts) takes T3's
+Check how Claude and Codex use Aoki tools in replayed threads. The [runner](run.ts) takes Aoki's
 instructions, tool descriptions and schemas from this checkout. [Templates](#templates) supply
 the harness prompt and native tools. A model simulates the shell except in [PR diff cases](#pull-request-diff-cases).
 
@@ -14,15 +14,15 @@ pnpm mcp-tool-use --context
 ```
 
 `--dry-run` prints request bodies. Omit `--case` to build all cases for the selected harness.
-`--context` reports the size of T3's instructions and schemas.
+`--context` reports the size of Aoki's instructions and schemas.
 
 Live runs cost money. Set up the agent **and** shell model:
 
 - Claude and the default Haiku shell use `ANTHROPIC_API_KEY` in the repo root `.env`.
-  Override the Messages API endpoint with `T3CODE_EVAL_ANTHROPIC_URL`.
+  Override the Messages API endpoint with `AOKI_EVAL_ANTHROPIC_URL`.
 - Codex uses a [CLIProxyAPI provider](../shared/proxy.ts) in `$CODEX_HOME/config.toml`
   (default `~/.codex/config.toml`). Set `base_url` and `env_key` or `experimental_bearer_token`
-  in its provider table. Selection order is `T3CODE_EVAL_MODEL_PROVIDER`, a custom
+  in its provider table. Selection order is `AOKI_EVAL_MODEL_PROVIDER`, a custom
   `model_provider`, then `vibeproxy`. Use `--shell-model gpt-6.1-terra` for a proxy-only run.
   Keep combined proxy concurrency below 12. The cost estimate excludes proxy charges.
 
@@ -52,8 +52,8 @@ Follow the [eval workflow](../README.md#add-an-eval). Add a JSON line to the rel
 - Cite the source and use fictional data. Pair failures (`bad`) with correct behavior
   (`guard`) and ordinary tasks (`control`). Reproduce the failure before fixing it.
 - Set both `setup.world.cwd` and `setup.world.files` when the project matters. Otherwise
-  the template suggests a T3 checkout and the simulated shell may invent matching files.
-- Use `setup.role: "outside-client"` for external MCP clients without T3's instructions.
+  the template suggests an Aoki checkout and the simulated shell may invent matching files.
+- Use `setup.role: "outside-client"` for external MCP clients without Aoki's instructions.
   An empty prompt resumes a top-level thread after a prior tool result. Side chats and
   subagents need a prompt. Use `resultFile` for a repo-relative fixture.
 - `expect.calls` matches partial arguments. Require `success: true` when a failed attempt
@@ -71,8 +71,8 @@ The sandbox denies network and home directory access. Unsupported commands appea
 
 ## PR tools vs raw CLIs
 
-`raw` removes T3's PR, CI and issue tools and skips histories that already called them.
-Compare tasks both arms can complete separately from tasks that require a T3 capability.
+`raw` removes Aoki's PR, CI and issue tools and skips histories that already called them.
+Compare tasks both arms can complete separately from tasks that require an Aoki capability.
 
 ```sh
 cases=mcp-tool-use/cases/pr-tools-vs-cli.ndjson
@@ -83,7 +83,7 @@ pnpm mcp-tool-use:compare runs/tools/results.jsonl runs/raw/results.jsonl
 
 ## Templates
 
-When the harness prompt or native tools change, capture a T3 turn through CLIProxyAPI with
+When the harness prompt or native tools change, capture an Aoki turn through CLIProxyAPI with
 MCP connected. Keep the raw capture outside the repo. For each harness (`claude` or `codex`):
 
 ```sh

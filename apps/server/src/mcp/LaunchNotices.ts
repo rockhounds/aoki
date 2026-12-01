@@ -5,7 +5,7 @@ import {
   type ProjectId,
   type RunId,
   type ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -59,7 +59,7 @@ export class LaunchNotices extends Context.Service<
     /** Returns once the notice is stored. Asking again for the same run sends no second message. */
     readonly watch: (notice: LaunchNotice) => Effect.Effect<void>;
   }
->()("t3/mcp/LaunchNotices") {}
+>()("aoki/mcp/LaunchNotices") {}
 
 const noticeKey = (notice: LaunchNotice) =>
   `${notice.environmentId ?? "here"}:${notice.threadId}:${notice.runId}`;

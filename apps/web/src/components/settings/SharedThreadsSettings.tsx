@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { guestLinkEnd, guestLinkStatus } from "@t3tools/client-runtime/shared-threads";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { guestLinkEnd, guestLinkStatus } from "@aoki/client-runtime/shared-threads";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import { Link } from "@tanstack/react-router";
 import { useMessages } from "gt-react";
 

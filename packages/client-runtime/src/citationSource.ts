@@ -1,6 +1,6 @@
-import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { collectAssistantCitations } from "@t3tools/shared/assistantCitations";
+import type { AssistantCitation } from "@aoki/contracts/assistantCitations";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import { collectAssistantCitations } from "@aoki/shared/assistantCitations";
 
 import type { ThreadStructureVisibleTurnItem } from "./state/models.ts";
 

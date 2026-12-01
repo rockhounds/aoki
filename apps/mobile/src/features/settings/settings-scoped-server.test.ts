@@ -3,11 +3,11 @@ import {
   pendingModelWritesAtom,
   saveScopedWrites,
   withPendingModelWrites,
-} from "@t3tools/client-runtime/settings-save-queue";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@t3tools/contracts/settings";
-import { applyServerSettingsPatch } from "@t3tools/shared/serverSettings";
+} from "@aoki/client-runtime/settings-save-queue";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aoki/contracts/settings";
+import { applyServerSettingsPatch } from "@aoki/shared/serverSettings";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

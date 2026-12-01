@@ -3,8 +3,8 @@ import {
   isForkComposerCommand,
   parseCaptainCommand,
   parseSideChatCommand,
-} from "@t3tools/shared/composerTrigger";
-import { isUsageLimitsCommand } from "@t3tools/shared/usageLimits";
+} from "@aoki/shared/composerTrigger";
+import { isUsageLimitsCommand } from "@aoki/shared/usageLimits";
 import { msg } from "gt-i18n";
 
 import { parseCodexFeedbackCommand } from "./threadFeedback.ts";

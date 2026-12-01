@@ -10,7 +10,7 @@ import {
   NodeId,
   ThreadId,
   type ProjectId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   type OrchestrationV2AppThread,
   type OrchestrationV2Run,
@@ -21,25 +21,25 @@ import {
   OrchestrationV2ProviderGoal,
   OrchestrationV2ProviderThreadNativeMetadata,
   OrchestrationV2StoredEvent,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderUserInputAnswers } from "@t3tools/contracts/providerPolicy";
-import { ThreadTokenUsageSnapshot } from "@t3tools/contracts/providerRuntime";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderUserInputAnswers } from "@aoki/contracts/providerPolicy";
+import { ThreadTokenUsageSnapshot } from "@aoki/contracts/providerRuntime";
 import * as ProgressBuffer from "./ProgressBuffer.ts";
 import { ReplayGap } from "./RecentEvents.ts";
 import { isStepNodeItem } from "./threadHistoryPaging.ts";
 import * as Equal from "effect/Equal";
 import * as Exit from "effect/Exit";
-import type { ProviderAdapterEvent } from "@t3tools/provider-core/server/ProviderAdapter";
+import type { ProviderAdapterEvent } from "@aoki/provider-core/server/ProviderAdapter";
 import type {
   OrchestrationV2ProviderTurn,
   OrchestrationV2ExecutionNode,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@aoki/shared/nodeSqliteClient";
 import type * as Statement from "effect/sql/Statement";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -101,7 +101,7 @@ interface ProviderBatchPublication {
   eventCount: number;
 }
 const CurrentProviderBatch = Context.Reference<ProviderBatchPublication | undefined>(
-  "t3/orchestration-v2/EventSink/CurrentProviderBatch",
+  "aoki/orchestration-v2/EventSink/CurrentProviderBatch",
   { defaultValue: () => undefined },
 );
 // Projecting `provider-thread.updated` also rewrites its app thread's row.
@@ -354,7 +354,7 @@ const reactorBatch = (
     : events.filter((stored) => reactorEventStreamIncludes(reactor, stored));
 
 export class EventSinkV2 extends Context.Service<EventSinkV2, EventSinkV2Shape>()(
-  "t3/orchestration-v2/EventSink/EventSinkV2",
+  "aoki/orchestration-v2/EventSink/EventSinkV2",
 ) {}
 
 // Decode only the defaults. Decoding a stored row can discard unknown fields

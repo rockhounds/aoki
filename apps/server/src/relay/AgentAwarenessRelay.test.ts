@@ -1,7 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ClientActivityLease } from "@t3tools/contracts/background";
+import type { ClientActivityLease } from "@aoki/contracts/background";
 import {
   AuthSessionId,
   EnvironmentId,
@@ -14,14 +14,14 @@ import {
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import type { Project } from "@t3tools/contracts/project";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { RelayAgentActivityState } from "@t3tools/contracts/relay";
+} from "@aoki/contracts/orchestrationV2";
+import type { Project } from "@aoki/contracts/project";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { RelayAgentActivityState } from "@aoki/contracts/relay";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -182,7 +182,7 @@ const makeTestRelay = Effect.fnUntraced(function* (
   const layerPlatform = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer);
   const configContext = yield* Layer.build(
     ServerConfig.layerTest(process.cwd(), {
-      prefix: "t3code-agent-awareness-relay-test-",
+      prefix: "aoki-agent-awareness-relay-test-",
     }).pipe(Layer.provide(NodeServices.layer)),
   );
   const layerConfig = Layer.succeedContext(configContext);
@@ -1152,7 +1152,7 @@ it.effect("sends a deleted thread's failed removal after a restart", () =>
         : new Response("unavailable", { status: 503 });
     const sharedConfigContext = yield* Layer.build(
       ServerConfig.layerTest(process.cwd(), {
-        prefix: "t3code-agent-awareness-restart-test-",
+        prefix: "aoki-agent-awareness-restart-test-",
       }).pipe(Layer.provide(NodeServices.layer)),
     );
     const sharedSecrets = yield* ServerSecretStore.ServerSecretStore.pipe(
@@ -1326,7 +1326,7 @@ it.effect.each([429, 503] as const)(
 
 const makeSharedSecrets = Effect.fnUntraced(function* () {
   const config = yield* Layer.build(
-    ServerConfig.layerTest(process.cwd(), { prefix: "t3code-phone-alert-hold-test-" }).pipe(
+    ServerConfig.layerTest(process.cwd(), { prefix: "aoki-phone-alert-hold-test-" }).pipe(
       Layer.provide(NodeServices.layer),
     ),
   );
@@ -1725,7 +1725,7 @@ const runTerminalRestartCase = (phase: "completed" | "failed") =>
         : new Response("unavailable", { status: 503 });
     const sharedConfigContext = yield* Layer.build(
       ServerConfig.layerTest(process.cwd(), {
-        prefix: `t3code-agent-awareness-${phase}-restart-test-`,
+        prefix: `aoki-agent-awareness-${phase}-restart-test-`,
       }).pipe(Layer.provide(NodeServices.layer)),
     );
     const sharedSecrets = yield* ServerSecretStore.ServerSecretStore.pipe(

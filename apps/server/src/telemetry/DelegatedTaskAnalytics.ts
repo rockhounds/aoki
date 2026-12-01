@@ -3,8 +3,8 @@
  *
  * @module DelegatedTaskAnalytics
  */
-import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
-import { scrubModelId } from "@t3tools/shared/telemetryScrub";
+import type { OrchestrationV2DomainEvent } from "@aoki/contracts/orchestrationV2";
+import { scrubModelId } from "@aoki/shared/telemetryScrub";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

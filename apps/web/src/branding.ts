@@ -1,5 +1,5 @@
-import type { DesktopAppBranding } from "@t3tools/contracts/ipc";
-import { releaseChannelOf } from "@t3tools/shared/releaseResource";
+import type { DesktopAppBranding } from "@aoki/contracts/ipc";
+import { releaseChannelOf } from "@aoki/shared/releaseResource";
 import {
   formatAppDisplayName,
   resolveHostedAppChannelLabel,
@@ -20,7 +20,7 @@ const hostedAppChannel = import.meta.env.VITE_HOSTED_APP_CHANNEL?.trim().toLower
 export const HOSTED_APP_CHANNEL =
   hostedAppChannel === "latest" || hostedAppChannel === "nightly" ? hostedAppChannel : null;
 export const HOSTED_APP_CHANNEL_LABEL = resolveHostedAppChannelLabel(HOSTED_APP_CHANNEL);
-export const APP_BASE_NAME = injectedDesktopAppBranding?.baseName ?? "T3 Code";
+export const APP_BASE_NAME = injectedDesktopAppBranding?.baseName ?? "Aoki";
 export const APP_STAGE_LABEL =
   injectedDesktopAppBranding?.stageLabel ??
   resolveWebAppStageLabel({
@@ -38,6 +38,7 @@ export const RELEASE_CHANNEL =
     : import.meta.env.VITE_RELEASE_CHANNEL === "preview"
       ? "preview"
       : releaseChannelOf(APP_VERSION);
+export const AOKI_UPSTREAM_VERSION = import.meta.env.AOKI_UPSTREAM_VERSION || "";
 export const DESKTOP_DOWNLOAD_URL = "https://t3.codes/download";
 // Redirects to the App Store or Google Play to match the phone that opens it.
 export const MOBILE_APP_URL = "https://t3.codes/mobile";

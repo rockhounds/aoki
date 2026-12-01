@@ -1,15 +1,15 @@
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { repositoryGroupingKeyOf, type RepositoryIdentity } from "@t3tools/contracts/environment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { PullRequestLinkedThreadsResult } from "@t3tools/contracts/pullRequest";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { repositoryGroupingKeyOf, type RepositoryIdentity } from "@aoki/contracts/environment";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { PullRequestLinkedThreadsResult } from "@aoki/contracts/pullRequest";
+import type { ServerProvider } from "@aoki/contracts/server";
+import type { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import type {
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
-} from "@t3tools/contracts/threadPullRequest";
-import { canonicalRepositoryPath } from "@t3tools/shared/git";
-import { resolveSelectableModel, type SelectableModelOption } from "@t3tools/shared/model";
+} from "@aoki/contracts/threadPullRequest";
+import { canonicalRepositoryPath } from "@aoki/shared/git";
+import { resolveSelectableModel, type SelectableModelOption } from "@aoki/shared/model";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type {
   NewThreadLink,
@@ -17,13 +17,13 @@ import type {
   PromptLinkRepository,
   PromptLinkResult,
   PromptLinkSourceControl,
-} from "@t3tools/shared/promptLinks";
+} from "@aoki/shared/promptLinks";
 import {
   type PromptLinkFormatOptions,
   parseNewThreadLink as parseNewThreadLinkWith,
-} from "@t3tools/shared/promptLinksCopy";
-import { isSshRemoteUrl } from "@t3tools/shared/sourceControl";
-import { parseUrl } from "@t3tools/shared/url";
+} from "@aoki/shared/promptLinksCopy";
+import { isSshRemoteUrl } from "@aoki/shared/sourceControl";
+import { parseUrl } from "@aoki/shared/url";
 import { mSource, type M } from "gt-i18n";
 import { sourceControlClients } from "./sourceControlClients.ts";
 import {
@@ -125,7 +125,7 @@ function readRepository(
   }
   if (url.protocol !== "https:" && url.protocol !== "http:") return null;
   if (url.hostname.toLowerCase() === "www.github.com") url.hostname = "github.com";
-  // A link may only clone from a host T3 Code knows.
+  // A link may only clone from a host Aoki knows.
   const recognized = sourceControlClients.recognizeRemote(url.href)?.kind ?? "unknown";
   const kind = recognized === "unknown" ? (vouched ?? "unknown") : recognized;
   if (kind === "unknown" && !anyHost) return null;

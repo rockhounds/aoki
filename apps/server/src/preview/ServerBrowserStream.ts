@@ -1,10 +1,10 @@
 import * as NodeHttpServerRequest from "@effect/platform-node/NodeHttpServerRequest";
-import { AuthOrchestrationReadScope, AuthPreviewOperateScope } from "@t3tools/contracts/auth";
+import { AuthOrchestrationReadScope, AuthPreviewOperateScope } from "@aoki/contracts/auth";
 import {
   PREVIEW_STREAM_HOST_SETUP_CLOSE_CODE,
   PREVIEW_STREAM_UNAVAILABLE_CLOSE_CODE,
   PreviewStreamHostSetup,
-} from "@t3tools/contracts/preview";
+} from "@aoki/contracts/preview";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -165,7 +165,7 @@ const makeHandler = Effect.fnUntraced(function* (browser: ServerBrowser.ServerBr
             PREVIEW_STREAM_UNAVAILABLE_CLOSE_CODE,
             Buffer.byteLength(attached.message) <= 123
               ? attached.message
-              : "T3's headless browser is not available.",
+              : "aoki's headless browser is not available.",
           ),
         );
         return HttpServerResponse.empty();
@@ -341,7 +341,7 @@ const closeReason = (setup: PreviewStreamHostSetup) => {
   const reason = encodeHostSetup(setup);
   return Buffer.byteLength(reason) <= 123
     ? reason
-    : encodeHostSetup({ need: setup.need, command: "sudo npx t3 browser setup" });
+    : encodeHostSetup({ need: setup.need, command: "sudo npx aoki browser setup" });
 };
 
 // The request span already covers this download route.

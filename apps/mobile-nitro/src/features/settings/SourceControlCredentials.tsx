@@ -1,11 +1,8 @@
-import {
-  type SecretSettingDraft,
-  settingSecretSources,
-} from "@t3tools/client-runtime/secret-request";
+import { type SecretSettingDraft, settingSecretSources } from "@aoki/client-runtime/secret-request";
 import {
   type SourceControlDefinition,
   sourceControlClients,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@aoki/client-runtime/source-control-clients";
 import {
   credentialDraft,
   credentialSummary,
@@ -14,10 +11,10 @@ import {
   settleCredential,
   type SourceControlCredential,
   sourceControlCredentials,
-} from "@t3tools/client-runtime/source-control-credentials";
+} from "@aoki/client-runtime/source-control-credentials";
 
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { isSecretReference } from "@t3tools/contracts/settingsSecretValue";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { isSecretReference } from "@aoki/contracts/settingsSecretValue";
 import { useAtomValue } from "@effect/atom-react";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

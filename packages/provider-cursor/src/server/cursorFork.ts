@@ -4,7 +4,7 @@ import type {
   LocalAgentDocument,
   LocalAgentStore,
 } from "@cursor/sdk";
-import { randomUuidV4 } from "@t3tools/provider-core/server/randomUuid";
+import { randomUuidV4 } from "@aoki/provider-core/server/randomUuid";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 

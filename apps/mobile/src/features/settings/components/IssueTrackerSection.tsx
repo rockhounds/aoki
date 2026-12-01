@@ -3,14 +3,14 @@ import {
   issueTrackerBindInput,
   issueTrackerBindingFor,
   issueTrackerScopeOptions,
-} from "@t3tools/client-runtime/state/issue-trackers";
+} from "@aoki/client-runtime/state/issue-trackers";
 import {
   type MatrixEnvironment,
   writeToEnvironments,
-} from "@t3tools/client-runtime/environment-matrix";
-import { issueTrackerSaveFailure } from "@t3tools/client-runtime/issue-tracker-hosts";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { IssueTrackerConnection, IssueTrackerConnectionList } from "@t3tools/contracts/issue";
+} from "@aoki/client-runtime/environment-matrix";
+import { issueTrackerSaveFailure } from "@aoki/client-runtime/issue-tracker-hosts";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { IssueTrackerConnection, IssueTrackerConnectionList } from "@aoki/contracts/issue";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { View } from "react-native";

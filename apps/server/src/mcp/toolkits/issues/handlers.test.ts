@@ -1,4 +1,4 @@
-import { AuthMcpClientAccess } from "@t3tools/contracts/auth";
+import { AuthMcpClientAccess } from "@aoki/contracts/auth";
 import {
   CommandId,
   EnvironmentId,
@@ -7,22 +7,22 @@ import {
   ProjectId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   IssueTrackerKind,
   type IssueDetail,
   type IssueTrackerProjectBinding,
   type ThreadIssueLink,
-} from "@t3tools/contracts/issue";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
-import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aoki/contracts/issue";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
+import type { OrchestrationV2DomainEvent } from "@aoki/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import { describe, expect, it } from "@effect/vitest";
 import {
   IssueTrackerError,
   type StandaloneIssueTrackerApi,
-} from "@t3tools/source-control-core/server/IssueTracker";
+} from "@aoki/source-control-core/server/IssueTracker";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -161,7 +161,7 @@ interface HarnessOptions {
 const makeHarness = Effect.fn("makeIssuesToolkitHarness")(function* (options: HarnessOptions = {}) {
   const links = yield* Ref.make<ReadonlyArray<ThreadIssueService.LinkThreadIssueInput>>([]);
   const layerBase = McpToolkitSupport.makeMcpTestBaseLayer({
-    prefix: "t3-mcp-issues-",
+    prefix: "aoki-mcp-issues-",
     name: "mcp-issues",
     environmentDescriptor: {
       environmentId: ENVIRONMENT_ID,

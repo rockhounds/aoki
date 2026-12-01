@@ -1,9 +1,9 @@
 import { assert, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { CommandId, EventId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { VcsProcessSpawnError, VcsProcessTimeoutError } from "@t3tools/contracts/vcs";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { CommandId, EventId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { VcsProcessSpawnError, VcsProcessTimeoutError } from "@aoki/contracts/vcs";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -251,7 +251,7 @@ it.effect("keeps the same Scratch project and thread folders after the data fold
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-moved-home-" });
+    const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-moved-home-" });
     const oldBaseDir = path.join(home, "old");
     const newBaseDir = path.join(home, "new");
     yield* fileSystem.makeDirectory(oldBaseDir);
@@ -341,7 +341,7 @@ it.effect("leaves the Scratch project alone when the data folder moves into a Gi
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-moved-checkout-" });
+    const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-moved-checkout-" });
     const oldBaseDir = path.join(home, "old");
     const checkout = path.join(home, "checkout");
     const newBaseDir = path.join(checkout, "data");

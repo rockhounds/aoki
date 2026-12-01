@@ -1,18 +1,14 @@
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@t3tools/client-runtime/environment";
-import { pastedSecretReference } from "@t3tools/client-runtime/secret-request";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@aoki/client-runtime/environment";
+import { pastedSecretReference } from "@aoki/client-runtime/secret-request";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@t3tools/contracts/settings";
-import { createModelSelection } from "@t3tools/shared/model";
+} from "@aoki/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@aoki/client-runtime/state/shell";
+import { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aoki/contracts/settings";
+import { createModelSelection } from "@aoki/shared/model";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { draftFanoutSelectionsAtom } from "../components/chat/chatViewSend";

@@ -1,4 +1,4 @@
-import type { QuiescenceSnapshot } from "@t3tools/shared/Quiescence";
+import type { QuiescenceSnapshot } from "@aoki/shared/Quiescence";
 import * as Schema from "effect/Schema";
 
 import { clip, summarize } from "./Match.ts";
@@ -59,7 +59,7 @@ export const describeStep = (step: Step): string => {
     case "FailWrites":
       return step.failing ? "event writes fail" : "event writes work again";
     case "CloseSession":
-      return `${step.threadId} session closed by T3 Code`;
+      return `${step.threadId} session closed by Aoki`;
     case "ResumeQueuedRuns":
       return "resumeQueuedRuns";
     case "Advance":

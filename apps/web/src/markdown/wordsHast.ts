@@ -7,39 +7,36 @@ import {
 import wordsWasm from "@pierre/words/wasm";
 import { decodeHTML, decodeHTMLAttribute } from "entities";
 import { find, html as htmlSchema, svg as svgSchema } from "property-information";
-import { resolveCodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplates";
-import { resolveCodexFileCitationLink } from "@t3tools/shared/codexFileCitations";
-import { blankCodexQuestionFences } from "@t3tools/shared/codexQuestionBlocks";
-import type { ReferenceAutolink } from "@t3tools/client-runtime/source-control-clients";
-import { expandGithubEmojiAliases } from "@t3tools/client-runtime/pull-request-markdown";
-import { resolveChangeRequestMediaUrl } from "@t3tools/client-runtime/pull-request-references";
-import { markdownWithWholeDisplayMath, mayContainMath } from "@t3tools/shared/markdownDisplayMath";
-import { expandIndentedCodeTabs } from "@t3tools/shared/markdownListIndentation";
-import { ascendingRangeLookup, type MarkdownRange } from "@t3tools/shared/markdownRanges";
-import { taskListMarkerOffset } from "@t3tools/shared/markdownTaskEdits";
-import {
-  GITHUB_ALERT_MARKER,
-  GITHUB_ALERT_MARKER_PREFIX,
-} from "@t3tools/shared/markdownGithubAlerts";
-import { parseUrl } from "@t3tools/shared/url";
-import { isWindowsDrivePath } from "@t3tools/shared/path";
-import { absoluteFilePathMatches, literalFileLinkLabel } from "@t3tools/shared/markdownLinks";
+import { resolveCodexArtifactTemplate } from "@aoki/shared/codexArtifactTemplates";
+import { resolveCodexFileCitationLink } from "@aoki/shared/codexFileCitations";
+import { blankCodexQuestionFences } from "@aoki/shared/codexQuestionBlocks";
+import type { ReferenceAutolink } from "@aoki/client-runtime/source-control-clients";
+import { expandGithubEmojiAliases } from "@aoki/client-runtime/pull-request-markdown";
+import { resolveChangeRequestMediaUrl } from "@aoki/client-runtime/pull-request-references";
+import { markdownWithWholeDisplayMath, mayContainMath } from "@aoki/shared/markdownDisplayMath";
+import { expandIndentedCodeTabs } from "@aoki/shared/markdownListIndentation";
+import { ascendingRangeLookup, type MarkdownRange } from "@aoki/shared/markdownRanges";
+import { taskListMarkerOffset } from "@aoki/shared/markdownTaskEdits";
+import { GITHUB_ALERT_MARKER, GITHUB_ALERT_MARKER_PREFIX } from "@aoki/shared/markdownGithubAlerts";
+import { parseUrl } from "@aoki/shared/url";
+import { isWindowsDrivePath } from "@aoki/shared/path";
+import { absoluteFilePathMatches, literalFileLinkLabel } from "@aoki/shared/markdownLinks";
 import {
   rehypeNormalizeLocalFileLinks,
   rehypePreserveImageSourceMeta,
   sanitizeChatHast,
-} from "@t3tools/shared/markdownHast";
+} from "@aoki/shared/markdownHast";
 
 import { rehypeChipPunctuation } from "../components/chat/markdownChipPunctuation";
 import { createHeadingIds, rehypeHeadingIds } from "../components/chat/markdownFragments";
 import { rehypeTextDirection } from "../components/chat/markdownTextDirection";
-import { setBareLinkMeasure } from "@t3tools/shared/markdownClipboard";
+import { setBareLinkMeasure } from "@aoki/shared/markdownClipboard";
 import {
   bareThreadLinkMatches,
   bareThreadLinkUnderscores,
   THREAD_LINK_PROTOCOL,
-} from "@t3tools/shared/threadLinks";
-import { THREAD_FIND_BLOCK_TAGS } from "@t3tools/shared/threadFindBlockTags";
+} from "@aoki/shared/threadLinks";
+import { THREAD_FIND_BLOCK_TAGS } from "@aoki/shared/threadFindBlockTags";
 import { CLOSES_PARAGRAPH, hastSize, type HtmlBlock, htmlBlocks, TAG, VOID } from "./htmlBlocks";
 
 /** What a kind of message adds to chat Markdown. Pass a stable object: renderers cache by it. */

@@ -1,6 +1,6 @@
-import { speechLanguageLabel } from "@t3tools/client-runtime/speech-model-search";
+import { speechLanguageLabel } from "@aoki/client-runtime/speech-model-search";
 import { ReadAloudSettingsSection } from "./ReadAloudSettingsSection";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 
 import {
   cancelEnvironmentSpeechModelDownload,
@@ -15,11 +15,11 @@ import {
   unloadEnvironmentSpeechModel,
   updateEnvironmentSpeechAcceleration,
   updateEnvironmentSpeechModelUnloadTimeout,
-} from "@t3tools/client-runtime/voice-input";
-import type { PreparedConnection } from "@t3tools/client-runtime/connection";
-import { AuthFilesystemReadScope, AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { VoiceShortcutMode } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/voice-input";
+import type { PreparedConnection } from "@aoki/client-runtime/connection";
+import { AuthFilesystemReadScope, AuthSettingsWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { VoiceShortcutMode } from "@aoki/contracts/settings";
 import {
   CLOUD_SPEECH_LABELS,
   CloudSpeechProvider,
@@ -31,17 +31,17 @@ import {
   type SpeechBenchmarkTier,
   type SpeechCustomWords,
   type SpeechModelUnloadTimeout,
-} from "@t3tools/contracts/speech";
+} from "@aoki/contracts/speech";
 import * as Option from "effect/Option";
-import { createModelSelection, pickModelSelection } from "@t3tools/shared/model";
-import { resolveSpeechPostProcessingModelSelection } from "@t3tools/shared/serverSettings";
+import { createModelSelection, pickModelSelection } from "@aoki/shared/model";
+import { resolveSpeechPostProcessingModelSelection } from "@aoki/shared/serverSettings";
 import {
   cloudSpeechLanguages,
   chooseSetupSpeechModel,
   recommendSpeechModels,
   speechModelDownloadPercent,
   type SpeechRecommendationRole,
-} from "@t3tools/shared/speech";
+} from "@aoki/shared/speech";
 import {
   AudioLinesIcon,
   CheckIcon,
@@ -772,7 +772,7 @@ function useVoiceModels(
       }
     },
   );
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- loads the environment's model catalog when its connection becomes available
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- loads the environment's model catalog when its connection becomes available
   useEffect(() => {
     epoch.current += 1;
     if (prepared) void refresh(prepared, "foreground");
@@ -783,7 +783,7 @@ function useVoiceModels(
   const downloading =
     requestedDownload !== null ||
     models.some((model) => model.state === "downloading" || model.state === "verifying");
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- polls progress while a local request or the environment reports an active download
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- polls progress while a local request or the environment reports an active download
   useEffect(() => {
     if (!prepared || !downloading) return;
     let cancelled = false;
@@ -855,7 +855,7 @@ function SpeechModelMemoryRow({
     Extract<EnvironmentSpeechStatus, { supported: true }>["modelLoadState"] | null
   >();
   const advancedOpen = useAdvancedSettingsOpen();
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- model memory changes on the environment while Advanced is open
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- model memory changes on the environment while Advanced is open
   useEffect(() => {
     if (controlsDisabled || !advancedOpen) return;
     const controller = new AbortController();
@@ -1348,7 +1348,7 @@ function TranscriptionTest(props: {
   const [transcript, setTranscript] = useState<string | null>(null);
   const draft = transcript ?? "";
   const draftRef = useRef(draft);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- publishes the committed draft to the asynchronous transcription controller
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- publishes the committed draft to the asynchronous transcription controller
   useEffect(() => {
     draftRef.current = draft;
   }, [draft]);
@@ -1522,7 +1522,7 @@ export function VoiceSettingsPanel() {
     setMicrophones(devices);
     updateMicrophoneOrder((order) => rememberMicrophones(order, devices));
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- subscribes to microphone device changes while settings are open
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- subscribes to microphone device changes while settings are open
   useEffect(() => {
     queueMicrotask(() => void refreshMicrophones());
     const mediaDevices = navigator.mediaDevices;

@@ -12,10 +12,10 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2DomainEvent } from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -493,7 +493,7 @@ it.effect("controls and replies read only their exact durable targets", () =>
               McpAppModelContext.layerEmpty,
             ),
           ),
-          Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-control-reads-" })),
+          Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-control-reads-" })),
           Layer.provide(NodeServices.layer),
         ),
       ),

@@ -1,1 +1,1 @@
-../../../../mobile/modules/t3-terminal/ios/VTTerminalViewport.swift
+../../../../mobile/modules/aoki-terminal/ios/VTTerminalViewport.swift

@@ -4,7 +4,7 @@
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
-module=apps/mobile/modules/t3-terminal
+module=apps/mobile/modules/aoki-terminal
 android=$module/android/src/main/jniLibs
 web=packages/terminal-ghostty/src/vendor
 scratch="$(mktemp -d)"

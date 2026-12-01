@@ -3,8 +3,8 @@ import { Android, iOS, type HybridObject } from "nitro-core";
 export * from "#nitro/T3ZstdDecoder";
 
 /**
- * Stream decoder for the zstd socket frames of @t3tools/shared/socketFrameCodec, one per
- * socket. The same C++ runs on both platforms as in apps/mobile (modules/t3-zstd).
+ * Stream decoder for the zstd socket frames of @aoki/shared/socketFrameCodec, one per
+ * socket. The same C++ runs on both platforms as in apps/mobile (modules/aoki-zstd).
  */
 @iOS({
   language: "c++",

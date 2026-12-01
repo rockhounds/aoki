@@ -5,10 +5,10 @@ import {
   type ProviderOptionSelection,
   MODEL_SLUG_ALIASES_BY_PROVIDER,
   ModelCapabilities,
-} from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
+} from "@aoki/contracts/model";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProviderModel } from "@aoki/contracts/server";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { copySorted } from "./Array.ts";

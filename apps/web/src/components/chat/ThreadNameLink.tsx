@@ -1,6 +1,6 @@
-import { threadReferenceRef } from "@t3tools/client-runtime/thread-origin";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2ThreadReference } from "@t3tools/contracts/orchestrationV2";
+import { threadReferenceRef } from "@aoki/client-runtime/thread-origin";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2ThreadReference } from "@aoki/contracts/orchestrationV2";
 import { useGT } from "gt-react";
 import { use, type KeyboardEvent } from "react";
 

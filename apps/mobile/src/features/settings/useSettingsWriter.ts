@@ -1,12 +1,12 @@
 import { msg, useGT, useMessages } from "gt-react-native";
-import { environmentWriteFailure } from "@t3tools/client-runtime/environment-matrix";
+import { environmentWriteFailure } from "@aoki/client-runtime/environment-matrix";
 import {
   createSettingsSaveQueue,
   createSettingsSaveReporter,
   saveScopedWrites,
-} from "@t3tools/client-runtime/settings-save-queue";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/settings-save-queue";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ServerSettingsPatch } from "@aoki/contracts/settings";
 
 import { appAtomRegistry } from "../../state/atom-registry";
 import * as Dialog from "../../components/ui/Dialog";

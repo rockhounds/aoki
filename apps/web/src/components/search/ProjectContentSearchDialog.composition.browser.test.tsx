@@ -1,7 +1,7 @@
 import "~/index.css";
 
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ProjectContentMatch } from "@t3tools/contracts/project";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ProjectContentMatch } from "@aoki/contracts/project";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

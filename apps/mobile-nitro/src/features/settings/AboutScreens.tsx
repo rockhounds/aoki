@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { appCommitUrl, COMMIT_TAP_COUNT } from "@t3tools/client-runtime/app-commit";
-import { storeReviewUrl } from "@t3tools/client-runtime/app-store";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { formatBytes } from "@t3tools/shared/formatBytes";
+import { appCommitUrl, COMMIT_TAP_COUNT } from "@aoki/client-runtime/app-commit";
+import { storeReviewUrl } from "@aoki/client-runtime/app-store";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { formatBytes } from "@aoki/shared/formatBytes";
 import { msg } from "gt-i18n";
 import { useEffect, useRef, useState } from "react";
 import { Platform } from "nitro-ui-core";
@@ -51,10 +51,10 @@ export function AboutScreen() {
         footer={
           isAndroid
             ? m(
-                msg`${{ product: "T3 Code" }} for Android, built on NitroUI. It shares ${{ package: "@t3tools/client-runtime" }} with the other clients.`,
+                msg`${{ product: "Aoki" }} for Android, built on NitroUI. It shares ${{ package: "@aoki/client-runtime" }} with the other clients.`,
               )
             : m(
-                msg`${{ product: "T3 Code" }} for iOS, built on NitroUI. It shares ${{ package: "@t3tools/client-runtime" }} with the other clients.`,
+                msg`${{ product: "Aoki" }} for iOS, built on NitroUI. It shares ${{ package: "@aoki/client-runtime" }} with the other clients.`,
               )
         }
       >
@@ -86,20 +86,20 @@ export function AboutScreen() {
         )}
         <GroupedRow
           icon="star.fill"
-          title={m(msg("Rate T3 Code"))}
+          title={m(msg("Rate Aoki"))}
           chevron
           onPress={() => openUrl(storeReviewUrl(storePlatform))}
         />
         <GroupedRow
           icon="atom"
           title={m(msg("Renderer"))}
-          // oxlint-disable-next-line t3code/no-untranslated-copy -- framework name and version
+          // oxlint-disable-next-line aoki/no-untranslated-copy -- framework name and version
           detail="Nitro UI 0.6.1"
         />
         <GroupedRow
           icon="cpu"
           title={m(msg("JavaScript engine"))}
-          // oxlint-disable-next-line t3code/no-untranslated-copy -- engine name
+          // oxlint-disable-next-line aoki/no-untranslated-copy -- engine name
           detail="Hermes"
         />
         <GroupedRow
@@ -140,8 +140,7 @@ export function AboutScreen() {
                 {...(version !== undefined && !connected
                   ? { subtitle: m(msg`Last known host version ${{ version }}`) }
                   : {
-                      detail:
-                        version === undefined ? m(msg("Not connected")) : `T3 Code ${version}`,
+                      detail: version === undefined ? m(msg("Not connected")) : `Aoki ${version}`,
                     })}
               />
             );

@@ -3,13 +3,13 @@ import {
   resolveOfficialAcpRegistryIconUrl,
   AcpRegistryOperationError,
   type AcpRegistryProbeModel,
-} from "@t3tools/contracts/acpRegistry";
-import type { CustomModelSetting } from "@t3tools/contracts/model";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider, ServerProviderModel } from "@t3tools/contracts/server";
+} from "@aoki/contracts/acpRegistry";
+import type { CustomModelSetting } from "@aoki/contracts/model";
+import { ProviderDriverKind } from "@aoki/contracts/providerInstance";
+import type { ServerProvider, ServerProviderModel } from "@aoki/contracts/server";
 import { AcpRegistrySettings } from "../settings.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { createModelCapabilities } from "@t3tools/shared/model";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { createModelCapabilities } from "@aoki/shared/model";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -25,31 +25,31 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
+import * as ProviderHost from "@aoki/provider-core/server/ProviderHost";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@t3tools/provider-core/server/lazyAdapter";
-import { acpSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+} from "@aoki/provider-core/server/lazyAdapter";
+import { acpSelectionTransition } from "@aoki/provider-core/server/selectionTransition";
 import type { AcpRegistryAdapterDriverEnv } from "./adapter.ts";
-import { ProviderDriverError } from "@t3tools/provider-core/server/errors";
-import { makeManagedServerProvider } from "@t3tools/provider-core/server/managedProvider";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
+import { ProviderDriverError } from "@aoki/provider-core/server/errors";
+import { makeManagedServerProvider } from "@aoki/provider-core/server/managedProvider";
+import { mergeProviderInstanceEnvironment } from "@aoki/provider-core/server/instanceEnvironment";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@t3tools/provider-core/server/driver";
+} from "@aoki/provider-core/server/driver";
 import {
   providerModelsFromSettings,
   providerProbeEnvironment,
-} from "@t3tools/provider-core/server/snapshotProbe";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenanceResolver";
+} from "@aoki/provider-core/server/snapshotProbe";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@aoki/provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@t3tools/provider-core/server/snapshotSettings";
+} from "@aoki/provider-core/server/snapshotSettings";
 import type {
   AcpRegistryAvailableCommands,
   AcpRegistryConfigurationProbe,
@@ -75,7 +75,7 @@ const PROBE_SUCCESS_TTL_MS = 15 * 60 * 1_000;
 const PROBE_PROVISIONAL_TTL_MS = 30 * 1_000;
 // An agent that always reports one model should stop costing a startup every 30 seconds.
 const PROBE_PROVISIONAL_MAX_TTL_MS = 5 * 60 * 1_000;
-// A sign-in outside T3 Code sends no event, so a signed-out agent is still started now and then.
+// A sign-in outside Aoki sends no event, so a signed-out agent is still started now and then.
 const SIGNED_OUT_RECHECK_MS = 5 * 60 * 1_000;
 const SIGNED_OUT_RECHECK_MAX_MS = 30 * 60 * 1_000;
 const REGISTRY_REFRESH_FAILURE_BACKOFF_MS = 60 * 1_000;
@@ -483,7 +483,7 @@ const buildInitialAcpRegistrySnapshot = Effect.fn("AcpRegistryDriver.buildInitia
       auth: { status: "unknown" },
       message: input.settings.enabled
         ? "Checking ACP Registry agent readiness..."
-        : "ACP Registry is disabled in T3 Code settings.",
+        : "ACP Registry is disabled in Aoki settings.",
     });
   },
 );
@@ -512,7 +512,7 @@ export function buildCheckedAcpRegistrySnapshot(
       ? `Sign in in provider settings using "${advertisedAuthMethod.name}". The login terminal runs on this environment.`
       : advertisedAuthMethod.type === "env_var" &&
           (advertisedAuthMethod.envVarNames?.length ?? 0) > 0
-        ? `Set ${advertisedAuthMethod.envVarNames!.join(", ")} under this instance's environment variables in provider settings. T3 Code will detect it on the next provider refresh.`
+        ? `Set ${advertisedAuthMethod.envVarNames!.join(", ")} under this instance's environment variables in provider settings. Aoki will detect it on the next provider refresh.`
         : `Sign in in provider settings using "${advertisedAuthMethod.name}".`
     : undefined;
   return baseSnapshot({
@@ -1237,7 +1237,7 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
                         customModels: effectiveConfig.customModels,
                         now,
                       });
-                      // Session activity hints at a sign-in outside T3 Code but does not prove one,
+                      // Session activity hints at a sign-in outside Aoki but does not prove one,
                       // so the next interval checks and the auth status stays until then.
                       return next.signedOut === undefined
                         ? next

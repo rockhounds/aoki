@@ -8,18 +8,18 @@ import {
   ProjectId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { IssueTrackerKind } from "@t3tools/contracts/issue";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/baseSchemas";
+import { IssueTrackerKind } from "@aoki/contracts/issue";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import {
   type PullRequestComment,
   type PullRequestDetail,
   PullRequestOperationError,
-} from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import { fakePullRequestProvider } from "@t3tools/source-control-testing/fakeSourceControlDriver";
+} from "@aoki/contracts/pullRequest";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import { fakePullRequestProvider } from "@aoki/source-control-testing/fakeSourceControlDriver";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

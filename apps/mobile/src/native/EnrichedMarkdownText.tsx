@@ -1,4 +1,4 @@
-import { decodeComposerContextFragment } from "@t3tools/shared/composerContextClipboard";
+import { decodeComposerContextFragment } from "@aoki/shared/composerContextClipboard";
 import { nativeMarkdown } from "../lib/nativeMarkdownStream";
 import * as Haptics from "expo-haptics";
 import {
@@ -42,8 +42,8 @@ import type { SelectableMarkdownTextProps } from "./SelectableMarkdownText.types
 
 import { useAppearancePreferences } from "../features/settings/appearance/AppearancePreferencesProvider";
 import { Menu } from "../components/ui/Menu";
-import { markdownWithWholeDisplayMath } from "@t3tools/shared/markdownDisplayMath";
-import { inlineCodeFileLinkRegexFor } from "@t3tools/shared/markdownLinks";
+import { markdownWithWholeDisplayMath } from "@aoki/shared/markdownDisplayMath";
+import { inlineCodeFileLinkRegexFor } from "@aoki/shared/markdownLinks";
 import { useEnrichedLinkVariants } from "./useEnrichedLinkVariants";
 import { useRetryingImageSource } from "./useRetryingImageSource";
 import * as Dialog from "../components/ui/Dialog";
@@ -417,7 +417,7 @@ function SegmentedEnrichedMarkdownText(
     );
   };
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- unchanged native blocks do not re-emit rendered text when sibling segments unmount
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- unchanged native blocks do not re-emit rendered text when sibling segments unmount
   useEffect(() => {
     const activeOffsets = new Set(segments.map((segment) => segment.sourceOffset));
     const prunedRendered = pruneStaleOffsets(renderedRef.current, activeOffsets);

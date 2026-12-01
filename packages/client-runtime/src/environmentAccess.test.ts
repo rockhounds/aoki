@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -66,7 +66,7 @@ describe("canRevokeOtherClients", () => {
 
 describe("resolveCurrentOriginPairingUrl", () => {
   it.each([
-    ["t3code://app/settings/connections", null],
+    ["aoki://app/settings/connections", null],
     ["http://127.0.0.1:3774/settings", null],
     ["http://127.0.0.2:3773/settings", null],
     ["http://[::ffff:127.0.0.1]:3773/settings", null],

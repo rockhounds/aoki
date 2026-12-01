@@ -47,7 +47,7 @@ import {
   inlineCodeDelimiters,
   isClosingFence,
   parseOpeningFence,
-} from "@t3tools/shared/composerCodeFence";
+} from "@aoki/shared/composerCodeFence";
 import { splitPromptIntoComposerSegments } from "./mentions.ts";
 import { contentColumn, indentWidth, nextOrderedMarkerText } from "./listContinuation.ts";
 import {
@@ -61,8 +61,8 @@ import {
 import {
   collectComposerContextReferences,
   type ComposerContextReferenceOccurrence,
-} from "@t3tools/shared/composerContextReferences";
-import { composerMathRanges } from "@t3tools/shared/composerInlineTokens";
+} from "@aoki/shared/composerContextReferences";
+import { composerMathRanges } from "@aoki/shared/composerInlineTokens";
 import { markdownMathRanges } from "./markdownMath.ts";
 
 export type SkillMeta = { label: string; description: string | null };

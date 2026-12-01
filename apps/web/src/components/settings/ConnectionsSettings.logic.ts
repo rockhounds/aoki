@@ -1,23 +1,23 @@
-import { toAsciiDigits } from "@t3tools/client-runtime/ascii-digits";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import type { TimestampFormat } from "@t3tools/contracts/settings";
+import { toAsciiDigits } from "@aoki/client-runtime/ascii-digits";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
+import type { TimestampFormat } from "@aoki/contracts/settings";
 import { mSource, msg } from "gt-react";
 
-import { getPairingTokenFromUrl } from "@t3tools/shared/remote";
+import { getPairingTokenFromUrl } from "@aoki/shared/remote";
 import { readHostedPairingRequest } from "../../hostedPairing";
 import type { MessageResolver } from "../../i18n/messages";
 import { ipcErrorMessage } from "../../lib/ipcError";
 import { formatDateTimeTimestamp } from "../../timestampFormat";
-import type { AuthClientMetadata, ServerAuthPolicy } from "@t3tools/contracts/auth";
+import type { AuthClientMetadata, ServerAuthPolicy } from "@aoki/contracts/auth";
 import type {
   DesktopBridge,
   DesktopServerExposureState,
   DesktopSshEnvironmentTarget,
   DesktopUpdateState,
   DesktopWslState,
-} from "@t3tools/contracts/ipc";
-import type { AdvertisedEndpoint } from "@t3tools/contracts/remoteAccess";
-import type { ServerDirectEndpoint } from "@t3tools/contracts/server";
+} from "@aoki/contracts/ipc";
+import type { AdvertisedEndpoint } from "@aoki/contracts/remoteAccess";
+import type { ServerDirectEndpoint } from "@aoki/contracts/server";
 import {
   getDesktopUpdateDownloadedVersion,
   resolveDesktopUpdateButtonAction,

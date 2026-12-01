@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ExecutionEnvironmentPlatformOs } from "@t3tools/contracts/environment";
-import { resolveMarkdownLinkPath } from "@t3tools/shared/fileLinks";
-import { parseMarkdownFileLink } from "@t3tools/shared/markdownLinks";
-import { isHostPath, isNetworkPath } from "@t3tools/shared/path";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ExecutionEnvironmentPlatformOs } from "@aoki/contracts/environment";
+import { resolveMarkdownLinkPath } from "@aoki/shared/fileLinks";
+import { parseMarkdownFileLink } from "@aoki/shared/markdownLinks";
+import { isHostPath, isNetworkPath } from "@aoki/shared/path";
 
 const APP_BUNDLE = /\.app\/?$/i;
 

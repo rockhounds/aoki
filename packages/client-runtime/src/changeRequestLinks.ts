@@ -1,9 +1,9 @@
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@t3tools/contracts/environment";
-import type { PullRequestRef } from "@t3tools/contracts/pullRequest";
-import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import { canonicalRepositoryPath } from "@t3tools/shared/git";
-import type { ChangeRequestLink } from "@t3tools/source-control-core/shared/definition";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@aoki/contracts/environment";
+import type { PullRequestRef } from "@aoki/contracts/pullRequest";
+import type { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
+import { canonicalRepositoryPath } from "@aoki/shared/git";
+import type { ChangeRequestLink } from "@aoki/source-control-core/shared/definition";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 

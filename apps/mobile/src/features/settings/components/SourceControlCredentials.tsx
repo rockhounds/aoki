@@ -6,14 +6,11 @@ import {
   settleCredential,
   type SourceControlCredential,
   sourceControlCredentials,
-} from "@t3tools/client-runtime/source-control-credentials";
-import {
-  type SecretSettingDraft,
-  settingSecretSources,
-} from "@t3tools/client-runtime/secret-request";
-import type { SourceControlDefinition } from "@t3tools/client-runtime/source-control-clients";
+} from "@aoki/client-runtime/source-control-credentials";
+import { type SecretSettingDraft, settingSecretSources } from "@aoki/client-runtime/secret-request";
+import type { SourceControlDefinition } from "@aoki/client-runtime/source-control-clients";
 
-import { isSecretReference } from "@t3tools/contracts/settingsSecretValue";
+import { isSecretReference } from "@aoki/contracts/settingsSecretValue";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Keyboard } from "react-native";

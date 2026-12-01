@@ -1,4 +1,4 @@
-import type { PreviewViewportPresetId, PreviewViewportSetting } from "@t3tools/contracts/preview";
+import type { PreviewViewportPresetId, PreviewViewportSetting } from "@aoki/contracts/preview";
 import { useState } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

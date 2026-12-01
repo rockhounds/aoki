@@ -9,18 +9,18 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { ChatAttachmentId } from "@t3tools/contracts/chatAttachment";
-import { GUEST_SHARE_TTL_MS } from "@t3tools/contracts/guestShare";
-import type { GuestStreamEvent } from "@t3tools/contracts/guestStream";
+} from "@aoki/contracts/baseSchemas";
+import { ChatAttachmentId } from "@aoki/contracts/chatAttachment";
+import { GUEST_SHARE_TTL_MS } from "@aoki/contracts/guestShare";
+import type { GuestStreamEvent } from "@aoki/contracts/guestStream";
 import type {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";

@@ -1,4 +1,4 @@
-import { recognizeRemoteWith } from "@t3tools/source-control-core/shared/definition";
+import { recognizeRemoteWith } from "@aoki/source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { canonicalizePullRequestUrl, definition, parsePullRequestUrl } from "./definition.ts";
@@ -96,12 +96,12 @@ describe("GitCafe repository page URLs", () => {
 
   it("reads repository URLs from commits, releases and list pages but not reserved paths", () => {
     for (const [pageUrl, expected] of [
-      ["https://git.cafe/pingdotgg/t3code/commits/main", "https://git.cafe/pingdotgg/t3code"],
-      ["https://git.cafe/pingdotgg/t3code/releases", "https://git.cafe/pingdotgg/t3code"],
-      ["https://git.cafe/pingdotgg/t3code#install", "https://git.cafe/pingdotgg/t3code"],
+      ["https://git.cafe/pingdotgg/aoki/commits/main", "https://git.cafe/pingdotgg/aoki"],
+      ["https://git.cafe/pingdotgg/aoki/releases", "https://git.cafe/pingdotgg/aoki"],
+      ["https://git.cafe/pingdotgg/aoki#install", "https://git.cafe/pingdotgg/aoki"],
       [
-        "https://alice:tok@staging.git.cafe:8443/pingdotgg/t3code/pulls/?state=open#top",
-        "https://alice:tok@staging.git.cafe:8443/pingdotgg/t3code",
+        "https://alice:tok@staging.git.cafe:8443/pingdotgg/aoki/pulls/?state=open#top",
+        "https://alice:tok@staging.git.cafe:8443/pingdotgg/aoki",
       ],
     ] as const) {
       expect(repositoryUrl(pageUrl), pageUrl).toBe(expected);

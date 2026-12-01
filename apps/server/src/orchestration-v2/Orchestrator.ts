@@ -1,4 +1,4 @@
-import { graphemeSegmenter } from "@t3tools/shared/graphemes";
+import { graphemeSegmenter } from "@aoki/shared/graphemes";
 
 import {
   type GuestShareId,
@@ -15,15 +15,15 @@ import {
   ThreadId,
   TurnItemId,
   TrimmedNonEmptyString,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   type ChatAttachment,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-} from "@t3tools/contracts/chatAttachment";
-import type { GuestShareListResult } from "@t3tools/contracts/guestShare";
-import { threadIssueKeysEqual } from "@t3tools/contracts/issue";
-import { managedRuntimeModeCeilingMessage } from "@t3tools/contracts/managedPolicy";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/chatAttachment";
+import type { GuestShareListResult } from "@aoki/contracts/guestShare";
+import { threadIssueKeysEqual } from "@aoki/contracts/issue";
+import { managedRuntimeModeCeilingMessage } from "@aoki/contracts/managedPolicy";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   type OrchestrationV2ThreadLinkMetadata,
   type OrchestrationV2SearchThreadInput,
@@ -82,26 +82,26 @@ import {
   RUN_STOPPED_BY_USER_REASON,
   WORKSPACE_MISSING_ERROR_CODE,
   isNativeMaintenanceCommand,
-} from "@t3tools/contracts/orchestrationV2";
-import { orchestratorMcpQuestionBlocksSend } from "@t3tools/contracts/orchestratorMcp";
-import { ProviderInstanceId, ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestrationV2";
+import { orchestratorMcpQuestionBlocksSend } from "@aoki/contracts/orchestratorMcp";
+import { ProviderInstanceId, ProviderDriverKind } from "@aoki/contracts/providerInstance";
 import {
   ProviderInteractionMode,
   isRuntimeModeAbove,
   RuntimeMode,
-} from "@t3tools/contracts/providerPolicy";
+} from "@aoki/contracts/providerPolicy";
 import {
   type ServerSettings as ServerSettingsValue,
   resolveProviderInstanceEnabled,
   resolveProjectProviderInstanceEnabled,
-} from "@t3tools/contracts/settings";
+} from "@aoki/contracts/settings";
 import {
   type ThreadPullRequestLink,
   type ThreadPullRequestKey,
   type ThreadPullRequestWatch,
   type PullRequestWatchUntil,
   ThreadLinkedPullRequest,
-} from "@t3tools/contracts/threadPullRequest";
+} from "@aoki/contracts/threadPullRequest";
 import {
   isRefusedContinuationRetry,
   latestExecutedRun,
@@ -111,8 +111,8 @@ import {
   usageLimitBlockedRun,
   usageLimitContinuationChain,
   usageLimitRecoveryResetAt,
-} from "@t3tools/shared/orchestrationV2ThreadError";
-import { canonicalizeGitCafePullRequestUrl } from "@t3tools/source-control-definitions/registry";
+} from "@aoki/shared/orchestrationV2ThreadError";
+import { canonicalizeGitCafePullRequestUrl } from "@aoki/source-control-definitions/registry";
 import { threadPullRequestsOf } from "../sourceControl/threadPullRequests.ts";
 import {
   normalizeThreadPullRequestKey,
@@ -121,12 +121,12 @@ import {
   threadPullRequestKeysEqual,
   legacyThreadPullRequestKey,
 } from "../sourceControl/threadPullRequests.ts";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { Quiescence } from "@t3tools/shared/Quiescence";
-import { threadToolOverridesEqual } from "@t3tools/shared/agentTools";
-import { modelSelectionsEqual } from "@t3tools/shared/model";
-import { countProjectMonogramGraphemes } from "@t3tools/shared/projectMonogram";
-import { expandAssistantCitationsForProvider } from "@t3tools/shared/assistantCitations";
+import * as KeyedLock from "@aoki/shared/KeyedLock";
+import { Quiescence } from "@aoki/shared/Quiescence";
+import { threadToolOverridesEqual } from "@aoki/shared/agentTools";
+import { modelSelectionsEqual } from "@aoki/shared/model";
+import { countProjectMonogramGraphemes } from "@aoki/shared/projectMonogram";
+import { expandAssistantCitationsForProvider } from "@aoki/shared/assistantCitations";
 import { modelSwitchSince } from "./modelSwitch.ts";
 import {
   contextBoundaryOrdinal,
@@ -150,15 +150,15 @@ import {
 } from "./UserFacingErrors.ts";
 import * as WorktreeSetupTracker from "../project/WorktreeSetupTracker.ts";
 import { ServerActivation, withoutParentSpan } from "../serverActivation.ts";
-import { recordThreadOpen } from "@t3tools/shared/paletteSearch";
-import { isSlashCommand } from "@t3tools/shared/composerTrigger";
+import { recordThreadOpen } from "@aoki/shared/paletteSearch";
+import { isSlashCommand } from "@aoki/shared/composerTrigger";
 import {
   collectComposerContextReferences,
   isAttachmentOnlyBootstrapPrompt,
   projectComposerContextForProvider,
   replaceComposerContextReferences,
-} from "@t3tools/shared/composerContextReferences";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
+} from "@aoki/shared/composerContextReferences";
+import { voiceMessageDuration } from "@aoki/shared/speech";
 import {
   backgroundWorkHoldsCompletion,
   backgroundWorkNeedsUserAction,
@@ -167,7 +167,7 @@ import {
   awaitsPullRequest,
   isPullRequestWatchTask,
   pendingBackgroundTurnItems,
-} from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
+} from "@aoki/shared/orchestrationV2PendingBackgroundWork";
 import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -220,7 +220,7 @@ import {
   visibleConversationItems,
   visibleDeltaRunOrdinals,
 } from "./ContextHandoffService.ts";
-import { notificationTurnItem } from "@t3tools/provider-core/server/notification";
+import { notificationTurnItem } from "@aoki/provider-core/server/notification";
 import {
   cancelledBeforeStart,
   carriesAwaitedWorkOf,
@@ -259,7 +259,7 @@ import {
 import * as EffectOutbox from "./EffectOutbox.ts";
 import { withCommandMetrics } from "../observability/Metrics.ts";
 import type { OrchestrationEffectRequestV2, PendingOrchestrationEffectV2 } from "./EffectOutbox.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import {
   DispatchModeLimit,
@@ -298,8 +298,8 @@ import {
   ProviderAdapterRegistryLookupError,
   ProviderAdapterRegistryV2,
 } from "./ProviderAdapterRegistry.ts";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
+import * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import { makeProviderFailure } from "@aoki/provider-core/server/failure";
 import * as RunExecutionService from "./RunExecutionService.ts";
 import { makeInterruptResultTurnItem } from "./runInterruptResult.ts";
 import { BackgroundCompactions } from "./BackgroundCompactionService.ts";
@@ -327,7 +327,7 @@ import {
   delegatedTaskReportRuns,
   monitorUpdateRunIds,
   subagentTitleDetail,
-} from "@t3tools/provider-core/server/subagentProjection";
+} from "@aoki/provider-core/server/subagentProjection";
 import {
   forkableSourceRunStatusError,
   isForkableSourceRunStatus,
@@ -349,7 +349,7 @@ import {
 import { hasReleasableDelegationClaim } from "./remoteDelegatedTask.ts";
 import { canShareGroup, newGroupFor } from "./threadGroups.ts";
 import { planThreadDeletion } from "./ThreadDeletion.ts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as ServerSettings from "../serverSettings.ts";
 import {
   explicitLimitResume,
@@ -941,7 +941,7 @@ export interface OrchestratorV2Shape {
 }
 
 export class OrchestratorV2 extends Context.Service<OrchestratorV2, OrchestratorV2Shape>()(
-  "t3/orchestration-v2/Orchestrator/OrchestratorV2",
+  "aoki/orchestration-v2/Orchestrator/OrchestratorV2",
 ) {}
 
 /** Run ordinals can skip values: a queued run moves past newer runs when it starts. */
@@ -1183,7 +1183,7 @@ const WORKSPACE_PREPARATION_INPUT = "Preparing workspace";
 /** How long automatic settlement waits for a queued turn to start. */
 export const QUEUED_TURN_START_GRACE_MS = 2 * 60 * 1_000;
 const RUNTIME_REQUEST_DELIVERY_FAILED_MESSAGE =
-  "T3 Code could not confirm that your answer reached the agent. If the run stays stuck, stop it and try again.";
+  "Aoki could not confirm that your answer reached the agent. If the run stays stuck, stop it and try again.";
 
 function withoutPreparationResult(
   item: Extract<OrchestrationV2TurnItem, { readonly type: "command_execution" }>,
@@ -5716,7 +5716,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
     return yield* new OrchestratorDispatchError({
       commandId: command.commandId,
       commandType: command.type,
-      cause: "T3 Captains is off on this machine.",
+      cause: "Aoki Captains is off on this machine.",
     });
   });
 
@@ -8923,7 +8923,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
     readonly text: string;
     readonly attachments: ReadonlyArray<ChatAttachment>;
     readonly context?:
-      | import("@t3tools/contracts/composerContext").OrchestrationMessageContext
+      | import("@aoki/contracts/composerContext").OrchestrationMessageContext
       | undefined;
     readonly createdBy: OrchestrationV2ConversationMessage["createdBy"];
     readonly creationSource: OrchestrationV2ConversationMessage["creationSource"];
@@ -15698,7 +15698,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
             : command.feedbackStatus === "sent"
               ? "completed"
               : "cancelled",
-          title: "Feedback for the T3 team",
+          title: "Feedback for the Aoki team",
           startedAt: existing?.startedAt ?? now,
           completedAt: pending ? null : now,
           updatedAt: now,

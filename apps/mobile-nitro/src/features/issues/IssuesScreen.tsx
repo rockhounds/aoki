@@ -10,19 +10,19 @@ import {
   issueProjectChoiceKey,
   issueProjectChoices,
   type IssueProjectFilter,
-} from "@t3tools/client-runtime/issue-list";
-import { issueKeyIncludesScope } from "@t3tools/client-runtime/issue-presentation";
-import { forgeRowAuthorAndLabelsAreEqual } from "@t3tools/client-runtime/pull-request-list";
-import type { MergedIssueList } from "@t3tools/client-runtime/state/issues";
-import { issueTrackerDetailText } from "@t3tools/client-runtime/state/issue-trackers";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/issue-list";
+import { issueKeyIncludesScope } from "@aoki/client-runtime/issue-presentation";
+import { forgeRowAuthorAndLabelsAreEqual } from "@aoki/client-runtime/pull-request-list";
+import type { MergedIssueList } from "@aoki/client-runtime/state/issues";
+import { issueTrackerDetailText } from "@aoki/client-runtime/state/issue-trackers";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import type {
   IssueInvolvement,
   IssueListInput,
   IssueListSort,
   IssueListState,
-} from "@t3tools/contracts/issue";
+} from "@aoki/contracts/issue";
 import { msg, type Msg } from "gt-i18n";
 import {
   createContext,
@@ -258,7 +258,7 @@ function issueListModel(input: {
               ? {
                   icon: "git.issue",
                   title: m(msg("Issues unavailable")),
-                  detail: m(msg("Update the environment's T3 Code server to browse issues.")),
+                  detail: m(msg("Update the environment's Aoki server to browse issues.")),
                 }
               : {
                   icon: "git.issue",

@@ -1,10 +1,7 @@
 import { RegistryContext } from "@effect/atom-react";
-import { AuthStandardClientScopes } from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import {
-  managedCapabilityDenial,
-  type ManagedPolicySummary,
-} from "@t3tools/contracts/managedPolicy";
+import { AuthStandardClientScopes } from "@aoki/contracts/auth";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { managedCapabilityDenial, type ManagedPolicySummary } from "@aoki/contracts/managedPolicy";
 import type * as Atom from "effect/reactivity/Atom";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { RelayEnvironmentStatusResponse } from "@t3tools/contracts/relay";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { RelayEnvironmentStatusResponse } from "@aoki/contracts/relay";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

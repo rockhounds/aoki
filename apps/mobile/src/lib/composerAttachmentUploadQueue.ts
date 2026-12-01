@@ -1,8 +1,8 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import { resolveMarkedText } from "@t3tools/client-runtime/errors";
-import { clampFileAttachmentUploadBytes } from "@t3tools/client-runtime/state/attachments";
-import type { AttachmentUploadStatus } from "@t3tools/client-runtime/state/attachment-uploads";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ServerConfig } from "@aoki/contracts/server";
+import { resolveMarkedText } from "@aoki/client-runtime/errors";
+import { clampFileAttachmentUploadBytes } from "@aoki/client-runtime/state/attachments";
+import type { AttachmentUploadStatus } from "@aoki/client-runtime/state/attachment-uploads";
 import { mSource, msg } from "gt-react-native";
 import type { MessageResolver } from "../i18n/messages";
 

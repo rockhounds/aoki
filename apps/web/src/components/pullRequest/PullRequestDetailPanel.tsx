@@ -3,24 +3,21 @@ import {
   pullRequestLinkCommit,
   resolvePullRequestReviewAnchor,
   type PullRequestAnchor,
-} from "@t3tools/shared/pullRequestAnchor";
-import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@t3tools/client-runtime/state/pull-requests";
-import { normalizeThreadPullRequestKey } from "@t3tools/client-runtime/thread-pull-requests";
+} from "@aoki/shared/pullRequestAnchor";
+import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@aoki/client-runtime/state/pull-requests";
+import { normalizeThreadPullRequestKey } from "@aoki/client-runtime/thread-pull-requests";
 import { useAtomValue } from "@effect/atom-react";
 import { usePullRequestStack } from "~/state/usePullRequestStack";
-import { pullRequestReferenceHostTarget } from "@t3tools/client-runtime/change-request-links";
-import { scopeProjectRef, scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { pullRequestReferenceHostTarget } from "@aoki/client-runtime/change-request-links";
+import { scopeProjectRef, scopeThreadRef } from "@aoki/client-runtime/environment";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import {
-  AuthOrchestrationOperateScope,
-  AuthSourceControlWriteScope,
-} from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import type {
   PullRequestAction,
   PullRequestDetail,
@@ -29,9 +26,9 @@ import type {
   PullRequestUpdateMethod,
   PullRequestRef,
   PullRequestSummary,
-} from "@t3tools/contracts/pullRequest";
-import type { PullRequestReviewGuideStop } from "@t3tools/contracts/pullRequestReviewGuide";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aoki/contracts/pullRequest";
+import type { PullRequestReviewGuideStop } from "@aoki/contracts/pullRequestReviewGuide";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
 import {
   ArrowDownUpIcon,
   ArrowLeftIcon,
@@ -52,7 +49,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 import { msg, T, useGT, useMessages, Var, select, plural, part, type Msg } from "gt-react";
 
 import { useFormattingLocale } from "~/i18n/I18nProvider";
@@ -93,7 +90,7 @@ import {
   changeRequestSigil,
   pullRequestAuthenticationSettingsProvider,
   sourceControlClients,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@aoki/client-runtime/source-control-clients";
 import { PullRequestThreadLinks } from "./PullRequestThreadLinks";
 import { vcsEnvironment } from "~/state/vcs";
 import { RelativeTime } from "~/components/RelativeTime";
@@ -186,7 +183,7 @@ import {
 import {
   allowedPullRequestMergeMethods,
   canPerformPullRequestAction,
-} from "@t3tools/client-runtime/pull-request-actions";
+} from "@aoki/client-runtime/pull-request-actions";
 import { resolvePickableEnvironments } from "./pullRequestProjectAssignment.logic";
 import { PullRequestChecksPopover } from "./PullRequestChecksPopover";
 import {
@@ -619,7 +616,7 @@ export function PullRequestDetailPanel({
     if (target?.kind === "code" || target?.kind === "commits" || target?.kind === "artifacts")
       settleReveal(revealUrl);
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a clicked link lives in the panel store and selects its tab even when the panel is already mounted
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- a clicked link lives in the panel store and selects its tab even when the panel is already mounted
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- link navigation selects the PR tab and commit scope
     followLink();
@@ -675,7 +672,7 @@ export function PullRequestDetailPanel({
     scroller: HTMLElement;
     target: number;
   } | null>(null);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- restores the scroller's scrollTop before paint after the header condenses
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- restores the scroller's scrollTop before paint after the header condenses
   useLayoutEffect(() => {
     const compensation = compensationRef.current;
     if (compensation === null) return;
@@ -766,7 +763,7 @@ export function PullRequestDetailPanel({
         ),
       );
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- window keydown capture listener for the copy-number shortcut
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- window keydown capture listener for the copy-number shortcut
   useEffect(() => {
     if (!shortcutsEnabled || backgroundThread) return;
     const onKeyDown = (event: KeyboardEvent) => copyFromShortcut(event);
@@ -890,7 +887,7 @@ export function PullRequestDetailPanel({
   const revalidateActivity = useEffectEvent(() => {
     if (loadActivity) activityQuery.refresh();
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- refreshes the activity query after commit when render counts a new detail revision
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- refreshes the activity query after commit when render counts a new detail revision
   useEffect(() => {
     if (activityRevalidations > 0) revalidateActivity();
   }, [activityRevalidations]);
@@ -960,12 +957,12 @@ export function PullRequestDetailPanel({
       settleReveal(revealUrl);
     }
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a linked comment missing from cached activity asks the host once before the link settles
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- a linked comment missing from cached activity asks the host once before the link settles
   useEffect(() => {
     readHostForReveal();
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- each load that misses the linked item is checked against the host read
   }, [revealMissedAt, revealReadFailed, revealUrl]);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a host read outliving the panel must not settle a later link
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- a host read outliving the panel must not settle a later link
   useEffect(
     () => () => {
       revealHostRead.current = null;
@@ -974,7 +971,7 @@ export function PullRequestDetailPanel({
   );
   const refreshFromHostOnRequest = useEffectEvent(() => void refreshFromHost());
   const appliedForcedToken = useRef(forcedRefreshToken);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a new forced refresh token invalidates the host cache and refetches
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- a new forced refresh token invalidates the host cache and refetches
   useEffect(() => {
     if (appliedForcedToken.current === forcedRefreshToken) return;
     appliedForcedToken.current = forcedRefreshToken;
@@ -1531,7 +1528,7 @@ export function PullRequestDetailPanel({
   };
 
   const findingsFetchAbortRef = useRef<AbortController | null>(null);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- aborts an in-flight on-demand activity fetch when switching pull requests or unmounting
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- aborts an in-flight on-demand activity fetch when switching pull requests or unmounting
   useEffect(() => {
     return () => {
       findingsFetchAbortRef.current?.abort();

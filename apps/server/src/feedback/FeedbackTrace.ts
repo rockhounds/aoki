@@ -1,11 +1,8 @@
-import type {
-  OrchestrationV2Run,
-  OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
+import type { OrchestrationV2Run, OrchestrationV2TurnItem } from "@aoki/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 
-import { FEEDBACK_TRACE_TURNS, type FeedbackTrace, resolveT3ToolName } from "./FeedbackReport.ts";
-import { scrubFeedbackText } from "@t3tools/shared/telemetryScrub";
+import { FEEDBACK_TRACE_TURNS, type FeedbackTrace, resolveAokiToolName } from "./FeedbackReport.ts";
+import { scrubFeedbackText } from "@aoki/shared/telemetryScrub";
 
 const MAX_ENTRIES = 80;
 const MAX_TEXT_CHARS = 1_000;
@@ -44,7 +41,7 @@ const toolName = (
   if (item.type === "command_execution") return "shell";
   if (item.type !== "dynamic_tool") return item.type;
   const name = item.toolName ?? "";
-  const t3 = resolveT3ToolName(name, t3Tools);
+  const t3 = resolveAokiToolName(name, t3Tools);
   if (t3 !== undefined) return t3;
   return namesBuiltIns &&
     item.toolSource?.kind !== "integration" &&
@@ -95,7 +92,7 @@ export const buildFeedbackTrace = (input: {
     item.runId === input.submittingRunId &&
     item.type === "dynamic_tool" &&
     outcome(item) === "unfinished" &&
-    resolveT3ToolName(item.toolName ?? "", input.t3Tools) === "t3_feedback";
+    resolveAokiToolName(item.toolName ?? "", input.t3Tools) === "t3_feedback";
   // Asked for more turns than the window holds, in a thread long enough to have them.
   let truncated = input.turns > window && started.length >= window;
   const entries = input.items

@@ -1,13 +1,10 @@
-import {
-  managedCapabilityDenial,
-  type ManagedPolicySummary,
-} from "@t3tools/contracts/managedPolicy";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { isProviderAvailable, type ServerProvider } from "@t3tools/contracts/server";
+import { managedCapabilityDenial, type ManagedPolicySummary } from "@aoki/contracts/managedPolicy";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@aoki/contracts/server";
 import {
   resolveProjectProviderInstanceEnabled,
   type ServerSettings,
-} from "@t3tools/contracts/settings";
+} from "@aoki/contracts/settings";
 
 import { getOnboardingProviderState } from "./providerReadiness.logic";
 
@@ -120,7 +117,7 @@ export function groupWelcomeAgents(
   };
 }
 
-/** A CLI the server knows is too old or otherwise broken for T3 Code; Settings updates it. */
+/** A CLI the server knows is too old or otherwise broken for Aoki; Settings updates it. */
 export function isBrokenVersion(provider: ServerProvider) {
   return provider.installed && provider.compatibilityAdvisory?.status === "broken";
 }

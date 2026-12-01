@@ -1,10 +1,10 @@
 import {
   backgroundCompactionDescription,
   managedCapabilityDenial,
-} from "@t3tools/client-runtime/contract-labels";
+} from "@aoki/client-runtime/contract-labels";
 import { useAuth } from "@clerk/react";
 import { TriangleAlertIcon, XIcon } from "lucide-react";
-import { hiddenSettingInUse, hiddenSettingsVisible } from "@t3tools/client-runtime/hidden-settings";
+import { hiddenSettingInUse, hiddenSettingsVisible } from "@aoki/client-runtime/hidden-settings";
 import { T, useGT, useMessages } from "gt-react";
 
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
@@ -158,7 +158,7 @@ function CaptainsRow() {
           settingKeys={["captainsEnabled"]}
           checked={settings.captainsEnabled}
           onCheckedChange={(checked) => updateSettings({ captainsEnabled: Boolean(checked) })}
-          aria-label={gt`T3 Captains`}
+          aria-label={gt`Aoki Captains`}
         />
       }
     />
@@ -198,8 +198,8 @@ function KeepRunningInTrayRow() {
       devicePreference
       description={
         navigator.platform.toLowerCase().includes("linux")
-          ? gt`Keep T3 Code in the system tray when closed. Quits normally if no tray exists.`
-          : gt`Keep T3 Code in the system tray when closed so agents stay active.`
+          ? gt`Keep Aoki in the system tray when closed. Quits normally if no tray exists.`
+          : gt`Keep Aoki in the system tray when closed so agents stay active.`
       }
       status={permissionMessage}
       control={

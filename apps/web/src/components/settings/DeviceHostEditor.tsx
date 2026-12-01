@@ -1,7 +1,7 @@
 import { T, useGT, plural, part } from "gt-react";
 import { useState } from "react";
 import * as Option from "effect/Option";
-import type { SshDeviceHostConfig } from "@t3tools/contracts/device";
+import type { SshDeviceHostConfig } from "@aoki/contracts/device";
 import { CheckIcon, ChevronDownIcon, MonitorIcon, XIcon } from "lucide-react";
 import { insertLocalizedDigits } from "~/lib/localizedDigits";
 import { Button, InlineButton } from "../ui/button";

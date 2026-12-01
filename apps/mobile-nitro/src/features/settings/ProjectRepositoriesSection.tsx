@@ -3,16 +3,16 @@ import {
   addedTrackedFolders,
   appendTrackedFolders,
   suggestedTrackedFolders,
-} from "@t3tools/client-runtime/state/projects";
+} from "@aoki/client-runtime/state/projects";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { AuthFilesystemReadScope, AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@t3tools/contracts/project";
-import type { WorkspaceFolderState } from "@t3tools/contracts/workspaceFolders";
+} from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@aoki/client-runtime/state/shell";
+import { AuthFilesystemReadScope, AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@aoki/contracts/project";
+import type { WorkspaceFolderState } from "@aoki/contracts/workspaceFolders";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg, type Msg } from "gt-i18n";

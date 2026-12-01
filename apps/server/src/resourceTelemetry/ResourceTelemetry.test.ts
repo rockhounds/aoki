@@ -2,11 +2,11 @@ import type {
   ResourceMonitorEvent,
   ResourceMonitorProcessSample,
   ResourceMonitorSnapshotEvent,
-} from "@t3tools/contracts/resourceTelemetry";
+} from "@aoki/contracts/resourceTelemetry";
 import { describe, expect, it } from "@effect/vitest";
 import * as NodePath from "@effect/platform-node/NodePath";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -268,7 +268,7 @@ describe("ResourceTelemetry", () => {
         const streamingEnabled = yield* Deferred.make<void>();
         const commands: Array<Record<string, unknown>> = [];
         const { layerClient, emit } = yield* makeMockNativeTelemetryLayer(
-          "t3code-native-ring-",
+          "aoki-native-ring-",
           (parsed) =>
             Effect.gen(function* () {
               commands.push(parsed);
@@ -350,7 +350,7 @@ describe("ResourceTelemetry", () => {
         }),
       );
       const { layerClient, emit } = yield* makeMockNativeTelemetryLayer(
-        "t3code-native-gap-",
+        "aoki-native-gap-",
         (parsed): Effect.Effect<void> =>
           Effect.gen(function* () {
             if (parsed.type === "setStreaming" && parsed.enabled === true) {
@@ -426,15 +426,15 @@ describe("ResourceMonitorBinary", () => {
       archive: "app.asar",
       pathLayer: NodePath.layerPosix,
       platform: "linux" as const,
-      moduleDir: "/opt/T3 Code/resources/app.asar/apps/server/dist",
-      expected: "/opt/T3 Code/resources/resource-monitor/t3-resource-monitor",
+      moduleDir: "/opt/Aoki/resources/app.asar/apps/server/dist",
+      expected: "/opt/Aoki/resources/resource-monitor/t3-resource-monitor",
     },
     {
       archive: "server.asar",
       pathLayer: NodePath.layerWin32,
       platform: "win32" as const,
-      moduleDir: "C:\\Program Files\\T3 Code\\resources\\server.asar\\apps\\server\\dist",
-      expected: "C:\\Program Files\\T3 Code\\resources\\resource-monitor\\t3-resource-monitor.exe",
+      moduleDir: "C:\\Program Files\\Aoki\\resources\\server.asar\\apps\\server\\dist",
+      expected: "C:\\Program Files\\Aoki\\resources\\resource-monitor\\t3-resource-monitor.exe",
     },
   ])("resolves the desktop binary beside $archive without a configured path", (row) =>
     Effect.gen(function* () {
@@ -453,7 +453,7 @@ describe("ResourceMonitorBinary", () => {
           Layer.succeed(HostProcess.LinuxLibc, "gnu"),
           Layer.succeed(HostProcess.Environment, {}),
         ]),
-        Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-resource-monitor-" })),
+        Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-resource-monitor-" })),
       );
       const resolved = yield* ResourceMonitorBinary.ResourceMonitorBinary.pipe(
         Effect.flatMap((binary) => binary.resolve),

@@ -3,10 +3,10 @@ import {
   deviceToolUpdateOwnership,
   deviceToolUpdatePolicy,
   deviceToolVersionLabels,
-} from "@t3tools/client-runtime/state/device";
-import { atomCommandFailureMessage, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { flattenThemeColor } from "@t3tools/shared/mobileTheme";
+} from "@aoki/client-runtime/state/device";
+import { atomCommandFailureMessage, runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { flattenThemeColor } from "@aoki/shared/mobileTheme";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useEffect, useRef, useState, type RefObject } from "react";

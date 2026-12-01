@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
-import { ProjectSnapshot } from "@t3tools/contracts/project";
-import type { PullRequestDetail } from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import { ProjectSnapshot } from "@aoki/contracts/project";
+import type { PullRequestDetail } from "@aoki/contracts/pullRequest";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -10,7 +10,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { environmentId, makeState, runPromise, test, WEB } from "./t3.ts";
+import { environmentId, makeState, runPromise, test, WEB } from "./aoki.ts";
 
 test(
   "A pull request description keeps a video URL literal inside inline code",

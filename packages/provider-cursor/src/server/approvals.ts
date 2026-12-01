@@ -1,21 +1,21 @@
 import type { ToolApprovalDecision, ToolApprovalRequest } from "@cursor/sdk";
-import type { RuntimeRequestId } from "@t3tools/contracts/baseSchemas";
+import type { RuntimeRequestId } from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2ExecutionNode,
   OrchestrationV2ProviderSession,
   OrchestrationV2ProviderTurn,
   OrchestrationV2RuntimeRequest,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import type {
   ProviderApprovalDecision,
   ProviderApprovalOption,
   ProviderRequestKind,
-} from "@t3tools/contracts/providerPolicy";
-import type * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import { sliceCodeUnits } from "@t3tools/shared/String";
-import { T3_MCP_TOOL_NAMES } from "@t3tools/shared/t3McpToolPresentation";
+} from "@aoki/contracts/providerPolicy";
+import type * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import { sliceCodeUnits } from "@aoki/shared/String";
+import { AOKI_MCP_TOOL_NAMES } from "@aoki/shared/aokiMcpToolPresentation";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -209,7 +209,7 @@ interface ApprovalTurn {
   readonly onCancel: () => void;
 }
 
-/** The approval requests and questions of one provider session, shown as T3 runtime requests. */
+/** The approval requests and questions of one provider session, shown as Aoki runtime requests. */
 export function makeCursorApprovals(deps: {
   readonly idAllocator: IdAllocator.IdAllocatorV2["Service"];
   readonly providerSessionId: OrchestrationV2ProviderSession["id"];
@@ -358,7 +358,7 @@ export function makeCursorApprovals(deps: {
               request.kind === "mcp" &&
               turn.trustsT3Tools &&
               request.serverName === T3_MCP_SERVER &&
-              T3_MCP_TOOL_NAMES.has(request.toolName) &&
+              AOKI_MCP_TOOL_NAMES.has(request.toolName) &&
               approvalPolicy === undefined &&
               sandboxPolicy === undefined
             ) {
@@ -368,7 +368,7 @@ export function makeCursorApprovals(deps: {
             if (approval === undefined) {
               return Effect.succeed<ToolApprovalDecision>({
                 kind: "rejected",
-                reason: "T3 Code cannot ask for approval of this kind of action.",
+                reason: "Aoki cannot ask for approval of this kind of action.",
               });
             }
             return ask(owner, turn, approvalCard(approval)).pipe(

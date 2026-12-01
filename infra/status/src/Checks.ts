@@ -48,7 +48,7 @@ export class Checks extends Context.Service<
     /** Checks every service once for the minute `at` falls in. A repeated minute changes nothing. */
     readonly run: (at: number) => Effect.Effect<void, ChecksStorageError>;
   }
->()("@t3tools/status/Checks") {}
+>()("@aoki/status/Checks") {}
 
 const decodeServices = Schema.decodeUnknownEffect(
   Schema.Array(

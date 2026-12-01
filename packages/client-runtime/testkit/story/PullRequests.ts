@@ -1,5 +1,5 @@
-import { ProjectId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { IssueLinkedThreadsResult } from "@t3tools/contracts/issue";
+import { ProjectId, type EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { IssueLinkedThreadsResult } from "@aoki/contracts/issue";
 import {
   PullRequestActivity,
   PullRequestChecks,
@@ -24,9 +24,9 @@ import {
   type PullRequestRef,
   type PullRequestRefreshSignal as PullRequestRefreshSignalType,
   type PullRequestUpdateInput,
-} from "@t3tools/contracts/pullRequest";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aoki/contracts/pullRequest";
+import { WS_METHODS } from "@aoki/contracts/rpc";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import { expect } from "@effect/vitest";
 import { vi } from "vite-plus/test";
 import * as PullRequestRefreshes from "../../src/state/pullRequestRefreshes.ts";
@@ -57,7 +57,7 @@ import {
 } from "../../src/connection/pullRequestRoutingPermissions.ts";
 import type * as EnvironmentRegistry from "../../src/connection/registry.ts";
 import type * as EnvironmentSupervisor from "../../src/connection/supervisor.ts";
-// oxlint-disable-next-line t3code/no-rpc-permission-bypass -- testkit wires real command permission guard for direct router stories
+// oxlint-disable-next-line aoki/no-rpc-permission-bypass -- testkit wires real command permission guard for direct router stories
 import { RpcPermissionGuard } from "../../src/rpc/client.ts";
 import { createCommandPermissions } from "../../src/state/commandPermissions.ts";
 import { createIssueEnvironmentAtoms } from "../../src/state/issues.ts";

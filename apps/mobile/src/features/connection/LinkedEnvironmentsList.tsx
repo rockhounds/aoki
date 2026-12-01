@@ -1,21 +1,17 @@
 import { useGT, useMessages } from "gt-react-native";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import {
-  type LinkDraft,
-  peerLinkStatusText,
-  renewLinkDraft,
-} from "@t3tools/client-runtime/link-form";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { peerLinkHealth } from "@t3tools/client-runtime/state/peerLinks";
+import { type LinkDraft, peerLinkStatusText, renewLinkDraft } from "@aoki/client-runtime/link-form";
+import { offersLinkedEnvironments } from "@aoki/client-runtime/link-request";
+import { peerLinkHealth } from "@aoki/client-runtime/state/peerLinks";
 import {
   atomCommandFailureMessage,
   isAtomCommandInterrupted,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import { LegendList } from "@legendapp/list/react-native";
 import { useFocusEffect } from "@react-navigation/native";
-import { AuthAccessReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PeerLinkSummary } from "@t3tools/contracts/peerLink";
+import { AuthAccessReadScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { PeerLinkSummary } from "@aoki/contracts/peerLink";
 import * as DateTime from "effect/DateTime";
 import { useCallback, useContext, useState } from "react";
 import { AppState, StyleSheet, View } from "react-native";
@@ -115,7 +111,7 @@ export function LinkedEnvironmentsList(props: {
       if (result.value.removed && result.value.endedThere !== true) {
         Dialog.alert(
           gt`${{ label: link.label }} did not answer`,
-          gt`Revoke "T3 Code · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
+          gt`Revoke "Aoki · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
         );
       }
     } else if (!isAtomCommandInterrupted(result)) {

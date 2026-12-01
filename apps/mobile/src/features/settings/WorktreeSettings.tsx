@@ -5,14 +5,14 @@ import {
   type WorktreeCleanupAgeRule,
   worktreeCleanupAgeLabel,
   worktreeCleanupAges,
-} from "@t3tools/client-runtime/worktree-cleanup-settings";
-import { settingSwitch } from "@t3tools/client-runtime/scoped-switch";
+} from "@aoki/client-runtime/worktree-cleanup-settings";
+import { settingSwitch } from "@aoki/client-runtime/scoped-switch";
 import type {
   BranchNamingMode,
   ServerSettingsPatch,
   WorktreeCleanupRules,
-} from "@t3tools/contracts/settings";
-import { resolveWorktreeCleanup } from "@t3tools/shared/projectSettings";
+} from "@aoki/contracts/settings";
+import { resolveWorktreeCleanup } from "@aoki/shared/projectSettings";
 import { type Msg, msg, useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";
 
@@ -41,7 +41,7 @@ export function WorktreeLocationRow(props: {
       placeholder={
         props.field.mixed
           ? gt({ context: "values differ across targets" })`Mixed`
-          : gt({ context: "worktrees go in the T3 home folder" })`Default`
+          : gt({ context: "worktrees go in the Aoki home folder" })`Default`
       }
       disabled={props.disabled}
     />
@@ -92,7 +92,7 @@ export function BranchNamesSection(props: {
       footer={
         props.managed ??
         (mode === "static"
-          ? gt`Use ${{ short: "t3" }} or ${{ slash: "t3/" }} for ${{ example: "t3/add-search" }}. Leave empty for no prefix.`
+          ? gt`Use ${{ short: "t3" }} or ${{ slash: "aoki/" }} for ${{ example: "aoki/add-search" }}. Leave empty for no prefix.`
           : mode === "custom"
             ? gt`Append instructions to the naming prompt.`
             : undefined)

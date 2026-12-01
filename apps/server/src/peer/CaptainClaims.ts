@@ -1,15 +1,15 @@
-import { CommandId, type ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2LinkedThreadClaim } from "@t3tools/contracts/orchestrationV2";
+import { CommandId, type ThreadId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2LinkedThreadClaim } from "@aoki/contracts/orchestrationV2";
 import {
   OrchestratorMcpCaptainClaimInput,
   OrchestratorMcpCaptainClaimResult,
   OrchestratorMcpFailure,
-} from "@t3tools/contracts/orchestratorMcp";
+} from "@aoki/contracts/orchestratorMcp";
 import {
   CaptainLinkedThreadError,
   type CaptainLinkedThreadInput,
   type CaptainLinkedThreadResult,
-} from "@t3tools/contracts/peerLink";
+} from "@aoki/contracts/peerLink";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
@@ -64,7 +64,7 @@ export class CaptainClaims extends Context.Service<
     /** Releases the linked threads of captains that end. */
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
   }
->()("t3/peer/CaptainClaims") {}
+>()("aoki/peer/CaptainClaims") {}
 
 /** `t3_thread_captain_claim` there. Its toolkit imports this module, so it is described here. */
 const RemoteCaptainClaimTool = Tool.make("t3_thread_captain_claim", {
@@ -200,7 +200,7 @@ const make = Effect.gen(function* () {
     if (peer.capabilities.captainClaims !== true) {
       return yield* moveError(
         "incompatible",
-        `Update T3 Code on ${link.label} to move its threads to a captain on another machine.`,
+        `Update Aoki on ${link.label} to move its threads to a captain on another machine.`,
       );
     }
     return link;

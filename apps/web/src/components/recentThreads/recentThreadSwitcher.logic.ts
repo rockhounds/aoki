@@ -1,4 +1,4 @@
-import type { KeybindingCommand } from "@t3tools/contracts/keybindings";
+import type { KeybindingCommand } from "@aoki/contracts/keybindings";
 
 export interface SwitcherOpen {
   readonly order: readonly string[];

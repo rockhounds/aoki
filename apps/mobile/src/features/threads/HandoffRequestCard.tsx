@@ -6,18 +6,15 @@ import {
   handoffRequestDisplay,
   type HandoffRequestItem,
   handoffRequestTarget,
-} from "@t3tools/client-runtime/handoff-request";
-import {
-  linkRequestFailureMessage,
-  type LinkableMachine,
-} from "@t3tools/client-runtime/link-request";
+} from "@aoki/client-runtime/handoff-request";
+import { linkRequestFailureMessage, type LinkableMachine } from "@aoki/client-runtime/link-request";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2ProjectedTurnItem } from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/client-runtime/state/runtime";
+import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@aoki/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2ProjectedTurnItem } from "@aoki/contracts/orchestrationV2";
 import * as Result from "effect/Result";
 import { T, msg, useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
@@ -205,7 +202,7 @@ function PendingHandoffRequest(props: {
   return (
     <View className="mb-3 gap-3 rounded-[20px] border border-border bg-card-alt p-4">
       <View className="gap-1">
-        <Text className="font-t3-bold text-base text-foreground">
+        <Text className="font-aoki-bold text-base text-foreground">
           <T>Move this thread to another machine?</T>
         </Text>
         <Text className="font-sans text-xs text-foreground-muted">

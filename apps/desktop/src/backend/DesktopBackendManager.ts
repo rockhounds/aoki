@@ -26,21 +26,21 @@ import {
   SERVER_EXIT_CODE_STATE_DIR_OWNED,
   DesktopBackendBootstrap,
   type DesktopBackendBootstrap as DesktopBackendBootstrapValue,
-} from "@t3tools/contracts/desktopBootstrap";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@t3tools/contracts/ipc";
+} from "@aoki/contracts/desktopBootstrap";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@aoki/contracts/ipc";
 import {
   DesktopTelemetryControlMessage,
   type DesktopTelemetryControlMessage as DesktopTelemetryControlMessageValue,
-} from "@t3tools/contracts/resourceTelemetry";
-import type { DatabaseMigrationProgress } from "@t3tools/contracts/server";
+} from "@aoki/contracts/resourceTelemetry";
+import type { DatabaseMigrationProgress } from "@aoki/contracts/server";
 import {
   databaseMigrationProgress,
   isRunningDatabaseMigrations,
-} from "@t3tools/shared/databaseMigrationLog";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
-import { waitForHttpReady as waitForHttpReadyShared } from "@t3tools/shared/httpReadiness";
-import { manageTailscaleServe, type TailscaleServeTailnetStore } from "@t3tools/tailscale";
+} from "@aoki/shared/databaseMigrationLog";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import * as NetService from "@aoki/shared/Net";
+import { waitForHttpReady as waitForHttpReadyShared } from "@aoki/shared/httpReadiness";
+import { manageTailscaleServe, type TailscaleServeTailnetStore } from "@aoki/tailscale";
 
 import { m } from "../i18n/messages.ts";
 import * as DesktopObservability from "../app/DesktopObservability.ts";
@@ -98,7 +98,7 @@ export interface BackendReadinessProbe {
 export interface DesktopBackendStartConfig extends BackendProcessContext {
   readonly args: ReadonlyArray<string>;
   readonly env: Record<string, string | undefined>;
-  /** False passes env verbatim, preventing the Windows T3CODE_HOME from leaking into WSL. */
+  /** False passes env verbatim, preventing the Windows AOKI_HOME from leaking into WSL. */
   readonly extendEnv: boolean;
   readonly bootstrap: DesktopBackendBootstrapValue;
   readonly bootstrapDelivery: DesktopBackendBootstrapDelivery;
@@ -1132,7 +1132,7 @@ export const makeBackendInstance = Effect.fn("makeBackendInstance")(function* (
                     yield* reportStartupFailure(
                       m(
                         msg(
-                          "This version of T3 Code does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
+                          "This version of Aoki does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
                         ),
                       ),
                       "incompatible-database",

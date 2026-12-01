@@ -2,13 +2,13 @@ import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   MAX_FILES_VIEWED_PRESSES,
   type PullRequestFilesViewedResult,
   type PullRequestRef,
-} from "@t3tools/contracts/pullRequest";
+} from "@aoki/contracts/pullRequest";
 import * as Arr from "effect/Array";
 import { getMessages, msg } from "gt-react";
 

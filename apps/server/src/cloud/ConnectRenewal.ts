@@ -1,7 +1,7 @@
 // During a T3 Connect outage this host decides alone whether a device it knows may come back in. It
 // asks for everything the relay would. See docs/internals/06_t3-connect.md.
 import * as ManagedLimits from "../policy/managedLimits.ts";
-import { normalizeSecureRelayUrl } from "@t3tools/shared/relayUrl";
+import { normalizeSecureRelayUrl } from "@aoki/shared/relayUrl";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

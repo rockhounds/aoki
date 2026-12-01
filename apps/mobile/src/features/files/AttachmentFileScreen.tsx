@@ -1,11 +1,11 @@
-import { htmlRenderCitation } from "@t3tools/client-runtime/html-render-citation";
+import { htmlRenderCitation } from "@aoki/client-runtime/html-render-citation";
 import * as Dialog from "../../components/ui/Dialog";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import {
   clampFileAttachmentUploadBytes,
   formatAttachmentSize,
-} from "@t3tools/client-runtime/state/attachments";
+} from "@aoki/client-runtime/state/attachments";
 import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
@@ -14,7 +14,7 @@ import { View } from "react-native";
 import { AppBar, type AppBarMenu } from "../../components/ui/AppBar";
 
 import { FilePreviewModal, type FilePreviewSource } from "../../components/ui/FilePreviewModal";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
+import { voiceMessageDuration } from "@aoki/shared/speech";
 import { useAttachmentDocument } from "../../lib/attachmentDocument";
 import { nativeViewerErrorMessage } from "../../lib/attachmentDownload";
 import { isFileBackedComposerAttachment } from "../../lib/composerImages";

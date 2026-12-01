@@ -1,25 +1,25 @@
 import type { VideoPlayerView as NativeVideoPlayerView } from "app-t3uikit";
-import { projectEntryPath, projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
-import { workspaceAssetResource } from "@t3tools/client-runtime/workspace-asset-resource";
+import { projectEntryPath, projectPanelPath } from "@aoki/client-runtime/project-entry-path";
+import { workspaceAssetResource } from "@aoki/client-runtime/workspace-asset-resource";
 import { useAtomValue } from "@effect/atom-react";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { ProjectReadFileError } from "@t3tools/contracts/project";
-import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
-import { resolveMarkdownLinkPath } from "@t3tools/shared/fileLinks";
-import { filePreviewKind, isWorkspaceImagePreviewPath } from "@t3tools/shared/filePreview";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import { ProjectReadFileError } from "@aoki/contracts/project";
+import { filePreviewDelimiter, parseDelimitedPreview } from "@aoki/shared/delimitedPreview";
+import { resolveMarkdownLinkPath } from "@aoki/shared/fileLinks";
+import { filePreviewKind, isWorkspaceImagePreviewPath } from "@aoki/shared/filePreview";
 import {
   fileBasename,
   isAbsolutePath,
   isWindowsAbsolutePath,
   resolveWorkspaceFilePath,
   workspaceRelativeFilePath,
-} from "@t3tools/shared/path";
+} from "@aoki/shared/path";
 import {
   buildReviewCommentTarget,
   FILE_COMMENT_SECTION_TITLE,
   formatReviewSelectedRangeLabel,
   getSelectedReviewCommentLines,
-} from "@t3tools/shared/reviewCommentFormat";
+} from "@aoki/shared/reviewCommentFormat";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

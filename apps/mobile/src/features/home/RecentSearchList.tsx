@@ -1,4 +1,4 @@
-import { recentSearchesDismissed } from "@t3tools/client-runtime/search-query-history";
+import { recentSearchesDismissed } from "@aoki/client-runtime/search-query-history";
 import { useGT } from "gt-react-native";
 import { useState } from "react";
 import {

@@ -26,8 +26,8 @@ import { ProjectChipIconRasterizer } from "./native/ProjectChipIconImages";
 import { ThreadArrangementHost } from "./features/threads/ThreadArrangementSheet";
 import * as Dialog from "./components/ui/Dialog";
 import { useAuth } from "@clerk/expo";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { subscribeMovedThreadDrafts } from "@t3tools/client-runtime/state/peerLinks";
+import { scopedThreadKey } from "@aoki/client-runtime/environment";
+import { subscribeMovedThreadDrafts } from "@aoki/client-runtime/state/peerLinks";
 import { environmentCatalog } from "./connection/catalog";
 import { AccountSheetHost } from "./features/layout/account-presentation";
 import { CloudAuthProvider } from "./features/cloud/CloudAuthProvider";
@@ -334,7 +334,7 @@ disposeOnFoundationReplace(typeof module === "undefined" ? undefined : module.ho
 // The Markdown parser behind thread links is the one slow module that only an open thread uses. Load
 // it once Home is at rest, or the first thread to open waits for it.
 void whenLaunchSettled().then(() => {
-  setTimeout(() => void require("@t3tools/shared/threadLinks"), 1_000);
+  setTimeout(() => void require("@aoki/shared/threadLinks"), 1_000);
 });
 
 // Cached shells are local reads that end in a fraction of this time; the limit keeps a failed
@@ -352,7 +352,7 @@ function ConnectLaunch() {
   const decided = useRef(false);
   const { colorScheme } = useControlTheme();
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Choose the first route once, even when account restoration outlasts the native splash.
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- Choose the first route once, even when account restoration outlasts the native splash.
   useLayoutEffect(() => {
     if (decided.current || pending) return;
     decided.current = true;
@@ -391,13 +391,13 @@ function SplashScreenCoordinator({
   const welcomeHeld = useLaunchSplashWelcomeHeld();
   const hidden = useRef(false);
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- starts the limit on how long the native splash screen waits for cached shells and their rows
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- starts the limit on how long the native splash screen waits for cached shells and their rows
   useEffect(() => {
     const timer = setTimeout(() => setWaitEnded(true), SPLASH_WAIT_MS);
     return () => clearTimeout(timer);
   }, []);
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- hides the native splash screen once preferences have loaded and the cached rows are laid out
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- hides the native splash screen once preferences have loaded and the cached rows are laid out
   useEffect(() => {
     const canHide = splashCanHide({
       preferencesReady: isReady,
@@ -429,7 +429,7 @@ function SplashScreenCoordinator({
 function QuickActionsLanguage() {
   const locale = useLocale();
   const publishedLocale = useRef<string | undefined>(undefined);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the launcher keeps quick action titles from the last publish, so a language switch republishes them
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- the launcher keeps quick action titles from the last publish, so a language switch republishes them
   useEffect(() => {
     if (Platform.OS !== "android" || publishedLocale.current === locale) return;
     publishedLocale.current = locale;
@@ -441,7 +441,7 @@ function QuickActionsLanguage() {
 /** For what draws nothing and follows every machine: it mounts once they had time to connect. */
 function AfterLaunch(props: { readonly children: ReactNode }) {
   const [ready, setReady] = useState(false);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the launch ends outside React, with the native splash and a timer
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- the launch ends outside React, with the native splash and a timer
   useEffect(() => void whenLaunchQuiet().then(() => setReady(true)), []);
   return ready ? props.children : null;
 }
@@ -464,21 +464,21 @@ function AppContent() {
   const { themeAppearance, themeMode, isReady } = useAppearancePreferences();
   const navigationTheme = useMobileNavigationTheme();
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Android draws the next launch splash before JS can restore the saved theme.
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- Android draws the next launch splash before JS can restore the saved theme.
   useEffect(() => {
     if (Platform.OS !== "android" || !isReady) return;
     void requireNativeModule<{ setApplicationNightMode(mode: string): Promise<void> }>(
-      "T3NativeControls",
+      "AokiNativeControls",
     ).setApplicationNightMode(themeMode);
   }, [isReady, themeMode]);
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- matches the Android navigation bar to the app theme, as StatusBar does for the status bar
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- matches the Android navigation bar to the app theme, as StatusBar does for the status bar
   useEffect(() => {
     if (Platform.OS !== "android") return;
     const backgroundColor = processColor(navigationTheme.colors.background);
     void requireNativeModule<{
       setNavigationBarStyle(light: boolean, backgroundColor: number | null): Promise<void>;
-    }>("T3NativeControls").setNavigationBarStyle(
+    }>("AokiNativeControls").setNavigationBarStyle(
       themeAppearance === "light",
       typeof backgroundColor === "number" ? backgroundColor : null,
     );

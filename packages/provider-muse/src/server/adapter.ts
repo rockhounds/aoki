@@ -1,8 +1,8 @@
-import { LISTENER_OWNER_ENV, listenerOwner } from "@t3tools/provider-core/server/listenerOwner";
+import { LISTENER_OWNER_ENV, listenerOwner } from "@aoki/provider-core/server/listenerOwner";
 import { MspError, type ProcessExit, type SendUserTurnOptions } from "@muse-code/sdk";
-import type { NodeId, PlanId, RuntimeRequestId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { MUSE_DEFAULT_MODEL } from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { NodeId, PlanId, RuntimeRequestId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { MUSE_DEFAULT_MODEL } from "@aoki/contracts/model";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   TOOL_STOPPED_AWAITING_APPROVAL,
   type OrchestrationV2AppThread,
@@ -17,15 +17,15 @@ import {
   type OrchestrationV2TurnItemStatus,
   type OrchestrationV2TurnItem,
   type OrchestrationV2PlanStep,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, type ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ProviderApprovalDecision } from "@t3tools/contracts/providerPolicy";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, type ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ProviderApprovalDecision } from "@aoki/contracts/providerPolicy";
+import type { ServerProviderModel } from "@aoki/contracts/server";
 import type { MuseSettings } from "../settings.ts";
-import { TERMINAL_OUTPUT_TAIL_CHARS } from "@t3tools/shared/terminalOutput";
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import { trackAgentProcess, AgentScope, createScopeStopper } from "@t3tools/shared/AgentScope";
-import { getModelSelectionStringOptionValue } from "@t3tools/shared/model";
+import { TERMINAL_OUTPUT_TAIL_CHARS } from "@aoki/shared/terminalOutput";
+import { imageMimeTypeFromBytes } from "@aoki/shared/image";
+import { trackAgentProcess, AgentScope, createScopeStopper } from "@aoki/shared/AgentScope";
+import { getModelSelectionStringOptionValue } from "@aoki/shared/model";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -37,11 +37,11 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import { T3_CODE_BROWSER_TOOL_INSTRUCTIONS } from "@t3tools/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
+import * as ProviderHost from "@aoki/provider-core/server/ProviderHost";
+import * as McpProviderSession from "@aoki/provider-core/server/mcpSession";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import { T3_CODE_BROWSER_TOOL_INSTRUCTIONS } from "@aoki/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@aoki/provider-core/server/runtimeInstructions";
 import { museModelCapabilities, resolveMuseReasoningEffort } from "./modelCatalog.ts";
 import {
   MuseApproval,
@@ -77,29 +77,26 @@ import {
   type createMuseSdkHost,
   type MuseSdkHost,
 } from "./sdk.ts";
-import type * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import type { ManagedServerProvider } from "@t3tools/provider-core/server/snapshot";
+import type * as ProviderEventLoggers from "@aoki/provider-core/server/ProviderEventLoggers";
+import type { ManagedServerProvider } from "@aoki/provider-core/server/snapshot";
 import {
   providerMessageTextWithAttachmentPaths,
   isProviderNativeImageAttachment,
-} from "@t3tools/provider-core/server/attachmentPrompt";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@aoki/provider-core/server/attachmentPrompt";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import {
   backgroundWorkNotification,
   type BackgroundWorkReport,
-} from "@t3tools/provider-core/server/notification";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import {
-  makeProviderFailure,
-  makeProviderRetryTurnItem,
-} from "@t3tools/provider-core/server/failure";
+} from "@aoki/provider-core/server/notification";
+import type * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import { makeProviderFailure, makeProviderRetryTurnItem } from "@aoki/provider-core/server/failure";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+} from "@aoki/provider-core/server/subagentProjection";
+import { turnScopedSelectionTransition } from "@aoki/provider-core/server/selectionTransition";
 import { isMuseCommand, museItemStatus, museToolPresentation } from "./itemPresentation.ts";
 
 const MUSE_PROVIDER = ProviderDriverKind.make("muse");
@@ -1765,7 +1762,7 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
             ...options.environment,
             ...ProviderAdapter.runtimePolicyEnvironment(input.runtimePolicy),
             // PortScanner.AGENT_THREAD_ENV, as a literal because this package cannot reach apps/server.
-            T3CODE_THREAD_ID: input.threadId,
+            AOKI_THREAD_ID: input.threadId,
             [LISTENER_OWNER_ENV]: listenerOwner(input.providerSessionId),
           },
           mcpSession,
@@ -2537,7 +2534,7 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
               driver: MUSE_PROVIDER,
               providerThreadId: args.providerThread.id,
               checkpointId: args.target.checkpointId,
-              cause: "Muse Code does not support conversation rollback in T3 Code.",
+              cause: "Muse Code does not support conversation rollback in Aoki.",
             }),
           ),
         forkThread: (args) =>
@@ -2545,7 +2542,7 @@ export const makeMuseAdapter = Effect.fn("makeMuseAdapter")(function* (
             new ProviderAdapter.ProviderAdapterForkThreadError({
               driver: MUSE_PROVIDER,
               providerThreadId: args.sourceProviderThread.id,
-              cause: "Muse Code does not support native forks in T3 Code.",
+              cause: "Muse Code does not support native forks in Aoki.",
             }),
           ),
       };

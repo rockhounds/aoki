@@ -1,20 +1,17 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./aoki.ts";
 
 const MESSAGE = "See [the docs](https://example.com/) for details.";
 
 test(
-  "Shift-click and Alt-click on a chat link stay with the browser when links open in T3 Code",
+  "Shift-click and Alt-click on a chat link stay with the browser when links open in Aoki",
   WEB,
   async ({ t3, app, browser, screen }) => {
     // The setting's control is desktop-only, so seed the stored web preference.
     await browser.addInitScript(() => {
-      localStorage.setItem(
-        "t3code:client-settings:v1",
-        JSON.stringify({ browserLinkTarget: "app" }),
-      );
+      localStorage.setItem("aoki:client-settings:v1", JSON.stringify({ browserLinkTarget: "app" }));
     });
     const project = await t3.project("demo");
     const thread = await t3.thread({ project, title: "Docs", messages: [MESSAGE] });

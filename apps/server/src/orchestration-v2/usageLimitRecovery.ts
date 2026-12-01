@@ -1,20 +1,20 @@
-import { CommandId, MessageId } from "@t3tools/contracts/baseSchemas";
+import { CommandId, MessageId } from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2Command,
   OrchestrationV2LimitRecovery,
   OrchestrationV2Run,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import type {
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
-} from "@t3tools/contracts/providerUsageLimits";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { usageReports } from "@t3tools/provider-core/server/usageLimits";
+} from "@aoki/contracts/providerUsageLimits";
+import type { ServerProvider } from "@aoki/contracts/server";
+import { usageReports } from "@aoki/provider-core/server/usageLimits";
 import {
   isRefusedContinuationRetry,
   REFUSED_CONTINUATION_BACKOFF_MINUTES,
-} from "@t3tools/shared/orchestrationV2ThreadError";
-import { exhaustedUsageWindow } from "@t3tools/shared/usageLimits";
+} from "@aoki/shared/orchestrationV2ThreadError";
+import { exhaustedUsageWindow } from "@aoki/shared/usageLimits";
 import * as DateTime from "effect/DateTime";
 import {
   explicitlyRequested,

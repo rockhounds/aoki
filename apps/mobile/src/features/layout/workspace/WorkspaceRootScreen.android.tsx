@@ -41,7 +41,7 @@ const TABS: readonly WorkspaceTab[] = NAVIGATION_TAB_ORDER;
 const releaseLaunchSplash = holdLaunchSplashForHomeRows();
 
 export function WorkspaceRootScreen() {
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- lets go of the native splash after the children's layout effects, where a list with rows takes its own hold
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- lets go of the native splash after the children's layout effects, where a list with rows takes its own hold
   useLayoutEffect(releaseLaunchSplash, []);
   return usePaneRole() === "sidebar" ? <AndroidWorkspaceSidebar /> : <WorkspaceRoot />;
 }

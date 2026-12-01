@@ -1,11 +1,11 @@
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { SecretProviderId } from "@t3tools/contracts/secretReference";
+import { ProjectId } from "@aoki/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { SecretProviderId } from "@aoki/contracts/secretReference";
 import {
   DEFAULT_SERVER_SETTINGS,
   SecretProviderKind,
   type ServerSettings,
-} from "@t3tools/contracts/settings";
+} from "@aoki/contracts/settings";
 import { it as effectIt } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

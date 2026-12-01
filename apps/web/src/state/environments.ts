@@ -3,10 +3,10 @@ import {
   connectionCatalogDisplayUrl,
   hasRelayRoute,
   type EnvironmentPresentation as BaseEnvironmentPresentation,
-} from "@t3tools/client-runtime/connection";
-import { Discovery } from "@t3tools/client-runtime/relay";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aoki/client-runtime/connection";
+import { Discovery } from "@aoki/client-runtime/relay";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 import { useState } from "react";
@@ -84,7 +84,7 @@ export function useProviderUpdateCandidates() {
   return useAtomValue(providerUpdateCandidatesByEnvironmentAtom);
 }
 
-/** Providers T3 Code could update, by environment, whose latest version it could not look up. */
+/** Providers Aoki could update, by environment, whose latest version it could not look up. */
 export function useUncheckedProviders() {
   return useAtomValue(uncheckedProvidersByEnvironmentAtom);
 }

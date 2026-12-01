@@ -1,31 +1,31 @@
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { managedRuntimeModeDenial } from "@t3tools/client-runtime/contract-labels";
-import { rememberModelOptions } from "@t3tools/client-runtime/model-option-memory";
-import { deriveThreadTitleSeed } from "@t3tools/client-runtime/operations";
+import type { EnvironmentProject } from "@aoki/client-runtime/state/shell";
+import { managedRuntimeModeDenial } from "@aoki/client-runtime/contract-labels";
+import { rememberModelOptions } from "@aoki/client-runtime/model-option-memory";
+import { deriveThreadTitleSeed } from "@aoki/client-runtime/operations";
 import {
   CommandId,
   EnvironmentId,
   MessageId,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
-import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/baseSchemas";
+import type { OrchestrationMessageContext } from "@aoki/contracts/composerContext";
+import type { ScopedProjectRef, ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { ThreadGroup } from "@aoki/contracts/orchestrationV2";
 import {
   DEFAULT_PROVIDER_INTERACTION_MODE,
   type RuntimeMode,
-} from "@t3tools/contracts/providerPolicy";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/providerPolicy";
+import type { ServerConfig } from "@aoki/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
 import {
   modelSelectionsEqual,
   normalizeSelectionOptions,
   trimMessageText,
-} from "@t3tools/shared/model";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@t3tools/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
+} from "@aoki/shared/model";
+import { resolveNewThreadEnvMode, resolveProjectSettings } from "@aoki/shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@aoki/shared/usageLimits";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 
@@ -50,7 +50,7 @@ import {
   setNewChatTarget,
   waitForComposerDraftsLoaded,
 } from "./composerDrafts.ts";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
+import { isScratchProject } from "@aoki/client-runtime/state/projects";
 import { readNewChatSeed } from "./newThreadProject.ts";
 import { readPreferences, savePreferences } from "./preferences.ts";
 import { appAtomRegistry } from "./registry.ts";
@@ -395,7 +395,7 @@ export function projectSettingsOf(config: ServerConfig | null, project: Environm
 /**
  * The model a new thread starts on when the composer has no pick, as apps/mobile resolves it:
  * the project's default, else the model last used for a new chat (`lastUsed`), else the provider
- * default. A default is swapped for the fallback while its limit is spent. The t3.json project
+ * default. A default is swapped for the fallback while its limit is spent. The aoki.json project
  * file's overrides are not read.
  */
 export function defaultNewThreadModel(

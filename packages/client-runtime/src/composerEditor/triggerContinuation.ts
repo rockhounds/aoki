@@ -3,9 +3,9 @@ import {
   isLineReferenceQuery,
   SEPARATED_MENTION_PATTERN,
   type ComposerTrigger,
-} from "@t3tools/shared/composerTrigger";
-import { foldSearchText } from "@t3tools/shared/path";
-import { PATH_QUERY_PREFIX_PATTERN } from "@t3tools/shared/searchRanking";
+} from "@aoki/shared/composerTrigger";
+import { foldSearchText } from "@aoki/shared/path";
+import { PATH_QUERY_PREFIX_PATTERN } from "@aoki/shared/searchRanking";
 import { composerModelMentionMatcher } from "../composerModelMentions.ts";
 
 export interface ComposerTriggerSnapshot {

@@ -1,6 +1,6 @@
-import { scriptNumber } from "@t3tools/shared/scriptNumber";
+import { scriptNumber } from "@aoki/shared/scriptNumber";
 import * as Function from "effect/Function";
-import { IMAGE_DIMENSIONS_HEADER_BYTES } from "@t3tools/shared/imageDimensions";
+import { IMAGE_DIMENSIONS_HEADER_BYTES } from "@aoki/shared/imageDimensions";
 import {
   RTF_CHARACTERS,
   RTF_LIST_BULLETS,
@@ -16,10 +16,10 @@ import {
   type RtfCharacterStyle,
   type RtfDecoder,
   type RtfParagraph,
-} from "@t3tools/shared/rtf";
-import { rtfFormFieldChoices } from "@t3tools/shared/rtfFormField";
-import { notebookOutputGroups } from "@t3tools/shared/notebookOutput";
-import { terminalOutputPlainText } from "@t3tools/shared/terminalOutput";
+} from "@aoki/shared/rtf";
+import { rtfFormFieldChoices } from "@aoki/shared/rtfFormField";
+import { notebookOutputGroups } from "@aoki/shared/notebookOutput";
+import { terminalOutputPlainText } from "@aoki/shared/terminalOutput";
 import { decodeHTMLAttribute } from "entities";
 import type JSZip from "jszip";
 
@@ -33,9 +33,9 @@ import {
   notebookImage,
   notebookJsonText,
   notebookRecord as record,
-} from "@t3tools/client-runtime/notebook-images";
-import { notebookLanguages } from "@t3tools/client-runtime/notebook-languages";
-import { isSignedNumberDisplay } from "@t3tools/client-runtime/signed-number";
+} from "@aoki/client-runtime/notebook-images";
+import { notebookLanguages } from "@aoki/client-runtime/notebook-languages";
+import { isSignedNumberDisplay } from "@aoki/client-runtime/signed-number";
 import {
   archivePath,
   escape,

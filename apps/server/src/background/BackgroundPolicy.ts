@@ -4,13 +4,13 @@ import type {
   ClientActivityLease,
   ClientActivityReportInput,
   HostPowerSnapshot,
-} from "@t3tools/contracts/background";
-import type { AuthSessionId, RpcClientId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/background";
+import type { AuthSessionId, RpcClientId } from "@aoki/contracts/baseSchemas";
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,
   type ResolvedBackgroundActivitySettings,
-} from "@t3tools/shared/backgroundActivitySettings";
+} from "@aoki/shared/backgroundActivitySettings";
 import * as DateTime from "effect/DateTime";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -38,7 +38,7 @@ export class BackgroundPolicy extends Context.Service<
     /** Host power and lock state only, for server-owned work that no client lease asks for. */
     readonly shouldRunHostWork: Effect.Effect<boolean>;
   }
->()("t3/background/BackgroundPolicy") {}
+>()("aoki/background/BackgroundPolicy") {}
 
 // A report's `recentlyInteracted` covers this long before it was sent.
 const RECENT_INPUT_MS = 120_000;

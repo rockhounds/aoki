@@ -2,13 +2,13 @@ import { useAtomValue } from "@effect/atom-react";
 import type {
   EnvironmentConnectionPhase,
   EnvironmentServerConfig,
-} from "@t3tools/client-runtime/connection";
-import { buildProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
+} from "@aoki/client-runtime/connection";
+import { buildProjectGroups } from "@aoki/client-runtime/state/project-grouping";
 import {
   isSettingsConfigPending,
   isSettingsScopeConfigPending,
-} from "@t3tools/client-runtime/state/shared-settings";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/state/shared-settings";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 import { msg, part, plural } from "gt-i18n";
 import { useMemo, type ComponentProps } from "react";

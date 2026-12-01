@@ -3,14 +3,14 @@ import {
   AuthRelayWriteScope,
   AuthAdministrativeClientScopes,
   AuthRelayConfigureScope,
-} from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentCloudLinkStateResult } from "@t3tools/contracts/environmentHttp";
-import { ManagedRelay } from "@t3tools/client-runtime/relay";
+} from "@aoki/contracts/auth";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@aoki/contracts/environmentHttp";
+import { ManagedRelay } from "@aoki/client-runtime/relay";
 import {
   RelayEnvironmentLinkLimitExceededError,
   type RelayManagedEndpointProviderKind,
-} from "@t3tools/contracts/relay";
+} from "@aoki/contracts/relay";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useLayoutEffect } from "react";
@@ -99,7 +99,7 @@ vi.mock(import("./publicConfig"), async (original) => ({
 import {
   CloudEnvironmentLinkError,
   type CloudLinkDesiredState,
-} from "@t3tools/client-runtime/cloud-link";
+} from "@aoki/client-runtime/cloud-link";
 import { useCloudLinkStatePoll } from "./cloudLinkState";
 import { useCloudLinkController } from "./useCloudLinkController";
 

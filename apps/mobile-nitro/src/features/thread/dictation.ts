@@ -2,7 +2,7 @@ import {
   retriesKeptDictation,
   voiceInputBlocksSubmission,
   type VoiceInputState,
-} from "@t3tools/client-runtime/voice-input";
+} from "@aoki/client-runtime/voice-input";
 import { useAtomValue } from "@effect/atom-react";
 import { msg } from "gt-i18n";
 import { useEffect, useLayoutEffect, useRef } from "react";

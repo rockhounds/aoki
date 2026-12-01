@@ -1,4 +1,4 @@
-import { EDITORS, EditorId, REMOTE_CAPABLE_EDITOR_IDS } from "@t3tools/contracts/editor";
+import { EDITORS, EditorId, REMOTE_CAPABLE_EDITOR_IDS } from "@aoki/contracts/editor";
 import {
   DesktopAppBrandingSchema,
   DesktopEnvironmentBootstrapSchema,
@@ -10,13 +10,13 @@ import {
   SystemSettingsPaneSchema,
   type DesktopEnvironmentBootstrap,
   type PickedThemeFile,
-} from "@t3tools/contracts/ipc";
-import { DatabaseMigrationProgress } from "@t3tools/contracts/server";
-import { PROJECT_FAVICON_EXTENSIONS } from "@t3tools/shared/projectFavicon";
-import { resolveEditorCommand } from "@t3tools/shared/editor";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { isRelayTracingEnabled } from "@t3tools/shared/otelEnvironment";
-import { withPathScanIndex } from "@t3tools/shared/shell";
+} from "@aoki/contracts/ipc";
+import { DatabaseMigrationProgress } from "@aoki/contracts/server";
+import { PROJECT_FAVICON_EXTENSIONS } from "@aoki/shared/projectFavicon";
+import { resolveEditorCommand } from "@aoki/shared/editor";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { isRelayTracingEnabled } from "@aoki/shared/otelEnvironment";
+import { withPathScanIndex } from "@aoki/shared/shell";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";

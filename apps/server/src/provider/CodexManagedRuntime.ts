@@ -1,10 +1,10 @@
 import { resolveManagedCodexHomeLayout } from "./CodexManagedHome.ts";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { ProviderSetupError } from "@t3tools/contracts/providerSetup";
-import { CodexSettings } from "@t3tools/contracts/settings";
-import { spawnAndCollect } from "@t3tools/provider-core/server/snapshotProbe";
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import { resolveSpawnCommand } from "@t3tools/shared/shell";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { ProviderSetupError } from "@aoki/contracts/providerSetup";
+import { CodexSettings } from "@aoki/contracts/settings";
+import { spawnAndCollect } from "@aoki/provider-core/server/snapshotProbe";
+import { writeFileStringAtomically } from "@aoki/shared/atomicWrite";
+import { resolveSpawnCommand } from "@aoki/shared/shell";
 import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -16,7 +16,7 @@ import * as ServerConfig from "../config.ts";
 import { resolveLocalOrigin } from "../startupAccess.ts";
 import * as CodexManagedTokenBroker from "./CodexManagedTokenBroker.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
-import { resolveSelfInvocation, selfInvocationArgs } from "@t3tools/shared/nodeRuntime";
+import { resolveSelfInvocation, selfInvocationArgs } from "@aoki/shared/nodeRuntime";
 import * as CodexInstallation from "./CodexInstallation.ts";
 import { makeCodexChatGptAuth } from "./CodexChatGptAuth.ts";
 import { COMMAND_TIMEOUT_MS, TOKEN_REFRESH_INTERVAL_MS } from "./CodexManagedTokenProtocol.ts";
@@ -135,7 +135,7 @@ export const makeCodexManagedRuntime = Effect.fn("makeCodexManagedRuntime")(func
             instanceId: options.instanceId,
             operation: "runtime",
             detail:
-              "Could not prepare the private managed Codex token listener. Restart T3 and retry.",
+              "Could not prepare the private managed Codex token listener. Restart Aoki and retry.",
             cause,
           }),
       ),
@@ -189,7 +189,7 @@ export const makeCodexManagedRuntime = Effect.fn("makeCodexManagedRuntime")(func
       CODEX_HOME: homePath,
     };
     delete environment.ACCESS_TOKEN;
-    delete environment.T3CODE_CODEX_LAUNCH_ARGS;
+    delete environment.AOKI_CODEX_LAUNCH_ARGS;
     delete environment.OPENAI_API_KEY;
     delete environment.OPENAI_BASE_URL;
     const catalogPath = yield* writeCatalogWithoutAudio(

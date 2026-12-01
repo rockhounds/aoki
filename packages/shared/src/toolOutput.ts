@@ -1,7 +1,7 @@
 import {
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
-} from "@t3tools/contracts/chatAttachment";
+} from "@aoki/contracts/chatAttachment";
 import * as Predicate from "effect/Predicate";
 
 import {
@@ -15,7 +15,7 @@ import {
   readMcpAppReference,
   type McpAppReference,
 } from "./mcpApp.ts";
-import { resolveT3McpToolId } from "./t3McpToolPresentation.ts";
+import { resolveAokiMcpToolId } from "./aokiMcpToolPresentation.ts";
 
 export const SEND_TO_USER_TOOL_NAME = "send_to_user";
 /** How a captain speaks to the user; in its thread nothing else it writes is shown. */
@@ -179,7 +179,7 @@ export function compactDynamicToolOutput(
   value: unknown,
   toolName?: string | null,
 ): CompactToolOutput | undefined {
-  const readsThread = resolveT3McpToolId(toolName) === "t3_thread_read";
+  const readsThread = resolveAokiMcpToolId(toolName) === "t3_thread_read";
   const budget: ResultReadBudget = {
     // Thread-read pages can exceed the generic envelope budget before JSON escaping.
     remainingBytes: readsThread ? 128 * 1024 : MAX_PARSED_BYTES,
@@ -195,7 +195,7 @@ export function compactDynamicToolOutput(
       if (id !== undefined) output[key] = id;
     }
     if (
-      THREAD_ACTION_TOOLS.has(resolveT3McpToolId(toolName) ?? "") &&
+      THREAD_ACTION_TOOLS.has(resolveAokiMcpToolId(toolName) ?? "") &&
       typeof data.link === "string" &&
       data.link.length <= 2048
     ) {
@@ -311,7 +311,7 @@ export function htmlRenderFromToolItem(item: {
 }): HtmlRenderReference | undefined {
   if (
     item.toolName !== OPENCODE_CODE_MODE_TOOL_NAME &&
-    resolveT3McpToolId(item.toolName) !== HTML_RENDER_TOOL_NAME
+    resolveAokiMcpToolId(item.toolName) !== HTML_RENDER_TOOL_NAME
   ) {
     return undefined;
   }
@@ -320,7 +320,7 @@ export function htmlRenderFromToolItem(item: {
 }
 
 const isSentMessageTool = (toolName: string | null | undefined): boolean => {
-  const id = resolveT3McpToolId(toolName);
+  const id = resolveAokiMcpToolId(toolName);
   return id === SEND_TO_USER_TOOL_NAME || id === MESSAGE_USER_TOOL_NAME;
 };
 
@@ -341,7 +341,7 @@ export function previewRecordingIdFromToolItem(item: {
   readonly toolName: string | null | undefined;
   readonly output?: unknown;
 }): string | undefined {
-  if (resolveT3McpToolId(item.toolName) !== "preview_recording_stop") return undefined;
+  if (resolveAokiMcpToolId(item.toolName) !== "preview_recording_stop") return undefined;
   const budget: ResultReadBudget = {
     remainingBytes: MAX_PARSED_BYTES,
     remainingNodes: MAX_ENVELOPE_NODES,
@@ -355,11 +355,11 @@ export function previewRecordingIdFromToolItem(item: {
  * Compact structured result a T3 MCP tool carries on its turn item.
  * Preserves every metadata field clients, summaries, and attachment retention read.
  */
-export function compactT3McpToolOutput(
+export function compactAokiMcpToolOutput(
   toolName: string | null | undefined,
   value: unknown,
 ): Record<string, unknown> | undefined {
-  const resolved = resolveT3McpToolId(toolName);
+  const resolved = resolveAokiMcpToolId(toolName);
   if (resolved === null) return undefined;
   const compact = compactDynamicToolOutput(value, resolved);
   if (resolved === "preview_recording_stop" && !compact?.isError) {
@@ -505,7 +505,7 @@ export function homeWidgetIdFromToolItem(item: {
 }): string | undefined {
   if (
     item.toolName !== OPENCODE_CODE_MODE_TOOL_NAME &&
-    resolveT3McpToolId(item.toolName) !== HOME_WIDGET_SET_TOOL_NAME
+    resolveAokiMcpToolId(item.toolName) !== HOME_WIDGET_SET_TOOL_NAME
   ) {
     return undefined;
   }

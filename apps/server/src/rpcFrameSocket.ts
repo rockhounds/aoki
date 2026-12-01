@@ -1,7 +1,7 @@
 import type * as NodeNet from "node:net";
 
 import * as NodeWS from "@effect/platform-node/NodeWS";
-import { isSocketFramePart, SOCKET_FRAME_PART_BYTES } from "@t3tools/shared/socketFrameParts";
+import { isSocketFramePart, SOCKET_FRAME_PART_BYTES } from "@aoki/shared/socketFrameParts";
 
 import { isZstdFrame } from "./socketFrameCodec.ts";
 

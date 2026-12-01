@@ -3,7 +3,7 @@ import {
   matrixStateLabel,
   needsAttention,
   sortMatrixEnvironments,
-} from "@t3tools/client-runtime/environment-matrix";
+} from "@aoki/client-runtime/environment-matrix";
 import {
   addCopiedServer,
   addsWithoutForm,
@@ -30,8 +30,8 @@ import {
   type ToolRow,
   type ToolsEnvironment,
   writeToolAction,
-} from "@t3tools/client-runtime/tools-matrix";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/tools-matrix";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import { type StaticScreenProps, useNavigation } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
@@ -393,7 +393,7 @@ function ServerSections(props: {
               title={agent.label}
               note={
                 agent.unsupported
-                  ? { tone: "muted", text: gt`Uses SSE, which T3 Code doesn't support.` }
+                  ? { tone: "muted", text: gt`Uses SSE, which Aoki doesn't support.` }
                   : null
               }
               {...(single ? {} : { value: m(toolAgentWhere(agent)) })}

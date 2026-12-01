@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { releaseChannelOf } from "@t3tools/shared/releaseResource";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
+import { releaseChannelOf } from "@aoki/shared/releaseResource";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useState } from "react";

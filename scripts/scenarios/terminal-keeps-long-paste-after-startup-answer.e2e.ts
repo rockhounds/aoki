@@ -1,12 +1,12 @@
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
-import { DEFAULT_TERMINAL_ID } from "@t3tools/contracts/terminal";
+import { ThreadId } from "@aoki/contracts/baseSchemas";
+import { DEFAULT_TERMINAL_ID } from "@aoki/contracts/terminal";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 const PROBE = String.raw`import { watchFile, writeFileSync } from "node:fs";
 const file = (name) => new URL(name, import.meta.url);
@@ -72,7 +72,7 @@ test(
             threadId,
             terminalId: DEFAULT_TERMINAL_ID,
             cwd,
-            env: { T3CODE_TERMINAL_SHELL: shell },
+            env: { AOKI_TERMINAL_SHELL: shell },
           }),
         ),
         Effect.scoped,

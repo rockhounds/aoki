@@ -2,15 +2,15 @@ import {
   SourceControlProviderKind,
   SourceControlProviderError,
   type ChangeRequest,
-} from "@t3tools/contracts/sourceControl";
+} from "@aoki/contracts/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 import { bitbucketProviderFailure } from "./BitbucketPullRequestProvider.ts";
 import type { NormalizedBitbucketPullRequestRecord } from "./bitbucketPullRequests.ts";
-import * as SourceControlProvider from "@t3tools/source-control-core/server/SourceControlProvider";
-import type { SourceControlApiDiscoverySpec } from "@t3tools/source-control-core/server/discovery";
+import * as SourceControlProvider from "@aoki/source-control-core/server/SourceControlProvider";
+import type { SourceControlApiDiscoverySpec } from "@aoki/source-control-core/server/discovery";
 
 /** Errors that carry a `cwd` can name local paths in their detail, so they keep the fallback. */
 function failure(error: BitbucketApi.BitbucketApiError, fallback: string) {

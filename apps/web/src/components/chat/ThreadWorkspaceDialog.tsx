@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import { useMessages, T, useGT } from "gt-react";
 import { FolderXIcon } from "lucide-react";
 import { useState } from "react";

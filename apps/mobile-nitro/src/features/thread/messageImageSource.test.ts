@@ -1,5 +1,5 @@
-import { SOURCE_CONTROL_MEDIA_ASSET } from "@t3tools/contracts/assets";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { SOURCE_CONTROL_MEDIA_ASSET } from "@aoki/contracts/assets";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { decodeDataImageUri, decodeInlineSvgDataUrl } from "../../ui/dataImageUri.ts";
@@ -167,7 +167,7 @@ describe("resolveMessageMedia", () => {
       audio: { name: "clip.wav", source: { uri: "https://example.com/clip.wav" } },
     });
     // A saved Codex Sound clip: a thread attachment the message embeds by its host path.
-    const clip = "/Users/julius/.t3/attachments/thread-1/impact.wav";
+    const clip = "/Users/julius/.aoki/attachments/thread-1/impact.wav";
     expect(resolveMessageMedia(clip, "Impact", baseContext)).toEqual({
       kind: "file-link",
       href: clip,

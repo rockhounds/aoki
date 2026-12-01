@@ -4,9 +4,9 @@ import {
   issueLabelsAfterPicks,
   matchingIssueAssignees,
   matchingIssueLabels,
-} from "@t3tools/client-runtime/issue-selection";
-import { isSelected, toggleSelection } from "@t3tools/client-runtime/pull-request-selection";
-import { withTextDirectionMark } from "@t3tools/shared/textDirection";
+} from "@aoki/client-runtime/issue-selection";
+import { isSelected, toggleSelection } from "@aoki/client-runtime/pull-request-selection";
+import { withTextDirectionMark } from "@aoki/shared/textDirection";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { useRoute } from "nitro-ui-navigation";

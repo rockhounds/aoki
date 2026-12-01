@@ -1,33 +1,33 @@
 import {
   DEFAULT_THREAD_SWIPES,
   ThreadSwipePreferences,
-} from "@t3tools/client-runtime/state/thread-list";
-import { ModelOptionMemory } from "@t3tools/client-runtime/model-option-memory";
-import { ReviewPromptHistory } from "@t3tools/client-runtime/app-store";
-import { HostPressureDismissal } from "@t3tools/client-runtime/host-pressure-dismissals";
+} from "@aoki/client-runtime/state/thread-list";
+import { ModelOptionMemory } from "@aoki/client-runtime/model-option-memory";
+import { ReviewPromptHistory } from "@aoki/client-runtime/app-store";
+import { HostPressureDismissal } from "@aoki/client-runtime/host-pressure-dismissals";
 import {
   PullRequestListControls,
   PullRequestSavedView,
-} from "@t3tools/client-runtime/pull-request-list";
-import { SavedViewIdentity } from "@t3tools/client-runtime/saved-views";
-import { readSearchQueryHistory } from "@t3tools/client-runtime/search-query-history";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { IssueInvolvement, IssueListSort, IssueListState } from "@t3tools/contracts/issue";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { PullRequestMergeMethod } from "@t3tools/contracts/pullRequest";
+} from "@aoki/client-runtime/pull-request-list";
+import { SavedViewIdentity } from "@aoki/client-runtime/saved-views";
+import { readSearchQueryHistory } from "@aoki/client-runtime/search-query-history";
+import { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import { IssueInvolvement, IssueListSort, IssueListState } from "@aoki/contracts/issue";
+import { ModelSelection } from "@aoki/contracts/modelSelection";
+import { PullRequestMergeMethod } from "@aoki/contracts/pullRequest";
 import {
   DiffColorScheme,
   SidebarProjectGroupingMode,
   ToolCallVisibility,
-} from "@t3tools/contracts/settings";
+} from "@aoki/contracts/settings";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import {
   MOBILE_THEME_IDS,
   type MobileThemeId,
   readSavedMobileThemes,
-} from "@t3tools/shared/mobileTheme";
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
+} from "@aoki/shared/mobileTheme";
+import type { ThemeDefinition } from "@aoki/shared/themePalettes";
 
 import { NAVIGATION_TAB_ORDER, type NavigationTab } from "../navigation/navigationTabs.ts";
 

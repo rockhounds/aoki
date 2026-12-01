@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { formatConjunctionList } from "@t3tools/client-runtime/list-format";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { formatConjunctionList } from "@aoki/client-runtime/list-format";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import {
   findServerUpdates,
   type ServerUpdatePlanEntry,
@@ -14,8 +14,8 @@ import {
   updateServers,
   type UpdateServersResult,
   updateServersResultText,
-} from "@t3tools/client-runtime/update-servers";
-import { AuthEnvironmentMaintainScope } from "@t3tools/contracts/auth";
+} from "@aoki/client-runtime/update-servers";
+import { AuthEnvironmentMaintainScope } from "@aoki/contracts/auth";
 import * as Effect from "effect/Effect";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -122,7 +122,7 @@ export function UpdateAllServersSection() {
                   other: part`Update ${{ count }} servers?`,
                 },
               )}`,
-              message: gt`This restarts ${{ product: "T3 Code" }} on ${{ names }}. Running threads may be interrupted.`,
+              message: gt`This restarts ${{ product: "Aoki" }} on ${{ names }}. Running threads may be interrupted.`,
               confirmText: gt({ context: "verb, install an update" })`Update`,
               onConfirm: () => resolve(true),
               onCancel: () => resolve(false),

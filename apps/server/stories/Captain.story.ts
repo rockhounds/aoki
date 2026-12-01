@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ScheduledTaskId } from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ScheduledTaskId } from "@aoki/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
 
 import { Provider, Story, Thread } from "../testkit/story/Story.ts";
 
@@ -46,7 +46,7 @@ describe("Spec: Captains", () => {
       Story.when(Thread.queue(captain, "hold the android build")),
       Story.call(Provider.steerTurn, {
         threadId: captain,
-        text: /^hold the android build\n\n\[T3 Code: you are the captain; never do work yourself\. The user sees only `message_user`\. Call it before any other tool/,
+        text: /^hold the android build\n\n\[Aoki: you are the captain; never do work yourself\. The user sees only `message_user`\. Call it before any other tool/,
       }),
       Story.succeed(Provider.steerTurn),
       Story.emit(Provider.steerUpdated(captain, { status: "completed" })),
@@ -80,7 +80,7 @@ describe("Spec: Captains", () => {
         assert.isNull(shell?.pendingRuntimeRequest ?? null);
       }),
       Story.when(Thread.send(captain, "thanks")),
-      Story.turnStarts(captain, /^thanks\n\n\[T3 Code: You are no longer a captain/),
+      Story.turnStarts(captain, /^thanks\n\n\[Aoki: You are no longer a captain/),
       Story.emit(Provider.turnCompleted(captain)),
       Story.when(Thread.send(captain, "bye")),
       Story.turnStarts(captain, "bye"),
@@ -156,10 +156,7 @@ describe("Spec: Captains", () => {
         asks(true),
         Story.when(Thread.answer(captain, "Android")),
         asks(false),
-        Story.turnStarts(
-          captain,
-          /^Which store first\?\nAndroid\n\n\[T3 Code: you are the captain/,
-        ),
+        Story.turnStarts(captain, /^Which store first\?\nAndroid\n\n\[Aoki: you are the captain/),
 
         Story.when(Thread.askUser(captain, "Announce it now?", [])),
         asks(true),
@@ -296,7 +293,7 @@ describe("Spec: Captains", () => {
   it.effect("starts no captain while the lab is off", () =>
     Story.make({ name: "captain-off" })(
       Story.when(Thread.create(captain, { captain: true })),
-      Story.rejected("OrchestratorDispatchError", /T3 Captains is off/),
+      Story.rejected("OrchestratorDispatchError", /Aoki Captains is off/),
     ),
   );
 
@@ -881,7 +878,7 @@ describe("Spec: Captains", () => {
       );
     });
 
-    it.effect("a captain settled at work goes on after T3 restarts", () =>
+    it.effect("a captain settled at work goes on after Aoki restarts", () =>
       Story.make({
         name: "captain-settled-restart",
         settings: { captainsEnabled: true },

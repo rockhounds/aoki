@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import type { EnvironmentCatalogState } from "./connections.ts";
 
 /** Keep the saved Chats filter during startup, then ignore removed or disabled environments. */

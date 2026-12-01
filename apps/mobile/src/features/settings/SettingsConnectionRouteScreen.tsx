@@ -1,6 +1,6 @@
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { environmentDraftAtom } from "@t3tools/client-runtime/environment-editing";
+import { environmentDraftAtom } from "@aoki/client-runtime/environment-editing";
 import {
   canRemoveRoute,
   ConnectionOnboarding,
@@ -16,15 +16,15 @@ import {
   isRelayLearnedRoute,
   routeHttpBaseUrl,
   signsInThroughConnect,
-} from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { rowMoves } from "@t3tools/client-runtime/grouped-row-drag";
+} from "@aoki/client-runtime/connection";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { rowMoves } from "@aoki/client-runtime/grouped-row-drag";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useState } from "react";

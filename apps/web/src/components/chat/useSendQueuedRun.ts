@@ -1,15 +1,15 @@
 import { RegistryContext } from "@effect/atom-react";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+import { scopedThreadKey } from "@aoki/client-runtime/environment";
 import * as Atom from "effect/reactivity/Atom";
 import { useContext } from "react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { queuedSkillRestart } from "@t3tools/client-runtime/state/thread-execution";
-import type { ThreadQueueWorkflowState } from "@t3tools/client-runtime/state/thread-workflows";
-import type { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/state/runtime";
+import { queuedSkillRestart } from "@aoki/client-runtime/state/thread-execution";
+import type { ThreadQueueWorkflowState } from "@aoki/client-runtime/state/thread-workflows";
+import type { EnvironmentId, RunId, ThreadId } from "@aoki/contracts/baseSchemas";
 import { msg, useMessages } from "gt-react";
 import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";

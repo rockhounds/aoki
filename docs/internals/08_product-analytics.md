@@ -51,4 +51,4 @@
   Off keeps approved feedback local.
 - Keep network metadata out of v2 rows. Update public retention promises with ingest changes.
   Before downgrading to a build that ignores saved consent, set and verify
-  `T3CODE_TELEMETRY_ENABLED=false`.
+  `AOKI_TELEMETRY_ENABLED=false`.

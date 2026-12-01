@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { newChatGptAccount, newChatGptAccountId } from "@t3tools/client-runtime/new-provider";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
+import { newChatGptAccount, newChatGptAccountId } from "@aoki/client-runtime/new-provider";
+import { squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
+import { AuthProvidersManageScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProvider } from "@aoki/contracts/server";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
 import { useRef, useState, type ReactNode } from "react";
-import { usesChatGptSharing } from "@t3tools/shared/usageLimits";
+import { usesChatGptSharing } from "@aoki/shared/usageLimits";
 
 import { usePersistEnvironmentProviderInstanceMutation } from "../../hooks/useSettings";
 import { randomUUID } from "../../lib/utils";
@@ -108,7 +108,7 @@ export function AddCodexAccountDialog({
       <WizardPopup size="wide">
         <WizardHeader
           title={instanceId ? displayName : gt`Add ChatGPT account`}
-          description={gt`T3 Code installs its own copy of Codex, then signs in with your browser.`}
+          description={gt`Aoki installs its own copy of Codex, then signs in with your browser.`}
         />
         <WizardPanel>
           {instanceId ? (

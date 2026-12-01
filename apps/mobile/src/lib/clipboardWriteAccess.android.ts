@@ -5,6 +5,6 @@ export function canWriteClipboard(): boolean {
   const { canWriteClipboard: canWrite } = requireNativeModule<{
     // Missing from app builds older than this JavaScript.
     canWriteClipboard?: () => boolean;
-  }>("T3ComposerEditor");
+  }>("AokiComposerEditor");
   return canWrite?.() ?? true;
 }

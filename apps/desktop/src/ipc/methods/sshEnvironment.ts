@@ -3,17 +3,17 @@ import {
   fetchRemoteSessionState,
   RemoteEnvironmentAuthUndeclaredStatusError,
   type RemoteEnvironmentAuthError,
-} from "@t3tools/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@t3tools/client-runtime/environment";
-import { AuthAccessTokenResult, AuthSessionState } from "@t3tools/contracts/auth";
-import { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
-import { EnvironmentScopeRequiredError } from "@t3tools/contracts/environmentConnectHttp";
+} from "@aoki/client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@aoki/client-runtime/environment";
+import { AuthAccessTokenResult, AuthSessionState } from "@aoki/contracts/auth";
+import { ExecutionEnvironmentDescriptor } from "@aoki/contracts/environment";
+import { EnvironmentScopeRequiredError } from "@aoki/contracts/environmentConnectHttp";
 import {
   EnvironmentAuthInvalidError,
   EnvironmentInternalError,
   EnvironmentOperationForbiddenError,
   EnvironmentRequestInvalidError,
-} from "@t3tools/contracts/environmentHttp";
+} from "@aoki/contracts/environmentHttp";
 import {
   DesktopDiscoveredSshHostSchema,
   DesktopSshBearerBootstrapInputSchema,
@@ -24,9 +24,9 @@ import {
   DesktopSshHttpBaseUrlInputSchema,
   DesktopSshPasswordPromptCancelledType,
   DesktopSshPasswordPromptResolutionInputSchema,
-} from "@t3tools/contracts/ipc";
-import { SshHttpBridgeError } from "@t3tools/ssh/errors";
-import { resolveLoopbackSshHttpBaseUrl } from "@t3tools/ssh/tunnel";
+} from "@aoki/contracts/ipc";
+import { SshHttpBridgeError } from "@aoki/ssh/errors";
+import { resolveLoopbackSshHttpBaseUrl } from "@aoki/ssh/tunnel";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Electron from "electron";

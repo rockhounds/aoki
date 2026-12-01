@@ -368,7 +368,7 @@ function vectorDrawable(svgSource: string, flip: Flip, rotate: number, pad = PAD
   };
   collect(svg);
   // Pierre lets badges overflow the 24 grid (overflow="visible") and a vector drawable clips to
-  // its viewport, so every icon gets the same margin; T3Menu sizes icons for it (ICON_PAD).
+  // its viewport, so every icon gets the same margin; AokiMenu sizes icons for it (ICON_PAD).
   const paddedWidth = width! + 2 * pad;
   const paddedHeight = height! + 2 * pad;
   // Tinted at runtime like the other ic_t3_* drawables, so the paths are drawn white.
@@ -385,7 +385,7 @@ function vectorDrawable(svgSource: string, flip: Flip, rotate: number, pad = PAD
   );
 }
 
-/** Margin around Pierre's 24 grid; T3Menu's ICON_PAD and Icon.tsx read it as PIERRE_ICON_PAD. */
+/** Margin around Pierre's 24 grid; AokiMenu's ICON_PAD and Icon.tsx read it as PIERRE_ICON_PAD. */
 const PAD = 3;
 
 type Flip = { readonly x: boolean; readonly y: boolean };

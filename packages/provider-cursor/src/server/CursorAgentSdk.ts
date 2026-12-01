@@ -15,11 +15,11 @@ import type {
   ToolApprovalRequest,
 } from "@cursor/sdk";
 import * as NodeAsyncHooks from "node:async_hooks";
-import { NonNegativeInt, type ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2ProviderSession } from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { ProviderAdapterTurnInput } from "@t3tools/provider-core/server/ProviderAdapter";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { NonNegativeInt, type ThreadId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2ProviderSession } from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind } from "@aoki/contracts/providerInstance";
+import type { ProviderAdapterTurnInput } from "@aoki/provider-core/server/ProviderAdapter";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -55,7 +55,7 @@ import {
   readStoredGoal,
 } from "./nativeGoal.ts";
 import { steerWithImages } from "./steerImages.ts";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
+import * as ProviderEventLoggers from "@aoki/provider-core/server/ProviderEventLoggers";
 import { type CursorWorkerEnvironment, cursorStoreRoot } from "./workerEnvironment.ts";
 
 export const CURSOR_AGENT_SDK_PROTOCOL = "cursor-agent-sdk.local" as const;
@@ -312,7 +312,7 @@ export class CursorAgentSdkRunner extends Context.Service<
       input: CursorAgentSdkTextGenerateInput,
     ) => Effect.Effect<RunResult, CursorAgentSdkRunnerError>;
   }
->()("@t3tools/provider-cursor/server/CursorAgentSdk/CursorAgentSdkRunner") {}
+>()("@aoki/provider-cursor/server/CursorAgentSdk/CursorAgentSdkRunner") {}
 
 export interface CursorAgentSdkLoggedAgentOptions {
   readonly model?: AgentOptions["model"];

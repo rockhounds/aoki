@@ -1,4 +1,4 @@
-import { newProviderEnvironments, newProviderOptions } from "@t3tools/client-runtime/new-provider";
+import { newProviderEnvironments, newProviderOptions } from "@aoki/client-runtime/new-provider";
 import { useMessages, T, useGT } from "gt-react-native";
 import {
   type ProviderAccountRow,
@@ -6,8 +6,8 @@ import {
   providerRowNote,
   providerRowVersion,
   providersReadOnlyNote,
-} from "@t3tools/client-runtime/providers-matrix";
-import { refreshProvidersOn } from "@t3tools/client-runtime/refresh-providers";
+} from "@aoki/client-runtime/providers-matrix";
+import { refreshProvidersOn } from "@aoki/client-runtime/refresh-providers";
 import { useNavigation } from "@react-navigation/native";
 import { useRef, useState } from "react";
 import { View } from "react-native";

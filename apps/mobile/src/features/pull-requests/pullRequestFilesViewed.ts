@@ -1,7 +1,7 @@
 import {
   isViewedPressAnswered,
   type FilesViewedReads,
-} from "@t3tools/client-runtime/pull-request-files-viewed";
+} from "@aoki/client-runtime/pull-request-files-viewed";
 
 export interface ViewedPress {
   readonly viewed: boolean;

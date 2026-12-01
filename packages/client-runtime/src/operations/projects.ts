@@ -1,20 +1,20 @@
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
-import type { CommandId, EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { FilesystemBrowseError } from "@t3tools/contracts/filesystem";
-import type { ProjectMutation, ProjectTrackedFolder } from "@t3tools/contracts/project";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+import type { CommandId, EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import { FilesystemBrowseError } from "@aoki/contracts/filesystem";
+import type { ProjectMutation, ProjectTrackedFolder } from "@aoki/contracts/project";
+import type { ServerConfig } from "@aoki/contracts/server";
+import type { ServerSettings } from "@aoki/contracts/settings";
 import {
   type SourceControlDiscoveryResult,
   type SourceControlRepositoryInfo,
   SourceControlProviderKind,
-} from "@t3tools/contracts/sourceControl";
+} from "@aoki/contracts/sourceControl";
 import {
   cloneUrlProtocol,
   cloneUrlRepositoryPath,
   isScpLikeCloneUrl,
   withoutScpQuery,
-} from "@t3tools/shared/cloneUrl";
+} from "@aoki/shared/cloneUrl";
 import {
   isAbsolutePath,
   isExplicitRelativePath,
@@ -23,9 +23,9 @@ import {
   newProjectFolderName,
   normalizeProjectPathForDispatch,
   workspaceRelativeFilePath,
-} from "@t3tools/shared/path";
-import { parseUrl } from "@t3tools/shared/url";
-import { parseGitRemoteHost } from "@t3tools/source-control-core/shared/definition";
+} from "@aoki/shared/path";
+import { parseUrl } from "@aoki/shared/url";
+import { parseGitRemoteHost } from "@aoki/source-control-core/shared/definition";
 import * as Arr from "effect/Array";
 import * as Option from "effect/Option";
 import * as Order from "effect/Order";

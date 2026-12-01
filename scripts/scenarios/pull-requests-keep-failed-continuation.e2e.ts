@@ -1,10 +1,10 @@
 /// <reference lib="dom" />
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestListInput, PullRequestListResult } from "@t3tools/contracts/pullRequest";
+import type { ProjectId } from "@aoki/contracts/baseSchemas";
+import type { PullRequestListInput, PullRequestListResult } from "@aoki/contracts/pullRequest";
 import { expect } from "e2e";
 
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
-import { makeState, test, WEB } from "./t3.ts";
+import { makeState, test, WEB } from "./aoki.ts";
 
 test(
   "Loading more pull requests keeps a failed environment available for retry",

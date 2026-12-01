@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 import {
   fontSample,
   readFontDetails,
   splitByCoverage,
   type FontDetails,
-} from "@t3tools/client-runtime/font-details";
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
+} from "@aoki/client-runtime/font-details";
+import { formatAttachmentSize } from "@aoki/client-runtime/state/attachments";
 import { getMessages, useMessages, msg, T, useGT } from "gt-react";
 import {
   useEffect,
@@ -121,7 +121,7 @@ function GridEnd(props: {
   const end = useRef<HTMLDivElement>(null);
   const handleNear = useEffectEvent(props.onNear);
   const { scroll } = props;
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Observe the end of the grid to mount the next page of characters before it scrolls into view.
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- Observe the end of the grid to mount the next page of characters before it scrolls into view.
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -193,7 +193,7 @@ function FontSpecimen(props: LoadedFont & { readonly name: string }) {
   const [view, setView] = useState<"samples" | "characters">("samples");
   const [text, setText] = useState("");
   const [axisValues, setAxisValues] = useState<Record<string, number>>({});
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Register the font with the document that shows it, which is another window in a popped-out thread.
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- Register the font with the document that shows it, which is another window in a popped-out thread.
   useLayoutEffect(() => {
     const owner = scroll.current!.ownerDocument;
     const face = new (owner.defaultView ?? window).FontFace(family, bytes);
@@ -353,7 +353,7 @@ export default function FontViewer(props: {
   const gt = useGT();
   const [font, setFont] = useState<LoadedFont | null>(null);
   const [error, setError] = useState<string | null>(null);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Load the font from its URL and abort the request and timeout when the source changes or unmounts.
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- Load the font from its URL and abort the request and timeout when the source changes or unmounts.
   useEffect(() => {
     const controller = new AbortController();
     const timeout = setTimeout(() => {

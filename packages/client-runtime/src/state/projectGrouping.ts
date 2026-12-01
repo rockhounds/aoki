@@ -1,16 +1,16 @@
 import { scopedProjectKey, scopeProjectRef } from "../environment/scoped.ts";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   repositoryGroupingDisplayNameOf,
   repositoryGroupingKeyOf,
   type ScopedProjectRef,
-} from "@t3tools/contracts/environment";
-import type { SidebarProjectGroupingMode, ClientSettings } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/environment";
+import type { SidebarProjectGroupingMode, ClientSettings } from "@aoki/contracts/settings";
 import {
   isUncPath,
   isWindowsAbsolutePath,
   normalizeProjectPathForDispatch,
-} from "@t3tools/shared/path";
+} from "@aoki/shared/path";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./models.ts";
 import { normalizeProjectPathForComparison, preferredPathSeparator } from "./projects.ts";

@@ -1,4 +1,4 @@
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
 import {
   SPEECH_SYNTHESIS_AUDIO_PATH,
   SpeechSynthesisError,
@@ -7,8 +7,8 @@ import {
   type SpeechSynthesisRequest,
   type SpeechSynthesisTimings,
   type SpeechSynthesisWord,
-} from "@t3tools/contracts/readAloud";
-import type { ServerSettingsError } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/readAloud";
+import type { ServerSettingsError } from "@aoki/contracts/settings";
 import type * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -108,7 +108,7 @@ export class SpeechSynthesisStreams extends Context.Service<
     /** Ends a reading its player stopped, without waiting for its requests to close. */
     readonly cancel: (token: string) => Effect.Effect<void>;
   }
->()("t3/speech/synthesisStreams/SpeechSynthesisStreams") {}
+>()("aoki/speech/synthesisStreams/SpeechSynthesisStreams") {}
 
 const make = Effect.gen(function* () {
   const cloud = yield* CloudSpeech.CloudSpeech;

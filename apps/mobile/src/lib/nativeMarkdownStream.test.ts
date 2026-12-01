@@ -1,4 +1,4 @@
-import { inlineCodeFileLinkRegexFor } from "@t3tools/shared/markdownLinks";
+import { inlineCodeFileLinkRegexFor } from "@aoki/shared/markdownLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -17,7 +17,7 @@ const replies = {
     "See https://github.com/pingdotgg/t3code/pull/1 or `src/index.ts:42` for **details**.",
     "A bare path /Users/me/project/src/app.ts and a Windows one `C:\\work\\file.ts` too.",
     "### Heading",
-    "Final paragraph with `inline code` and a [link](<C:\\work\\.t3\\a.ts>).",
+    "Final paragraph with `inline code` and a [link](<C:\\work\\.aoki\\a.ts>).",
   ].join("\n\n"),
   "lists, quotes and fences": [
     "1. First item with `src/a.ts`\n2. Second item\n\n   Loose paragraph inside item two.",

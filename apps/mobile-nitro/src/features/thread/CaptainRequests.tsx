@@ -5,9 +5,9 @@ import {
   isCaptainsOwn,
   pickCaptainRequest,
   type CaptainRequest,
-} from "@t3tools/client-runtime/state/captain";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/client-runtime/state/captain";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import { msg } from "gt-i18n";
 import { Text, View } from "nitro-ui-renderer";
 

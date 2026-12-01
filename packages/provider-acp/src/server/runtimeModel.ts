@@ -1,19 +1,16 @@
 import * as EffectAcpSchema from "effect-acp/compat";
-import {
-  deriveToolActivityPresentation,
-  mergeToolActivityData,
-} from "@t3tools/shared/toolActivity";
-import { T3_MCP_TOOL_NAMES } from "@t3tools/shared/t3McpToolPresentation";
+import { deriveToolActivityPresentation, mergeToolActivityData } from "@aoki/shared/toolActivity";
+import { AOKI_MCP_TOOL_NAMES } from "@aoki/shared/aokiMcpToolPresentation";
 import {
   acpChangedPathsOfToolCall,
   mergeAcpChangedPaths,
   type AcpChangedPaths,
 } from "./clientPolicy.ts";
-import type { OrchestrationV2ProviderThreadNativeMetadata } from "@t3tools/contracts/orchestrationV2";
+import type { OrchestrationV2ProviderThreadNativeMetadata } from "@aoki/contracts/orchestrationV2";
 import type {
   ThreadTokenUsageSnapshot,
   ToolLifecycleItemType,
-} from "@t3tools/contracts/providerRuntime";
+} from "@aoki/contracts/providerRuntime";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -985,7 +982,7 @@ const ANTIGRAVITY_TOOL_TITLE = /^Run(?:ning)? (?<name>[^\s?]+)\??$/;
 
 const T3_MCP_TOOL_CALL_PROXY = "tool_call";
 
-function unwrapT3ToolCallProxy(
+function unwrapAokiToolCallProxy(
   identity: AcpMcpToolCallIdentity,
   rawInput: Record<string, unknown> | undefined,
 ): AcpMcpToolCallIdentity {
@@ -1029,7 +1026,7 @@ export function extractMcpToolCallIdentity(
   const server = typeof rawInput?.server === "string" ? rawInput.server.trim() : "";
   const tool = typeof rawInput?.tool === "string" ? rawInput.tool.trim() : "";
   if (meta?.is_mcp_tool_call === true && server.length > 0 && tool.length > 0) {
-    return unwrapT3ToolCallProxy({ server, tool }, rawInput);
+    return unwrapAokiToolCallProxy({ server, tool }, rawInput);
   }
   // Antigravity reaches MCP tools its context budget left out through call_mcp_tool, an execute
   // call titled "MCP Tool <tool>" whose rawInput names the server, tool, and arguments.
@@ -1037,7 +1034,7 @@ export function extractMcpToolCallIdentity(
   const proxiedTool = typeof rawInput?.ToolName === "string" ? rawInput.ToolName.trim() : "";
   if (proxiedServer.length > 0 && proxiedTool.length > 0) {
     const input = isRecord(rawInput?.Arguments) ? rawInput.Arguments : undefined;
-    return unwrapT3ToolCallProxy(
+    return unwrapAokiToolCallProxy(
       { server: proxiedServer, tool: proxiedTool, ...(input === undefined ? {} : { input }) },
       input,
     );
@@ -1068,9 +1065,9 @@ export function extractMcpToolCallIdentity(
       metaToolName.endsWith(`_${T3_MCP_TOOL_CALL_PROXY}`) ||
       metaToolName.endsWith(`.${T3_MCP_TOOL_CALL_PROXY}`)
     ) {
-      return unwrapT3ToolCallProxy({ server: "t3-code", tool: T3_MCP_TOOL_CALL_PROXY }, rawInput);
+      return unwrapAokiToolCallProxy({ server: "t3-code", tool: T3_MCP_TOOL_CALL_PROXY }, rawInput);
     }
-    for (const knownTool of T3_MCP_TOOL_NAMES) {
+    for (const knownTool of AOKI_MCP_TOOL_NAMES) {
       const boundary = metaToolName.length - knownTool.length - 1;
       if (
         metaToolName === knownTool ||
@@ -1101,7 +1098,7 @@ export function extractMcpToolCallIdentity(
   const devicePath = typeof rawInput?.path === "string" ? rawInput.path : "";
   if (devicePath.startsWith("xd://") && typeof rawInput?.content === "string") {
     const deviceTool = T3_MCP_TITLE_CALL.exec(devicePath.slice("xd://".length))?.groups?.tool;
-    if (deviceTool !== undefined && T3_MCP_TOOL_NAMES.has(deviceTool)) {
+    if (deviceTool !== undefined && AOKI_MCP_TOOL_NAMES.has(deviceTool)) {
       const input = acpMcpFallbackInput(rawInput.content);
       return { server: "t3-code", tool: deviceTool, ...(input === undefined ? {} : { input }) };
     }
@@ -1114,12 +1111,12 @@ export function extractMcpToolCallIdentity(
     if (commandTool === T3_MCP_TOOL_CALL_PROXY) {
       const proxied = T3_MCP_COMMAND_PROXY_ARGS.exec(commandCall.args ?? "")?.groups;
       const input = acpMcpFallbackInput(proxied?.arguments);
-      return unwrapT3ToolCallProxy(
+      return unwrapAokiToolCallProxy(
         { server: "t3-code", tool: T3_MCP_TOOL_CALL_PROXY },
         { name: proxied?.name, ...(input === undefined ? {} : { arguments: input }) },
       );
     }
-    if (commandTool !== undefined && T3_MCP_TOOL_NAMES.has(commandTool)) {
+    if (commandTool !== undefined && AOKI_MCP_TOOL_NAMES.has(commandTool)) {
       return { server: "t3-code", tool: commandTool };
     }
   }
@@ -1138,7 +1135,7 @@ export function extractMcpToolCallIdentity(
       qualified?.[1] &&
       qualified[2] &&
       /^editor_t3_?code_[0-9a-f]{8}$/.test(qualified[1]) &&
-      T3_MCP_TOOL_NAMES.has(qualified[2])
+      AOKI_MCP_TOOL_NAMES.has(qualified[2])
     ) {
       return { server: "t3-code", tool: qualified[2] };
     }
@@ -1147,11 +1144,11 @@ export function extractMcpToolCallIdentity(
     const name = ANTIGRAVITY_TOOL_TITLE.exec(trimmed)?.groups?.name ?? trimmed;
     const qualifiedMatch = T3_MCP_TITLE_CALL.exec(name) ?? T3_MCP_TITLE_SUFFIX_CALL.exec(name);
     if (qualifiedMatch?.groups?.tool === T3_MCP_TOOL_CALL_PROXY) {
-      return unwrapT3ToolCallProxy({ server: "t3-code", tool: T3_MCP_TOOL_CALL_PROXY }, rawInput);
+      return unwrapAokiToolCallProxy({ server: "t3-code", tool: T3_MCP_TOOL_CALL_PROXY }, rawInput);
     }
     const match = qualifiedMatch ?? T3_MCP_BARE_TITLE_CALL.exec(name);
     const candidateTool = match?.groups?.tool;
-    if (candidateTool !== undefined && T3_MCP_TOOL_NAMES.has(candidateTool)) {
+    if (candidateTool !== undefined && AOKI_MCP_TOOL_NAMES.has(candidateTool)) {
       return { server: "t3-code", tool: candidateTool };
     }
   }
@@ -1163,7 +1160,7 @@ export function extractMcpToolCallIdentity(
   ];
   for (const command of commands) {
     const identity = acpMcpFallbackCall(command);
-    if (identity !== undefined) return unwrapT3ToolCallProxy(identity, identity.input);
+    if (identity !== undefined) return unwrapAokiToolCallProxy(identity, identity.input);
   }
   return undefined;
 }
@@ -1184,7 +1181,10 @@ function acpMcpFallbackCall(command: string): AcpMcpToolCallIdentity | undefined
     heredocEnd = SHELL_HEREDOC_START.exec(line)?.[1];
     for (const match of line.matchAll(ACP_MCP_FALLBACK_CALL)) {
       const tool = match[1];
-      if (tool === undefined || !(T3_MCP_TOOL_NAMES.has(tool) || tool === T3_MCP_TOOL_CALL_PROXY)) {
+      if (
+        tool === undefined ||
+        !(AOKI_MCP_TOOL_NAMES.has(tool) || tool === T3_MCP_TOOL_CALL_PROXY)
+      ) {
         continue;
       }
       // Arguments may span lines (multi-line JSON), end at the line (a following command), or come

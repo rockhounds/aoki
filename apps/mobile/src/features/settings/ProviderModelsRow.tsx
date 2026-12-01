@@ -1,6 +1,6 @@
-import type { ProviderInstanceDescription } from "@t3tools/client-runtime/provider-instance-settings";
-import { providerModelLists, shownModelsLabel } from "@t3tools/client-runtime/provider-models";
-import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ProviderInstanceDescription } from "@aoki/client-runtime/provider-instance-settings";
+import { providerModelLists, shownModelsLabel } from "@aoki/client-runtime/provider-models";
+import type { ServerProvider } from "@aoki/contracts/server";
 import { useNavigation } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";
 

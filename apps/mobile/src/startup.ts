@@ -1,12 +1,12 @@
-import { letFibersGoFirst, runWhenFibersWait } from "@t3tools/client-runtime/platform";
-import { enabledEnvironmentIds } from "@t3tools/client-runtime/state/connections";
+import { letFibersGoFirst, runWhenFibersWait } from "@aoki/client-runtime/platform";
+import { enabledEnvironmentIds } from "@aoki/client-runtime/state/connections";
 import {
   holdUpdateGroupsForLaunch,
   pauseUpdateGroups,
-} from "@t3tools/client-runtime/state/grouped-updates";
-import { createFirstListReadAtom } from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/client-runtime/state/grouped-updates";
+import { createFirstListReadAtom } from "@aoki/client-runtime/state/shell";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { Observe } from "expo-observe";
 import * as SplashScreen from "expo-splash-screen";

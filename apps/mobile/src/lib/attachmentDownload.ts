@@ -1,5 +1,5 @@
-import { externalFileMimeType } from "@t3tools/client-runtime/file-preview";
-import type { ChatFileAttachment } from "@t3tools/contracts/chatAttachment";
+import { externalFileMimeType } from "@aoki/client-runtime/file-preview";
+import type { ChatFileAttachment } from "@aoki/contracts/chatAttachment";
 import * as Schema from "effect/Schema";
 import type { Directory, File as ExpoFile } from "expo-file-system";
 import type { SharingOptions } from "expo-sharing";
@@ -268,7 +268,7 @@ export async function openAttachmentInViewer(input: {
     const endHandoff = beginForegroundHandoff();
     try {
       await requireNativeModule<{ openFile(uri: string, mimeType: string): Promise<void> }>(
-        "T3NativeControls",
+        "AokiNativeControls",
       ).openFile(cached.file.uri, externalFileMimeType(input.attachment));
       cached.retainAfterHandoff();
     } finally {
@@ -356,7 +356,7 @@ async function beginBackgroundDownload(name: string): Promise<() => void> {
     const downloads = requireNativeModule<{
       begin(name: string): Promise<number>;
       end(id: number): Promise<void>;
-    }>("T3BackgroundDownloads");
+    }>("AokiBackgroundDownloads");
     const id = await downloads.begin(name);
     return id === 0 ? () => {} : () => void downloads.end(id).catch(() => {});
   } catch (error) {

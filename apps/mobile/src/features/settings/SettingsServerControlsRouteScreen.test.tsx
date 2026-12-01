@@ -1,6 +1,6 @@
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import { ProjectId } from "@aoki/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { ReactNode } from "react";
 import { act } from "react";
@@ -314,7 +314,7 @@ describe("SettingsServerControlsRouteScreen", () => {
     act(() => root.render(<SettingsThreadsRouteScreen />));
 
     const header = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="T3 Code tools, 2 always allowed"]',
+      'button[aria-label="Aoki tools, 2 always allowed"]',
     )!;
     expect(container.textContent).not.toContain("delegate_task");
     act(() => header.click());
@@ -349,7 +349,7 @@ describe("SettingsServerControlsRouteScreen", () => {
     mocks.projectSelected = true;
     act(() => root.render(<SettingsThreadsRouteScreen />));
     const header = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="T3 Code tools, 3 always allowed"]',
+      'button[aria-label="Aoki tools, 3 always allowed"]',
     )!;
     act(() => header.click());
     const reset = container.querySelector<HTMLButtonElement>('button[aria-label="Reset all"]')!;

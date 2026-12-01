@@ -2,8 +2,8 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   pendingModelWritesAtom,
   withPendingModelWrites,
-} from "@t3tools/client-runtime/settings-save-queue";
-import { scopedSettingsAreMixed } from "@t3tools/client-runtime/scoped-settings";
+} from "@aoki/client-runtime/settings-save-queue";
+import { scopedSettingsAreMixed } from "@aoki/client-runtime/scoped-settings";
 import { SettingSwitch } from "./SettingSwitch.tsx";
 import {
   CUSTOM_WRITING_PLACEHOLDER,
@@ -15,10 +15,10 @@ import {
   type SourceControlModelSetting,
   targetsWithoutModel,
   uniformWritingStyle,
-} from "@t3tools/client-runtime/source-control-writing";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { type ServerSettings, SourceControlWritingStyleMode } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/source-control-writing";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { type ServerSettings, SourceControlWritingStyleMode } from "@aoki/contracts/settings";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";

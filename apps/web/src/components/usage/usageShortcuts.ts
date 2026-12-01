@@ -1,5 +1,5 @@
 import { msg } from "gt-react";
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@aoki/contracts/keybindings";
 import type { UsageChartMetric } from "./UsageProviderChart";
 import { resolveShortcutCommand, type ShortcutEventLike } from "../../keybindings";
 import { OPEN_MODAL_DIALOG_SELECTOR } from "../../lib/openModal";

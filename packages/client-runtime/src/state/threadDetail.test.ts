@@ -9,14 +9,14 @@ import {
   RunId,
   RuntimeRequestId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2Checkpoint,
   OrchestrationV2ConversationMessage,
   OrchestrationV2Run,
   OrchestrationV2ThreadProjection,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
@@ -533,7 +533,7 @@ const checkpoint = (ordinal: number): OrchestrationV2Checkpoint => ({
   parentCheckpointId: null,
   ordinalWithinScope: ordinal,
   appRunOrdinal: ordinal,
-  ref: CheckpointRef.make(`refs/t3/checkpoint-${ordinal}`),
+  ref: CheckpointRef.make(`refs/aoki/checkpoint-${ordinal}`),
   status: "ready",
   files: [],
   capturedAt: v2Now,

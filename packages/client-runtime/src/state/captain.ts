@@ -1,5 +1,5 @@
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import {
   awaitsCaptainReply,
   isListedThreadLineage,
@@ -7,10 +7,10 @@ import {
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2ThreadShell,
   type ThreadCaptain,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { resolveT3McpToolDefinition } from "@t3tools/shared/t3McpToolPresentation";
-import { CAPTAIN_ROLE_ITEM_PREFIX, sentMessageFromToolItem } from "@t3tools/shared/toolOutput";
+} from "@aoki/contracts/orchestrationV2";
+import type { ServerProvider } from "@aoki/contracts/server";
+import { resolveAokiMcpToolDefinition } from "@aoki/shared/aokiMcpToolPresentation";
+import { CAPTAIN_ROLE_ITEM_PREFIX, sentMessageFromToolItem } from "@aoki/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
@@ -431,7 +431,7 @@ function captainActivity(rows: ReadonlyArray<Row>, resolve: M): string | null {
         return null;
       case "dynamic_tool":
         if (sentMessageFromToolItem(item) !== undefined) return null;
-        switch (resolveT3McpToolDefinition(item.toolName, item.input)?.summaryAction) {
+        switch (resolveAokiMcpToolDefinition(item.toolName, item.input)?.summaryAction) {
           case "delegate":
             return resolve(msg("Starting a thread"));
           case "thread-send":
@@ -832,7 +832,7 @@ export function captainRequestText(request: CaptainRequest, resolve: M): string 
     case "action":
       return (
         request.text ??
-        resolve(msg("It waits for something you do outside T3 Code. Open the thread for details."))
+        resolve(msg("It waits for something you do outside Aoki. Open the thread for details."))
       );
     case "secret":
       return request.item.label;

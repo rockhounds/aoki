@@ -1,23 +1,20 @@
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
-import { toServerClock } from "@t3tools/client-runtime/clock";
-import { issueChoiceLabels } from "@t3tools/client-runtime/issue-presentation";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { canShareWithGuest } from "@t3tools/client-runtime/state/guest-share";
+import { MACHINE_SYMBOLS } from "@aoki/client-runtime/machine-symbols";
+import { toServerClock } from "@aoki/client-runtime/clock";
+import { issueChoiceLabels } from "@aoki/client-runtime/issue-presentation";
+import { offersLinkedEnvironments } from "@aoki/client-runtime/link-request";
+import { scopedThreadKey } from "@aoki/client-runtime/environment";
+import { canShareWithGuest } from "@aoki/client-runtime/state/guest-share";
 import {
   formatWorkingDurationLabel,
   resolveThreadWorkingStartedAt,
   threadRuntimeCanArchive,
   workingDurationShownMs,
-} from "@t3tools/client-runtime/state/models";
-import { threadCanChangeProject } from "@t3tools/client-runtime/state/peerLinks";
-import { canMarkThreadUnread } from "@t3tools/client-runtime/state/thread-selection";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+} from "@aoki/client-runtime/state/models";
+import { threadCanChangeProject } from "@aoki/client-runtime/state/peerLinks";
+import { canMarkThreadUnread } from "@aoki/client-runtime/state/thread-selection";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
 import {
   canSettleSnoozedThread,
   layoutThreadListRowMenuActions,
@@ -39,34 +36,34 @@ import {
   type ThreadListStatus,
   type ThreadListThreadRow,
   type ThreadListVariant,
-} from "@t3tools/client-runtime/state/thread-list";
+} from "@aoki/client-runtime/state/thread-list";
 import {
   threadGroupRowLayout,
   type ThreadGroupRow,
-} from "@t3tools/client-runtime/state/thread-groups";
-import type { ThreadListProvider } from "@t3tools/client-runtime/state/thread-list-environments";
+} from "@aoki/client-runtime/state/thread-groups";
+import type { ThreadListProvider } from "@aoki/client-runtime/state/thread-list-environments";
 import {
   providerInstanceNameLabel,
   type ThreadRowProviderInstance,
-} from "@t3tools/client-runtime/state/thread-provider-instance";
-import type { EnvironmentThreadSearchMatch } from "@t3tools/client-runtime/state/thread-search";
-import { canSnooze } from "@t3tools/client-runtime/state/thread-settled";
-import { shouldRecedeThreadListRow } from "@t3tools/client-runtime/state/thread-status";
-import { requestThreadMessageJump } from "@t3tools/client-runtime/thread-message-jump";
-import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
+} from "@aoki/client-runtime/state/thread-provider-instance";
+import type { EnvironmentThreadSearchMatch } from "@aoki/client-runtime/state/thread-search";
+import { canSnooze } from "@aoki/client-runtime/state/thread-settled";
+import { shouldRecedeThreadListRow } from "@aoki/client-runtime/state/thread-status";
+import { requestThreadMessageJump } from "@aoki/client-runtime/thread-message-jump";
+import { threadChipCopyTarget } from "@aoki/client-runtime/thread-reference";
 import {
   isDefaultSidebarRowLayout,
   MOBILE_DEFAULT_STORED_LAYOUT,
   type SidebarRowLayout,
-} from "@t3tools/client-runtime/thread-row-layout";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
-import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
-import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
-import { themeColorWithAlpha } from "@t3tools/shared/mobileTheme";
-import { findSearchTokenRanges, splitSearchText } from "@t3tools/shared/paletteSearch";
+} from "@aoki/client-runtime/thread-row-layout";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@aoki/contracts/environment";
+import type { ThreadGroup } from "@aoki/contracts/orchestrationV2";
+import type { SnoozePresetSetting } from "@aoki/contracts/settings";
+import { themeColorWithAlpha } from "@aoki/shared/mobileTheme";
+import { findSearchTokenRanges, splitSearchText } from "@aoki/shared/paletteSearch";
 import { msg, type Msg } from "gt-i18n";
-import { sameProjects } from "@t3tools/client-runtime/state/project-grouping";
+import { sameProjects } from "@aoki/client-runtime/state/project-grouping";
 import { memo, type ReactNode, useRef } from "react";
 import { useNavigation } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";
@@ -121,7 +118,7 @@ import {
   captainWork,
   type CaptainWorker,
   withCaptainRequests,
-} from "@t3tools/client-runtime/state/captain";
+} from "@aoki/client-runtime/state/captain";
 import {
   moveThreadToCaptain,
   readCaptainClaims,

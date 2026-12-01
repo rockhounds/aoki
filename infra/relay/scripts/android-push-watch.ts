@@ -2,14 +2,14 @@
 import * as NodeFSP from "node:fs/promises";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeWS from "@effect/platform-node/NodeWS";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import { WS_METHODS, WsRpcGroup } from "@t3tools/contracts/rpc";
-import type { RelayAgentActivityState } from "@t3tools/contracts/relay";
-import { projectThreadAwarenessV2 } from "@t3tools/shared/agentAwareness";
+} from "@aoki/contracts/orchestrationV2";
+import { WS_METHODS, WsRpcGroup } from "@aoki/contracts/rpc";
+import type { RelayAgentActivityState } from "@aoki/contracts/relay";
+import { projectThreadAwarenessV2 } from "@aoki/shared/agentAwareness";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import * as Clock from "effect/Clock";

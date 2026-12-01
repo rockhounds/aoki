@@ -1,5 +1,5 @@
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
-import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@t3tools/shared/htmlRender";
+import type { ThemeDefinition } from "@aoki/shared/themePalettes";
+import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@aoki/shared/htmlRender";
 
 import {
   DEFAULT_MOBILE_THEME_ID,

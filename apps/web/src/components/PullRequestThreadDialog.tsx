@@ -1,10 +1,10 @@
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+} from "@aoki/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 
 import { useDebouncedValue } from "@tanstack/react-pacer";
 import { useId, useRef, useState } from "react";
@@ -18,12 +18,12 @@ import {
 } from "~/state/sourceControlActions";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
-import { parsePullRequestReference } from "@t3tools/client-runtime/pull-request-link-input";
+import { parsePullRequestReference } from "@aoki/client-runtime/pull-request-link-input";
 import {
   getSourceControlPresentation,
   getSourceControlPresentationForKind,
 } from "~/sourceControlPresentation";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
 import { useEnvironmentQuery } from "~/state/query";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
 import { vcsEnvironment } from "~/state/vcs";

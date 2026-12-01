@@ -1,7 +1,7 @@
 import type {
   DesktopPreviewAnnotationTheme,
   DesktopPreviewRecordingInput,
-} from "@t3tools/contracts/ipc";
+} from "@aoki/contracts/ipc";
 import { webFrame } from "electron";
 
 import {

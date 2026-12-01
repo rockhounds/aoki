@@ -23,16 +23,16 @@ import {
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2ExecutionNode,
   OrchestrationV2ProviderThread,
   OrchestrationV2RuntimeRequest,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -1012,7 +1012,7 @@ describe("EventSinkV2 batching and isolation", () => {
   it.effect("drains before close and restarts above saved progress absent from the event log", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "t3-shutdown-" });
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-shutdown-" });
       const filename = (yield* Path.Path).join(directory, "statev2.sqlite");
       const layer = EventSink.layer.pipe(
         Layer.provideMerge(
@@ -1064,7 +1064,7 @@ describe("EventSinkV2 batching and isolation", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "t3-provider-batch-" });
+      const directory = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-provider-batch-" });
       const filename = path.join(directory, "statev2.sqlite");
       const layerDatabase = SqlitePersistence.layerFromPath(filename);
       const layerSink = EventSink.layer.pipe(

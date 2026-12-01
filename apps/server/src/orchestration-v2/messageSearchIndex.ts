@@ -1,11 +1,11 @@
-import { collectAssistantCitations } from "@t3tools/shared/assistantCitations";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@t3tools/shared/composerContextReferences";
+import { collectAssistantCitations } from "@aoki/shared/assistantCitations";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@aoki/shared/composerContextReferences";
 import {
   inlineCodeRanges,
   markdownLinkDestinationScanner,
   visitMarkdownLines,
-} from "@t3tools/shared/markdownLinks";
-import { INDEX_DROPPED_ACCENTS } from "@t3tools/shared/paletteSearch";
+} from "@aoki/shared/markdownLinks";
+import { INDEX_DROPPED_ACCENTS } from "@aoki/shared/paletteSearch";
 import * as Effect from "effect/Effect";
 import type * as SqlClient from "effect/sql/SqlClient";
 
@@ -182,7 +182,7 @@ const decodeSearchText = (base: string) => {
       i += 1;
       continue;
     }
-    // Keep drive paths intact across brackets, as in C:\logs[old]\.t3.
+    // Keep drive paths intact across brackets, as in C:\logs[old]\.aoki.
     if (ch === ":" && i > 0 && i >= driveEnd) {
       DRIVE_PATH.lastIndex = i - 1;
       if (DRIVE_PATH.test(base)) driveEnd = DRIVE_PATH.lastIndex;

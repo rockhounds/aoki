@@ -6,7 +6,7 @@ import {
   reviewGuideState,
   stepTourPosition,
   stopFilePaths,
-} from "@t3tools/client-runtime/review-guide-tour";
+} from "@aoki/client-runtime/review-guide-tour";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useEffect, useMemo } from "react";

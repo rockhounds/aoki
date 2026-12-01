@@ -3,21 +3,21 @@ import {
   MessageId,
   type RuntimeRequestId,
   type ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2AppThread,
   OrchestrationV2DomainEvent,
   OrchestrationV2RuntimeRequest,
   OrchestrationV2Subagent,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import { reportLabel } from "@t3tools/provider-core/server/notification";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
+import { reportLabel } from "@aoki/provider-core/server/notification";
+import * as KeyedLock from "@aoki/shared/KeyedLock";
 
 import { forkParked } from "../serverActivation.ts";
 import { originalTaskId } from "./captain.ts";
@@ -35,7 +35,7 @@ export class DelegatedTaskQuestionReactor extends Context.Service<
     readonly start: () => Effect.Effect<void, never, Scope.Scope>;
     readonly handle: (event: OrchestrationV2DomainEvent) => Effect.Effect<void>;
   }
->()("t3/orchestration-v2/DelegatedTaskQuestionReactor") {}
+>()("aoki/orchestration-v2/DelegatedTaskQuestionReactor") {}
 
 const make = Effect.gen(function* () {
   const engine = yield* Orchestrator.OrchestratorV2;

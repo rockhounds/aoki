@@ -1,6 +1,6 @@
 import { getStateFromPath } from "@react-navigation/native";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 
 import { APP_LINK_PREFIXES, shouldHandleAppLink, THREAD_LINK_PATH } from "./appLinking";
 

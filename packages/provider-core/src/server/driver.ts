@@ -4,18 +4,18 @@ import type {
   AcpRegistryListProvidersResult,
   AcpRegistryOperationError,
   AcpRegistrySetProviderInput,
-} from "@t3tools/contracts/acpRegistry";
+} from "@aoki/contracts/acpRegistry";
 import type {
   ProviderDriverKind,
   ResolvedProviderInstanceEnvironment,
   ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { ProviderConsumeResetCreditOutcome } from "@t3tools/contracts/providerUsageLimits";
+} from "@aoki/contracts/providerInstance";
+import type { ProviderConsumeResetCreditOutcome } from "@aoki/contracts/providerUsageLimits";
 import type {
   ProviderRuntimeModeLimit,
   ServerProvider,
   ServerProviderWorkspaceSnapshot,
-} from "@t3tools/contracts/server";
+} from "@aoki/contracts/server";
 import type * as Effect from "effect/Effect";
 import type * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";

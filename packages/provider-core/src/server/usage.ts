@@ -1,11 +1,11 @@
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerSettings } from "@aoki/contracts/settings";
 import type {
   UsageProviderKind,
   UsageReadError,
   UsageSource,
   UsageTokenTotals,
-} from "@t3tools/contracts/usage";
+} from "@aoki/contracts/usage";
 import type * as Effect from "effect/Effect";
 import type * as Schema from "effect/Schema";
 
@@ -100,7 +100,7 @@ export interface ProviderUsageScan {
     | null;
   readonly refreshing?: true;
   /**
-   * Set when this is an account's history that can leave out usage. Turns T3 Code recorded on
+   * Set when this is an account's history that can leave out usage. Turns Aoki recorded on
    * these instances between `sinceMs` and `untilMs` fill its gaps.
    */
   readonly accountHistory?: {
@@ -137,7 +137,7 @@ export type ProviderUsageReader<Config, R> =
       readonly kind: "transcripts";
       readonly provider: UsageProviderKind;
       readonly format: TranscriptUsageFormat<unknown>;
-      /** The transcript's session id from the id T3 Code stores for its thread, when they differ. */
+      /** The transcript's session id from the id Aoki stores for its thread, when they differ. */
       readonly sessionIdOf?: (nativeThreadId: string) => string | undefined;
       readonly resolveServiceTiers?: (
         records: readonly UsageRecord[],

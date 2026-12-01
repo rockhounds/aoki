@@ -75,7 +75,7 @@
     </service>
 
     <service
-      android:name="com.t3tools.media.BackgroundDownloadJob"
+      android:name="io.github.rockhounds.media.BackgroundDownloadJob"
       android:exported="false"
       android:permission="android.permission.BIND_JOB_SERVICE" />
 

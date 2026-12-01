@@ -1,9 +1,9 @@
-import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+import { AuthProvidersManageScope } from "@aoki/contracts/auth";
+import { ProjectId } from "@aoki/contracts/baseSchemas";
+import type { ManagedPolicySummary } from "@aoki/contracts/managedPolicy";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProvider } from "@aoki/contracts/server";
+import type { ServerSettings } from "@aoki/contracts/settings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

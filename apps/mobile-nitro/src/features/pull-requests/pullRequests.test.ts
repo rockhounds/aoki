@@ -3,15 +3,15 @@ import {
   DEFAULT_PR_LIST_CONTROLS,
   filterPullRequestList,
   nextPullRequestStatsRows,
-} from "@t3tools/client-runtime/pull-request-list";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/pull-request-list";
+import { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
 import type {
   PullRequestActivity,
   PullRequestComment,
   PullRequestListEntry,
   PullRequestListResult,
-} from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aoki/contracts/pullRequest";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import { mSource } from "gt-i18n";
 
 import {
@@ -28,7 +28,7 @@ import {
   withListedPullRequests,
   withShownPullRequestStats,
 } from "./pullRequestList.ts";
-import type { PullRequestActionSubject } from "@t3tools/client-runtime/pull-request-actions";
+import type { PullRequestActionSubject } from "@aoki/client-runtime/pull-request-actions";
 import { pullRequestReviewSummary, resolveMergeMethod } from "./pullRequestPresentation.ts";
 
 const projectId = ProjectId.make("project");

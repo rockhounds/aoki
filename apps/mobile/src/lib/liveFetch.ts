@@ -4,7 +4,7 @@ import { makeLiveFetch } from "./makeLiveFetch";
 
 // Only Android has this function, and only in builds that ship it.
 const native = requireOptionalNativeModule<{ dropIdleFetchConnections?(): void }>(
-  "T3NativeControls",
+  "AokiNativeControls",
 );
 
 /**

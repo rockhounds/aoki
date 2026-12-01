@@ -4,8 +4,8 @@ import * as NodeFS from "node:fs";
 import * as NodeZlib from "node:zlib";
 import * as NodeTimersPromises from "node:timers/promises";
 
-import type { UsageProviderKind } from "@t3tools/contracts/usage";
-import type { TranscriptUsageFormat } from "@t3tools/provider-core/server/usage";
+import type { UsageProviderKind } from "@aoki/contracts/usage";
+import type { TranscriptUsageFormat } from "@aoki/provider-core/server/usage";
 import {
   makeScanFileDecoder,
   type CachedFile,

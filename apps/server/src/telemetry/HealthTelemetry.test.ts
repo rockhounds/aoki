@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ORCHESTRATION_V2_WS_METHODS } from "@t3tools/contracts/orchestrationV2";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { ORCHESTRATION_V2_WS_METHODS } from "@aoki/contracts/orchestrationV2";
+import { WS_METHODS } from "@aoki/contracts/rpc";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import type * as Duration from "effect/Duration";
@@ -91,7 +91,7 @@ const runServer = (
     );
     const stopped = JSON.parse(yield* fileSystem.readFileString(statePath));
     return { events, running, stopped };
-  }).pipe(Effect.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-health-" })));
+  }).pipe(Effect.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-health-" })));
 
 it.layer(NodeServices.layer)("HealthTelemetry", (it) => {
   it.effect("reports an unclean exit only when the level was Full then and is Full now", () =>
@@ -193,7 +193,7 @@ it.layer(NodeServices.layer)("HealthTelemetry", (it) => {
         ),
       );
       assert.equal(yield* fileSystem.readFileString(statePath), JSON.stringify(saved));
-    }).pipe(Effect.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-health-" }))),
+    }).pipe(Effect.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-health-" }))),
   );
 
   it.effect("has marked the run on disk once the service is ready", () =>
@@ -209,7 +209,7 @@ it.layer(NodeServices.layer)("HealthTelemetry", (it) => {
       yield* Layer.build(HealthTelemetry.layer.pipe(Layer.provide(analytics)));
       const state = JSON.parse(yield* fileSystem.readFileString(statePath));
       assert.deepEqual(state.running, { full: true });
-    }).pipe(Effect.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-health-" }))),
+    }).pipe(Effect.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-health-" }))),
   );
 
   it.effect("leaves open streams out of the RPC summary", () =>

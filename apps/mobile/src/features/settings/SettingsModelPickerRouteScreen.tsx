@@ -2,18 +2,18 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   pendingModelWritesAtom,
   withPendingModelWrites,
-} from "@t3tools/client-runtime/settings-save-queue";
+} from "@aoki/client-runtime/settings-save-queue";
 import { type StaticScreenProps, useNavigation } from "@react-navigation/native";
-import { scopedSettingsAreMixed } from "@t3tools/client-runtime/scoped-settings";
-import { textGenerationConfig } from "@t3tools/client-runtime/settings-models";
+import { scopedSettingsAreMixed } from "@aoki/client-runtime/scoped-settings";
+import { textGenerationConfig } from "@aoki/client-runtime/settings-models";
 import {
   modelKeptNote,
   providerFitsModelSetting,
   type SourceControlModelSetting,
   targetsWithoutModel,
-} from "@t3tools/client-runtime/source-control-writing";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@aoki/client-runtime/source-control-writing";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { ServerProvider } from "@aoki/contracts/server";
 import { useGT, useMessages } from "gt-react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";

@@ -1,16 +1,16 @@
-import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
+import { PROVIDER_DISPLAY_NAMES } from "@aoki/contracts/model";
 import {
   defaultInstanceIdForDriver,
   type ProviderDriverKind,
   type ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { ServerConfig, ServerProvider } from "@t3tools/contracts/server";
+} from "@aoki/contracts/providerInstance";
+import type { ServerConfig, ServerProvider } from "@aoki/contracts/server";
 import {
   flattenThemeColor,
   themeColorWithAlpha,
   themeColorWithContrast,
-} from "@t3tools/shared/mobileTheme";
-import { graphemeCutIndex } from "@t3tools/shared/String";
+} from "@aoki/shared/mobileTheme";
+import { graphemeCutIndex } from "@aoki/shared/String";
 
 function humanizeSlug(slug: string): string {
   return slug

@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { diffColorOverrides } from "@t3tools/client-runtime/diff-colors";
+import { diffColorOverrides } from "@aoki/client-runtime/diff-colors";
 import { useMemo } from "react";
 
 import { preferencesAtom } from "../../state/preferences.ts";

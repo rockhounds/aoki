@@ -5,10 +5,10 @@ import type {
   SendOptions,
 } from "@cursor/sdk";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ChatAttachmentId, ChatImageAttachment } from "@t3tools/contracts/chatAttachment";
-import { TextGenerationError } from "@t3tools/contracts/git";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
+import { ChatAttachmentId, ChatImageAttachment } from "@aoki/contracts/chatAttachment";
+import { TextGenerationError } from "@aoki/contracts/git";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import * as TestProviderHost from "@aoki/provider-testing/TestProviderHost";
 import { CursorSettings } from "../settings.ts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
@@ -19,7 +19,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { createModelSelection } from "@t3tools/shared/model";
+import { createModelSelection } from "@aoki/shared/model";
 import { beforeEach, vi } from "vite-plus/test";
 
 import { makeCheckoutInvestigation } from "./checkoutInvestigation.ts";

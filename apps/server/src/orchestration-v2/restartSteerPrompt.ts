@@ -2,17 +2,17 @@ import {
   type ChatAttachment,
   getProviderAttachmentLimitError,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-} from "@t3tools/contracts/chatAttachment";
+} from "@aoki/contracts/chatAttachment";
 import {
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2Run,
   type OrchestrationV2RunAttempt,
   withMessageSenderNote,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProviderAdapterSessionRuntime } from "@t3tools/provider-core/server/ProviderAdapter";
-import { projectComposerContextForProvider } from "@t3tools/shared/composerContextReferences";
-import { isSlashCommand } from "@t3tools/shared/composerTrigger";
-import { modelSelectionsEqual } from "@t3tools/shared/model";
+} from "@aoki/contracts/orchestrationV2";
+import type { ProviderAdapterSessionRuntime } from "@aoki/provider-core/server/ProviderAdapter";
+import { projectComposerContextForProvider } from "@aoki/shared/composerContextReferences";
+import { isSlashCommand } from "@aoki/shared/composerTrigger";
+import { modelSelectionsEqual } from "@aoki/shared/model";
 import * as Effect from "effect/Effect";
 
 import { hasClaudeSkillMention } from "../provider/Drivers/ClaudeSkillDispatch.ts";

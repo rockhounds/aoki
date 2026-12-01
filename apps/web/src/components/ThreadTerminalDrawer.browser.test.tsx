@@ -1,23 +1,23 @@
 import {
   applyTerminalAttachStreamEvent,
   EMPTY_TERMINAL_SESSION_STATE,
-} from "@t3tools/client-runtime/state/terminal";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { FilesystemEntryMetadata } from "@t3tools/contracts/filesystem";
-import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
-import { TerminalProcessChangedError, type TerminalSummary } from "@t3tools/contracts/terminal";
+} from "@aoki/client-runtime/state/terminal";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { FilesystemEntryMetadata } from "@aoki/contracts/filesystem";
+import type { ResolvedKeybindingsConfig } from "@aoki/contracts/keybindings";
+import { TerminalProcessChangedError, type TerminalSummary } from "@aoki/contracts/terminal";
 import * as Cause from "effect/Cause";
-import { compileResolvedKeybindingsConfig, DEFAULT_KEYBINDINGS } from "@t3tools/shared/keybindings";
+import { compileResolvedKeybindingsConfig, DEFAULT_KEYBINDINGS } from "@aoki/shared/keybindings";
 import * as Atom from "effect/reactivity/Atom";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import type { GhosttyTheme } from "@t3tools/terminal-ghostty/core";
-import type { GhosttyTerminalSurfaceOptions } from "@t3tools/terminal-ghostty/surface";
+import type { GhosttyTheme } from "@aoki/terminal-ghostty/core";
+import type { GhosttyTerminalSurfaceOptions } from "@aoki/terminal-ghostty/surface";
 import { AppAtomRegistryProvider, appAtomRegistry } from "../rpc/atomRegistry";
 import { useRightPanelStore } from "../rightPanelStore";
 import { registerCommands } from "../shortcuts/dispatcher";
 import { useTerminalUiStateStore } from "../terminalUiStateStore";
-import { extractTerminalLinks } from "@t3tools/terminal-ghostty/links";
+import { extractTerminalLinks } from "@aoki/terminal-ghostty/links";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 import { act, fakeTimers, render } from "../../test/render";
@@ -112,7 +112,7 @@ const createFakeSurface = (options: GhosttyTerminalSurfaceOptions): object =>
         key === "then" ? undefined : key in target ? Reflect.get(target, key) : () => undefined,
     },
   );
-vi.mock("@t3tools/terminal-ghostty/surface", () => ({
+vi.mock("@aoki/terminal-ghostty/surface", () => ({
   GhosttyTerminalSurface: {
     create: (mount: HTMLElement, options: GhosttyTerminalSurfaceOptions) =>
       new Promise((resolve) => {
@@ -335,7 +335,7 @@ vi.mock("../editorPreferences", () => ({ useOpenInPreferredEditor: () => () => {
 vi.mock("./preview/openTerminalLinkInPreview", () => ({ openTerminalLinkInPreview: () => {} }));
 vi.mock("~/localApi", () => ({ readLocalApi: () => null }));
 vi.mock("../hooks/useSettings", async () => {
-  const { DEFAULT_CLIENT_SETTINGS } = await import("@t3tools/contracts/settings");
+  const { DEFAULT_CLIENT_SETTINGS } = await import("@aoki/contracts/settings");
   return {
     useClientSettings: <T,>(select: (settings: typeof DEFAULT_CLIENT_SETTINGS) => T) =>
       select(DEFAULT_CLIENT_SETTINGS),

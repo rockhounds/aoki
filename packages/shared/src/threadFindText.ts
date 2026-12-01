@@ -33,7 +33,7 @@ import {
   parseComposerContextHref,
 } from "./composerContextReferences.ts";
 import { parseAssistantCitationHref } from "./assistantCitations.ts";
-import type { OrchestrationV2ConversationMessage } from "@t3tools/contracts/orchestrationV2";
+import type { OrchestrationV2ConversationMessage } from "@aoki/contracts/orchestrationV2";
 import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "./proposedPlanText.ts";
 import { foldThreadSearchCase } from "./threadSearch.ts";
 import type { Nodes } from "mdast";

@@ -5,7 +5,7 @@ import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vite-plus/test";
 
-// oxlint-disable-next-line t3code/no-global-process-runtime -- Native compilation only runs on the actual macOS host.
+// oxlint-disable-next-line aoki/no-global-process-runtime -- Native compilation only runs on the actual macOS host.
 const hostPlatform = process.platform;
 
 describe.skipIf(hostPlatform !== "darwin")("macOS modifier-pair helper", () => {

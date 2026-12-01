@@ -8,21 +8,21 @@ import {
   ProjectId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   GUEST_HISTORY_ROUTE,
   GUEST_ROUTE_PREFIX,
   GUEST_SHARE_PARAM,
   guestSessionCookieName,
-} from "@t3tools/contracts/guestShare";
-import { GuestStreamEvent } from "@t3tools/contracts/guestStream";
+} from "@aoki/contracts/guestShare";
+import { GuestStreamEvent } from "@aoki/contracts/guestStream";
 import {
   OrchestrationV2ThreadHistoryPage,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as RelayClient from "@t3tools/shared/relayClient";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import * as RelayClient from "@aoki/shared/relayClient";
 import { assert, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -70,7 +70,7 @@ const adapter = {
 
 const makeLayerGuest = () => {
   const layerDatabase = SqlitePersistence.layerMemory;
-  const layerConfig = ServerConfig.layerTest(process.cwd(), { prefix: "t3-guest-http-" });
+  const layerConfig = ServerConfig.layerTest(process.cwd(), { prefix: "aoki-guest-http-" });
   const layerPolicy = ManagedPolicy.layerTest({
     schemaVersion: 1,
     organization: "Test",

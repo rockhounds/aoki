@@ -10,7 +10,7 @@ Press `Cmd/Ctrl+Enter` to send and open another draft or, from an idle thread, a
 
 ### Start without a project
 
-Pick **No project** (`mod+alt+n` on web or desktop). **Turn into project** keeps the scratch folder in place. Use [Git actions](./source-control.md#show-git-actions) → **Initialize Git** for version control. Deleting the thread leaves its folder under `~/.t3/scratch`. Scratch threads aren't available inside a Git-managed T3 data directory.
+Pick **No project** (`mod+alt+n` on web or desktop). **Turn into project** keeps the scratch folder in place. Use [Git actions](./source-control.md#show-git-actions) → **Initialize Git** for version control. Deleting the thread leaves its folder under `~/.aoki/scratch`. Scratch threads aren't available inside a Git-managed Aoki data directory.
 
 ## Move or repair a thread
 
@@ -30,7 +30,7 @@ For a missing workspace, restore it and choose **Check again**, **Choose folder*
 Use the thread menu. On web and desktop, `mod+z` undoes a change while the notice is visible.
 
 - **Snooze** until a preset time, **Custom…** or **Indefinitely**. Work continues. Input requests, errors and messages can wake it early. Expand **Snoozed** in the sidebar and choose **Wake thread**. Edit presets in **Settings → Threads → Snooze options**.
-- **Settle** keeps the thread searchable. Reopen from **Settled** or send a message. Idle terminals close and [settle actions](./t3-json.md) can run. Check [worktree cleanup](./project-settings.md#storage-cleanup) before leaving uncommitted work.
+- **Settle** keeps the thread searchable. Reopen from **Settled** or send a message. Idle terminals close and [settle actions](./aoki-json.md) can run. Check [worktree cleanup](./project-settings.md#storage-cleanup) before leaving uncommitted work.
 - **Archive** removes it from search and blocks messages, including scheduled tasks. Restore in **Settings → Archive**.
 
 On web and desktop, drag from **Settle**, **Un-settle** or **Wake** across several rows. Press `Esc` to cancel.

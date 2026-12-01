@@ -1,25 +1,25 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import {
   AuthOrchestrationReadScope,
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
-} from "@t3tools/contracts/auth";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { DiscoveredLocalServer } from "@t3tools/contracts/preview";
-import type { ProjectScript } from "@t3tools/contracts/project";
+} from "@aoki/contracts/auth";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { DiscoveredLocalServer } from "@aoki/contracts/preview";
+import type { ProjectScript } from "@aoki/contracts/project";
 import {
   projectScriptCwd,
   projectScriptRuntimeEnv,
   projectScriptTerminalInput,
   resolveProjectScripts,
-} from "@t3tools/shared/projectScripts";
-import { projectScriptMenuLabel } from "@t3tools/shared/projectScriptsCopy";
+} from "@aoki/shared/projectScripts";
+import { projectScriptMenuLabel } from "@aoki/shared/projectScriptsCopy";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";

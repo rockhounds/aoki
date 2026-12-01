@@ -11,14 +11,14 @@ import {
   revertCodexThreadAfterTurn,
   revertCodexThreadFromKnownTurns,
 } from "../../provider/CodexThreadRevert.ts";
-import { historyResponseItems } from "@t3tools/provider-core/server/handoffBudget";
+import { historyResponseItems } from "@aoki/provider-core/server/handoffBudget";
 import { makeProviderTextDeltaCoalescer } from "./ProviderTextDeltaCoalescer.ts";
 import {
   canSuggestPrompt,
   offerablePromptSuggestion,
   promptSuggestionSource,
   promptSuggestionInstruction,
-} from "@t3tools/provider-core/server/promptSuggestion";
+} from "@aoki/provider-core/server/promptSuggestion";
 import {
   mcpToolPresentation,
   type McpToolPresentation,
@@ -30,7 +30,7 @@ import {
   completeCodexTurnTokenUsage,
   type CodexTurnTokenUsageState,
 } from "../../provider/CodexTurnTokenUsage.ts";
-import type { ManagedServerProvider } from "@t3tools/provider-core/server/snapshot";
+import type { ManagedServerProvider } from "@aoki/provider-core/server/snapshot";
 import type { CodexEffectiveRuntime } from "../../provider/CodexManagedRuntime.ts";
 import { classifyCodexManagedError } from "../../provider/CodexManagedErrors.ts";
 import {
@@ -49,15 +49,15 @@ import {
   activeCodexUsageLimit,
   type CodexRateLimitSnapshot,
 } from "../../provider/codexUsageLimits.ts";
-import { mcpServerVariableRecord, type ResolvedMcpServer } from "@t3tools/contracts/agentTools";
+import { mcpServerVariableRecord, type ResolvedMcpServer } from "@aoki/contracts/agentTools";
 import {
   ThreadId,
   type TurnItemId,
   type ProviderThreadId,
   type ProviderTurnId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/baseSchemas";
+import type { ChatAttachment } from "@aoki/contracts/chatAttachment";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   isOrchestrationV2WorkActive,
   TOOL_STOPPED_AWAITING_APPROVAL,
@@ -78,9 +78,9 @@ import {
   type OrchestrationV2RuntimeRequest,
   type OrchestrationV2Subagent,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderMcpSignInError } from "@t3tools/contracts/provider";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderMcpSignInError } from "@aoki/contracts/provider";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import type {
   ProviderUserInputAnswers,
   ProviderApprovalDecision,
@@ -88,40 +88,40 @@ import type {
   ProviderApprovalPushHooks,
   ProviderRequestKind,
   RuntimeMode,
-} from "@t3tools/contracts/providerPolicy";
-import { ProviderSetupError } from "@t3tools/contracts/providerSetup";
+} from "@aoki/contracts/providerPolicy";
+import { ProviderSetupError } from "@aoki/contracts/providerSetup";
 import type {
   ServerProviderAuth,
   ServerProviderCompatibilityAdvisory,
   ServerProviderModel,
-} from "@t3tools/contracts/server";
+} from "@aoki/contracts/server";
 import {
   type AgentFeedbackMode,
   type CodexMcpToolApproval,
   codexMcpToolApprovalKey,
   CodexSettings,
-} from "@t3tools/contracts/settings";
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import { userTextOfExpandedCitations } from "@t3tools/shared/assistantCitations";
-import { matchSkillMentions, SKILL_MENTION_PATTERN } from "@t3tools/shared/composerInlineTokens";
-import { trackAgentProcess, AgentScope } from "@t3tools/shared/AgentScope";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@aoki/contracts/settings";
+import { imageMimeTypeFromBytes } from "@aoki/shared/image";
+import { userTextOfExpandedCitations } from "@aoki/shared/assistantCitations";
+import { matchSkillMentions, SKILL_MENTION_PATTERN } from "@aoki/shared/composerInlineTokens";
+import { trackAgentProcess, AgentScope } from "@aoki/shared/AgentScope";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import {
   COMPUTER_USE_TOOL_SOURCE,
   dynamicToolSurface,
   dynamicToolTitle,
-} from "@t3tools/shared/toolActivity";
-import { getModelSelectionStringOptionValue, modelSelectionsEqual } from "@t3tools/shared/model";
+} from "@aoki/shared/toolActivity";
+import { getModelSelectionStringOptionValue, modelSelectionsEqual } from "@aoki/shared/model";
 import {
   appendGeneratedImageEmbeds,
   generatedMediaEmbed,
-} from "@t3tools/shared/generatedImageMarkdown";
-import { parseSemver } from "@t3tools/shared/semver";
-import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
-import { resolveSpawnCommand } from "@t3tools/shared/shell";
-import { mcpToolResultOutput } from "@t3tools/shared/toolOutput";
-import { terminalOutputPlainText } from "@t3tools/shared/terminalOutput";
-import { oauthCallbackUrl } from "@t3tools/shared/oauthCallback";
+} from "@aoki/shared/generatedImageMarkdown";
+import { parseSemver } from "@aoki/shared/semver";
+import { quoteGitPatchPath } from "@aoki/shared/gitPatchPath";
+import { resolveSpawnCommand } from "@aoki/shared/shell";
+import { mcpToolResultOutput } from "@aoki/shared/toolOutput";
+import { terminalOutputPlainText } from "@aoki/shared/terminalOutput";
+import { oauthCallbackUrl } from "@aoki/shared/oauthCallback";
 import * as CodexClient from "effect-codex-app-server/client";
 import * as CodexErrors from "effect-codex-app-server/errors";
 import * as CodexSchema from "effect-codex-app-server/schema";
@@ -136,7 +136,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Function from "effect/Function";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
+import * as FeatureFlags from "@aoki/shared/FeatureFlags";
 import * as Path from "effect/Path";
 import * as Queue from "effect/Queue";
 import * as Random from "effect/Random";
@@ -161,8 +161,8 @@ import * as WindowsProcessEnvironment from "../../process/windowsProcessEnvironm
 import { getCodexServiceTierOptionValue } from "../../codexModelOptions.ts";
 import { ServerConfig } from "../../config.ts";
 import * as ServerSettings from "../../serverSettings.ts";
-import { parseElicitationForm } from "@t3tools/provider-acp/server/elicitationForm";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
+import { parseElicitationForm } from "@aoki/provider-acp/server/elicitationForm";
+import { expandHomePath } from "@aoki/provider-core/server/pathExpansion";
 import {
   codexSoundDeliveryFailure,
   codexSoundResult,
@@ -193,48 +193,48 @@ import {
   boundProviderEventForLogging,
   shouldPersistProviderEvent,
 } from "../../provider/EventNdjsonLogger.ts";
-import { LISTENER_OWNER_ENV, listenerOwner } from "@t3tools/provider-core/server/listenerOwner";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
+import { LISTENER_OWNER_ENV, listenerOwner } from "@aoki/provider-core/server/listenerOwner";
+import * as ProviderEventLoggers from "@aoki/provider-core/server/ProviderEventLoggers";
 import { resolveCodexLaunchArgs } from "../../provider/codexLaunchArgs.ts";
 import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,
-} from "@t3tools/provider-core/server/instanceEnvironment";
-import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+} from "@aoki/provider-core/server/instanceEnvironment";
+import * as McpProviderSession from "@aoki/provider-core/server/mcpSession";
+import { resolveAokiMcpToolId } from "@aoki/shared/aokiMcpToolPresentation";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
 import {
   MCP_APP_EXTENSION_ID,
   MCP_APP_MIME_TYPE,
   MCP_APP_OUTPUT_KEY,
   MCP_APP_RESOURCE_SCHEME,
-} from "@t3tools/shared/mcpApp";
+} from "@aoki/shared/mcpApp";
 import { snapshotMcpApp } from "../../mcpApps/McpAppSnapshot.ts";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapterDriver";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import { backgroundWorkNotification } from "@t3tools/provider-core/server/notification";
+} from "@aoki/provider-core/server/adapterDriver";
+import * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import { backgroundWorkNotification } from "@aoki/provider-core/server/notification";
 import {
   makeProviderFailure,
   makeProviderFailureTurnItem,
   makeProviderRetryTurnItem,
   PROVIDER_RETRY_BUDGET_MS,
-} from "@t3tools/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+} from "@aoki/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@aoki/provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@t3tools/provider-core/server/attachmentPrompt";
+} from "@aoki/provider-core/server/attachmentPrompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import { buildWorkspaceInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
+} from "@aoki/provider-core/server/subagentProjection";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import { buildWorkspaceInstructions } from "@aoki/provider-core/server/runtimeInstructions";
 
 import {
   CODEX_DRIVER_KIND,
@@ -1126,7 +1126,7 @@ export const buildCodexTurnStartParams = Effect.fn("CodexAdapter.buildCodexTurnS
             },
           )
         : undefined;
-    // Its own entry, so the folder list reaches the model without T3 Code's MCP tools too.
+    // Its own entry, so the folder list reaches the model without Aoki's MCP tools too.
     const workspaceInstructions = buildWorkspaceInstructions(input.runtimePolicy);
     const workspaceContext =
       workspaceInstructions === ""
@@ -1941,7 +1941,7 @@ const CODEX_LATE_BACKGROUND_COMPACTION_CONFIG = {
 const CODEX_T3_MCP_TOOL_TIMEOUT_SEC = 65 * 60;
 const CODEX_T3_MCP_SERVER = "t3-code";
 // Holds T3 tools Codex must call directly, never from Code Mode. Calls arrive as
-// `t3-code-direct.<tool>`; t3McpToolPresentation.ts must keep resolving that form.
+// `t3-code-direct.<tool>`; aokiMcpToolPresentation.ts must keep resolving that form.
 const CODEX_T3_DIRECT_MCP_SERVER = "t3-code-direct";
 // The names this adapter registers T3's MCP server under, and so the ones Codex gives for it.
 const CODEX_T3_MCP_SERVERS: ReadonlySet<string> = new Set([
@@ -1960,7 +1960,7 @@ const BROWSER_MCP_START =
 /**
  * Codex saves a server's tool list under its env and then starts it only when an agent calls it,
  * but a thread's id in the env hides that list from every other thread. These two never read the
- * id. All others keep it: servers made for T3 Code read it, and it ties a dev server that one of
+ * id. All others keep it: servers made for Aoki read it, and it ties a dev server that one of
  * them starts to its thread.
  */
 const isBrowserMcpServer = (server: { readonly command?: unknown; readonly args?: unknown }) =>
@@ -2562,7 +2562,7 @@ export const openCodexAppServerClient: (
   );
   yield* trackAgentProcess(agentScope, scope, handle.pid, "codex");
   if (unit !== undefined) yield* agentScope.hold(unit, handle.pid);
-  // Its shells carry each thread's T3CODE_THREAD_ID, so port discovery reads listeners' threads.
+  // Its shells carry each thread's AOKI_THREAD_ID, so port discovery reads listeners' threads.
   yield* Effect.acquireRelease(Effect.sync(portDiscovery.trackAgent), (release) =>
     Effect.sync(release),
   );
@@ -2590,7 +2590,7 @@ export const openCodexAppServerClient: (
     windowsShellThreads: Effect.gen(function* () {
       const binding = yield* WindowsProcessEnvironment.NativeBinding;
       if (binding === null) return [];
-      // MCP servers also inherit T3CODE_THREAD_ID. Codex stamps CODEX_THREAD_ID on its shells.
+      // MCP servers also inherit AOKI_THREAD_ID. Codex stamps CODEX_THREAD_ID on its shells.
       const processes = WindowsProcessEnvironment.readNativeWindowsProcessEnvironments(
         binding,
         jobPids(unit),
@@ -2712,7 +2712,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
 ) {
   const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
   const serverSettings = yield* ServerSettings.ServerSettingsService;
-  // The elicitation handler shows T3 Code's own requests and passes on the person's answer to each.
+  // The elicitation handler shows Aoki's own requests and passes on the person's answer to each.
   yield* mcpSessions.showsApprovalRequests(adapterOptions.instanceId);
   const gatewaySignInRequired = (threadId: ThreadId, server: string) =>
     mcpSessions
@@ -8064,7 +8064,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
             const ownRequest = CODEX_T3_MCP_SERVERS.has(payload.serverName)
               ? yield* mcpSessions.findApprovalRequest(context.input.threadId, payload.message)
               : undefined;
-            // T3 Code asks only when a person has to answer, so its own request is never
+            // Aoki asks only when a person has to answer, so its own request is never
             // answered here: a turn's runtime mode alone does not say the thread is in Full access.
             if (
               ownRequest === undefined &&
@@ -8085,7 +8085,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               loadedConfig.get(payload.threadId)?.hasT3Mcp === true &&
               (server === CODEX_T3_MCP_SERVER || server === CODEX_T3_DIRECT_MCP_SERVER) &&
               tool !== undefined &&
-              resolveT3McpToolId(tool) === tool
+              resolveAokiMcpToolId(tool) === tool
                 ? {
                     projectId: context.input.appThread.projectId,
                     instanceId: adapterOptions.instanceId,
@@ -8111,7 +8111,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               nativeRequestId,
               requestKind: "mcp-elicitation",
               prompt: payload.message,
-              // T3 Code asking is the app itself, so there is no other app to name.
+              // Aoki asking is the app itself, so there is no other app to name.
               ...(ownRequest === undefined
                 ? { appName: described.appName }
                 : { pushHooks: ownRequest.pushHooks }),
@@ -8169,7 +8169,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                         context,
                         `mcp-approval-save-failed:${artifacts.request.id}`,
                         "Tool approval not saved",
-                        `Approved ${projectApproval.tool} for this call only. T3 Code couldn't save the project approval and will ask again next time.`,
+                        `Approved ${projectApproval.tool} for this call only. Aoki couldn't save the project approval and will ask again next time.`,
                         "warning",
                       ),
                   }),
@@ -8181,7 +8181,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               resolved === "acceptAlways" && CODEX_T3_MCP_SERVERS.has(server)
                 ? acceptance
                 : toMcpElicitationResponse(payload, resolved);
-            // The person's answer in the app is what T3 Code's own request goes by, so it is
+            // The person's answer in the app is what Aoki's own request goes by, so it is
             // left with the request before Codex carries a reply back.
             if (ownRequest !== undefined) {
               yield* mcpSessions.answerApprovalRequests(
@@ -9499,7 +9499,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               yield* emitSystemNotice(
                 context,
                 `codex-program-replaced:${payload.turn.id}`,
-                "Codex was updated outside T3 Code",
+                "Codex was updated outside Aoki",
                 "Send another message if a tool failed. Codex was updated.",
                 "warning",
               );
@@ -11813,7 +11813,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                 Effect.andThen(client.request("config/mcpServer/reload", undefined)),
                 Effect.mapError(
                   () =>
-                    // oxlint-disable-next-line t3code/require-error-cause -- RPC wire error with no cause field; clients show only this detail
+                    // oxlint-disable-next-line aoki/require-error-cause -- RPC wire error with no cause field; clients show only this detail
                     new ProviderMcpSignInError({
                       server,
                       detail: `Signed in, but ${server} didn't reconnect. Restart the agent session to use it.`,
@@ -11857,7 +11857,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                   catch: () =>
                     new ProviderMcpSignInError({
                       server,
-                      detail: `Codex returned a sign-in page for ${server} that T3 Code can't open.`,
+                      detail: `Codex returned a sign-in page for ${server} that Aoki can't open.`,
                     }),
                 });
                 const redirectUri = params.get("redirect_uri");

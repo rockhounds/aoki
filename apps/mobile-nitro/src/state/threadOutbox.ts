@@ -1,31 +1,31 @@
-import { setBackgroundUse } from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { visibleThreadRefs } from "@t3tools/client-runtime/state/threads";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { currentThreadGroup } from "@t3tools/client-runtime/state/thread-groups";
-import { asLaunchingThread } from "@t3tools/client-runtime/state/thread-inbox";
-import { provideAtomRuntime, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { setBackgroundUse } from "@aoki/client-runtime/connection";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { scopedThreadKey } from "@aoki/client-runtime/environment";
+import { visibleThreadRefs } from "@aoki/client-runtime/state/threads";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
+import { currentThreadGroup } from "@aoki/client-runtime/state/thread-groups";
+import { asLaunchingThread } from "@aoki/client-runtime/state/thread-inbox";
+import { provideAtomRuntime, runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import {
   pendingThreadCreationShell,
   resolveThreadOutboxDeliveryAction,
   shouldRetryThreadOutboxDelivery,
   threadOutboxRetryDelayMs,
-} from "@t3tools/client-runtime/state/thread-outbox";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+} from "@aoki/client-runtime/state/thread-outbox";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
 import {
   CommandId,
   EnvironmentId,
   MessageId,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
-import { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { restoreAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
+} from "@aoki/contracts/baseSchemas";
+import type { ChatAttachment } from "@aoki/contracts/chatAttachment";
+import { OrchestrationMessageContext } from "@aoki/contracts/composerContext";
+import { ModelSelection } from "@aoki/contracts/modelSelection";
+import { ThreadGroup } from "@aoki/contracts/orchestrationV2";
+import { ProviderInteractionMode, RuntimeMode } from "@aoki/contracts/providerPolicy";
+import { restoreAttachmentOnlyBootstrapPrompt } from "@aoki/shared/composerContextReferences";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

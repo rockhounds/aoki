@@ -1,10 +1,10 @@
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { modelSelectionsEqual } from "@t3tools/shared/model";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { ProviderDriverKind } from "@aoki/contracts/providerInstance";
+import type { ProviderInteractionMode, RuntimeMode } from "@aoki/contracts/providerPolicy";
+import { modelSelectionsEqual } from "@aoki/shared/model";
 
-import type { ProviderContinuationIdentity } from "@t3tools/provider-core/server/driver";
-import type { ProviderSelectionTransitionPlan } from "@t3tools/provider-core/server/selectionTransition";
+import type { ProviderContinuationIdentity } from "@aoki/provider-core/server/driver";
+import type { ProviderSelectionTransitionPlan } from "@aoki/provider-core/server/selectionTransition";
 
 export type ProviderSessionTransition =
   | { readonly type: "reuse" }

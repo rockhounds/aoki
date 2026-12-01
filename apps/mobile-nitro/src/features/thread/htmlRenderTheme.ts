@@ -3,7 +3,7 @@ import {
   HTML_RENDER_DEFAULT_FONTS,
   htmlRenderTheme,
   type HtmlRenderTheme,
-} from "@t3tools/shared/htmlRender";
+} from "@aoki/shared/htmlRender";
 import {
   DEFAULT_MOBILE_THEME_ID,
   findCustomMobileTheme,
@@ -11,8 +11,8 @@ import {
   getMobileThemeVariables,
   type MobileThemeAppearance,
   nativeColors,
-} from "@t3tools/shared/mobileTheme";
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
+} from "@aoki/shared/mobileTheme";
+import type { ThemeDefinition } from "@aoki/shared/themePalettes";
 import { preferencesAtom } from "../../state/preferences.ts";
 import type { ThemeId } from "../../state/preferences.logic.ts";
 import {

@@ -1,8 +1,8 @@
 import { RegistryContext } from "@effect/atom-react";
-import { AuthProvidersManageScope, type AuthSessionState } from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
+import { AuthProvidersManageScope, type AuthSessionState } from "@aoki/contracts/auth";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProvider } from "@aoki/contracts/server";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -40,7 +40,7 @@ vi.mock(import("~/state/environments"), async () => {
       ),
   };
 });
-vi.mock(import("@t3tools/client-runtime/state/session"), async (original) => {
+vi.mock(import("@aoki/client-runtime/state/session"), async (original) => {
   const actual = await original();
   return {
     ...actual,

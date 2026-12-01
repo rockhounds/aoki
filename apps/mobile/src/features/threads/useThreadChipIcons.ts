@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
 import {
   buildHomeProjectScopes,
   homeProjectIconFallbacksByKey,
-} from "@t3tools/client-runtime/state/home-project-scopes";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ComposerContextRecord } from "@t3tools/contracts/composerContext";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { FaviconColorScheme } from "@t3tools/shared/projectFaviconColorScheme";
-import { parseThreadLinkHref } from "@t3tools/shared/threadLinks";
+} from "@aoki/client-runtime/state/home-project-scopes";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ComposerContextRecord } from "@aoki/contracts/composerContext";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { FaviconColorScheme } from "@aoki/shared/projectFaviconColorScheme";
+import { parseThreadLinkHref } from "@aoki/shared/threadLinks";
 import * as Equal from "effect/Equal";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

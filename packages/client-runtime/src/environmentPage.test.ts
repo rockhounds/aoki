@@ -1,5 +1,5 @@
-import type { ServerConfig } from "@t3tools/contracts/server";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ServerConfig } from "@aoki/contracts/server";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import { expect, it } from "vite-plus/test";
 

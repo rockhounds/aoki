@@ -1,10 +1,7 @@
-import {
-  isCompactionCommandMessage,
-  isDelegatedAppThread,
-} from "@t3tools/contracts/orchestrationV2";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@t3tools/shared/composerContextReferences";
-import { causeErrorTag } from "@t3tools/shared/observability";
-import { MESSAGE_USER_TOOL_NAME } from "@t3tools/shared/toolOutput";
+import { isCompactionCommandMessage, isDelegatedAppThread } from "@aoki/contracts/orchestrationV2";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@aoki/shared/composerContextReferences";
+import { causeErrorTag } from "@aoki/shared/observability";
+import { MESSAGE_USER_TOOL_NAME } from "@aoki/shared/toolOutput";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import type * as Scope from "effect/Scope";

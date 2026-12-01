@@ -1,11 +1,11 @@
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
-import { AuthAccessTokenType, connectDeviceVerificationCode } from "@t3tools/contracts/auth";
-import { type ClientConnectionMethod, EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
-import { RelayEnvironmentConnectScope } from "@t3tools/contracts/relay";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { withRelayClientTracing } from "@t3tools/shared/relayTracing";
+import { AuthAccessTokenType, connectDeviceVerificationCode } from "@aoki/contracts/auth";
+import { type ClientConnectionMethod, EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ExecutionEnvironmentDescriptor } from "@aoki/contracts/environment";
+import { RelayEnvironmentConnectScope } from "@aoki/contracts/relay";
+import * as KeyedLock from "@aoki/shared/KeyedLock";
+import { withRelayClientTracing } from "@aoki/shared/relayTracing";
 import {
   directWebSocketUrl,
   exchangeRemoteDpopAccessToken,
@@ -154,7 +154,7 @@ export class RemoteEnvironmentAuthorization extends Context.Service<
       readonly directConnection?: DirectDpopConnection;
     }) => Effect.Effect<void, ConnectionAttemptError>;
   }
->()("@t3tools/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
+>()("@aoki/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
 
 /**
  * What the connect attempt around an authorization has itself just read from an address, while that
@@ -162,7 +162,7 @@ export class RemoteEnvironmentAuthorization extends Context.Service<
  */
 export const AttemptDescriptor = Context.Reference<
   (httpBaseUrl: string) => Effect.Effect<Option.Option<ExecutionEnvironmentDescriptor>>
->("@t3tools/client-runtime/authorization/service/AttemptDescriptor", {
+>("@aoki/client-runtime/authorization/service/AttemptDescriptor", {
   defaultValue: () => () => Effect.succeedNone,
 });
 

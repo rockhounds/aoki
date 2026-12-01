@@ -1,5 +1,5 @@
 // oxlint-disable effecttsgo/node-builtin-import -- index swaps hold Git's lock, review copies need ctime, and checkout defaults read host CPU parallelism
-import { graphemePrefix } from "@t3tools/shared/graphemes";
+import { graphemePrefix } from "@aoki/shared/graphemes";
 import * as NodeBuffer from "node:buffer";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
@@ -34,13 +34,13 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { trimAsciiWhitespace } from "@t3tools/contracts/baseSchemas";
+import { trimAsciiWhitespace } from "@aoki/contracts/baseSchemas";
 import {
   GitCommandError,
   type GitCommandFailureReason,
   type VcsCreateWorktreeInput,
   type VcsRef,
-} from "@t3tools/contracts/git";
+} from "@aoki/contracts/git";
 import type {
   ReviewBranchCommitsInput,
   ReviewDiffChangeType,
@@ -49,20 +49,20 @@ import type {
   ReviewDiffPreviewInput,
   ReviewDiffFileStat,
   ReviewDiffPreviewSource,
-} from "@t3tools/contracts/review";
-import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/t3ProjectFile";
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import { createLegacyTextEncodingDetector } from "@t3tools/shared/filePreview";
-import { isOriginRefShadowedByLocal, refSearchMatcher } from "@t3tools/shared/git";
-import { unquoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
-import { RAISE_OOM_SCORE_LINE } from "@t3tools/shared/AgentScope";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { compactTraceAttributes } from "@t3tools/shared/observability";
-import { decodeJsonResult } from "@t3tools/shared/schemaJson";
-import { resolveSpawnCommand, runsGitWithoutConsole } from "@t3tools/shared/shell";
-import { parseT3ProjectFile } from "@t3tools/shared/t3ProjectFile";
-import { resolveProjectFileBackedSetting } from "@t3tools/shared/projectSettings";
+} from "@aoki/contracts/review";
+import { AOKI_PROJECT_FILE_NAME } from "@aoki/contracts/aokiProjectFile";
+import { writeFileStringAtomically } from "@aoki/shared/atomicWrite";
+import { createLegacyTextEncodingDetector } from "@aoki/shared/filePreview";
+import { isOriginRefShadowedByLocal, refSearchMatcher } from "@aoki/shared/git";
+import { unquoteGitPatchPath } from "@aoki/shared/gitPatchPath";
+import { RAISE_OOM_SCORE_LINE } from "@aoki/shared/AgentScope";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import * as KeyedLock from "@aoki/shared/KeyedLock";
+import { compactTraceAttributes } from "@aoki/shared/observability";
+import { decodeJsonResult } from "@aoki/shared/schemaJson";
+import { resolveSpawnCommand, runsGitWithoutConsole } from "@aoki/shared/shell";
+import { parseAokiProjectFile } from "@aoki/shared/aokiProjectFile";
+import { resolveProjectFileBackedSetting } from "@aoki/shared/projectSettings";
 import { gitCommandDuration, gitCommandsTotal, withMetrics } from "../observability/Metrics.ts";
 import { collapseBinaryFormatPatches, isBinaryFormat } from "./binaryFormatDiff.ts";
 import { gitBool } from "./checkpointCaptureIndex.ts";
@@ -128,7 +128,7 @@ function filterPrivateCheckpointRefs(stdout: string): string {
 const DEFAULT_TIMEOUT_MS = 30_000;
 const GIT_TIMEOUT_DETAIL = "Git command timed out.";
 /** T3's record of the branch, named as on the host, that a branch was cut from. */
-const branchBaseConfigKey = (branch: string) => `branch.${branch}.t3-merge-base`;
+const branchBaseConfigKey = (branch: string) => `branch.${branch}.aoki-merge-base`;
 /**
  * Where T3 kept that record before it had a key of its own, for every host alike: the GitHub
  * CLI's key, which branches cut before then still carry instead.
@@ -144,7 +144,7 @@ export const isAliasOfUpstreamHead = (
   (branch.endsWith(`/${upstreamBranch}`) && upstreamRef.endsWith(`/${branch}`));
 const gitProcesses = Semaphore.makeUnsafe(8);
 const reviewDiffGitProcesses = Semaphore.makeUnsafe(4);
-const ReviewDiffGitWork = Context.Reference<boolean>("t3/vcs/ReviewDiffGitWork", {
+const ReviewDiffGitWork = Context.Reference<boolean>("aoki/vcs/ReviewDiffGitWork", {
   defaultValue: () => false,
 });
 const backgroundGitProcesses = Semaphore.makeUnsafe(2);
@@ -245,7 +245,7 @@ const STATUS_FETCH_HOOK = [
   'test "$1" = prepared || exit 0',
   "read -r _ || exit 0",
   "cat >/dev/null",
-  "from=${T3CODE_FETCHED_OBJECTS:?} to=${T3CODE_REPOSITORY_OBJECTS:?}",
+  "from=${AOKI_FETCHED_OBJECTS:?} to=${AOKI_REPOSITORY_OBJECTS:?}",
   ': > "$from/refs-moved" || exit 1',
   'cd "$from" || exit 1',
   // A pack's index goes last: Git reads a pack as soon as it sees the index. A link or
@@ -253,7 +253,7 @@ const STATUS_FETCH_HOOK = [
   "for f in pack/pack-*.pack pack/pack-*.rev pack/pack-*.promisor [0-9a-f][0-9a-f]/* pack/pack-*.idx; do",
   '  test -f "$f" || continue',
   '  test -e "$to/$f" && continue',
-  '  t="$to/${f%/*}/tmp_t3code_${f##*/}"',
+  '  t="$to/${f%/*}/tmp_aoki_${f##*/}"',
   '  mkdir -p "$to/${f%/*}" || exit 1',
   '  ln "$f" "$to/$f" 2>/dev/null || { cp "$f" "$t" && mv "$t" "$to/$f"; } || exit 1',
   "done",
@@ -282,7 +282,7 @@ const STATUS_UPSTREAM_REFRESH_ENV = Object.freeze({
   SSH_ASKPASS_REQUIRE: "never",
 } satisfies NodeJS.ProcessEnv);
 const upstreamRefreshEnvironment = Effect.map(HostProcess.Environment, (environment) =>
-  environment.T3CODE_GIT_PRESERVE_ASKPASS === "1"
+  environment.AOKI_GIT_PRESERVE_ASKPASS === "1"
     ? { ...STATUS_UPSTREAM_REFRESH_ENV, GIT_ASKPASS: environment.GIT_ASKPASS ?? "" }
     : STATUS_UPSTREAM_REFRESH_ENV,
 );
@@ -1274,7 +1274,7 @@ const createTrace2Monitor = Effect.fnUntraced(function* (
   // Git's detached auto-maintenance inherits GIT_TRACE2_EVENT and can append after the command
   // exits, so removing the directory can fail with ENOTEMPTY. A leftover temp file is harmless.
   const traceFilePath = yield* Effect.acquireRelease(
-    fs.makeTempFile({ prefix: `t3code-git-trace2-${process.pid}-`, suffix: ".json" }),
+    fs.makeTempFile({ prefix: `aoki-git-trace2-${process.pid}-`, suffix: ".json" }),
     (file) => Effect.ignore(fs.remove(path.dirname(file), { recursive: true })),
   );
   const hookStartByChildKey = new Map<
@@ -2095,7 +2095,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           });
         // cmd wrappers truncate multiline commits; leave git.cmd handling to Node lookup.
         const executable = resolved.shell ? "git" : resolved.command;
-        // Git would otherwise inherit the server's own score, which `t3 service protect` lowers.
+        // Git would otherwise inherit the server's own score, which `aoki service protect` lowers.
         const [spawnCommand, spawnCommandArgs] =
           input.raisesOomScore && hostPlatform === "linux"
             ? [
@@ -3104,8 +3104,8 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           env: {
             ...refreshEnv,
             ...sshEnv,
-            T3CODE_FETCHED_OBJECTS: hookPath(writableObjects),
-            T3CODE_REPOSITORY_OBJECTS: hookPath(objectsPath),
+            AOKI_FETCHED_OBJECTS: hookPath(writableObjects),
+            AOKI_REPOSITORY_OBJECTS: hookPath(objectsPath),
             ...privateObjectDirectoryEnv(writableObjects, objectsPath, objectDirectories),
           },
         });
@@ -3551,7 +3551,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     }
     const repository = yield* resolveCheckoutRepositoryPaths(cwd);
     if (repository?.worktreeRoot == null) return null;
-    // The cached branch outlives a checkout made outside T3 Code, so it is read fresh.
+    // The cached branch outlives a checkout made outside Aoki, so it is read fresh.
     const currentBranch = needsCurrentBranch
       ? yield* readLiveCurrentBranch("GitVcsDriver.review.currentBranch", cwd, repository)
       : null;
@@ -3589,7 +3589,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       }),
     {
       capacity: 2_048,
-      // A remote added outside T3 Code must show on the next status read, so only a hit is kept.
+      // A remote added outside Aoki must show on the next status read, so only a hit is kept.
       timeToLive: Exit.match({
         onSuccess: (exists) => (exists ? STATUS_ORIGIN_EXISTS_CACHE_TTL : Duration.zero),
         onFailure: () => Duration.zero,
@@ -5681,7 +5681,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       ? fileSystem
           .makeTempDirectory({
             directory: path.join(repositoryPaths.gitCommonDir, "objects"),
-            prefix: "tmp_objdir-t3-status-",
+            prefix: "tmp_objdir-aoki-status-",
           })
           .pipe(Effect.orElseSucceed(() => undefined))
       : Effect.undefined;
@@ -6623,7 +6623,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           const physicalCwd = yield* fileSystem.realPath(cwd);
           const indexPath = path.resolve(physicalCwd, indexValue);
           const directory = yield* fileSystem.makeTempDirectoryScoped({
-            prefix: "t3code-commit-index-",
+            prefix: "aoki-commit-index-",
           });
           const tempIndexPath = path.join(directory, "index");
           // Staging writes blobs; put them in the temp directory so a draft leaves nothing behind.
@@ -6747,7 +6747,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         : path.join(yield* fileSystem.realPath(path.dirname(indexLink)), path.basename(indexLink));
       const directory = yield* fileSystem.makeTempDirectoryScoped({
         directory: path.dirname(indexPath),
-        prefix: "t3code-commit-index-",
+        prefix: "aoki-commit-index-",
       });
       const backup = path.join(directory, "index");
       if (hasIndex) {
@@ -6868,7 +6868,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         const lockPath = `${indexPath}.lock`;
         const directory = yield* fileSystem.makeTempDirectoryScoped({
           directory: path.dirname(indexPath),
-          prefix: "t3code-commit-index-",
+          prefix: "aoki-commit-index-",
         });
         const copy = path.join(directory, "index");
         // Git owns writes to the scratch index. Hold the real lock across the snapshot and install.
@@ -8072,7 +8072,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       // prevents a late copy from recreating the file after this scope has closed.
       let published = false;
       const directory = yield* Effect.acquireRelease(
-        fileSystem.makeTempDirectory({ prefix: "t3code-review-indexes-" }),
+        fileSystem.makeTempDirectory({ prefix: "aoki-review-indexes-" }),
         (dir) => (published ? Effect.void : removeReviewCopy(dir)),
       );
       yield* executeGit(
@@ -8276,7 +8276,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     const omitted = pathsToAdd.length < sizes.length;
     if (pathsToAdd.length === 0 || (omitted && !allowPartial)) return { env: undefined, omitted };
 
-    const prefix = `t3code-review-index-${process.pid}-`;
+    const prefix = `aoki-review-index-${process.pid}-`;
     // The pathspec excludes every other entry, so an index holding only the added paths diffs
     // the same as a copy of the real one. Git reads the missing file as an empty index.
     const tempIndexPath = isolated
@@ -11116,7 +11116,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         };
       }
 
-      // Both caches outlive a checkout made outside T3 Code, so this checkout's branch is read
+      // Both caches outlive a checkout made outside Aoki, so this checkout's branch is read
       // on every call and replaces whatever the cached snapshot claims for it.
       const [snapshot, currentBranch] = yield* Effect.all(
         [
@@ -11136,7 +11136,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
       );
       const { worktreeRoot } = repositoryPaths;
       const views = snapshotRefViews(snapshot);
-      // The snapshot misses a branch created outside T3 Code until it refreshes. An unborn HEAD
+      // The snapshot misses a branch created outside Aoki until it refreshes. An unborn HEAD
       // names a branch with no ref yet, so the ref must exist before it is listed.
       const currentBranchUnlisted = currentBranch !== null && !views.localNames.has(currentBranch);
       const unlistedCurrentBranch: ReadonlyArray<VcsRef> =
@@ -11152,7 +11152,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
               },
             ]
           : [];
-      // A refresh coalesces into a snapshot that still misses a branch created outside T3 Code
+      // A refresh coalesces into a snapshot that still misses a branch created outside Aoki
       // without a checkout, so a refreshed query reads its exact name from Git.
       const queriedName = input.refresh === true ? input.query : undefined;
       const unlistedQueriedBranch: ReadonlyArray<VcsRef> =
@@ -11245,7 +11245,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     },
   );
 
-  // A new worktree has no files yet, so t3.json and its pattern file come from the ref itself.
+  // A new worktree has no files yet, so aoki.json and its pattern file come from the ref itself.
   const readWorktreeSparsePatterns = Effect.fn("readWorktreeSparsePatterns")(function* (
     cwd: string,
     refName: string,
@@ -11255,11 +11255,11 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     const projectFile = yield* executeGit(
       "GitVcsDriver.createWorktree.readProjectFile",
       cwd,
-      ["show", `${ref}:${T3_PROJECT_FILE_NAME}`],
+      ["show", `${ref}:${AOKI_PROJECT_FILE_NAME}`],
       { allowNonZeroExit: true },
     );
     if (projectFile.exitCode !== 0) return null;
-    const file = parseT3ProjectFile(projectFile.stdout);
+    const file = parseAokiProjectFile(projectFile.stdout);
     if (file === null) {
       yield* Effect.logWarning("t3.json is invalid; checking out the full worktree", { cwd, ref });
       return null;
@@ -11280,7 +11280,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         operation: "GitVcsDriver.createWorktree",
         command: "git worktree add",
         cwd,
-        detail: `t3.json names the sparse-checkout pattern file "${file.worktreeSparsePatternsPath}", which is not a file in ${refName}.`,
+        detail: `aoki.json names the sparse-checkout pattern file "${file.worktreeSparsePatternsPath}", which is not a file in ${refName}.`,
       });
     }
     return patterns.stdout;
@@ -11520,20 +11520,23 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           options?.submodules ?? null,
           options?.submodules != null
             ? null
-            : // Read HEAD for the same reason: sparse patterns can leave t3.json out too.
+            : // Read HEAD for the same reason: sparse patterns can leave aoki.json out too.
               yield* executeGit(
                 "GitVcsDriver.createWorktree.readProjectFile",
                 worktreePath,
-                ["show", `HEAD:${T3_PROJECT_FILE_NAME}`],
+                ["show", `HEAD:${AOKI_PROJECT_FILE_NAME}`],
                 { allowNonZeroExit: true },
               ).pipe(
                 Effect.flatMap((result) => {
                   if (result.exitCode !== 0) return Effect.succeed(null);
-                  const file = parseT3ProjectFile(result.stdout);
+                  const file = parseAokiProjectFile(result.stdout);
                   return file === null
-                    ? Effect.logWarning("t3.json is invalid; initializing submodules recursively", {
-                        worktreePath,
-                      }).pipe(Effect.as(null))
+                    ? Effect.logWarning(
+                        "aoki.json is invalid; initializing submodules recursively",
+                        {
+                          worktreePath,
+                        },
+                      ).pipe(Effect.as(null))
                     : Effect.succeed(file);
                 }),
                 Effect.orElseSucceed(() => null),
@@ -11541,7 +11544,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         );
     if (hasSubmodules && submoduleMode.value === "none" && progress?.onSubmodulesDisabled) {
       yield* progress.onSubmodulesDisabled({
-        source: submoduleMode.source === "t3.json" ? "t3.json" : "settings",
+        source: submoduleMode.source === "aoki.json" ? "aoki.json" : "settings",
       });
     }
     if (submoduleMode.value !== "none") {
@@ -11758,7 +11761,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
     linkedAdminDir(folder).pipe(
       Effect.provideService(FileSystem.FileSystem, fileSystem),
       Effect.provideService(Path.Path, path),
-      Effect.map(Option.map((admin) => path.join(admin, "t3-early"))),
+      Effect.map(Option.map((admin) => path.join(admin, "aoki-early"))),
       Effect.map(Option.getOrUndefined),
     );
 
@@ -12044,7 +12047,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
         const tracePath =
           hostPlatform === "linux" && !fastCheckout
             ? yield* fileSystem
-                .makeTempFileScoped({ prefix: "t3code-git-trace2-" })
+                .makeTempFileScoped({ prefix: "aoki-git-trace2-" })
                 .pipe(Effect.orElseSucceed(() => undefined))
             : undefined;
         const traceEnv = tracePath === undefined ? {} : { GIT_TRACE2_EVENT: tracePath };
@@ -12566,7 +12569,7 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           yield* executeGit(
             "GitVcsDriver.refreshCheckedOutBranch.keepPrevious",
             input.cwd,
-            ["update-ref", "refs/t3code/pre-refresh", headCommit],
+            ["update-ref", "refs/aoki/pre-refresh", headCommit],
             { fallbackErrorDetail: "git failed to record the previous checkout commit" },
           );
         }

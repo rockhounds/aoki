@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import { composerModelMentionSources } from "@t3tools/client-runtime/composer-model-mentions";
-import { resolveProviderMentionSkillsForCwd } from "@t3tools/client-runtime/providerSkills";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { composerModelMentionSources } from "@aoki/client-runtime/composer-model-mentions";
+import { resolveProviderMentionSkillsForCwd } from "@aoki/client-runtime/providerSkills";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";

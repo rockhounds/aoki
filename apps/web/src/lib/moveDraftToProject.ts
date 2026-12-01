@@ -1,10 +1,10 @@
-import { pastedSecretReferenceFiles } from "@t3tools/client-runtime/secret-request";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+import { pastedSecretReferenceFiles } from "@aoki/client-runtime/secret-request";
+import { scopeProjectRef } from "@aoki/client-runtime/environment";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+} from "@aoki/client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@aoki/client-runtime/state/shell";
 
 import { carryFanoutSelections } from "../components/chat/useDraftEnvironmentRouting";
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";

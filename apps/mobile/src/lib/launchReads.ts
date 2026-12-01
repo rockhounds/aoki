@@ -1,7 +1,7 @@
 import * as SecureStore from "expo-secure-store";
 
-export const CONNECTION_CATALOG_KEY = "t3code.connection-catalog.v1";
-export const DPOP_PROOF_KEY_STORAGE_KEY = "t3code.cloud.dpop-proof-key";
+export const CONNECTION_CATALOG_KEY = "aoki.connection-catalog.v1";
+export const DPOP_PROOF_KEY_STORAGE_KEY = "aoki.cloud.dpop-proof-key";
 
 const launchReads = new Map<string, Promise<string | null>>();
 

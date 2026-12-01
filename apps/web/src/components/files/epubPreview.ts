@@ -1,11 +1,11 @@
-import { resolveEpubLocation } from "@t3tools/client-runtime/preview/epub-location";
-import { tryParseXmlFast } from "@t3tools/client-runtime/xml-document";
-import { trimAsciiWhitespace } from "@t3tools/contracts/baseSchemas";
-import { scriptNumber } from "@t3tools/shared/scriptNumber";
+import { resolveEpubLocation } from "@aoki/client-runtime/preview/epub-location";
+import { tryParseXmlFast } from "@aoki/client-runtime/xml-document";
+import { trimAsciiWhitespace } from "@aoki/contracts/baseSchemas";
+import { scriptNumber } from "@aoki/shared/scriptNumber";
 import { sha1 } from "@noble/hashes/legacy";
-import { GENERIC_MIME_TYPES } from "@t3tools/shared/image";
-import { graphemeCutIndex } from "@t3tools/shared/String";
-import { parseUrl } from "@t3tools/shared/url";
+import { GENERIC_MIME_TYPES } from "@aoki/shared/image";
+import { graphemeCutIndex } from "@aoki/shared/String";
+import { parseUrl } from "@aoki/shared/url";
 import type JSZip from "jszip";
 import { base64Bytes } from "../../lib/base64";
 import {

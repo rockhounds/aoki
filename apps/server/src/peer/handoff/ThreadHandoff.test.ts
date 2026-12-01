@@ -14,18 +14,18 @@ import {
   ScheduledTaskId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { ComposerContextId } from "@t3tools/contracts/composerContext";
+} from "@aoki/contracts/baseSchemas";
+import { ComposerContextId } from "@aoki/contracts/composerContext";
 import {
   linkOriginIsFenced,
   OrchestrationV2TurnItem,
   type OrchestrationV2Run,
   type OrchestrationV2ThreadProjection,
-} from "@t3tools/contracts/orchestrationV2";
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
-import type { Project } from "@t3tools/contracts/project";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { TaskFolder } from "@t3tools/contracts/workspaceFolders";
+} from "@aoki/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@aoki/contracts/orchestratorMcp";
+import type { Project } from "@aoki/contracts/project";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { TaskFolder } from "@aoki/contracts/workspaceFolders";
 import { expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -113,7 +113,7 @@ const git = (cwd: string, args: ReadonlyArray<string>) =>
 const makeRepos = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-thread-handoff-" });
+  const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-thread-handoff-" });
   const origin = path.join(root, "origin.git");
   const seed = path.join(root, "seed");
   yield* fileSystem.makeDirectory(seed);
@@ -892,7 +892,7 @@ it.live("a move to an older machine leaves the context behind, not the messages"
       const arrived = new Set(there.messages.map(({ text }) => text));
       expect(messages.filter(({ text }) => !arrived.has(text))).toEqual([]);
       const [firstTurn] = yield* Ref.get(boxTurns);
-      expect(firstTurn?.text).toContain("T3 Code on this machine is older");
+      expect(firstTurn?.text).toContain("Aoki on this machine is older");
     }),
   ).pipe(Effect.provide(layerTestHost)),
 );
@@ -1102,7 +1102,7 @@ it.live.each([
       expect(firstTurn?.text).toContain("USER_CORRECTION");
       expect(firstTurn?.text).toContain('scheduled task "scheduled-task:nightly" sent this prompt');
       expect(firstTurn?.text).toContain(
-        'the agent in T3 thread "thread:laptop-reviewer" on another environment "environment-laptop" sent this message, not the user. You are running on "Box"',
+        'the agent in Aoki thread "thread:laptop-reviewer" on another environment "environment-laptop" sent this message, not the user. You are running on "Box"',
       );
     }),
   ).pipe(Effect.provide(layerTestHost)),
@@ -1295,7 +1295,7 @@ it.live("a thread whose subagents were stopped moves with their task and their w
       );
       expect(reports?.role).toBe("assistant");
       expect(reports?.text).toContain("(interrupted)");
-      const branch = `t3code/moved/${moved.handoffId.slice(0, 8)}/1-sub-bisect`;
+      const branch = `aoki/moved/${moved.handoffId.slice(0, 8)}/1-sub-bisect`;
       expect(there.thread.movedSubagentBranches).toEqual([branch]);
       const first = (yield* Ref.get(turns)).find((turn) => turn.threadId === moved.threadId);
       expect(first?.text).toContain(`${branch} (Git LFS pointers)`);
@@ -1379,7 +1379,7 @@ const moveScratch = (format: "tar" | "gzip") =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-scratch-handoff-" });
+      const root = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-scratch-handoff-" });
       const scratch = path.join(root, "laptop-state", "scratch");
       const folder = path.join(scratch, "login");
       yield* fs.makeDirectory(path.join(folder, "results"), { recursive: true });
@@ -1502,7 +1502,7 @@ it.live("a thread outside git does not arrive without its files", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-thread-handoff-" });
+      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-thread-handoff-" });
       const laptopFolder = path.join(root, "laptop-scratch");
       const boxFolder = path.join(root, "box-scratch");
       yield* fileSystem.makeDirectory(laptopFolder);
@@ -2397,7 +2397,7 @@ it.live("an agent's accepted move that then fails does not read as accepted", ()
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-thread-handoff-" });
+      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-thread-handoff-" });
       // A folder with no commit: the move is refused only once it departs.
       const laptopFolder = path.join(root, "laptop-scratch");
       const boxFolder = path.join(root, "box-scratch");

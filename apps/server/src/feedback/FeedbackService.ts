@@ -1,7 +1,7 @@
 import * as NodeOS from "node:os";
 
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
-import { sendingTelemetryTier } from "@t3tools/contracts/server";
+import type { ThreadId } from "@aoki/contracts/baseSchemas";
+import { sendingTelemetryTier } from "@aoki/contracts/server";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -36,7 +36,7 @@ import {
   FEEDBACK_TRACE_ITEM_TYPES,
   feedbackTraceWindow,
 } from "./FeedbackTrace.ts";
-import { scrubFeedback } from "@t3tools/shared/telemetryScrub";
+import { scrubFeedback } from "@aoki/shared/telemetryScrub";
 
 /** A requested report needs a thread with an active turn to show the user its card. */
 export class FeedbackApprovalError extends Schema.TaggedError<FeedbackApprovalError>()(
@@ -72,7 +72,7 @@ export class FeedbackService extends Context.Service<
       | FeedbackStorageError
     >;
   }
->()("t3/feedback/FeedbackService") {}
+>()("aoki/feedback/FeedbackService") {}
 
 const storageError = (cause: unknown) => new FeedbackStorageError({ cause });
 

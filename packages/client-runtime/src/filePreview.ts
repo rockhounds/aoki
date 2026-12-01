@@ -6,8 +6,8 @@ import {
   FILE_TEXT_PREVIEW_MAX_BYTES,
   hostPreviewMimeTypeFromExtension,
   isFilePreviewDecodeError,
-} from "@t3tools/shared/filePreview";
-import { GENERIC_MIME_TYPES } from "@t3tools/shared/image";
+} from "@aoki/shared/filePreview";
+import { GENERIC_MIME_TYPES } from "@aoki/shared/image";
 
 /** The type another app is given for a file. Hosts label binary documents generic or plain text. */
 export function externalFileMimeType(file: {

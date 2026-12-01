@@ -21,11 +21,11 @@ on:
       - apps/mobile/deps/**
       - apps/mobile/src/features/browser/preview-stream.browser.ts
       - apps/mobile/src/features/devices/device-stream.browser.ts
-      - apps/mobile/modules/t3-highlights/**
-      - apps/mobile/modules/t3-terminal/**
-      - apps/mobile/modules/t3-zstd/**
-      - apps/mobile/modules/t3-preview-tunnel/ios/T3SocksListener.swift
-      - apps/mobile/modules/t3-native-controls/android/src/main/java/com/t3tools/media/**
+      - apps/mobile/modules/aoki-highlights/**
+      - apps/mobile/modules/aoki-terminal/**
+      - apps/mobile/modules/aoki-zstd/**
+      - apps/mobile/modules/aoki-preview-tunnel/ios/AokiSocksListener.swift
+      - apps/mobile/modules/aoki-native-controls/android/src/main/java/io/github/rockhounds/media/**
       - native/libghostty-vt/**
       - .github/workflows/mobile-nitro-cd.yml
       - .github/actions/build-nitro-android/**
@@ -83,7 +83,7 @@ jobs:
             exit 1
           fi
 
-      # Full checkout: Modules/T3Terminal/Vendor symlinks to apps/mobile/modules/t3-terminal/Vendor/*.a.
+      # Full checkout: Modules/AokiTerminal/Vendor symlinks to apps/mobile/modules/aoki-terminal/Vendor/*.a.
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
@@ -110,7 +110,7 @@ jobs:
         uses: ./.github/actions/setup-ci-deps
         with:
           task-cache-read-token: ${{ secrets.T3_TASK_CACHE_READ_TOKEN }}
-          install-args: --filter=@t3tools/mobile-nitro...
+          install-args: --filter=@aoki/mobile-nitro...
           # On a Mac a hit saves about 3s of install and each save takes about 17s.
           save-pnpm-store: false
 
@@ -131,7 +131,7 @@ jobs:
             nitro-swiftpm-v1-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Prepare native iOS project
-        run: vp run --filter @t3tools/mobile-nitro prepare:native
+        run: vp run --filter @aoki/mobile-nitro prepare:native
 
       # The trigger paths cover every package the app might import, so most pushes change
       # nothing it ships. The identity is the native inputs plus the release bundle; the

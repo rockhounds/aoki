@@ -1,40 +1,35 @@
-import { composerQuestions } from "@t3tools/client-runtime/state/captain";
+import { composerQuestions } from "@aoki/client-runtime/state/captain";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import {
   collectComposerModelMentions,
   composerModelMentionsToPlainText,
-} from "@t3tools/client-runtime/composer-model-mentions";
-import { queuedRunEditBlockedReason } from "@t3tools/client-runtime/queued-run-edit";
-import { queuedSkillRestart } from "@t3tools/client-runtime/state/thread-execution";
+} from "@aoki/client-runtime/composer-model-mentions";
+import { queuedRunEditBlockedReason } from "@aoki/client-runtime/queued-run-edit";
+import { queuedSkillRestart } from "@aoki/client-runtime/state/thread-execution";
 import {
   atomCommandFailureMessage,
   squashAtomCommandFailure,
   runAtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
-import { queuedRunMoves } from "@t3tools/client-runtime/state/thread-workflows";
+} from "@aoki/client-runtime/state/runtime";
+import { queuedRunMoves } from "@aoki/client-runtime/state/thread-workflows";
 import {
   resolveUserMessagePresentation,
   withoutVoiceReferences,
-} from "@t3tools/client-runtime/user-message";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type {
-  EnvironmentId,
-  RunId,
-  ScheduledTaskId,
-  ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
+} from "@aoki/client-runtime/user-message";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { EnvironmentId, RunId, ScheduledTaskId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { assistantCitationsToPlainText } from "@aoki/shared/assistantCitations";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
   stripAttachmentOnlyBootstrapPrompt,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aoki/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerFileLinksToPlainText,
   restoreTrailingTokenSpace,
-} from "@t3tools/shared/composerInlineTokens";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
+} from "@aoki/shared/composerInlineTokens";
+import { markdownMathRanges } from "@aoki/shared/markdownMath";
 import { T3UIKit } from "app-t3uikit";
 import * as Atom from "effect/reactivity/Atom";
 import { msg, plural, part } from "gt-i18n";
@@ -332,9 +327,9 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
                       environmentId={target.environmentId}
                       scheduledTaskId={presentation?.scheduledTaskId}
                     />
-                  ) : attribution === "t3code" ? (
+                  ) : attribution === "aoki" ? (
                     <Text fontSize={11} fontWeight="medium" color={theme.muted}>
-                      {m(msg("Sent by T3 Code"))}
+                      {m(msg("Sent by Aoki"))}
                     </Text>
                   ) : null}
                   <Text

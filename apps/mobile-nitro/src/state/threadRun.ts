@@ -1,45 +1,45 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { ThreadStructure } from "@t3tools/client-runtime/state/models";
+import type { ThreadStructure } from "@aoki/client-runtime/state/models";
 import {
   makeQueuedRunEditStore,
   makeQueuedRunsAtom,
   pinnedQueuedEditModel,
   resolveQueuedEditExit,
   withoutRemovedScreenshots,
-} from "@t3tools/client-runtime/queued-run-edit";
-import { resumeThread } from "@t3tools/client-runtime/state/resume-thread";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { threadRuntimeIsActive } from "@t3tools/client-runtime/state/shell";
+} from "@aoki/client-runtime/queued-run-edit";
+import { resumeThread } from "@aoki/client-runtime/state/resume-thread";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { threadRuntimeIsActive } from "@aoki/client-runtime/state/shell";
 import {
   canResumeThread,
   deriveResumableRunId,
   deriveThreadRuntime,
   deriveThreadStructureRuntime,
   threadRuntimeHasInterruptibleRun,
-} from "@t3tools/client-runtime/state/thread-execution";
-import { runStopRequested } from "@t3tools/client-runtime/state/thread-workflows";
+} from "@aoki/client-runtime/state/thread-execution";
+import { runStopRequested } from "@aoki/client-runtime/state/thread-workflows";
 import {
   type EnvironmentId,
   type RunId,
   type ThreadId,
   MessageId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   type ChatAttachment,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-} from "@t3tools/contracts/chatAttachment";
+} from "@aoki/contracts/chatAttachment";
 import type {
   ComposerContextRecord,
   OrchestrationMessageContext,
-} from "@t3tools/contracts/composerContext";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/composerContext";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   collectComposerContextReferences,
   replaceComposerContextReferences,
   restoreAttachmentOnlyBootstrapPrompt,
-} from "@t3tools/shared/composerContextReferences";
-import { modelSelectionsEqual, trimMessageText } from "@t3tools/shared/model";
-import { subscribeMovedThreadDrafts } from "@t3tools/client-runtime/state/peerLinks";
+} from "@aoki/shared/composerContextReferences";
+import { modelSelectionsEqual, trimMessageText } from "@aoki/shared/model";
+import { subscribeMovedThreadDrafts } from "@aoki/client-runtime/state/peerLinks";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { useMemo } from "react";

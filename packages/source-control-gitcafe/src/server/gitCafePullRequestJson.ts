@@ -1,5 +1,5 @@
-import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
-import { sortChecks } from "@t3tools/source-control-core/server/pullRequestChecks";
+import { quoteGitPatchPath } from "@aoki/shared/gitPatchPath";
+import { sortChecks } from "@aoki/source-control-core/server/pullRequestChecks";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 import {
@@ -7,7 +7,7 @@ import {
   NonNegativeInt,
   PositiveInt,
   TrimmedNonEmptyString,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import type {
   PullRequestActor,
   PullRequestCheck,
@@ -18,13 +18,13 @@ import type {
   PullRequestReviewerCandidate,
   PullRequestReviewThread,
   PullRequestViewerPermissions,
-} from "@t3tools/contracts/pullRequest";
+} from "@aoki/contracts/pullRequest";
 import type {
   ProviderChangeRequest,
   ProviderChangeRequestActivity,
   ProviderChangeRequestStack,
   ProviderDiffSlice,
-} from "@t3tools/source-control-core/server/PullRequestProvider";
+} from "@aoki/source-control-core/server/PullRequestProvider";
 
 export const Actor = Schema.Union([
   Schema.Struct({

@@ -4,7 +4,7 @@ import {
   type MobileFontId,
   type MobileMonoFontId,
 } from "./fontFamilies";
-import { BUILT_IN_THEME_IDS, type BuiltInThemeId } from "@t3tools/shared/themePalettes";
+import { BUILT_IN_THEME_IDS, type BuiltInThemeId } from "@aoki/shared/themePalettes";
 import type { MobileThemeAppearance, MobileThemeId, MobileThemeMode } from "./mobileTheme";
 
 export type MobileUniwindThemeName =

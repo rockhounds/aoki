@@ -1,15 +1,15 @@
 import { useAtomValue } from "@effect/atom-react";
-import { appLinkIcon } from "@t3tools/client-runtime/app-links";
+import { appLinkIcon } from "@aoki/client-runtime/app-links";
 import { assetEnvironment } from "../state/assets";
 import { modelChipIcon } from "../lib/contextChipIconSource";
 import { useMemo } from "react";
 import {
   assistantCitationLabel,
   parseAssistantCitationHref,
-} from "@t3tools/shared/assistantCitations";
+} from "@aoki/shared/assistantCitations";
 import { Image } from "react-native";
 import type { LinkPillContent, MarkdownStyle } from "react-native-enriched-markdown";
-import type { ComposerContextRecord } from "@t3tools/contracts/composerContext";
+import type { ComposerContextRecord } from "@aoki/contracts/composerContext";
 import type { MessageResolver } from "../i18n/messages";
 import { contextChipAccent, contextChipPresentation } from "../lib/composerChipPresentation";
 import { CONTEXT_CHIP_ICON_SOURCES } from "../lib/contextChipIcons.generated";
@@ -30,7 +30,7 @@ import {
   enrichedSkillReference,
   enrichedThreadLinkPresentation,
 } from "../lib/enrichedLinkPresentation";
-import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
+import { formatProviderSkillDisplayName } from "@aoki/shared/inlineSkills";
 
 function chipCustomization(
   chip: ReturnType<typeof enrichedContextLinkPresentation>,

@@ -1,16 +1,16 @@
 import {
   ASSISTANT_CITATION_MAX_COMMENT_LENGTH,
   type AssistantCitation,
-} from "@t3tools/contracts/assistantCitations";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { citationFromViewedThread } from "@t3tools/client-runtime/citation-source";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+} from "@aoki/contracts/assistantCitations";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import { citationFromViewedThread } from "@aoki/client-runtime/citation-source";
+import { scopedThreadKey } from "@aoki/client-runtime/environment";
 import { useState } from "react";
 import { T, useGT } from "gt-react-native";
 import { Platform, ScrollView, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useOpenLinkedThread } from "../features/threads/useOpenLinkedThread";
-import { requestThreadMessageJump } from "@t3tools/client-runtime/thread-message-jump";
+import { requestThreadMessageJump } from "@aoki/client-runtime/thread-message-jump";
 import { copyTextWithHaptic } from "../lib/copyTextWithHaptic";
 import { appAtomRegistry } from "../state/atom-registry";
 import { environmentThreadDetails } from "../state/threads";
@@ -82,7 +82,7 @@ export function AssistantCitationSheet(props: {
           <View className="w-1 rounded-full bg-primary" />
           <Text selectable textRole="body" className="min-w-0 flex-1 text-foreground-muted">
             {contextBefore(citation.prefix)}
-            <Text className="font-t3-medium text-foreground">{citation.text}</Text>
+            <Text className="font-aoki-medium text-foreground">{citation.text}</Text>
             {contextAfter(citation.suffix)}
           </Text>
         </View>

@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@t3tools/contracts/project";
+import type { ProjectIconColor } from "@aoki/contracts/project";
 import {
   BUILT_IN_THEMES,
   T3_CHAT_THEME,
@@ -14,11 +14,8 @@ import {
   type ThemeColorRole,
   type ThemeColors,
   type ThemeDefinition,
-} from "@t3tools/shared/themePalettes";
-import {
-  STANDARD_THEME_PREVIEW_COLORS,
-  type ThemePreviewColors,
-} from "@t3tools/shared/themePreview";
+} from "@aoki/shared/themePalettes";
+import { STANDARD_THEME_PREVIEW_COLORS, type ThemePreviewColors } from "@aoki/shared/themePreview";
 
 export const PROJECT_ICON_COLORS: Record<ProjectIconColor, string> = {
   gray: "#6b7280",

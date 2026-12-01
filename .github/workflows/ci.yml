@@ -100,7 +100,7 @@ jobs:
             /native/libghostty-vt/
             /packages/terminal-ghostty/src/vendor/
             /apps/web/scripts/
-            /apps/mobile/modules/t3-terminal/
+            /apps/mobile/modules/aoki-terminal/
           sparse-checkout-cone-mode: false
 
       - name: Rebuild and compare
@@ -126,7 +126,7 @@ jobs:
           SPARSE_PATTERNS: |
             /*
             !/.repos/
-            !/apps/mobile/modules/t3-terminal/Vendor/**/*.a
+            !/apps/mobile/modules/aoki-terminal/Vendor/**/*.a
         run: &shallow_checkout |
           export GIT_TERMINAL_PROMPT=0
           git init -q .
@@ -160,7 +160,7 @@ jobs:
           key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.pnpm/electron@*/node_modules/electron/package.json') }}
 
       - name: Ensure Electron runtime is installed
-        run: vp run --filter @t3tools/desktop ensure:electron
+        run: vp run --filter @aoki/desktop ensure:electron
 
       # Only main saves this and Chromium. A pull request's copy is readable by its own
       # reruns alone, saves them a 2s download, and evicts caches every branch reads.
@@ -186,10 +186,10 @@ jobs:
           }
 
           start "Check generated GitHub GraphQL operations" \
-            vp run --filter @t3tools/source-control-github generate --check
-          start "Check generated Expo GraphQL operations" vp run --filter t3 generate --check
+            vp run --filter @aoki/source-control-github generate --check
+          start "Check generated Expo GraphQL operations" vp run --filter aoki generate --check
           start "Check generated Linear GraphQL operations" \
-            vp run --filter @t3tools/issue-tracker-linear generate --check
+            vp run --filter @aoki/issue-tracker-linear generate --check
           start "Check generated HTML preview assets" vp run html-render:generate --check
           start "Check i18n catalogs" vp run i18n:check
           # Files/dependencies are repo-wide; export checks cover clean workspaces only.
@@ -288,7 +288,7 @@ jobs:
         uses: ./.github/actions/setup-ci-deps
         with:
           task-cache-read-token: ${{ secrets.T3_TASK_CACHE_READ_TOKEN }}
-          install-args: --filter=@t3tools/desktop... --filter=@t3tools/web... --filter=t3... --filter=@t3tools/scripts --filter=@t3tools/monorepo
+          install-args: --filter=@aoki/desktop... --filter=@aoki/web... --filter=aoki... --filter=@aoki/scripts --filter=@aoki/monorepo
           # Lint saves the full store, and this install restores that one.
           save-pnpm-store: false
 
@@ -302,7 +302,7 @@ jobs:
 
       - name: Ensure Electron runtime is installed
         id: electron
-        run: vp run --filter @t3tools/desktop ensure:electron
+        run: vp run --filter @aoki/desktop ensure:electron
 
       - name: Finish installing browser secret helper build libraries
         id: apt
@@ -425,7 +425,7 @@ jobs:
           path: ${{ runner.temp }}/desktop-launch-check
           if-no-files-found: ignore
 
-  # Everything except `t3` (apps/server) and the web app, which has its own job
+  # Everything except `aoki` (apps/server) and the web app, which has its own job
   # below. `--parallel` drops the package dependency ordering that `vp run`
   # applies by default: these `test` tasks declare no `dependsOn` and resolve
   # workspace deps from source, so ordering only bought us idle runners between
@@ -442,14 +442,14 @@ jobs:
     timeout-minutes: 10
     # Mobile's compiler and React transforms compete with the desktop build.
     # Split only when both packages are selected. Match the whole name so
-    # @t3tools/mobile-nitro alone never schedules @t3tools/mobile.
+    # @aoki/mobile-nitro alone never schedules @aoki/mobile.
     strategy:
       fail-fast: false
       matrix:
         suite: >-
           ${{ fromJSON((needs.changes.outputs.test_packages == '' ||
-            (contains(needs.changes.outputs.test_packages, '@t3tools/desktop') &&
-             contains(format(' {0} ', needs.changes.outputs.test_packages), ' @t3tools/mobile ')))
+            (contains(needs.changes.outputs.test_packages, '@aoki/desktop') &&
+             contains(format(' {0} ', needs.changes.outputs.test_packages), ' @aoki/mobile ')))
             && '["packages","mobile"]' || '["packages"]') }}
     steps:
       - name: Checkout
@@ -457,14 +457,14 @@ jobs:
           SPARSE_PATTERNS: |
             /*
             !/.repos/
-            !/apps/mobile/modules/t3-terminal/Vendor/**/*.a
+            !/apps/mobile/modules/aoki-terminal/Vendor/**/*.a
         run: *shallow_checkout
 
       - uses: ./.github/actions/setup-apt-mirrors
         if: &test_desktop >-
           matrix.suite == 'packages' &&
           (needs.changes.outputs.test_packages == '' ||
-          contains(needs.changes.outputs.test_packages, '@t3tools/desktop'))
+          contains(needs.changes.outputs.test_packages, '@aoki/desktop'))
 
       # The desktop tests compile the browser secret helper. The install runs in
       # the background while Vite+ installs; the step before the tests waits for it.
@@ -505,7 +505,7 @@ jobs:
 
       - name: Ensure Electron runtime is installed
         if: *test_desktop
-        run: vp run --filter @t3tools/desktop ensure:electron
+        run: vp run --filter @aoki/desktop ensure:electron
 
       - name: Test preview artifact validation
         if: matrix.suite == 'packages'
@@ -533,7 +533,7 @@ jobs:
           mode: restore
           suite: >-
             ${{ strategy.job-total == 1 &&
-              contains(format(' {0} ', needs.changes.outputs.test_packages), ' @t3tools/mobile ')
+              contains(format(' {0} ', needs.changes.outputs.test_packages), ' @aoki/mobile ')
               && 'mobile' || matrix.suite }}
 
       # `changes` lists the affected packages, or nothing when all of them are.
@@ -542,15 +542,15 @@ jobs:
           TEST_PACKAGES: ${{ needs.changes.outputs.test_packages }}
         run: |
           set -o pipefail
-          filters=(--filter '!t3' --filter '!@t3tools/monorepo' --filter '!@t3tools/web')
+          filters=(--filter '!aoki' --filter '!@aoki/monorepo' --filter '!@aoki/web')
           if [[ -n "$TEST_PACKAGES" ]]; then
             filters=()
             for package in $TEST_PACKAGES; do filters+=(--filter "$package"); done
           fi
           if [[ "${{ matrix.suite }}" == mobile ]]; then
-            filters=(--filter @t3tools/mobile)
+            filters=(--filter @aoki/mobile)
           elif [[ "${{ strategy.job-total }}" == 2 ]]; then
-            filters+=(--filter '!@t3tools/mobile')
+            filters+=(--filter '!@aoki/mobile')
           fi
           # The runner's trace writer can crash on surrogate pairs in test output.
           vp run --parallel --concurrency-limit 4 "${filters[@]}" test 2>&1 | python3 -u -c '
@@ -565,18 +565,18 @@ jobs:
           mode: save
           suite: ${{ matrix.suite }}
 
-      # `@t3tools/client-runtime#test` is remotely cached, so run the wire benchmark
+      # `@aoki/client-runtime#test` is remotely cached, so run the wire benchmark
       # uncached whenever client-runtime is in scope so `Check` always gets its artifact.
       # It also runs after a failed suite: a budget regression must still publish its numbers.
       - name: Measure client wire benchmark
         if: >-
           !cancelled() && matrix.suite == 'packages' &&
           (needs.changes.outputs.test_packages == '' ||
-          contains(needs.changes.outputs.test_packages, '@t3tools/client-runtime'))
+          contains(needs.changes.outputs.test_packages, '@aoki/client-runtime'))
         working-directory: packages/client-runtime
         env:
-          T3CODE_CLIENT_WIRE_BENCHMARK_REPORT_PATH: ${{ runner.temp }}/t3code-client-wire-benchmark.md
-          T3CODE_CLIENT_WIRE_BENCHMARK_RESULT_PATH: ${{ runner.temp }}/client-wire-benchmark.json
+          AOKI_CLIENT_WIRE_BENCHMARK_REPORT_PATH: ${{ runner.temp }}/aoki-client-wire-benchmark.md
+          AOKI_CLIENT_WIRE_BENCHMARK_RESULT_PATH: ${{ runner.temp }}/client-wire-benchmark.json
         run: vp test run benchmarks/wireEfficiency.test.ts
 
       - name: Detect client wire benchmark report
@@ -592,8 +592,8 @@ jobs:
       - name: Publish client wire benchmark report
         if: always() && steps.client_wire_benchmark.outputs.present == 'true'
         run: |
-          if test -f "${{ runner.temp }}/t3code-client-wire-benchmark.md"; then
-            tee -a "$GITHUB_STEP_SUMMARY" < "${{ runner.temp }}/t3code-client-wire-benchmark.md"
+          if test -f "${{ runner.temp }}/aoki-client-wire-benchmark.md"; then
+            tee -a "$GITHUB_STEP_SUMMARY" < "${{ runner.temp }}/aoki-client-wire-benchmark.md"
           else
             echo "Client wire benchmark report was not produced." >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -632,7 +632,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.repos/
-            !/apps/mobile/modules/t3-terminal/Vendor/**/*.a
+            !/apps/mobile/modules/aoki-terminal/Vendor/**/*.a
           sparse-checkout-cone-mode: false
 
       - name: Setup Vite+
@@ -679,7 +679,7 @@ jobs:
           suite: web-${{ matrix.shard }}
 
       - name: Test
-        run: vp run --filter @t3tools/web test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: vp run --filter @aoki/web test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
 
       - name: Save fork test results
         uses: ./.github/actions/fork-test-results
@@ -745,12 +745,12 @@ jobs:
         uses: ./.github/actions/setup-ci-deps
         with:
           task-cache-read-token: ${{ secrets.T3_TASK_CACHE_READ_TOKEN }}
-          install-args: --filter=t3... --filter=@t3tools/monorepo --filter=@t3tools/scripts --filter=!@t3tools/web
+          install-args: --filter=aoki... --filter=@aoki/monorepo --filter=@aoki/scripts --filter=!@aoki/web
           save-pnpm-store: ${{ matrix.shard == 1 }}
 
-      # No Electron setup here: `t3` (apps/server) has no Electron dependency
+      # No Electron setup here: `aoki` (apps/server) has no Electron dependency
       # and none of its tests touch the runtime. Only the non-server `test`
-      # job, which covers @t3tools/desktop, needs the download.
+      # job, which covers @aoki/desktop, needs the download.
       # Cache the pinned browser and skip apt unless shared libraries are missing.
       - name: Resolve Playwright version
         id: playwright_version
@@ -793,11 +793,11 @@ jobs:
 
       - name: Test
         env:
-          T3CODE_TRANSFER_BUDGET_REPORT_PATH: ${{ runner.temp }}/t3code-transfer-budget.md
-          T3CODE_TRANSFER_BUDGET_RESULT_PATH: ${{ runner.temp }}/thread-transfer-result.json
-          T3CODE_TRANSFER_BUDGET_SCENARIOS_PATH: ${{ runner.temp }}/thread-transfer-scenarios.json
-          T3CODE_WIRE_BENCHMARK_REPORT_PATH: ${{ runner.temp }}/t3code-wire-benchmark.md
-          T3CODE_WIRE_BENCHMARK_RESULT_PATH: ${{ runner.temp }}/wire-transfer-benchmark.json
+          AOKI_TRANSFER_BUDGET_REPORT_PATH: ${{ runner.temp }}/aoki-transfer-budget.md
+          AOKI_TRANSFER_BUDGET_RESULT_PATH: ${{ runner.temp }}/thread-transfer-result.json
+          AOKI_TRANSFER_BUDGET_SCENARIOS_PATH: ${{ runner.temp }}/thread-transfer-scenarios.json
+          AOKI_WIRE_BENCHMARK_REPORT_PATH: ${{ runner.temp }}/aoki-wire-benchmark.md
+          AOKI_WIRE_BENCHMARK_RESULT_PATH: ${{ runner.temp }}/wire-transfer-benchmark.json
         # One process per file spends ~2s starting before its tests run; one file per vCPU overlaps that.
         run: >-
           vp run test:cached -- --shard ${{ matrix.shard }}/${{ strategy.job-total }} --concurrency 4
@@ -835,8 +835,8 @@ jobs:
       - name: Publish transfer budget report
         if: always() && steps.transfer_budget.outputs.present == 'true'
         run: |
-          if test -f "${{ runner.temp }}/t3code-transfer-budget.md"; then
-            tee -a "$GITHUB_STEP_SUMMARY" < "${{ runner.temp }}/t3code-transfer-budget.md"
+          if test -f "${{ runner.temp }}/aoki-transfer-budget.md"; then
+            tee -a "$GITHUB_STEP_SUMMARY" < "${{ runner.temp }}/aoki-transfer-budget.md"
           else
             echo "Transfer budget report was not produced." >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -865,8 +865,8 @@ jobs:
       - name: Publish wire transfer benchmark report
         if: always() && steps.wire_benchmark.outputs.present == 'true'
         run: |
-          if test -f "${{ runner.temp }}/t3code-wire-benchmark.md"; then
-            tee -a "$GITHUB_STEP_SUMMARY" < "${{ runner.temp }}/t3code-wire-benchmark.md"
+          if test -f "${{ runner.temp }}/aoki-wire-benchmark.md"; then
+            tee -a "$GITHUB_STEP_SUMMARY" < "${{ runner.temp }}/aoki-wire-benchmark.md"
           else
             echo "Wire transfer benchmark report was not produced." >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -966,9 +966,9 @@ jobs:
             /apps/docs/package.json
             !/apps/mobile/src/
             !/apps/mobile/assets/
-            !/apps/mobile/modules/t3-terminal/Vendor/
-            !/apps/mobile/modules/t3-highlights/Vendor/
-            !/apps/mobile/modules/t3-zstd/Vendor/
+            !/apps/mobile/modules/aoki-terminal/Vendor/
+            !/apps/mobile/modules/aoki-highlights/Vendor/
+            !/apps/mobile/modules/aoki-zstd/Vendor/
             !/packages/client-runtime/*
             /packages/client-runtime/package.json
             !/assets/dev/
@@ -992,7 +992,7 @@ jobs:
       - name: Setup Vite+
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=@t3tools/scripts...
+          install-args: --filter=@aoki/scripts...
           # The uncached install finishes while brew runs, so a save adds ~9s for nothing.
           save-pnpm-store: false
 
@@ -1024,7 +1024,7 @@ jobs:
           sparse-checkout: |
             /*
             !/.repos/
-            !/apps/mobile/modules/t3-terminal/Vendor/**/*.a
+            !/apps/mobile/modules/aoki-terminal/Vendor/**/*.a
           sparse-checkout-cone-mode: false
 
       - name: Setup Vite+
@@ -1091,7 +1091,7 @@ jobs:
           CLIENT_RAN: >-
             ${{ needs.test.result == 'success' &&
             needs.changes.outputs.test != 'false' &&
-            (needs.changes.outputs.test_packages == '' || contains(needs.changes.outputs.test_packages, '@t3tools/client-runtime')) }}
+            (needs.changes.outputs.test_packages == '' || contains(needs.changes.outputs.test_packages, '@aoki/client-runtime')) }}
         run: |
           required=()
           if [ "$SERVER_RAN" != "false" ]; then required+=(thread-transfer-results wire-transfer-benchmark-results); fi

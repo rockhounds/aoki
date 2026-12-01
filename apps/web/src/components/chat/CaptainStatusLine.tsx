@@ -1,4 +1,4 @@
-import { captainStatusText, type CaptainStatus } from "@t3tools/client-runtime/state/captain";
+import { captainStatusText, type CaptainStatus } from "@aoki/client-runtime/state/captain";
 import { T, useMessages } from "gt-react";
 import { CircleDashedIcon, CircleHelpIcon } from "lucide-react";
 

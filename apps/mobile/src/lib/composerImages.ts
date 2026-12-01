@@ -1,9 +1,9 @@
 import {
   clampFileAttachmentUploadBytes,
   fileAttachmentTooLargeMessage,
-} from "@t3tools/client-runtime/state/attachments";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/state/attachments";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -11,8 +11,8 @@ import {
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   type PastedTextAttachmentSource,
   type UploadChatImageAttachment,
-} from "@t3tools/contracts/chatAttachment";
-import type { AttachmentUploadStatus } from "@t3tools/client-runtime/state/attachment-uploads";
+} from "@aoki/contracts/chatAttachment";
+import type { AttachmentUploadStatus } from "@aoki/client-runtime/state/attachment-uploads";
 import * as Schema from "effect/Schema";
 import type { ImagePickerResult } from "expo-image-picker";
 import type { DocumentPickerResult } from "expo-document-picker";
@@ -24,9 +24,9 @@ import {
   resolveOwnedComposerAttachmentFileUri,
   isPickerCacheFile,
 } from "./composerAttachmentFiles";
-import { imageMimeType, imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { videoMimeType } from "@t3tools/shared/video";
+import { imageMimeType, imageMimeTypeFromBytes } from "@aoki/shared/image";
+import { voiceMessageDuration } from "@aoki/shared/speech";
+import { videoMimeType } from "@aoki/shared/video";
 import {
   fitComposerImage,
   fitComposerImageFile,
@@ -200,7 +200,7 @@ export async function persistComposerAttachmentFile(
     const { requireNativeModule } = await import("expo");
     const fits = await requireNativeModule<{
       copyContentWithinLimit(uri: string, target: string, maxBytes: number): Promise<boolean>;
-    }>("T3NativeControls").copyContentWithinLimit(uri, destination.uri, maxBytes);
+    }>("AokiNativeControls").copyContentWithinLimit(uri, destination.uri, maxBytes);
     if (!fits) {
       throw new ComposerFileValidationError({
         message: fileAttachmentTooLargeMessage(name, maxBytes, m),

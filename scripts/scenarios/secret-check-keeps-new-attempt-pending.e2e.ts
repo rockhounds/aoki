@@ -1,12 +1,12 @@
 /// <reference lib="dom" />
-import { SecretProviderId } from "@t3tools/contracts/secretReference";
-import { SecretProviderKind } from "@t3tools/contracts/settings";
+import { SecretProviderId } from "@aoki/contracts/secretReference";
+import { SecretProviderKind } from "@aoki/contracts/settings";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { environmentId, rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { environmentId, rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 const PROVIDER = SecretProviderId.make("scenario");
 const REFERENCE_A = "op://Scenario/GitHub/first";

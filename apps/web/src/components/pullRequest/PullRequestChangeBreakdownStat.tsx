@@ -1,6 +1,6 @@
-import { formatDiffCount } from "@t3tools/client-runtime/diff-count";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestRef } from "@t3tools/contracts/pullRequest";
+import { formatDiffCount } from "@aoki/client-runtime/diff-count";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { PullRequestRef } from "@aoki/contracts/pullRequest";
 import { T } from "gt-react";
 import { useState } from "react";
 

@@ -71,7 +71,7 @@ export function ThreadUndoNotice(props: {
   if (instance.notice !== notice) setInstance({ notice, key: instance.key + 1 });
   const hasSelectionBar = props.selectionBar !== undefined && props.selectionBar !== null;
   const showsNotice = props.visible && !hasSelectionBar;
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- tells screens beside the list that the module-level notice already shows here
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- tells screens beside the list that the module-level notice already shows here
   useEffect(() => (showsNotice ? registerUndoNoticeList() : undefined), [showsNotice]);
   if (!props.visible) return null;
   const foldedResting =

@@ -1,6 +1,6 @@
 import { parser as markdown, Table, TaskList } from "@lezer/markdown";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import type { Nodes } from "mdast";
@@ -30,9 +30,13 @@ import { scanRawHtmlAnchors } from "./markdownRawHtmlAnchors.ts";
 import { remarkKeepWindowsPaths } from "./markdownWindowsPaths.ts";
 import { parseUrl } from "./url.ts";
 
+// Agents and stored messages write `t3-thread://`, so links keep that scheme; `aoki-thread://`
+// reads the same.
 export const THREAD_LINK_PROTOCOL = "t3-thread";
+export const AOKI_THREAD_LINK_PROTOCOL = "aoki-thread";
 const V1_PREFIX = `${THREAD_LINK_PROTOCOL}://v1/`;
 const V2_PREFIX = `${THREAD_LINK_PROTOCOL}://v2/`;
+const AOKI_PREFIX = `${AOKI_THREAD_LINK_PROTOCOL}://`;
 const HOSTED_PREFIX = `${DEFAULT_HOSTED_APP_URL}/threads/`;
 const HOSTED_SEGMENT = "[A-Za-z0-9_%-]+(?:\\.+[A-Za-z0-9_%-]+)*";
 const HOSTED_LINK = `${HOSTED_PREFIX.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}${HOSTED_SEGMENT}/${HOSTED_SEGMENT}`;
@@ -44,7 +48,7 @@ const BARE_START = /(?<![A-Za-z0-9%/?#=&@+<\\-])(?<![\]/?#=&\\]\()/y;
 const BARE_END = String.raw`(?!(?:\\?${TRAILING_PUNCTUATION}|&[A-Za-z]+;)*(?:[\w%/#+=@$(-]|\\(?!${TRAILING_PUNCTUATION})|&(?![A-Za-z]+;)))`;
 // Custom IDs can contain colons and thread IDs can span path segments. Keep sentence punctuation out.
 const CUSTOM_SEGMENT = "[A-Za-z0-9_%-]+(?:[.:]+[A-Za-z0-9_%-]+)*";
-const CUSTOM_LINK = String.raw`${THREAD_LINK_PROTOCOL}://(?:v1/|v2/${CUSTOM_SEGMENT}/)${CUSTOM_SEGMENT}(?:/${CUSTOM_SEGMENT})*`;
+const CUSTOM_LINK = String.raw`(?:${THREAD_LINK_PROTOCOL}|${AOKI_THREAD_LINK_PROTOCOL})://(?:v1/|v2/${CUSTOM_SEGMENT}/)${CUSTOM_SEGMENT}(?:/${CUSTOM_SEGMENT})*`;
 const WHOLE_CUSTOM_LINK = new RegExp(`^${CUSTOM_LINK}$`);
 const HOSTED_AUTOLINK = new RegExp(`^${HOSTED_LINK}${BARE_END}`);
 const BARE_LINK = new RegExp(
@@ -58,12 +62,16 @@ export function bareThreadLinkMatches(text: string) {
   return text.matchAll(BARE_CUSTOM_LINK);
 }
 
+const CUSTOM_PREFIXES = [`${THREAD_LINK_PROTOCOL}://`, AOKI_PREFIX];
+
 /** Words omits positions on emphasis. Escape only underscores in parsed bare destinations. */
 export function bareThreadLinkUnderscores(markdown: string) {
-  if (!markdown.includes(`${THREAD_LINK_PROTOCOL}://`) || !markdown.includes("_")) return;
+  if (!markdown.includes("_") || !CUSTOM_PREFIXES.some((prefix) => markdown.includes(prefix))) {
+    return;
+  }
   const offsets = new Set<number>();
   for (const { start, end } of readThreadLinks(markdown).spans) {
-    if (!markdown.startsWith(`${THREAD_LINK_PROTOCOL}://`, start)) continue;
+    if (!CUSTOM_PREFIXES.some((prefix) => markdown.startsWith(prefix, start))) continue;
     for (let i = start; i < end; i++) if (markdown[i] === "_") offsets.add(i);
   }
   return offsets.size ? offsets : undefined;
@@ -126,7 +134,7 @@ function parseAppThreadLink(href: string, appOrigins: ReadonlyArray<string>): Th
 
 /**
  * The ids as written. Thread ids can hold percent escapes of their own, so they are not decoded,
- * except in a hosted link, which escapes them itself. `appOrigins` are origins serving T3 Code
+ * except in a hosted link, which escapes them itself. `appOrigins` are origins serving Aoki
  * (the page's own, a self-hosted server's), whose thread routes are hosted links too.
  */
 export function parseThreadLinkHref(
@@ -137,6 +145,9 @@ export function parseThreadLinkHref(
     return parseHostedThreadLinkPath(href.slice(HOSTED_PREFIX.length));
   }
   if (appOrigins.length > 0 && /^https?:/i.test(href)) return parseAppThreadLink(href, appOrigins);
+  if (href.startsWith(AOKI_PREFIX)) {
+    return parseThreadLinkHref(`${THREAD_LINK_PROTOCOL}://${href.slice(AOKI_PREFIX.length)}`);
+  }
   if (href.startsWith(V1_PREFIX)) {
     const threadId = Option.getOrNull(decodeThreadId(href.slice(V1_PREFIX.length)));
     return threadId === null ? null : { environmentId: null, threadId };
@@ -259,7 +270,7 @@ export function formatThreadLink(ref: ThreadLink, label?: string): string {
   return cleaned ? `[${cleaned}](${destination})` : `<${href}>`;
 }
 
-/** What a person copies out of T3 Code: a Markdown link that opens the thread anywhere. */
+/** What a person copies out of Aoki: a Markdown link that opens the thread anywhere. */
 export function formatHostedThreadLink(
   ref: ScopedThreadRef,
   label: string,
@@ -271,7 +282,11 @@ export function formatHostedThreadLink(
 }
 
 export function hasThreadLinks(markdown: string): boolean {
-  return markdown.includes(`${THREAD_LINK_PROTOCOL}://v`) || markdown.includes(HOSTED_PREFIX);
+  return (
+    markdown.includes(`${THREAD_LINK_PROTOCOL}://v`) ||
+    markdown.includes(`${AOKI_PREFIX}v`) ||
+    markdown.includes(HOSTED_PREFIX)
+  );
 }
 
 /** Every thread the markdown's links can name, so their titles are keyed reads. */
@@ -599,7 +614,9 @@ function appendInlineNodes(nodes: InlineNode[], source: string, events: Event[])
       const previous = nodes.at(-1);
       if (previous?.type !== "text" || previous.autolink || previous.end !== start) continue;
       const text = source.slice(previous.start, end);
-      const prefix = text.lastIndexOf(`${THREAD_LINK_PROTOCOL}://`, start - previous.start);
+      const prefix = Math.max(
+        ...CUSTOM_PREFIXES.map((custom) => text.lastIndexOf(custom, start - previous.start)),
+      );
       if (prefix >= 0 && WHOLE_CUSTOM_LINK.test(text.slice(prefix))) {
         previous.end = end;
         skipUntil = end;

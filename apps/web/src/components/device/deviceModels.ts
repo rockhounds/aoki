@@ -2,8 +2,8 @@ import {
   resolveDeviceModelId,
   type DeviceAccessorySource,
   type DeviceModelSource,
-} from "@t3tools/client-runtime/device/model";
-import type { DevicePlatform } from "@t3tools/contracts/device";
+} from "@aoki/client-runtime/device/model";
+import type { DevicePlatform } from "@aoki/contracts/device";
 import iphoneDuo from "./models/iphone-duo.glb?url";
 import iphone18Pro from "./models/iphone-18-pro.glb?url";
 import iphone18ProMax from "./models/iphone-18-pro-max.glb?url";

@@ -19,10 +19,10 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Metric from "effect/Metric";
 import { assert, it } from "@effect/vitest";
 
-import { CheckpointRef } from "@t3tools/contracts/baseSchemas";
-import { GitCommandError } from "@t3tools/contracts/git";
-import { type VcsError, VcsProcessExitError, VcsProcessTimeoutError } from "@t3tools/contracts/vcs";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { CheckpointRef } from "@aoki/contracts/baseSchemas";
+import { GitCommandError } from "@aoki/contracts/git";
+import { type VcsError, VcsProcessExitError, VcsProcessTimeoutError } from "@aoki/contracts/vcs";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as ServerConfig from "../config.ts";
 import { gitCommandDuration, gitCommandsTotal } from "../observability/Metrics.ts";
 import * as ProcessLauncher from "../process/ProcessLauncher.ts";
@@ -131,7 +131,7 @@ it.effect("reclaims index refresh files a crashed server left behind", () =>
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-stale-refresh-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-stale-refresh-" });
     const driver = yield* GitVcsDriver.GitVcsDriver;
     yield* runGit(cwd, ["init"]);
     yield* fileSystem.writeFileString(path.join(cwd, "file.txt"), "content\n");
@@ -139,7 +139,7 @@ it.effect("reclaims index refresh files a crashed server left behind", () =>
     const now = 1_800_000_000;
     yield* TestClock.setTime(now * 1000);
     // No process can have this id, so its server is gone.
-    const copy = path.join(cwd, ".git", "index.t3-refresh-4294967295-1");
+    const copy = path.join(cwd, ".git", "index.aoki-refresh-4294967295-1");
     for (const file of [copy, `${copy}.lock`]) {
       yield* fileSystem.writeFileString(file, "");
       yield* fileSystem.utimes(file, now - 48 * 3600, now - 48 * 3600);
@@ -153,7 +153,7 @@ it.effect("reclaims index refresh files a crashed server left behind", () =>
 
     const names = yield* fileSystem.readDirectory(path.join(cwd, ".git"));
     assert.deepStrictEqual(
-      names.filter((name) => name.includes("t3-refresh")),
+      names.filter((name) => name.includes("aoki-refresh")),
       [],
     );
   }).pipe(Effect.scoped, Effect.provide(layerGitContract)),
@@ -163,7 +163,9 @@ it.effect("reclaims only abandoned index refresh files beside a linked worktree'
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-stale-refresh-linked-" });
+    const root = yield* fileSystem.makeTempDirectoryScoped({
+      prefix: "aoki-stale-refresh-linked-",
+    });
     const repository = path.join(root, "repository");
     const cwd = path.join(root, "linked");
     yield* fileSystem.makeDirectory(repository);
@@ -176,9 +178,9 @@ it.effect("reclaims only abandoned index refresh files beside a linked worktree'
     yield* TestClock.setTime(now * 1000);
     const adminDir = path.join(repository, ".git", "worktrees", "linked");
     // A copy in use has the index's old mtime, so only its name says that it is new.
-    const inUse = `index.t3-refresh-${now * 1000 - 1000}-1-1`;
-    const crashed = `index.t3-refresh-${(now - 48 * 3600) * 1000}-1-1`;
-    for (const name of [inUse, crashed, `${crashed}.lock`, "index.t3-refresh"]) {
+    const inUse = `index.aoki-refresh-${now * 1000 - 1000}-1-1`;
+    const crashed = `index.aoki-refresh-${(now - 48 * 3600) * 1000}-1-1`;
+    for (const name of [inUse, crashed, `${crashed}.lock`, "index.aoki-refresh"]) {
       const file = path.join(adminDir, name);
       yield* fileSystem.writeFileString(file, "");
       yield* fileSystem.utimes(file, now - 48 * 3600, now - 48 * 3600);
@@ -191,7 +193,7 @@ it.effect("reclaims only abandoned index refresh files beside a linked worktree'
 
     const names = yield* fileSystem.readDirectory(adminDir);
     assert.deepStrictEqual(
-      names.filter((name) => name.includes("t3-refresh")),
+      names.filter((name) => name.includes("aoki-refresh")),
       [inUse],
     );
   }).pipe(Effect.scoped, Effect.provide(layerGitContract)),
@@ -200,7 +202,7 @@ it.effect("reclaims only abandoned index refresh files beside a linked worktree'
 it.effect("repository detection waits as long as any other Git command for a slow Git", () =>
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-detect-timeout-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-detect-timeout-" });
     const process = yield* VcsProcess.VcsProcess;
     const timeouts: Array<number | undefined> = [];
     const driver = yield* GitVcsDriver.makeVcsDriverShape().pipe(
@@ -575,7 +577,7 @@ it.effect.each(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const driver = yield* GitVcsDriver.GitVcsDriver;
-      const sandbox = yield* fs.makeTempDirectoryScoped({ prefix: "t3-lfs-status-" });
+      const sandbox = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-lfs-status-" });
       const cwd = path.join(sandbox, "repo");
       yield* fs.makeDirectory(cwd);
       const git = (args: ReadonlyArray<string>) =>
@@ -1173,7 +1175,7 @@ it.effect.each([
       rebuilt = 0;
 
       yield* change(context);
-      const target = newScope ? CheckpointRef.make("refs/t3/other/0") : checkpointRef;
+      const target = newScope ? CheckpointRef.make("refs/aoki/other/0") : checkpointRef;
       yield* driver.checkpoints.captureCheckpoint({ cwd: captureCwd, checkpointRef: target });
       // A fresh driver and scope have no kept index to reuse.
       const freshRef = CheckpointRef.make("refs/t3/fresh/0");
@@ -1198,7 +1200,7 @@ it.effect.each(["sha1"] as const)(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const driver = yield* GitVcsDriver.makeVcsDriverShape();
-      const sandbox = yield* fs.makeTempDirectoryScoped({ prefix: "t3-checkpoint-worktree-" });
+      const sandbox = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-checkpoint-worktree-" });
       // A separator must remain part of the alternate's path, not split the list.
       const platform = yield* HostProcess.Platform;
       const cwd = path.join(sandbox, platform === "win32" ? "repo;space" : 'repo:space"\u0001');
@@ -1228,7 +1230,7 @@ it.effect("a linked worktree reuses its index scan across clean-head probes", ()
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const driver = yield* GitVcsDriver.makeVcsDriverShape();
-    const sandbox = yield* fs.makeTempDirectoryScoped({ prefix: "t3-clean-head-worktree-" });
+    const sandbox = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-clean-head-worktree-" });
     const cwd = path.join(sandbox, "repo");
     yield* fs.makeDirectory(cwd);
     const { git } = yield* makeCheckpointFixture(driver, cwd);
@@ -1269,7 +1271,7 @@ it.effect("checkpoint capture skips untracked nested repositories without a comm
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const driver = yield* GitVcsDriver.makeVcsDriverShape();
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-checkpoint-unborn-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-checkpoint-unborn-" });
     const { git, checkpointRef } = yield* makeCheckpointFixture(driver, cwd);
     const nested = "scratch/empty [repo]";
     yield* git(["init", nested]);
@@ -1361,7 +1363,7 @@ it.live.skipIf(HostProcess.Platform.defaultValue() !== "win32")(
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const liveProcess = yield* VcsProcess.VcsProcess;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-checkpoint-nul-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-checkpoint-nul-" });
       let stagings = 0;
       const driver = yield* GitVcsDriver.makeVcsDriverShape().pipe(
         Effect.provideService(VcsProcess.VcsProcess, {
@@ -1504,7 +1506,7 @@ it.effect.each([
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const driver = yield* GitVcsDriver.makeVcsDriverShape();
-      const parent = yield* fs.makeTempDirectoryScoped({ prefix: "t3-checkpoint-crlf-ignore-" });
+      const parent = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-checkpoint-crlf-ignore-" });
       const { git, checkpointRef } = yield* makeCheckpointFixture(driver, parent);
       yield* fs.writeFileString(path.join(parent, ".gitignore"), "a.txt\r\n\r\nb.txt\r\n");
       const cwd = path.join(parent, subdirectory);
@@ -2046,7 +2048,7 @@ it.effect.each(["committed", "prepared", "configured hook", "unborn"] as const)(
       const path = yield* Path.Path;
       const driver = yield* GitVcsDriver.makeVcsDriverShape();
       const cwd = yield* fileSystem
-        .makeTempDirectoryScoped({ prefix: "t3-checkpoint-processes-" })
+        .makeTempDirectoryScoped({ prefix: "aoki-checkpoint-processes-" })
         .pipe(Effect.flatMap(fileSystem.realPath));
       const git = (args: ReadonlyArray<string>) =>
         driver.execute({ operation: "checkpoint-test", cwd, args });
@@ -2324,7 +2326,7 @@ it.effect("restores empty checkpoints without changing paths outside the workspa
     const path = yield* Path.Path;
     const driver = yield* GitVcsDriver.makeVcsDriverShape();
     for (const nested of [false, true]) {
-      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-empty-checkpoint-" });
+      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-empty-checkpoint-" });
       yield* runGit(root, ["init"]);
       yield* runGit(root, ["config", "user.email", "test@test.com"]);
       yield* runGit(root, ["config", "user.name", "Test"]);
@@ -2483,7 +2485,7 @@ it.effect("a capture after a timed-out one does not filter unchanged files again
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const sandbox = yield* fs.makeTempDirectoryScoped({ prefix: "t3-timeout-filter-" });
+    const sandbox = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-timeout-filter-" });
     const cwd = path.join(sandbox, "repo");
     yield* fs.makeDirectory(cwd);
     const filtered = path.join(sandbox, "filtered.log");
@@ -2605,7 +2607,7 @@ it.effect("restores files renamed afterwards to a lowercase spelling", () =>
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const driver = yield* GitVcsDriver.makeVcsDriverShape();
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-case-rename-restore-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-case-rename-restore-" });
     yield* runGit(cwd, ["init"]);
     yield* runGit(cwd, ["config", "user.email", "test@test.com"]);
     yield* runGit(cwd, ["config", "user.name", "Test"]);
@@ -2970,7 +2972,7 @@ it.effect("copies a checkpoint only while a capture would record the same files"
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const driver = yield* GitVcsDriver.makeVcsDriverShape();
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-checkpoint-unchanged-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-checkpoint-unchanged-" });
     const { git, checkpointRef } = yield* makeCheckpointFixture(driver, cwd);
     const file = (name: string) => path.join(cwd, name);
     const write = (name: string, content: string) =>
@@ -3068,7 +3070,7 @@ it.effect("GitVcsDriver treats a missing git executable as outside any repositor
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-missing-git-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-missing-git-" });
     const driver = yield* GitVcsDriver.makeVcsDriverShape().pipe(
       Effect.provide(vcsProcessSpawning(path.join(cwd, "git"))),
     );
@@ -3200,7 +3202,7 @@ it.effect("prepared targeted restore updates only changed paths and cleans empty
         },
       }),
     );
-    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-targeted-restore-" });
+    const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-targeted-restore-" });
     const git = (args: ReadonlyArray<string>) => driver.execute({ operation: "test", cwd, args });
     yield* git(["init"]);
     yield* git(["config", "core.eol", "lf"]);
@@ -3371,7 +3373,7 @@ it.effect(
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const driver = yield* GitVcsDriver.makeVcsDriverShape();
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-targeted-fallback-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-targeted-fallback-" });
       const git = (args: ReadonlyArray<string>) => driver.execute({ operation: "test", cwd, args });
       yield* git(["init"]);
       yield* git(["config", "user.email", "test@test.com"]);
@@ -3527,7 +3529,7 @@ it.effect.each([
             }),
         }),
       );
-      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-targeted-link-" });
+      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-targeted-link-" });
       const cwd = path.join(root, "repo");
       const skills = path.join(cwd, "skills");
       const shared = path.join(root, "shared");
@@ -3617,7 +3619,7 @@ it.effect.each(["committed", "unborn"] as const)(
       const driver = yield* GitVcsDriver.makeVcsDriverShape({
         checkpointNewObjectsMaxBytes: 8_192,
       });
-      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "t3-checkpoint-budget-" });
+      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-checkpoint-budget-" });
       yield* runGit(cwd, ["init", "-b", "main"]);
       yield* runGit(cwd, ["config", "user.email", "test@test.com"]);
       yield* runGit(cwd, ["config", "user.name", "Test"]);

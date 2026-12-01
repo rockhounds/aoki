@@ -1,12 +1,8 @@
-import {
-  type WrappedHistory,
-  type WrappedModel,
-  WrappedReadError,
-} from "@t3tools/contracts/wrapped";
-import { isSlashCommand } from "@t3tools/shared/composerTrigger";
-import { readOnly } from "@t3tools/shared/nodeSqliteClient";
-import { COMPARED_FROM, WRAPPED_FROM, WRAPPED_UNTIL } from "@t3tools/shared/wrappedEveryone";
-import { QUARTER_HOUR_MS, wrappedFamilyOf } from "@t3tools/shared/wrappedReport";
+import { type WrappedHistory, type WrappedModel, WrappedReadError } from "@aoki/contracts/wrapped";
+import { isSlashCommand } from "@aoki/shared/composerTrigger";
+import { readOnly } from "@aoki/shared/nodeSqliteClient";
+import { COMPARED_FROM, WRAPPED_FROM, WRAPPED_UNTIL } from "@aoki/shared/wrappedEveryone";
+import { QUARTER_HOUR_MS, wrappedFamilyOf } from "@aoki/shared/wrappedReport";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -30,10 +26,10 @@ const LIVE_CACHE_TTL_MS = 60_000;
 export class WrappedService extends Context.Service<
   WrappedService,
   {
-    /** This machine's year, from T3 Code's own history. Reads no provider files. */
+    /** This machine's year, from Aoki's own history. Reads no provider files. */
     readonly read: () => Effect.Effect<WrappedHistory, WrappedReadError>;
   }
->()("t3/wrapped/WrappedService") {}
+>()("aoki/wrapped/WrappedService") {}
 
 interface PromptRow {
   readonly messageId: string;

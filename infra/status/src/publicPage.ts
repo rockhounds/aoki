@@ -195,9 +195,9 @@ const openIncident = (incident: Incident, now: number) =>
         incident.service === "connect" &&
         html`<h2>${CONNECT_IMPACT[incident.level]}</h2>
           <p>
-            T3 Code on the machine itself and machines you paired directly still work. Sessions
-            already open keep working for up to an hour. You don't need to change your DNS or
-            firewall, restart, or pair again.
+            Aoki on the machine itself and machines you paired directly still work. Sessions already
+            open keep working for up to an hour. You don't need to change your DNS or firewall,
+            restart, or pair again.
           </p>`
       }
       <p class="quiet">Started ${moment(incident.startedAt, now)} UTC</p>
@@ -286,8 +286,8 @@ const publicPage = (title: string, body: Html) =>
     title,
     // People leave this page open during an outage.
     head: html`<meta http-equiv="refresh" content="60" />
-      <meta name="description" content="Uptime and current problems of T3 Connect and T3 Code." />
-      <link rel="alternate" type="application/atom+xml" title="T3 Code Status" href="/feed.xml" />
+      <meta name="description" content="Uptime and current problems of T3 Connect and Aoki." />
+      <link rel="alternate" type="application/atom+xml" title="Aoki Status" href="/feed.xml" />
       <style>
         ${STYLE}
       </style>`,
@@ -324,7 +324,7 @@ export const renderStatus = (
     ? banner("working", "All systems working")
     : banner("unknown", "No problems reported yet");
   return publicPage(
-    open[0] ? `${open[0].title} - T3 Code Status` : "T3 Code Status",
+    open[0] ? `${open[0].title} - Aoki Status` : "Aoki Status",
     html` ${
         open.length > 0
           ? open.map((incident) => openIncident(incident, now))
@@ -350,7 +350,7 @@ export const renderStatus = (
 
 export const renderUnknown = (now: number): string =>
   publicPage(
-    "T3 Code Status",
+    "Aoki Status",
     html` <section class="summary">
         ${banner("unknown", "We can't confirm the current status")}
         <div class="card">

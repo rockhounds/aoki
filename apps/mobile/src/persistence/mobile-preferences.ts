@@ -1,14 +1,14 @@
-import { ThreadSwipePreferences } from "@t3tools/client-runtime/state/thread-list";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { IssueInvolvement, IssueListSort, IssueListState } from "@t3tools/contracts/issue";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { PullRequestMergeMethod } from "@t3tools/contracts/pullRequest";
-import { ReadAloudSettings } from "@t3tools/contracts/readAloud";
+import { ThreadSwipePreferences } from "@aoki/client-runtime/state/thread-list";
+import { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import { IssueInvolvement, IssueListSort, IssueListState } from "@aoki/contracts/issue";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { PullRequestMergeMethod } from "@aoki/contracts/pullRequest";
+import { ReadAloudSettings } from "@aoki/contracts/readAloud";
 import {
   type DiffColorScheme,
   type SidebarProjectGroupingMode,
   ToolCallVisibility,
-} from "@t3tools/contracts/settings";
+} from "@aoki/contracts/settings";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -16,24 +16,24 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import { SavedViewIdentity } from "@t3tools/client-runtime/saved-views";
-import { readSearchQueryHistory } from "@t3tools/client-runtime/search-query-history";
+import { SavedViewIdentity } from "@aoki/client-runtime/saved-views";
+import { readSearchQueryHistory } from "@aoki/client-runtime/search-query-history";
 import {
   PullRequestListControls,
   PullRequestSavedView,
-} from "@t3tools/client-runtime/pull-request-list";
-import { ReviewPromptHistory } from "@t3tools/client-runtime/app-store";
+} from "@aoki/client-runtime/pull-request-list";
+import { ReviewPromptHistory } from "@aoki/client-runtime/app-store";
 import {
   HostPressureDismissal,
   type HostPressureDismissals,
-} from "@t3tools/client-runtime/host-pressure-dismissals";
+} from "@aoki/client-runtime/host-pressure-dismissals";
 import type { AndroidNavigationStyle } from "../lib/androidNavigationStyle";
 import type { MobileFontId, MobileMonoFontId } from "../lib/fontFamilies";
 import type { ComposerEnterBehavior } from "../lib/composerEnterBehavior";
 import type { FollowUpBehavior } from "../lib/followUpBehavior";
 import type { ReviewDefaultSection } from "../features/review/reviewModel";
 import { isMicrophoneKind, type MicrophoneEntry } from "../lib/microphonePriority";
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
+import type { ThemeDefinition } from "@aoki/shared/themePalettes";
 import {
   isMobileThemeId,
   readSavedMobileThemes,
@@ -44,8 +44,8 @@ import * as MobileDatabase from "./mobile-database";
 import * as MobileSecureStorage from "./mobile-secure-storage";
 import { MobileStorageDecodeError, MobileStorageEncodeError } from "./mobile-storage";
 
-const PREFERENCES_KEY = "t3code.preferences";
-const PREFERENCES_FALLBACK_KEY = "t3code.preferences.fallback";
+const PREFERENCES_KEY = "aoki.preferences";
+const PREFERENCES_FALLBACK_KEY = "aoki.preferences.fallback";
 const encodeJson = Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
 
 export { PullRequestListControls, PullRequestSavedView };
@@ -282,7 +282,7 @@ export class MobilePreferencesStore extends Context.Service<
       transform: (current: Preferences) => Partial<Preferences>,
     ) => Effect.Effect<Preferences, MobilePreferencesSaveError>;
   }
->()("@t3tools/mobile/persistence/mobile-preferences/MobilePreferencesStore") {}
+>()("@aoki/mobile/persistence/mobile-preferences/MobilePreferencesStore") {}
 
 const isReadAloudSettings = Schema.is(ReadAloudSettings);
 const isToolCallVisibility = Schema.is(ToolCallVisibility);

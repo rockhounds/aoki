@@ -1,7 +1,7 @@
-import { withHttpsScheme } from "@t3tools/client-runtime/pull-request-references";
-import { pullRequestMediaResource } from "@t3tools/client-runtime/pull-request-markdown";
-import type { AssetResource } from "@t3tools/contracts/assets";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { withHttpsScheme } from "@aoki/client-runtime/pull-request-references";
+import { pullRequestMediaResource } from "@aoki/client-runtime/pull-request-markdown";
+import type { AssetResource } from "@aoki/contracts/assets";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 
 import type { AssetUrlState } from "../../state/assets.ts";
 

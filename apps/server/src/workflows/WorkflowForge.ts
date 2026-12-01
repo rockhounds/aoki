@@ -1,14 +1,14 @@
 // Issues and pull requests for workflows: the same trackers and hosts the app's own Issues and
 // Pull requests pages read, through the project's credentials. A step names a project the way
 // an agent step does, by id or by folder.
-import { PositiveInt, ProjectId, TrimmedNonEmptyString } from "@t3tools/contracts/baseSchemas";
+import { PositiveInt, ProjectId, TrimmedNonEmptyString } from "@aoki/contracts/baseSchemas";
 import {
   IssueDetail,
   IssueListEntry,
   IssueRef,
   type IssueCreateResult,
   type IssueListState,
-} from "@t3tools/contracts/issue";
+} from "@aoki/contracts/issue";
 import {
   type PullRequestAction,
   type PullRequestDetail,
@@ -17,9 +17,9 @@ import {
   type PullRequestMergeMethod,
   type PullRequestRef,
   PullRequestListEntry,
-} from "@t3tools/contracts/pullRequest";
-import { WorkflowReferenceKind } from "@t3tools/contracts/workflow";
-import { matchesPullRequestQuery } from "@t3tools/shared/pullRequestComposerTrigger";
+} from "@aoki/contracts/pullRequest";
+import { WorkflowReferenceKind } from "@aoki/contracts/workflow";
+import { matchesPullRequestQuery } from "@aoki/shared/pullRequestComposerTrigger";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -353,7 +353,7 @@ export class WorkflowForge extends Context.Service<
       ) => Effect.Effect<void, WorkflowForgeError>;
     };
   }
->()("t3/workflows/WorkflowForge") {}
+>()("aoki/workflows/WorkflowForge") {}
 
 const missing = (what: string) => () =>
   Effect.fail(

@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2ServerCommand } from "@t3tools/contracts/orchestrationV2";
-import * as Quiescence from "@t3tools/shared/Quiescence";
+import { ThreadId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2ServerCommand } from "@aoki/contracts/orchestrationV2";
+import * as Quiescence from "@aoki/shared/Quiescence";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { DesktopDiscoveredSshHost } from "@t3tools/contracts/ipc";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { DesktopDiscoveredSshHost } from "@aoki/contracts/ipc";
 import { describe, expect, it } from "@effect/vitest";
 import * as Option from "effect/Option";
 

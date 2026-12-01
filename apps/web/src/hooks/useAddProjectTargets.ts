@@ -1,7 +1,7 @@
-import { canCreateProjectInEnvironment } from "@t3tools/client-runtime/operations/projects";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { AuthSourceControlWriteScope } from "@t3tools/contracts/auth";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+import { canCreateProjectInEnvironment } from "@aoki/client-runtime/operations/projects";
+import type { EnvironmentProject } from "@aoki/client-runtime/state/shell";
+import { AuthSourceControlWriteScope } from "@aoki/contracts/auth";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";

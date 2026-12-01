@@ -4,20 +4,20 @@ import {
   hasIssueTrackerTeams,
   issueTrackerBindings,
   issueTrackerSummary,
-} from "@t3tools/client-runtime/state/issue-trackers";
+} from "@aoki/client-runtime/state/issue-trackers";
 import {
   sourceControlClients,
   sourceControlProviderName,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@aoki/client-runtime/source-control-clients";
 import {
   hasSourceControlHostSettings,
   sourceControlItemStatus,
-} from "@t3tools/client-runtime/source-control-hosts";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
-import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@aoki/client-runtime/source-control-hosts";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { isManagedSettingPath } from "@aoki/contracts/managedPolicy";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
+import type { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import { T, useGT, useMessages } from "gt-react-native";
 import { type ReactNode, useState } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

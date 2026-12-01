@@ -15,24 +15,24 @@ import {
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2Command,
   OrchestrationV2Run,
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as OpenCodeRuntime from "@t3tools/provider-opencode/server/OpenCodeRuntime";
-import * as OpenCode2Adapter from "@t3tools/provider-opencode/server/v2/adapter";
-import * as OpenCode2Client from "@t3tools/provider-opencode/server/v2/OpenCode2Client";
-import * as OpenCode2Server from "@t3tools/provider-opencode/server/v2/OpenCode2Server";
-import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
-import { AgentScope } from "@t3tools/shared/AgentScope";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import * as OpenCodeRuntime from "@aoki/provider-opencode/server/OpenCodeRuntime";
+import * as OpenCode2Adapter from "@aoki/provider-opencode/server/v2/adapter";
+import * as OpenCode2Client from "@aoki/provider-opencode/server/v2/OpenCode2Client";
+import * as OpenCode2Server from "@aoki/provider-opencode/server/v2/OpenCode2Server";
+import * as TestProviderHost from "@aoki/provider-testing/TestProviderHost";
+import { AgentScope } from "@aoki/shared/AgentScope";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -336,7 +336,7 @@ it.effect.each([
         Effect.fail(
           new WorktreeRecreateError({
             worktreePath: "/worktrees/gone",
-            branch: "t3/gone",
+            branch: "aoki/gone",
             cause: new Error("branch_checked_out_in_worktree"),
           }),
         ),
@@ -356,7 +356,7 @@ it.effect.each([
       modelSelection,
       runtimeMode: "full-access",
       interactionMode: "default",
-      branch: "t3/gone",
+      branch: "aoki/gone",
       worktreePath: "/worktrees/gone",
       createdBy: "user",
       creationSource: "web",

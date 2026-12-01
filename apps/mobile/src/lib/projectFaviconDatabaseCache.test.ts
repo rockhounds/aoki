@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { PROJECT_FAVICON_MAX_DATA_URL_LENGTH } from "@t3tools/client-runtime/project-favicon-cache";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { PROJECT_FAVICON_MAX_DATA_URL_LENGTH } from "@aoki/client-runtime/project-favicon-cache";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 
 const native = vi.hoisted(() => ({

@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/terminal-ghostty",
+  "name": "@aoki/terminal-ghostty",
   "private": true,
   "type": "module",
   "exports": {
@@ -16,7 +16,7 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
-    "@t3tools/contracts": "workspace:*",
-    "@t3tools/shared": "workspace:*"
+    "@aoki/contracts": "workspace:*",
+    "@aoki/shared": "workspace:*"
   }
 }

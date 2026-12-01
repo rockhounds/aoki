@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   pendingModelWritesAtom,
   withPendingModelWrites,
-} from "@t3tools/client-runtime/settings-save-queue";
+} from "@aoki/client-runtime/settings-save-queue";
 import {
   describeModelSetting,
   type ModelSettingKey,
@@ -10,9 +10,9 @@ import {
   skipTargetsWithoutModel,
   UNSET_MODEL_LABELS,
   unsetModelSetting,
-} from "@t3tools/client-runtime/settings-models";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/settings-models";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ServerSettingsPatch } from "@aoki/contracts/settings";
 import * as Atom from "effect/reactivity/Atom";
 import { useLayoutEffect, useRef } from "react";
 

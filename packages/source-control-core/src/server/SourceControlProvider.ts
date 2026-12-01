@@ -1,8 +1,8 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";
-import { trimAsciiWhitespace } from "@t3tools/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@t3tools/contracts/environment";
+import { trimAsciiWhitespace } from "@aoki/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@aoki/contracts/environment";
 import type {
   ChangeRequest,
   ChangeRequestState,
@@ -11,8 +11,8 @@ import type {
   SourceControlProviderKind,
   SourceControlRepositoryCloneUrls,
   SourceControlRepositoryVisibility,
-} from "@t3tools/contracts/sourceControl";
-import { decodeGitRemotePathSeparators } from "@t3tools/shared/git";
+} from "@aoki/contracts/sourceControl";
+import { decodeGitRemotePathSeparators } from "@aoki/shared/git";
 
 export interface SourceControlLinkSubject {
   readonly title: string;
@@ -149,7 +149,7 @@ export interface CreatedChangeRequest extends ChangeRequest {
  * the listing that follows in the same lookup; null means every call reads git itself.
  */
 export const BranchLookup = Context.Reference<object | null>(
-  "@t3tools/source-control-core/server/SourceControlProvider/BranchLookup",
+  "@aoki/source-control-core/server/SourceControlProvider/BranchLookup",
   { defaultValue: () => null },
 );
 
@@ -294,4 +294,4 @@ export class SourceControlProvider extends Context.Service<
       readonly force?: boolean;
     }) => Effect.Effect<void, SourceControlProviderError>;
   }
->()("@t3tools/source-control-core/server/SourceControlProvider") {}
+>()("@aoki/source-control-core/server/SourceControlProvider") {}

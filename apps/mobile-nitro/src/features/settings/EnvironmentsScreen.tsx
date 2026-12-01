@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { type EnvironmentPresentation, hostFreezeNotice } from "@t3tools/client-runtime/connection";
+import { type EnvironmentPresentation, hostFreezeNotice } from "@aoki/client-runtime/connection";
 import {
   availableCloudEnvironmentPresentation,
   type CloudEnvironmentDiscoveryState,
   cloudEnvironmentDiscoveryState,
-} from "@t3tools/client-runtime/cloud-environment-presentation";
+} from "@aoki/client-runtime/cloud-environment-presentation";
 import {
   ENVIRONMENT_ACTIONS,
   environmentListLine,
@@ -13,15 +13,15 @@ import {
   type EnvironmentAction,
   type EnvironmentTone,
   groupEnvironments,
-} from "@t3tools/client-runtime/environment-page";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
-import { pullRequestRoutingSummary } from "@t3tools/client-runtime/pull-request-routing-options";
-import type { Discovery } from "@t3tools/client-runtime/relay";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aoki/client-runtime/environment-page";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { MACHINE_SYMBOLS } from "@aoki/client-runtime/machine-symbols";
+import { pullRequestRoutingSummary } from "@aoki/client-runtime/pull-request-routing-options";
+import type { Discovery } from "@aoki/client-runtime/relay";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@aoki/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
 import * as Option from "effect/Option";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

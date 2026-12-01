@@ -1,23 +1,23 @@
-import { TrimmedNonEmptyString, TrimmedString } from "@t3tools/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@t3tools/contracts/environment";
+import { TrimmedNonEmptyString, TrimmedString } from "@aoki/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@aoki/contracts/environment";
 import type {
   PullRequestAction,
   PullRequestActor,
   PullRequestReferenceSigil,
   PullRequestReviewVerdict,
-} from "@t3tools/contracts/pullRequest";
-import { secretSetting } from "@t3tools/contracts/settings";
-import { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
+} from "@aoki/contracts/pullRequest";
+import { secretSetting } from "@aoki/contracts/settings";
+import { SettingsSecretValue } from "@aoki/contracts/settingsSecretValue";
 import {
   SourceControlProviderKind,
   type SourceControlProviderInfo,
-} from "@t3tools/contracts/sourceControl";
+} from "@aoki/contracts/sourceControl";
 import {
   canonicalRepositoryPath,
   normalizeGitRemoteUrl,
   parseGitRemoteRepository,
-} from "@t3tools/shared/git";
-import { userlessScpRemoteHost } from "@t3tools/shared/sourceControl";
+} from "@aoki/shared/git";
+import { userlessScpRemoteHost } from "@aoki/shared/sourceControl";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";

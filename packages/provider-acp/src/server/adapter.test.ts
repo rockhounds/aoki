@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { McpServerName } from "@t3tools/contracts/agentTools";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { McpServerName } from "@aoki/contracts/agentTools";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 
 import { acpMcpContext, acpUnnamedTextEndsInsideCode } from "./adapter.ts";
 
@@ -33,14 +33,14 @@ describe("acpMcpContext", () => {
           fingerprint: "",
         },
       },
-      { command: "/usr/bin/t3", entrypoint: undefined },
+      { command: "/usr/bin/aoki", entrypoint: undefined },
       true,
       undefined,
       undefined,
     );
     const bridged = context.servers.find((server) => server.name === "notes");
     expect(bridged).toMatchObject({
-      command: "/usr/bin/t3",
+      command: "/usr/bin/aoki",
       env: expect.arrayContaining([
         { name: "T3_ACP_MCP_ENDPOINT", value: `${endpoint}/up/notes` },
         { name: "T3_ACP_MCP_AUTHORIZATION", value: "Bearer session" },

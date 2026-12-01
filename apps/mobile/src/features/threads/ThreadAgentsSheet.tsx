@@ -14,27 +14,27 @@ import {
   pickCaptainRequest,
   sharedCaptainModel,
   type CaptainRequest,
-} from "@t3tools/client-runtime/state/captain";
-import { scopeThreadShell, type EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+} from "@aoki/client-runtime/state/captain";
+import { scopeThreadShell, type EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
 import {
   deriveThreadSubagentsOverview,
   hasAnyThreadSubagents,
   subagentThreadTarget,
   type SubagentThreadTarget,
   type ThreadSubagentOverviewRow,
-} from "@t3tools/client-runtime/state/thread-subagents";
-import type { SubagentWorkflowGroup } from "@t3tools/client-runtime/state/subagentRuntime";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+} from "@aoki/client-runtime/state/thread-subagents";
+import type { SubagentWorkflowGroup } from "@aoki/client-runtime/state/subagentRuntime";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { EnvironmentId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
 import {
   isOrchestrationV2WorkActive,
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import { deriveSubagentElapsedMs } from "@t3tools/shared/orchestrationTiming";
-import { formatDuration, formatLiveDuration } from "@t3tools/shared/orchestrationTimingCopy";
+} from "@aoki/contracts/orchestrationV2";
+import { deriveSubagentElapsedMs } from "@aoki/shared/orchestrationTiming";
+import { formatDuration, formatLiveDuration } from "@aoki/shared/orchestrationTimingCopy";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import * as DateTime from "effect/DateTime";
 import * as Atom from "effect/reactivity/Atom";
@@ -740,7 +740,7 @@ function AgentRowBody(props: {
         <>
           <Text
             textRole="label"
-            className={cn("shrink-0 font-t3-medium", SUBAGENT_TONE_TEXT_CLASS[presentation.tone])}
+            className={cn("shrink-0 font-aoki-medium", SUBAGENT_TONE_TEXT_CLASS[presentation.tone])}
           >
             {presentation.statusLabel}
           </Text>

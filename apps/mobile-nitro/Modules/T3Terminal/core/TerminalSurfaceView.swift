@@ -1,7 +1,7 @@
 internal import Foundation
 public import UIKit
 
-// apps/mobile's T3TerminalView (modules/t3-terminal/ios), off Expo: a plain UIView whose events
+// apps/mobile's T3TerminalView (modules/aoki-terminal/ios), off Expo: a plain UIView whose events
 // are closures, fed only by streamed output (no initialBuffer prop), that keeps its own grid above
 // the keyboard and owns the keyboard accessory bar.
 
@@ -245,7 +245,7 @@ public final class TerminalSurfaceView: UIView, UITextFieldDelegate, UIEditMenuI
 
   public var terminalKey: String = "" {
     didSet {
-      accessibilityIdentifier = "t3-terminal-\(terminalKey)"
+      accessibilityIdentifier = "aoki-terminal-\(terminalKey)"
       if oldValue != terminalKey {
         streamedOutput = nil
         resetSurface()

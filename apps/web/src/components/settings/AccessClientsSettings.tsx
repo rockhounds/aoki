@@ -22,22 +22,22 @@ import {
   otherClientsTargets,
   sessionRevocationCopy,
   withUnansweredPlaces,
-} from "@t3tools/client-runtime/access-matrix";
-import { toServerClock } from "@t3tools/client-runtime/clock";
+} from "@aoki/client-runtime/access-matrix";
+import { toServerClock } from "@aoki/client-runtime/clock";
 import {
   isConnectClientSession,
   revokesConnectDevices,
-} from "@t3tools/client-runtime/environment-access";
+} from "@aoki/client-runtime/environment-access";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessWriteScope, type AuthEnvironmentScope } from "@t3tools/contracts/auth";
-import type { AdvertisedEndpoint } from "@t3tools/contracts/remoteAccess";
-import { matrixState, matrixStateLabel } from "@t3tools/client-runtime/environment-matrix";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/state/runtime";
+import { AuthAccessWriteScope, type AuthEnvironmentScope } from "@aoki/contracts/auth";
+import type { AdvertisedEndpoint } from "@aoki/contracts/remoteAccess";
+import { matrixState, matrixStateLabel } from "@aoki/client-runtime/environment-matrix";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import { T, useGT, useMessages } from "gt-react";
 import {
   BotIcon,

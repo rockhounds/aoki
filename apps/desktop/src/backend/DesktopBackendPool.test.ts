@@ -1,8 +1,8 @@
 import * as NodeSqlite from "node:sqlite";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@t3tools/contracts/desktopBootstrap";
-import * as NetService from "@t3tools/shared/Net";
+import { SERVER_EXIT_CODE_STATE_DIR_OWNED } from "@aoki/contracts/desktopBootstrap";
+import * as NetService from "@aoki/shared/Net";
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -184,7 +184,7 @@ function layerPool(
           runningUnderArm64Translation: false,
         }).pipe(
           Layer.provide(
-            Layer.mergeAll(Path.layer, DesktopConfig.layerTest({ T3CODE_HOME: homeDirectory })),
+            Layer.mergeAll(Path.layer, DesktopConfig.layerTest({ AOKI_HOME: homeDirectory })),
           ),
           Layer.orDie,
         ),
@@ -430,18 +430,18 @@ describe("DesktopBackendPool", () => {
       }),
   );
 
-  it.effect("names the WSL distro's T3 home when a WSL primary finds it owned", () =>
+  it.effect("names the WSL distro's Aoki home when a WSL primary finds it owned", () =>
     Effect.gen(function* () {
       const errorBox = yield* Deferred.make<string>();
       yield* Effect.gen(function* () {
         yield* (yield* (yield* DesktopBackendPool.DesktopBackendPool).primary).start;
         const message = yield* Deferred.await(errorBox);
-        assert.include(message, '--base-dir "/home/me/.t3"');
+        assert.include(message, '--base-dir "/home/me/.aoki"');
         assert.notInclude(message, "/test-home");
       }).pipe(
         Effect.provide(
           layerPool(Ref.makeUnsafe("WSL (Ubuntu)"), {
-            config: { ...runningConfig, runningDistro: "Ubuntu", wslT3Home: "/home/me/.t3" },
+            config: { ...runningConfig, runningDistro: "Ubuntu", wslT3Home: "/home/me/.aoki" },
             fileSystem: {
               exists: () => Effect.succeed(true),
               readFileString: (path) => Effect.die(`read the desktop home's ${path}`),
@@ -465,7 +465,7 @@ describe("DesktopBackendPool", () => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const homeDirectory = yield* fs.makeTempDirectoryScoped({ prefix: "t3-desktop-pool-" });
+        const homeDirectory = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-desktop-pool-" });
         const stateDir = path.join(homeDirectory, "userdata");
         yield* fs.makeDirectory(stateDir);
         const recordOwner = fs.writeFileString(
@@ -514,7 +514,7 @@ describe("DesktopBackendPool", () => {
                   return { response: buttons.indexOf(choice), checkboxChecked: false };
                 }),
               onErrorBox: (_title, content) => {
-                assert.include(content, `t3 service uninstall --base-dir "${homeDirectory}"`);
+                assert.include(content, `aoki service uninstall --base-dir "${homeDirectory}"`);
                 return Deferred.succeed(ended, "uninstall advice").pipe(Effect.asVoid);
               },
               onQuit: Deferred.succeed(ended, "quit").pipe(Effect.asVoid),

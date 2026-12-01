@@ -1,12 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { ThreadStructureTurnItem } from "@t3tools/client-runtime/state/shell";
-import {
-  ContextTransferId,
-  ProviderThreadId,
-  RunId,
-  ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { OrchestrationV2ProviderTurnTokenUsage } from "@t3tools/contracts/orchestrationV2";
+import type { ThreadStructureTurnItem } from "@aoki/client-runtime/state/shell";
+import { ContextTransferId, ProviderThreadId, RunId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { OrchestrationV2ProviderTurnTokenUsage } from "@aoki/contracts/orchestrationV2";
 import * as Schema from "effect/Schema";
 import { formatContextWindowCompactionMessage } from "../components/chat/compaction.logic";
 import * as DateTime from "effect/DateTime";
@@ -16,7 +11,7 @@ import {
   deriveLatestContextWindowSnapshot,
   latestProviderTurnTokenUsage,
   shouldOfferResumeCompaction,
-} from "@t3tools/client-runtime/state/context-window";
+} from "@aoki/client-runtime/state/context-window";
 
 const decodeTokenUsage = Schema.decodeSync(OrchestrationV2ProviderTurnTokenUsage);
 

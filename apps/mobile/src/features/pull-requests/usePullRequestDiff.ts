@@ -1,6 +1,6 @@
-import type { ChangeRequestTerminology } from "@t3tools/client-runtime/source-control-clients";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestListEntry, PullRequestSummary } from "@t3tools/contracts/pullRequest";
+import type { ChangeRequestTerminology } from "@aoki/client-runtime/source-control-clients";
+import { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { PullRequestListEntry, PullRequestSummary } from "@aoki/contracts/pullRequest";
 import { RegistryContext, useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -87,7 +87,7 @@ export function usePullRequestDiffEntry(navigation: {
   ) => () => void;
 }) {
   const [ready, setReady] = useState(false);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- subscribes to navigator transition events and frames to defer the diff until the opening transition ends
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- subscribes to navigator transition events and frames to defer the diff until the opening transition ends
   useLayoutEffect(() => {
     if (ready) return;
     let opening = false;

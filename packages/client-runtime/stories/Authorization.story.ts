@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
-import { AuthAccessTokenType } from "@t3tools/contracts/auth";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+import { AuthAccessTokenType } from "@aoki/contracts/auth";
+import { WS_METHODS } from "@aoki/contracts/rpc";
 import * as Deferred from "effect/Deferred";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

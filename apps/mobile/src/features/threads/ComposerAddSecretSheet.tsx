@@ -8,16 +8,16 @@ import {
   secretRequestPrivacyNote,
   secretRequestReference,
   type SecretRequestSource,
-} from "@t3tools/client-runtime/secret-request";
+} from "@aoki/client-runtime/secret-request";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
-import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { SecretProviderId } from "@t3tools/contracts/secretReference";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/state/runtime";
+import { hasFeatureFlag } from "@aoki/client-runtime/state/server";
+import { AuthProvidersManageScope } from "@aoki/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { SecretProviderId } from "@aoki/contracts/secretReference";
+import type { ServerSettings } from "@aoki/contracts/settings";
 import { useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
@@ -145,7 +145,7 @@ export function ComposerAddSecretSheet(props: {
           {secretRequestPrivacyNote({ delivery: "file" }, m)}
         </Text>
         <View className="gap-1.5">
-          <Text className="font-t3-medium text-sm text-foreground-muted">
+          <Text className="font-aoki-medium text-sm text-foreground-muted">
             {gt({ context: "noun, the secret's value" })`Value`}
           </Text>
           {sources.length > 0 ? (
@@ -212,7 +212,7 @@ export function ComposerAddSecretSheet(props: {
           )}
         </View>
         <View className="gap-1.5">
-          <Text className="font-t3-medium text-sm text-foreground-muted">
+          <Text className="font-aoki-medium text-sm text-foreground-muted">
             {gt({ context: "the secret's variable name" })`Name`}
           </Text>
           <TextInput

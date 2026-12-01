@@ -1,4 +1,4 @@
-import { scheduledTaskEffectiveIntervalMs } from "@t3tools/contracts/scheduledTask";
+import { scheduledTaskEffectiveIntervalMs } from "@aoki/contracts/scheduledTask";
 import { mSource, msg, plural, part, select } from "gt-react-native";
 
 import type { MessageResolver } from "../../i18n/messages";

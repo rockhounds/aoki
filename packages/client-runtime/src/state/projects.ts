@@ -6,7 +6,7 @@ import {
   normalizeProjectPathForComparison,
   normalizeProjectPathForDispatch,
   trimTrailingPathSeparators,
-} from "@t3tools/shared/path";
+} from "@aoki/shared/path";
 
 export { normalizeProjectPathForComparison };
 

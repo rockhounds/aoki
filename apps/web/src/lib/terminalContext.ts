@@ -1,10 +1,10 @@
-import { draftPromptPreview } from "@t3tools/client-runtime/composer-editor/inline-context-references";
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import { draftPromptPreview } from "@aoki/client-runtime/composer-editor/inline-context-references";
+import type { ThreadId } from "@aoki/contracts/baseSchemas";
 import { msg } from "gt-react";
 import {
   formatComposerContextReference,
   toKindScopedComposerContextId,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aoki/shared/composerContextReferences";
 import type { MessageResolver } from "~/i18n/messages";
 
 export interface TerminalContextSelection {

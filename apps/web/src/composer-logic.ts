@@ -1,20 +1,20 @@
 import "./composer-markdown-math";
-import type { ClientSettings } from "@t3tools/contracts/settings";
-import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
-import { composerRequiresModifier } from "@t3tools/client-runtime/composer-shortcut-context";
-import type { ComposerPathSearchTarget } from "@t3tools/client-runtime/state/threads";
+import type { ClientSettings } from "@aoki/contracts/settings";
+import type { AssistantCitation } from "@aoki/contracts/assistantCitations";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ResolvedKeybindingsConfig } from "@aoki/contracts/keybindings";
+import { composerRequiresModifier } from "@aoki/client-runtime/composer-shortcut-context";
+import type { ComposerPathSearchTarget } from "@aoki/client-runtime/state/threads";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@t3tools/shared/assistantCitations";
-import type { ComposerContextReferenceOccurrence } from "@t3tools/shared/composerContextReferences";
-import { detectComposerTrigger, type ComposerTrigger } from "@t3tools/shared/composerTrigger";
+} from "@aoki/shared/assistantCitations";
+import type { ComposerContextReferenceOccurrence } from "@aoki/shared/composerContextReferences";
+import { detectComposerTrigger, type ComposerTrigger } from "@aoki/shared/composerTrigger";
 import {
   splitPromptIntoComposerSegments,
   type ComposerPromptSegment,
-} from "@t3tools/client-runtime/composer-editor/mentions";
+} from "@aoki/client-runtime/composer-editor/mentions";
 
 import {
   resolveShortcutCommand,
@@ -26,7 +26,7 @@ export {
   detectComposerTrigger,
   type ComposerTrigger,
   type ComposerTriggerKind,
-} from "@t3tools/shared/composerTrigger";
+} from "@aoki/shared/composerTrigger";
 export type ComposerSlashCommand =
   | "model"
   | "secret"
@@ -306,4 +306,4 @@ export function extendReplacementRangeForTrailingSpace(
   return text[rangeEnd] === " " ? rangeEnd + 1 : rangeEnd;
 }
 
-export { replaceTextRange } from "@t3tools/shared/composerTrigger";
+export { replaceTextRange } from "@aoki/shared/composerTrigger";

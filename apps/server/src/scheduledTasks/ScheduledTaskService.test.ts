@@ -13,14 +13,14 @@ import {
   SecretRef,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE } from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/baseSchemas";
+import { ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE } from "@aoki/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import {
   reportedScheduledRunStatus,
   ScheduledTaskError,
   type ScheduledTaskUpsertInput,
-} from "@t3tools/contracts/scheduledTask";
+} from "@aoki/contracts/scheduledTask";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -1349,7 +1349,7 @@ it.effect("a one-time run whose worktree fetch cannot reach the remote is tried 
     const sql = yield* SqlClient.SqlClient;
     const fs = yield* FileSystem.FileSystem;
     const git = yield* GitVcsDriver.GitVcsDriver;
-    const repo = yield* fs.realPath(yield* fs.makeTempDirectoryScoped({ prefix: "t3-sched-" }));
+    const repo = yield* fs.realPath(yield* fs.makeTempDirectoryScoped({ prefix: "aoki-sched-" }));
     for (const args of [
       ["init", "-b", "main"],
       ["config", "user.email", "schedule@example.test"],
@@ -1396,7 +1396,7 @@ it.effect("a one-time run whose worktree fetch cannot reach the remote is tried 
     Effect.scoped,
     Effect.provide(
       GitVcsDriver.layer.pipe(
-        Layer.provideMerge(ServerConfig.layerTest("/repo", { prefix: "t3-sched-git-" })),
+        Layer.provideMerge(ServerConfig.layerTest("/repo", { prefix: "aoki-sched-git-" })),
         Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
         Layer.merge(SqlitePersistence.layerMemory),
       ),

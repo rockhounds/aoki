@@ -1,9 +1,9 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import type {
   VcsListRefsResult,
   VcsRef as ContractVcsRef,
   VcsStatusResult,
-} from "@t3tools/contracts/git";
+} from "@aoki/contracts/git";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 export interface VcsRefTarget {

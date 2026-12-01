@@ -12,14 +12,14 @@ import * as Effect from "effect/Effect";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
-import { TextGenerationError } from "@t3tools/contracts/git";
-import type { ProviderSetupError } from "@t3tools/contracts/providerSetup";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
+import { TextGenerationError } from "@aoki/contracts/git";
+import type { ProviderSetupError } from "@aoki/contracts/providerSetup";
+import type { ServerProviderModel } from "@aoki/contracts/server";
 import type { CursorSettings } from "../settings.ts";
 
-import { isProviderNativeImageAttachment } from "@t3tools/provider-core/server/attachmentPrompt";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import * as TextGenerationOperations from "@t3tools/provider-core/server/textGenerationOperations";
+import { isProviderNativeImageAttachment } from "@aoki/provider-core/server/attachmentPrompt";
+import * as ProviderHost from "@aoki/provider-core/server/ProviderHost";
+import * as TextGenerationOperations from "@aoki/provider-core/server/textGenerationOperations";
 import {
   checkoutInvestigationRequest,
   makeCheckoutInvestigation,
@@ -29,8 +29,8 @@ import type { CursorAuth } from "./auth.ts";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import { cursorLimitKind } from "./limitFailure.ts";
 import * as CursorSdk from "./CursorSdk.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { imageMimeTypeFromBytes } from "@aoki/shared/image";
 import { workerHomeDirectory } from "./workerEnvironment.ts";
 
 const CURSOR_TIMEOUT_MS = 180_000;
@@ -250,7 +250,7 @@ export const makeCursorTextGeneration = Effect.fn("makeCursorTextGeneration")(fu
     if (!cursorSettings.enabled) {
       return yield* new TextGenerationError({
         operation,
-        detail: "Grok Build is disabled in T3 Code settings.",
+        detail: "Grok Build is disabled in Aoki settings.",
       });
     }
 

@@ -3,8 +3,8 @@ import {
   providerAccentTagColors,
   providerInstanceInitials,
   providerInstanceTabMetrics,
-} from "@t3tools/client-runtime/state/provider-instance-display";
-import { resolveOfficialAcpRegistryIconUrl } from "@t3tools/contracts/acpRegistry";
+} from "@aoki/client-runtime/state/provider-instance-display";
+import { resolveOfficialAcpRegistryIconUrl } from "@aoki/contracts/acpRegistry";
 import { memo } from "react";
 import { Image, type ImageStyleProps, Text, View } from "nitro-ui-renderer";
 

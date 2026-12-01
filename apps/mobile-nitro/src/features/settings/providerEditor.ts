@@ -1,7 +1,7 @@
-import type { ProviderInstanceDraft } from "@t3tools/client-runtime/provider-instance-draft";
-import type { ProviderInstanceDescription } from "@t3tools/client-runtime/provider-instance-settings";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ProviderInstanceDraft } from "@aoki/client-runtime/provider-instance-draft";
+import type { ProviderInstanceDescription } from "@aoki/client-runtime/provider-instance-settings";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import { useLayoutEffect } from "react";
 
 import type { SettingsTarget } from "./EnvironmentPicker.tsx";

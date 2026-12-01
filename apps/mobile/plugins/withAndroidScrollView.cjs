@@ -10,7 +10,7 @@ module.exports = function withAndroidScrollView(config) {
     }
     config.modResults.contents = config.modResults.contents.replace(
       PACKAGE_LIST,
-      `${PACKAGE_LIST}\n          add(0, expo.modules.t3nativecontrols.T3ScrollViewPackage())`,
+      `${PACKAGE_LIST}\n          add(0, expo.modules.aokinativecontrols.AokiScrollViewPackage())`,
     );
     return config;
   });

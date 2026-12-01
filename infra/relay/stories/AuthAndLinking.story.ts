@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
-import type { RelayEnvironmentLinkProofPayload } from "@t3tools/contracts/relay";
-import { hostKeyThumbprint } from "@t3tools/shared/hostRequest";
-import { decodeRelayJwt } from "@t3tools/shared/relayJwt";
+import type { RelayEnvironmentLinkProofPayload } from "@aoki/contracts/relay";
+import { hostKeyThumbprint } from "@aoki/shared/hostRequest";
+import { decodeRelayJwt } from "@aoki/shared/relayJwt";
 import { eq, sql } from "drizzle-orm";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

@@ -8,20 +8,20 @@ import {
   type EnvironmentPresentation,
   pendingRouteOrder,
   type SupervisorConnectionState,
-} from "@t3tools/client-runtime/connection";
+} from "@aoki/client-runtime/connection";
 import {
   CONNECTION_ROUTE_ICONS,
   connectionRouteStatus,
   isReachedPastTunnel,
-} from "@t3tools/client-runtime/environment-page";
+} from "@aoki/client-runtime/environment-page";
 import {
   dropIndex,
   gapShift,
   type RowPlace,
   sameRowOrder,
-} from "@t3tools/client-runtime/grouped-row-drag";
-import { Discovery } from "@t3tools/client-runtime/relay";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/grouped-row-drag";
+import { Discovery } from "@aoki/client-runtime/relay";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Haptics from "expo-haptics";
 import { useGT, useMessages } from "gt-react-native";
 import { useEffect, useEffectEvent, useState } from "react";
@@ -66,7 +66,7 @@ export function EnvironmentRoutesSection(props: {
   );
   const asksAboutTunnel = isReachedPastTunnel(entry, active) && listed;
   const checkTunnel = useEffectEvent((id: EnvironmentId) => void check(id));
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a launch does not ask T3 Connect about the tunnels of machines that are connected another way, so the page that shows one does
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- a launch does not ask T3 Connect about the tunnels of machines that are connected another way, so the page that shows one does
   useEffect(() => {
     if (asksAboutTunnel) checkTunnel(environmentId);
   }, [asksAboutTunnel, environmentId]);

@@ -6,12 +6,12 @@
  */
 import * as NodeModule from "node:module";
 
-import type { ManagedPolicyDocument } from "@t3tools/contracts/managedPolicy";
+import type { ManagedPolicyDocument } from "@aoki/contracts/managedPolicy";
 import {
   layerWindowsRegistry,
   ManagedPolicyFileError,
   readManagedPolicy,
-} from "@t3tools/shared/managedPolicyFile";
+} from "@aoki/shared/managedPolicyFile";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -30,7 +30,7 @@ export class DesktopManagedPolicy extends Context.Service<
     /** The policy on this machine, undefined without one; fails when it cannot be used. */
     readonly read: Effect.Effect<FoundPolicy, ManagedPolicyFileError>;
   }
->()("@t3tools/desktop/app/DesktopManagedPolicy") {}
+>()("@aoki/desktop/app/DesktopManagedPolicy") {}
 
 // Chromium trusts the certificates the OS does, which a corporate proxy may rely on; Node does not.
 // It works only once Electron is ready, and layers read the policy before that.

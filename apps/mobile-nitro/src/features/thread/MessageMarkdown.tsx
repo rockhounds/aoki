@@ -1,23 +1,23 @@
-import { mayContainNativeAppLink } from "@t3tools/client-runtime/app-links";
+import { mayContainNativeAppLink } from "@aoki/client-runtime/app-links";
 import { useAtomValue } from "@effect/atom-react";
-import type { AssetResource } from "@t3tools/contracts/assets";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { AssetResource } from "@aoki/contracts/assets";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import type {
   OrchestrationV2MessageMediaSizes,
   OrchestrationV2ProjectedTurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import type { CodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplates";
-import { markdownImageSizeKey } from "@t3tools/shared/markdownLinks";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { resolveLinkedThreadOpen } from "@t3tools/client-runtime/linked-thread";
-import { formatFilePathForClipboard } from "@t3tools/client-runtime/media-actions";
-import { projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
+} from "@aoki/contracts/orchestrationV2";
+import type { CodexArtifactTemplate } from "@aoki/shared/codexArtifactTemplates";
+import { markdownImageSizeKey } from "@aoki/shared/markdownLinks";
+import { offersLinkedEnvironments } from "@aoki/client-runtime/link-request";
+import { resolveLinkedThreadOpen } from "@aoki/client-runtime/linked-thread";
+import { formatFilePathForClipboard } from "@aoki/client-runtime/media-actions";
+import { projectPanelPath } from "@aoki/client-runtime/project-entry-path";
 import {
   findLatestTurnChangingFile,
   type ThreadCheckpointSummary,
-} from "@t3tools/client-runtime/state/thread-checkpoints";
-import { executeAtomQuery } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/thread-checkpoints";
+import { executeAtomQuery } from "@aoki/client-runtime/state/runtime";
 import {
   agentDelegateWorktrees,
   agentGitDirectories,
@@ -25,23 +25,23 @@ import {
   findReplyFileBeyondWorkspacePath,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@t3tools/client-runtime/workspace-basename-lookup";
-import { workspaceAssetResource } from "@t3tools/client-runtime/workspace-asset-resource";
-import { renderCodexInlineDirectivesAsMarkdown } from "@t3tools/shared/codexMarkdownDirectives";
-import { resolveMarkdownLinkPath, resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
-import { hostPreviewMimeTypeFromExtension } from "@t3tools/shared/filePreview";
+} from "@aoki/client-runtime/workspace-basename-lookup";
+import { workspaceAssetResource } from "@aoki/client-runtime/workspace-asset-resource";
+import { renderCodexInlineDirectivesAsMarkdown } from "@aoki/shared/codexMarkdownDirectives";
+import { resolveMarkdownLinkPath, resolvePathLinkTarget } from "@aoki/shared/fileLinks";
+import { hostPreviewMimeTypeFromExtension } from "@aoki/shared/filePreview";
 import {
   fileBasename,
   isAbsolutePath,
   resolveWorkspaceFilePath,
   workspaceRelativeFilePath,
-} from "@t3tools/shared/path";
+} from "@aoki/shared/path";
 import {
   hostedThreadLink,
   parseThreadLinkHref,
   type ThreadLink,
   threadLinkCandidates,
-} from "@t3tools/shared/threadLinks";
+} from "@aoki/shared/threadLinks";
 import { msg } from "gt-i18n";
 import {
   createContext,
@@ -422,7 +422,7 @@ export function openThreadLink(navigation: Navigation, via: ScopedThreadRef, lin
   );
 }
 
-// The environment's own server serves T3 Code, so its thread routes open in the app.
+// The environment's own server serves Aoki, so its thread routes open in the app.
 function readEnvironmentAppOrigins(environmentId: EnvironmentId): ReadonlyArray<string> {
   const connection = appAtomRegistry.get(
     environmentSession.preparedConnectionValueAtom(environmentId),

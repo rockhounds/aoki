@@ -1,6 +1,6 @@
-import { providerClients } from "@t3tools/client-runtime/provider-clients";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { UsageLimitsReport } from "@t3tools/contracts/providerUsageLimits";
+import { providerClients } from "@aoki/client-runtime/provider-clients";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { UsageLimitsReport } from "@aoki/contracts/providerUsageLimits";
 import { T, useGT } from "gt-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 

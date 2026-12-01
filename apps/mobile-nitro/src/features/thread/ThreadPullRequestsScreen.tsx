@@ -1,28 +1,28 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   pullRequestLinkProject,
   resolveLinkPullRequestInput,
-} from "@t3tools/client-runtime/pull-request-link-input";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+} from "@aoki/client-runtime/pull-request-link-input";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import {
   canStartThreadPullRequestWatch,
   planThreadPullRequestMutation,
-} from "@t3tools/client-runtime/thread-pull-request-compatibility";
+} from "@aoki/client-runtime/thread-pull-request-compatibility";
 import {
   openFirstPullRequestListLines,
   type PullRequestListLine,
   threadPullRequestKeyOf,
-} from "@t3tools/client-runtime/thread-pull-requests";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+} from "@aoki/client-runtime/thread-pull-requests";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
 import { msg, select } from "gt-i18n";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

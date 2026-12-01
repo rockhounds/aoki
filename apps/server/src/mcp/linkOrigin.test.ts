@@ -14,16 +14,16 @@ import {
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   type OrchestrationV2Run,
   type ThreadGroup,
   withMessageSenderNote,
-} from "@t3tools/contracts/orchestrationV2";
-import type { OrchestratorMcpThreadListResult } from "@t3tools/contracts/orchestratorMcp";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import { makeSubagentChildThread } from "@t3tools/provider-core/server/subagentProjection";
+} from "@aoki/contracts/orchestrationV2";
+import type { OrchestratorMcpThreadListResult } from "@aoki/contracts/orchestratorMcp";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import { makeSubagentChildThread } from "@aoki/provider-core/server/subagentProjection";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -79,7 +79,7 @@ const adapter: ProviderAdapter.ProviderAdapter["Service"] = {
 
 const makeTestLayer = () => {
   const layerDatabase = SqlitePersistence.layerMemory.pipe(Layer.provide(NodeServices.layer));
-  const layerConfig = ServerConfig.layerTest(process.cwd(), { prefix: "t3-link-origin-" }).pipe(
+  const layerConfig = ServerConfig.layerTest(process.cwd(), { prefix: "aoki-link-origin-" }).pipe(
     Layer.provide(NodeServices.layer),
   );
   const layerSettings = ServerSettings.layerTest();
@@ -185,8 +185,8 @@ const makeTestLayer = () => {
         type: "project.created",
         payload: {
           projectId,
-          title: "t3code",
-          workspaceRoot: "/p/t3code",
+          title: "aoki",
+          workspaceRoot: "/p/aoki",
           defaultModelSelection: null,
           scripts: [],
           createdAt: "2026-10-18T00:00:00.000Z",
@@ -229,7 +229,7 @@ const clientScope = (
   environmentId: EnvironmentId.make("environment:box"),
   requestNamespace: `client:${sessionId}`,
   thread: undefined,
-  client: { sessionId, label: `T3 Code · ${sessionId}`, access, linked },
+  client: { sessionId, label: `Aoki · ${sessionId}`, access, linked },
   capabilities: new Set(["orchestration", "worktree", "pull-requests"]),
   issuedAt: 0,
 });
@@ -384,7 +384,7 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       const shell = yield* projections.getThreadShell(launched);
       assert.deepEqual(shell?.linkOrigin, {
         sessionId: "laptop",
-        label: "T3 Code · laptop",
+        label: "Aoki · laptop",
         access: "auto",
       });
 
@@ -480,7 +480,7 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       assert.isDefined(first);
       assert.equal(
         withMessageSenderNote(first!, first!.text),
-        '[T3 Code: the agent in T3 thread "thread:laptop-parent" on another environment "environment-laptop" sent this message, not the user. You are running on the machine it was sent to, not on that environment.]\n\nDo the work.',
+        '[Aoki: the agent in Aoki thread "thread:laptop-parent" on another environment "environment-laptop" sent this message, not the user. You are running on the machine it was sent to, not on that environment.]\n\nDo the work.',
       );
     }),
   );
@@ -914,12 +914,14 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       const launched = yield* launch(trusted, "Started from the desk");
       assert.deepEqual((yield* projections.getThreadShell(launched))?.linkOrigin, {
         sessionId: "trusted",
-        label: "T3 Code · trusted",
+        label: "Aoki · trusted",
         access: "full-access",
       });
 
       const fs = yield* FileSystem.FileSystem;
-      const newProjectRoot = yield* fs.makeTempDirectoryScoped({ prefix: "t3-link-origin-proj-" });
+      const newProjectRoot = yield* fs.makeTempDirectoryScoped({
+        prefix: "aoki-link-origin-proj-",
+      });
       const renamed = yield* call(trusted, "t3_thread_update", {
         threadId: users,
         action: "rename",
@@ -928,7 +930,7 @@ it.layer(makeTestLayer())("work a link starts", (it) => {
       assert.equal(renamed.isError, false, JSON.stringify(renamed.content));
       for (const [name, args] of [
         ["t3_project_update", { projectId, title: "The desk's now" }],
-        ["t3_project_create", { title: "t3code-desk", workspaceRoot: newProjectRoot }],
+        ["t3_project_create", { title: "aoki-desk", workspaceRoot: newProjectRoot }],
       ] as const) {
         const changed = yield* call(trusted, name, args);
         assert.equal(changed.isError, false, `${name}: ${JSON.stringify(changed.content)}`);

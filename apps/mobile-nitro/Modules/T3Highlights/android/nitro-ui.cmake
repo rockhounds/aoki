@@ -1,7 +1,7 @@
 set(T3H_LEXER "${CMAKE_CURRENT_LIST_DIR}/../lexer")
 
 add_library(T3HighlightsLexer STATIC
-  "${T3H_LEXER}/t3_highlights.c"
+  "${T3H_LEXER}/aoki_highlights.c"
   "${T3H_LEXER}/Vendor/highlights/highlights.c"
   "${T3H_LEXER}/Vendor/wasm2c/wasm-rt-impl.c"
   "${T3H_LEXER}/Vendor/wasm2c/wasm-rt-mem-impl.c"

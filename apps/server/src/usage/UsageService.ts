@@ -7,12 +7,12 @@ import {
   defaultInstanceIdForDriver,
   ProviderInstanceId,
   type ProviderInstanceConfig,
-} from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/providerInstance";
 import {
   providerInstanceConfigEnabledFlag,
   resolveProviderInstanceEnabled,
   type ServerSettings as ServerSettingsValue,
-} from "@t3tools/contracts/settings";
+} from "@aoki/contracts/settings";
 import {
   type UsageAccessRequest,
   type UsageProviderKind,
@@ -22,9 +22,9 @@ import {
   USAGE_CONTRACT_VERSION,
   UsageSummary,
   UsageReadError,
-} from "@t3tools/contracts/usage";
-import { readOnly } from "@t3tools/shared/nodeSqliteClient";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@aoki/contracts/usage";
+import { readOnly } from "@aoki/shared/nodeSqliteClient";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -50,20 +50,20 @@ import * as SqlClient from "effect/sql/SqlClient";
 import {
   sweepStaleAtomicWriteDirectories,
   writeFileStringAtomically,
-} from "@t3tools/shared/atomicWrite";
-import { formatMalformedUsageWarning } from "@t3tools/shared/usageFormat";
+} from "@aoki/shared/atomicWrite";
+import { formatMalformedUsageWarning } from "@aoki/shared/usageFormat";
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { BUILT_IN_USAGE_DRIVERS, type BuiltInUsageReadersEnv } from "../provider/builtInDrivers.ts";
-import type { ProviderDriver } from "@t3tools/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
+import type { ProviderDriver } from "@aoki/provider-core/server/driver";
+import { mergeProviderInstanceEnvironment } from "@aoki/provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@aoki/provider-core/server/pathExpansion";
 import type {
   ProviderUsageInstance,
   ProviderUsageScan,
   TranscriptUsageFormat,
   UsageRecord,
-} from "@t3tools/provider-core/server/usage";
+} from "@aoki/provider-core/server/usage";
 import { grokUsageFormat } from "./grokTranscriptUsage.ts";
 import { fillAccountGaps } from "./recordedTurnUsage.ts";
 import {
@@ -83,7 +83,7 @@ import {
   type RateTable,
   lookupRate,
 } from "./usagePricing.ts";
-import { piLaunchSessionDir } from "@t3tools/provider-pi/server/usage";
+import { piLaunchSessionDir } from "@aoki/provider-pi/server/usage";
 import {
   DESKTOP_HOST_SCOPE_ENV,
   hashCacheDiscriminator,
@@ -385,7 +385,7 @@ export class UsageService extends Context.Service<
     readonly refreshRates: Effect.Effect<UsagePricing>;
     readonly readRates: Effect.Effect<RateTable | null>;
   }
->()("t3/usage/UsageService") {}
+>()("aoki/usage/UsageService") {}
 
 export const make = Effect.gen(function* () {
   const serviceScope = yield* Effect.scope;
@@ -398,8 +398,8 @@ export const make = Effect.gen(function* () {
   const hostEnvironment = yield* HostProcess.Environment;
   const hostPlatform = yield* HostProcess.Platform;
 
-  // Without them usage still adds up, only not how much of it T3 Code ran. An imported session ran
-  // elsewhere until T3 Code resumes it, and then a run attempt names it.
+  // Without them usage still adds up, only not how much of it Aoki ran. An imported session ran
+  // elsewhere until Aoki resumes it, and then a run attempt names it.
   const readT3Sessions = sql<{ readonly sessionId: string; readonly driver: string | null }>`
     SELECT json_extract(payload_json, '$.nativeThreadRef.nativeId') AS "sessionId", driver
     FROM orchestration_v2_projection_provider_threads
@@ -436,7 +436,7 @@ export const make = Effect.gen(function* () {
       return { t3Sessions, t3ProviderSessions };
     }),
     Effect.catchCause((cause) =>
-      Effect.logWarning("Could not read which sessions T3 Code ran", cause).pipe(Effect.as({})),
+      Effect.logWarning("Could not read which sessions Aoki ran", cause).pipe(Effect.as({})),
     ),
     Effect.withSpan("UsageService.readT3Sessions"),
   );
@@ -645,7 +645,7 @@ export const make = Effect.gen(function* () {
       Effect.provideService(Path.Path, path),
     );
   const hostIdPath = path.join(config.baseDir, "usage-host-id");
-  const explicitHostId = hostEnvironment["T3CODE_HOST_ID"]?.trim();
+  const explicitHostId = hostEnvironment["AOKI_HOST_ID"]?.trim();
   const hostId =
     explicitHostId ||
     (yield* fileSystem.readFileString(hostIdPath).pipe(

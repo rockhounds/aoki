@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import { isViewedPressAnswered } from "@t3tools/client-runtime/pull-request-files-viewed";
-import { executeAtomQuery, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { PullRequestDetail } from "@t3tools/contracts/pullRequest";
-import { isTestChangedFile } from "@t3tools/shared/changedFileKind";
+import { isViewedPressAnswered } from "@aoki/client-runtime/pull-request-files-viewed";
+import { executeAtomQuery, runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import type { PullRequestDetail } from "@aoki/contracts/pullRequest";
+import { isTestChangedFile } from "@aoki/shared/changedFileKind";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useCallback, useMemo, useState } from "react";
 

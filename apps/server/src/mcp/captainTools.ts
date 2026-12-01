@@ -1,10 +1,10 @@
-import type { T3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+import type { AokiMcpToolId } from "@aoki/shared/aokiMcpToolPresentation";
 
 /**
  * All a captain can call: what it takes to talk to the user and to run threads. Whatever is
  * missing here is for its threads to do.
  */
-export const CAPTAIN_TOOLS: ReadonlySet<string> = new Set<T3McpToolId>([
+export const CAPTAIN_TOOLS: ReadonlySet<string> = new Set<AokiMcpToolId>([
   "message_user",
   "user_status_update",
   "request_secret",
@@ -18,7 +18,7 @@ export const CAPTAIN_TOOLS: ReadonlySet<string> = new Set<T3McpToolId>([
   "t3_thread_interrupt",
   "t3_captain_thread",
   "t3_pending_request",
-  // Its threads may not watch: T3 Code has the parent do it, and the captain passes the news on.
+  // Its threads may not watch: Aoki has the parent do it, and the captain passes the news on.
   "watch_pull_request",
   "unwatch_pull_request",
   "t3_project_list",

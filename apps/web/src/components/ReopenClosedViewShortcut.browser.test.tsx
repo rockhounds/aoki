@@ -1,7 +1,7 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ResolvedKeybindingsConfig } from "@aoki/contracts/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aoki/shared/keybindings";
 import {
   createMemoryHistory,
   createRootRoute,

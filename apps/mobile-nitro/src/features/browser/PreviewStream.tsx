@@ -5,9 +5,9 @@ import {
   type PreviewStreamDownload,
   type PreviewStreamFileChooser,
   type PreviewStreamInput,
-} from "@t3tools/client-runtime/preview/server-browser-stream";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PreviewStreamHostSetup } from "@t3tools/contracts/preview";
+} from "@aoki/client-runtime/preview/server-browser-stream";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { PreviewStreamHostSetup } from "@aoki/contracts/preview";
 import { msg } from "gt-i18n";
 import {
   useEffect,

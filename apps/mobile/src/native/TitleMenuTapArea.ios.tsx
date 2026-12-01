@@ -4,10 +4,10 @@ import type { ViewProps } from "react-native";
 function resolveTitleMenuTapArea() {
   try {
     const module = requireOptionalNativeModule<{
-      readonly ViewPrototypes?: { readonly T3NativeControls_TitleMenuTapArea?: unknown };
-    }>("T3NativeControls");
-    if (!module?.ViewPrototypes?.T3NativeControls_TitleMenuTapArea) return null;
-    return requireNativeView<ViewProps>("T3NativeControls", "TitleMenuTapArea");
+      readonly ViewPrototypes?: { readonly AokiNativeControls_TitleMenuTapArea?: unknown };
+    }>("AokiNativeControls");
+    if (!module?.ViewPrototypes?.AokiNativeControls_TitleMenuTapArea) return null;
+    return requireNativeView<ViewProps>("AokiNativeControls", "TitleMenuTapArea");
   } catch {
     return null;
   }

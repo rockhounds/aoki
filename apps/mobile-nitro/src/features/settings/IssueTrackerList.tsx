@@ -9,13 +9,13 @@ import {
   issueTrackerRows,
   issueTrackerState,
   issueTrackerStatus,
-} from "@t3tools/client-runtime/issue-tracker-hosts";
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
-import type { SourceControlEnvironment } from "@t3tools/client-runtime/source-control-hosts";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { IssueTrackerConnection } from "@t3tools/contracts/issue";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aoki/client-runtime/issue-tracker-hosts";
+import { MACHINE_SYMBOLS } from "@aoki/client-runtime/machine-symbols";
+import type { SourceControlEnvironment } from "@aoki/client-runtime/source-control-hosts";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { IssueTrackerConnection } from "@aoki/contracts/issue";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";

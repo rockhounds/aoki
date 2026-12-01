@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { DIFF_COLOR_SCHEMES, diffColorOverrides } from "@t3tools/client-runtime/diff-colors";
-import type { DiffColorScheme } from "@t3tools/contracts/settings";
+import { DIFF_COLOR_SCHEMES, diffColorOverrides } from "@aoki/client-runtime/diff-colors";
+import type { DiffColorScheme } from "@aoki/contracts/settings";
 import { msg } from "gt-i18n";
 import { View } from "nitro-ui-renderer";
 

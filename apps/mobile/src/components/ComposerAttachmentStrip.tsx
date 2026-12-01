@@ -1,13 +1,13 @@
 import { useGT, useMessages } from "gt-react-native";
-import { resolveMarkedText } from "@t3tools/client-runtime/errors";
+import { resolveMarkedText } from "@aoki/client-runtime/errors";
 import { FilePreviewGallery, useFilePreviewGallery } from "./ui/FilePreviewGallery";
 import { composerImageGallery } from "../lib/composerImageGallery";
 import { SymbolView } from "./ui/AppSymbol";
-import { wholeUploadPercent } from "@t3tools/client-runtime/upload-progress";
-import { imageMimeType } from "@t3tools/shared/image";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
+import { wholeUploadPercent } from "@aoki/client-runtime/upload-progress";
+import { imageMimeType } from "@aoki/shared/image";
+import { voiceMessageDuration } from "@aoki/shared/speech";
 import { ThreadInlineFilePreview } from "../features/threads/ThreadInlineFilePreview";
-import { videoMimeType } from "@t3tools/shared/video";
+import { videoMimeType } from "@aoki/shared/video";
 import { useAtomValue } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -31,7 +31,7 @@ import { type MediaActionsSource } from "../lib/mediaActionsSource";
 import { PresentationSource } from "./ui/NativePresentation";
 import type { FilePreviewSource } from "./ui/FilePreviewModal";
 import { isPdfFile } from "../lib/filePreview";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   retryComposerAttachmentUpload,
   useComposerAttachmentUploadState,

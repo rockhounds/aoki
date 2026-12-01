@@ -7,8 +7,8 @@ import {
   ORCHESTRATION_PROTOCOL_VERSION,
   SETTINGS_SECRET_REFERENCES_CAPABILITY,
   type ExecutionEnvironmentDescriptor,
-} from "@t3tools/contracts/environment";
-import { withSearchParams } from "@t3tools/shared/url";
+} from "@aoki/contracts/environment";
+import { withSearchParams } from "@aoki/shared/url";
 
 import { ConnectionBlockedError } from "./model.ts";
 
@@ -30,7 +30,7 @@ export function orchestrationProtocolCompatibilityError(
     : new ConnectionBlockedError({
         reason: "unsupported",
         ...translatableDetail(
-          msg`This client requires a newer server. Update T3 Code on ${{ host: descriptor.label }} to connect.`,
+          msg`This client requires a newer server. Update Aoki on ${{ host: descriptor.label }} to connect.`,
         ),
         ...(canSelfUpdate(descriptor) ? { serverUpdateRequired: true } : {}),
       });

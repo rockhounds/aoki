@@ -1,5 +1,5 @@
-import type { ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
+import type { ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import * as KeyedLock from "@aoki/shared/KeyedLock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -20,7 +20,7 @@ export class ThreadCommandExecutor extends Context.Service<
      */
     readonly withProjectLock: KeyedLock.KeyedLock<ProjectId>["withLock"];
   }
->()("t3/orchestration-v2/ThreadCommandExecutor") {}
+>()("aoki/orchestration-v2/ThreadCommandExecutor") {}
 
 export const make = Effect.gen(function* () {
   const deletion = yield* Semaphore.make(1);

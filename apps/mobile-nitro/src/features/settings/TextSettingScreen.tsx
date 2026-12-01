@@ -1,5 +1,5 @@
-import { savedTextSetting, TEXT_SETTINGS } from "@t3tools/client-runtime/settings-text";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+import { savedTextSetting, TEXT_SETTINGS } from "@aoki/client-runtime/settings-text";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";
 import { msg } from "gt-i18n";

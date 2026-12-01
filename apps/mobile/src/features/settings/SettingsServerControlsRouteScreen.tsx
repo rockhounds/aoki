@@ -1,20 +1,20 @@
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
 import { ENVIRONMENT_MACHINE_SYMBOLS } from "../../components/EnvironmentMachineSymbol";
 import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react-native";
 import { useNavigation } from "@react-navigation/native";
 import { SettingsRow } from "./components/SettingsRow";
-import { scopedSettingsAreMixed } from "@t3tools/client-runtime/scoped-settings";
+import { scopedSettingsAreMixed } from "@aoki/client-runtime/scoped-settings";
 import {
   CUSTOM_WRITING_PLACEHOLDER,
   REVIEW_GUIDE_INSTRUCTIONS_PLACEHOLDER,
   uniformWritingStyle,
-} from "@t3tools/client-runtime/source-control-writing";
-import { settingSwitch } from "@t3tools/client-runtime/scoped-switch";
-import type { TextSettingKey } from "@t3tools/client-runtime/settings-text";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ThreadEnvMode, WorktreeSubmodules } from "@t3tools/contracts/environment";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
+} from "@aoki/client-runtime/source-control-writing";
+import { settingSwitch } from "@aoki/client-runtime/scoped-switch";
+import type { TextSettingKey } from "@aoki/client-runtime/settings-text";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ThreadEnvMode, WorktreeSubmodules } from "@aoki/contracts/environment";
+import { isManagedSettingPath } from "@aoki/contracts/managedPolicy";
 import {
   codexMcpToolApprovalKey,
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
@@ -23,7 +23,7 @@ import {
   type ServerSettings,
   type ServerSettingsPatch,
   type ProjectScopedServerSettingKey,
-} from "@t3tools/contracts/settings";
+} from "@aoki/contracts/settings";
 import { readEnvironmentScope } from "../../state/session";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { AppText as Text } from "../../components/ui/AppText";
@@ -82,7 +82,7 @@ import {
   alwaysAllowedCount,
   projectToolApprovals,
   revokeToolApprovalWrites,
-} from "@t3tools/client-runtime/state/shared-settings";
+} from "@aoki/client-runtime/state/shared-settings";
 
 type SettingsPage = "threads" | "source-control" | "worktrees" | "maintenance";
 
@@ -134,7 +134,7 @@ const SUBMODULE_CHOICES: ReadonlyArray<{
   {
     mode: null,
     label: msg({ context: "use the inherited value" })`Inherit`,
-    description: msg("Use the repository's t3.json, or initialize recursively."),
+    description: msg("Use the repository's aoki.json, or initialize recursively."),
   },
   {
     mode: "recursive",
@@ -161,7 +161,7 @@ const WORKSPACE_CHOICES: ReadonlyArray<{
   {
     mode: null,
     label: msg({ context: "use the inherited value" })`Inherit`,
-    description: msg("Use the repository's t3.json, or the current checkout."),
+    description: msg("Use the repository's aoki.json, or the current checkout."),
   },
   {
     mode: "local",
@@ -656,7 +656,7 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                                   )
                                 }
                               >
-                                <Text className="text-sm font-t3-medium text-primary-text">{gt`Revoke`}</Text>
+                                <Text className="text-sm font-aoki-medium text-primary-text">{gt`Revoke`}</Text>
                               </Pressable>
                             </View>
                           );
@@ -984,7 +984,7 @@ const AGENT_FEEDBACK_CHOICES: ReadonlyArray<{
   readonly label: string;
   readonly description: string;
 }> = [
-  { mode: "off", label: msg("Off"), description: msg("Agents send no feedback to the T3 team.") },
+  { mode: "off", label: msg("Off"), description: msg("Agents send no feedback to the Aoki team.") },
   {
     mode: "on-request",
     label: msg("When I ask"),
@@ -993,7 +993,7 @@ const AGENT_FEEDBACK_CHOICES: ReadonlyArray<{
   {
     mode: "auto",
     label: msg("Automatic"),
-    description: msg("Agents also report T3 Code problems they hit on their own."),
+    description: msg("Agents also report Aoki problems they hit on their own."),
   },
 ];
 
@@ -1048,7 +1048,7 @@ function AgentFeedbackSection({
       })}
       <Text className="px-2 text-sm text-foreground-muted">
         <T>
-          Reports go to the T3 team. A report you ask for is shown to you first in a card, with an
+          Reports go to the Aoki team. A report you ask for is shown to you first in a card, with an
           outline of recent turns. Turn on Include the conversation there to add the messages of the
           turns the report is about.
         </T>

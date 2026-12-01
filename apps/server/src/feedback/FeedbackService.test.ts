@@ -12,15 +12,12 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import type {
-  OrchestrationV2Run,
-  OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { AgentFeedbackMode } from "@t3tools/contracts/settings";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2Run, OrchestrationV2TurnItem } from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProvider } from "@aoki/contracts/server";
+import type { AgentFeedbackMode } from "@aoki/contracts/settings";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -194,12 +191,12 @@ const makeBaseTurnItems = (): ReadonlyArray<OrchestrationV2TurnItem> => {
     ...[2, 6].flatMap((turn) =>
       Array.from({ length: 6 }, () => assistantMessage(turn, "z".repeat(2_000))),
     ),
-    dynamicTool(6, "t3-code.t3_thread_read", { status: "running" }),
+    dynamicTool(6, "aoki-code.t3_thread_read", { status: "running" }),
     dynamicTool(5, "mcp__t3-code__t3_feedback", { status: "running" }),
     dynamicTool(6, "mcp__t3-code__t3_feedback", { status: "failed" }),
     // The call making the card in the active run, as Claude names it and as OpenCode 2 does.
     dynamicTool(6, "mcp__t3-code__t3_feedback", { status: "running" }),
-    dynamicTool(6, "t3-code-thread_1_t3_feedback", { status: "running" }),
+    dynamicTool(6, "aoki-code-thread_1_t3_feedback", { status: "running" }),
   ];
 };
 
@@ -650,14 +647,14 @@ it.effect("scrubs the caller's private values and sends only the event contract"
       expect(closed.conversationTrace).toBeUndefined();
 
       yield* Ref.set(telemetry, true);
-      const sent = yield* feedback.submit({ ...input, subject: "t3 thread show" }, fromThread);
+      const sent = yield* feedback.submit({ ...input, subject: "aoki thread show" }, fromThread);
       expect("sent" in sent && sent.sent).toBe(true);
       expect(yield* Ref.get(events)).toEqual([
         [
           "agent.feedback",
           {
             kind: "bug",
-            subject: "t3 thread show",
+            subject: "aoki thread show",
             userRequested: false,
             trace: null,
             source: "mcp",
@@ -698,7 +695,7 @@ it.effect("scrubs the caller's private values and sends only the event contract"
         { subject: "t3_thread_read", userRequested: false, sent: false, threadId: null },
         { subject: "t3_thread_read", userRequested: false, sent: true, threadId },
         { subject: "general", userRequested: false, sent: true, threadId: null },
-        { subject: "t3 thread show", userRequested: false, sent: true, threadId },
+        { subject: "aoki thread show", userRequested: false, sent: true, threadId },
         { subject: "t3_thread_read", userRequested: true, sent: false, threadId },
       ]);
     }),

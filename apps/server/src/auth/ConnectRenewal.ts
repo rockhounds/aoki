@@ -1,4 +1,4 @@
-import type { AuthAccessTokenResult, AuthClientMetadata } from "@t3tools/contracts/auth";
+import type { AuthAccessTokenResult, AuthClientMetadata } from "@aoki/contracts/auth";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 
@@ -31,7 +31,7 @@ export class ConnectRenewal extends Context.Reference<{
     | EnvironmentAuth.ServerAuthConnectApprovalPendingError
     | EnvironmentAuth.ServerAuthInternalError
   >;
-}>("t3/auth/ConnectRenewal", {
+}>("aoki/auth/ConnectRenewal", {
   defaultValue: () => ({
     renew: () => Effect.fail(new EnvironmentAuth.ServerAuthInvalidCredentialError({})),
   }),

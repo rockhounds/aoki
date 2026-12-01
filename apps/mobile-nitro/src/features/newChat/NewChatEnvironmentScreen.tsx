@@ -1,9 +1,9 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
+import { MACHINE_SYMBOLS } from "@aoki/client-runtime/machine-symbols";
 import { useAtomValue } from "@effect/atom-react";
-import { findSameRepositoryFolderProject } from "@t3tools/client-runtime/state/project-grouping";
-import { readRefExists } from "@t3tools/client-runtime/state/vcs";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+import { findSameRepositoryFolderProject } from "@aoki/client-runtime/state/project-grouping";
+import { readRefExists } from "@aoki/client-runtime/state/vcs";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { useNavigation } from "nitro-ui-navigation";

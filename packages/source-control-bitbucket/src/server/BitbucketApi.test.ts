@@ -1,5 +1,5 @@
-import { SecretProviderId } from "@t3tools/contracts/secretReference";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import { SecretProviderId } from "@aoki/contracts/secretReference";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import { assert, it, vi } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -16,9 +16,9 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
-import type * as SourceControlHost from "@t3tools/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
+import * as SourceControlRateLimit from "@aoki/source-control-core/server/SourceControlRateLimit";
+import type * as SourceControlHost from "@aoki/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@aoki/source-control-testing/TestSourceControlHost";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 import * as BitbucketSourceControlProvider from "./BitbucketSourceControlProvider.ts";
@@ -148,9 +148,9 @@ function makeLayer(input: {
       ConfigProvider.layer(
         ConfigProvider.fromEnv({
           env: input.env ?? {
-            T3CODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0",
-            T3CODE_BITBUCKET_EMAIL: "user@example.com",
-            T3CODE_BITBUCKET_API_TOKEN: "token",
+            AOKI_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0",
+            AOKI_BITBUCKET_EMAIL: "user@example.com",
+            AOKI_BITBUCKET_API_TOKEN: "token",
           },
         }),
       ),
@@ -481,8 +481,8 @@ it.effect("sends a self-hosted Bitbucket remote nowhere unless an API base url i
       remoteUrl,
     };
     const cloudEnv = {
-      T3CODE_BITBUCKET_EMAIL: "user@example.com",
-      T3CODE_BITBUCKET_API_TOKEN: "t",
+      AOKI_BITBUCKET_EMAIL: "user@example.com",
+      AOKI_BITBUCKET_API_TOKEN: "t",
     };
     const response = (request: HttpClientRequest.HttpClientRequest) =>
       Response.json(request.url.endsWith("/branching-model") ? {} : repositoryJson);
@@ -926,7 +926,7 @@ it.effect.each([401, 403] as const)(
   "reports anonymous HTTP %s as authentication required without pausing public reads",
   (status) => {
     const { execute, layer } = makeLayer({
-      env: { T3CODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
+      env: { AOKI_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
       response: (request) =>
         request.url.endsWith("/public")
           ? Response.json({ id: 42 })
@@ -976,7 +976,7 @@ it.effect(
   "pauses background reads after an anonymous 429 and keeps the authentication error",
   () => {
     const { execute, layer } = makeLayer({
-      env: { T3CODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
+      env: { AOKI_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
       response: (request) =>
         request.url.endsWith("/public")
           ? Response.json({ id: 42 })
@@ -1028,7 +1028,7 @@ it.effect.each([false, true])(
   "uses the saved token during an anonymous pause (credentialed rate limit: %s)",
   (credentialedRateLimit) => {
     const { execute, layer } = makeLayer({
-      env: { T3CODE_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
+      env: { AOKI_BITBUCKET_API_BASE_URL: "https://api.test.local/2.0" },
       response: (request) =>
         request.headers.authorization === undefined
           ? new Response(null, { status: 429, headers: { "retry-after": "60" } })

@@ -1,9 +1,6 @@
-import { createAdvertisedEndpoint } from "@t3tools/shared/advertisedEndpoint";
-import { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
-import type {
-  AdvertisedEndpoint,
-  AdvertisedEndpointProvider,
-} from "@t3tools/contracts/remoteAccess";
+import { createAdvertisedEndpoint } from "@aoki/shared/advertisedEndpoint";
+import { ExecutionEnvironmentDescriptor } from "@aoki/contracts/environment";
+import type { AdvertisedEndpoint, AdvertisedEndpointProvider } from "@aoki/contracts/remoteAccess";
 import {
   DEFAULT_TAILSCALE_SERVE_PORT,
   buildTailscaleHttpsBaseUrl,
@@ -14,7 +11,7 @@ import {
   tailnetOfMagicDnsName,
   type TailscaleHttpsProbeResult,
   type TailscaleStatus,
-} from "@t3tools/tailscale";
+} from "@aoki/tailscale";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as HttpClient from "effect/http/HttpClient";

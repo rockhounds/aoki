@@ -1,10 +1,10 @@
-import { toServerClock } from "@t3tools/client-runtime/clock";
+import { toServerClock } from "@aoki/client-runtime/clock";
 import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
-} from "@t3tools/client-runtime/state/thread-execution";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { isOrchestrationV2WorkActive } from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/client-runtime/state/thread-execution";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { isOrchestrationV2WorkActive } from "@aoki/contracts/orchestrationV2";
 import { T, useGT, useMessages } from "gt-react";
 import { ArrowUpLeftIcon } from "lucide-react";
 import type { ReactNode } from "react";

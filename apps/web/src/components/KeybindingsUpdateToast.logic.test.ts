@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import type { ServerConfigStreamEvent } from "@t3tools/contracts/server";
+import type { ServerConfigStreamEvent } from "@aoki/contracts/server";
 
 import { createKeybindingsUpdateToastController } from "./KeybindingsUpdateToast.logic";
 

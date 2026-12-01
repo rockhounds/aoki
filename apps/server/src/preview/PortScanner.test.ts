@@ -1,10 +1,10 @@
 import * as NodeNet from "node:net";
 
 import { it as effectIt } from "@effect/vitest";
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { DiscoveredLocalServer } from "@t3tools/contracts/preview";
+import { ThreadId } from "@aoki/contracts/baseSchemas";
+import type { DiscoveredLocalServer } from "@aoki/contracts/preview";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -893,7 +893,7 @@ effectIt.effect.each(["linux", "darwin"] as const)(
   },
 );
 
-// https://github.com/pingdotgg/t3code/issues/51779
+// https://github.com/pingdotgg/aoki/issues/51779
 effectIt.effect.each(["linux", "darwin"] as const)(
   "does not list loopback ports of stdio MCP servers the agent CLI runs on %s",
   (platform) => {
@@ -955,7 +955,7 @@ effectIt.effect.each(["linux", "darwin"] as const)(
   },
 );
 
-// https://github.com/pingdotgg/t3code/issues/57211
+// https://github.com/pingdotgg/aoki/issues/57211
 effectIt.effect.each(
   (["linux", "darwin", "win32"] as const).flatMap((platform) =>
     (["binary", "npm launcher"] as const).map((cli) => ({ platform, cli })),
@@ -964,7 +964,7 @@ effectIt.effect.each(
   "does not pin a session on a stdio MCP server Codex starts outside its group ($platform, $cli)",
   ({ platform, cli }) => {
     // `codex app-server` starts each stdio MCP server as the leader of a new process group, with
-    // the thread id T3 Code passes in its env. The server opens a loopback port for itself.
+    // the thread id Aoki passes in its env. The server opens a loopback port for itself.
     const thread = ThreadId.make("thread-agent");
     const missing = FileSystem.makeNoop({});
     // From npm, `codex` is a Node launcher that runs the binary in its own group.
@@ -977,7 +977,7 @@ effectIt.effect.each(
       [4600, { parent: 4500, group: 4600, command: "node vite", marked: true }],
       // Default spawn options leave a dev server in the MCP server's group.
       [4700, { parent: 4500, group: 4500, command: "node server.js", marked: true }],
-      // T3 Code starts an MCP server itself where it relays the agent's calls.
+      // Aoki starts an MCP server itself where it relays the agent's calls.
       [4800, { parent: process.pid, group: 4800, command: "node relayed mcp", marked: true }],
       [4900, { parent: 4800, group: 4800, command: "node server.js", marked: true }],
     ]);
@@ -1309,7 +1309,7 @@ effectIt.effect.each(["linux-proc", "linux-lsof", "darwin", "win32"] as const)(
                 return Effect.succeed(
                   reused
                     ? "PATH=/usr/bin\0"
-                    : `${PortScanner.AGENT_THREAD_ENV}=${threadA}\0T3CODE_LISTENER_OWNER=session-a/load-1\0`,
+                    : `${PortScanner.AGENT_THREAD_ENV}=${threadA}\0AOKI_LISTENER_OWNER=session-a/load-1\0`,
                 );
               }
               if (path === "/proc/4242/stat") return Effect.succeed("4242 (node) S 1 4242 4242 0");
@@ -1397,7 +1397,7 @@ effectIt.effect.each(["linux-proc", "linux-lsof", "darwin", "win32"] as const)(
               }
               return Effect.succeed(
                 processOutput(
-                  `  4242 1 4242 node dev-a.js ${reused ? "PATH=/usr/bin" : `${PortScanner.AGENT_THREAD_ENV}=${threadA} T3CODE_LISTENER_OWNER=session-a/load-1`}\n` +
+                  `  4242 1 4242 node dev-a.js ${reused ? "PATH=/usr/bin" : `${PortScanner.AGENT_THREAD_ENV}=${threadA} AOKI_LISTENER_OWNER=session-a/load-1`}\n` +
                     `  4243 1 4243 node dev-b.js ${PortScanner.AGENT_THREAD_ENV}=${threadB}\n` +
                     "  4500 1 4500 nginx PATH=/usr/bin\n" +
                     `  4300 ${process.pid} 4300 claude ${PortScanner.AGENT_THREAD_ENV}=${cliThread}\n` +
@@ -1485,7 +1485,7 @@ effectIt.effect.each(["linux-proc", "linux-lsof", "darwin", "win32"] as const)(
   },
 );
 
-// https://github.com/pingdotgg/t3code/issues/63190
+// https://github.com/pingdotgg/aoki/issues/63190
 effectIt.effect("finds an agent's macOS server whose process.title hides its environment", () => {
   const thread = ThreadId.make("thread-agent");
   const marker = `${PortScanner.AGENT_THREAD_ENV}=${thread}`;

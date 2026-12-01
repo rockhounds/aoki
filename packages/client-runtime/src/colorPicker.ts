@@ -1,5 +1,5 @@
-import { ProjectIconColor } from "@t3tools/contracts/project";
-import { PROJECT_ICON_COLORS } from "@t3tools/shared/mobileTheme";
+import { ProjectIconColor } from "@aoki/contracts/project";
+import { PROJECT_ICON_COLORS } from "@aoki/shared/mobileTheme";
 
 import { groupIconColorLabels } from "./threadGroupEditor.ts";
 

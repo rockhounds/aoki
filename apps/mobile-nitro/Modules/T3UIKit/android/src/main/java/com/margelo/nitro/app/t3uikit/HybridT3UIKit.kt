@@ -77,8 +77,8 @@ import com.margelo.nitro.renderer.HybridViewControllerSpec
 import com.margelo.nitro.renderer.ListScrollActivity
 import com.margelo.nitro.renderer.TextInputColors
 import com.margelo.nitro.renderer.TextInputTheme
-import com.t3tools.media.beginBackgroundDownload
-import com.t3tools.media.endBackgroundDownload
+import io.github.rockhounds.media.beginBackgroundDownload
+import io.github.rockhounds.media.endBackgroundDownload
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
@@ -283,7 +283,7 @@ class HybridT3UIKit : HybridT3UIKitSpec(), ActivityAttachment {
     val edit = TextInputEditText(layout.context)
     layout.addView(edit)
     val colors = TextInputTheme.colors ?: return layout
-    val menu = T3MenuStyle.resolve(activity)
+    val menu = AokiMenuStyle.resolve(activity)
     layout.setBoxStrokeColorStateList(
       ColorStateList(
         arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()),
@@ -309,7 +309,7 @@ class HybridT3UIKit : HybridT3UIKitSpec(), ActivityAttachment {
     destructive: Set<Int> = emptySet(),
     beforeShow: (AlertDialog) -> Unit = {},
   ): AlertDialog {
-    val style = T3MenuStyle.resolve(context)
+    val style = AokiMenuStyle.resolve(context)
     val dialog = create()
     // create() sets the surface's elevation, which would tint a fill matching the XML colorSurface.
     (background as? MaterialShapeDrawable)?.apply {
@@ -658,7 +658,7 @@ class HybridT3UIKit : HybridT3UIKitSpec(), ActivityAttachment {
           put(MediaStore.MediaColumns.MIME_TYPE, baseMime)
           put(
             MediaStore.MediaColumns.RELATIVE_PATH,
-            "${if (video) Environment.DIRECTORY_MOVIES else Environment.DIRECTORY_PICTURES}/T3 Code",
+            "${if (video) Environment.DIRECTORY_MOVIES else Environment.DIRECTORY_PICTURES}/Aoki",
           )
           put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
@@ -1568,7 +1568,7 @@ class HybridT3UIKit : HybridT3UIKitSpec(), ActivityAttachment {
     fun color(json: JSONObject, key: String): Int? =
       json.optString(key).takeIf { it.isNotEmpty() }?.let(HybridComposerEditorView::parseColor)
     val json = runCatching { JSONObject(config) }.getOrNull() ?: return
-    T3MenuStyle.update(json)
+    AokiMenuStyle.update(json)
     val text = color(json, "inputText") ?: return
     val placeholder = color(json, "inputPlaceholder") ?: return
     confirmColors = color(json, "prominentAction")?.let { bg ->

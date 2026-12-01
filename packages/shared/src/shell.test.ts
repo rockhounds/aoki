@@ -2,8 +2,8 @@
 import * as NodeChildProcess from "node:child_process";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it as effectIt } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { DesktopHostTelemetryMessage } from "@t3tools/contracts/resourceTelemetry";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { DesktopHostTelemetryMessage } from "@aoki/contracts/resourceTelemetry";
 import * as Schema from "effect/Schema";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -89,12 +89,12 @@ describe("readEnvironmentFromLoginShell", () => {
       const probe = vi.fn<PosixProbe>(() =>
         Effect.succeed(
           [
-            "__T3CODE_ENV_PATH_START__",
+            "__AOKI_ENV_PATH_START__",
             "/a:/b",
-            "__T3CODE_ENV_PATH_END__",
-            "__T3CODE_ENV_SSH_AUTH_SOCK_START__",
+            "__AOKI_ENV_PATH_END__",
+            "__AOKI_ENV_SSH_AUTH_SOCK_START__",
             "/tmp/secretive.sock",
-            "__T3CODE_ENV_SSH_AUTH_SOCK_END__",
+            "__AOKI_ENV_SSH_AUTH_SOCK_END__",
           ].join("\n"),
         ),
       );
@@ -143,7 +143,7 @@ describe("readEnvironmentFromWindowsShell", () => {
         ) => string
       >(
         () =>
-          "__T3CODE_ENV_PATH_START__\nC:\\Users\\testuser\\AppData\\Roaming\\npm\n__T3CODE_ENV_PATH_END__\n",
+          "__AOKI_ENV_PATH_START__\nC:\\Users\\testuser\\AppData\\Roaming\\npm\n__AOKI_ENV_PATH_END__\n",
       );
 
       expect(
@@ -174,7 +174,7 @@ describe("readEnvironmentFromWindowsShell", () => {
         ) => string
       >(
         () =>
-          "__T3CODE_ENV_FNM_DIR_START__\r\nC:\\Users\\testuser\\AppData\\Roaming\\fnm\r\n__T3CODE_ENV_FNM_DIR_END__\r\n",
+          "__AOKI_ENV_FNM_DIR_START__\r\nC:\\Users\\testuser\\AppData\\Roaming\\fnm\r\n__AOKI_ENV_FNM_DIR_END__\r\n",
       );
 
       expect(
@@ -191,7 +191,7 @@ describe("readEnvironmentFromWindowsShell", () => {
     "reads a non-ASCII value from the real shell",
     () =>
       Effect.gen(function* () {
-        const name = "T3CODE_TEST_NON_ASCII_PATH";
+        const name = "AOKI_TEST_NON_ASCII_PATH";
         const value = "C:\\Users\\Jürgen\\Grüße";
         vi.stubEnv(name, value);
         try {
@@ -214,7 +214,7 @@ describe("readEnvironmentFromWindowsShell", () => {
         if (file === "pwsh.exe") {
           throw new Error("spawn pwsh.exe ENOENT");
         }
-        return "__T3CODE_ENV_PATH_START__\nC:\\Tools\n__T3CODE_ENV_PATH_END__\n";
+        return "__AOKI_ENV_PATH_START__\nC:\\Tools\n__AOKI_ENV_PATH_END__\n";
       });
 
       expect(
@@ -235,7 +235,7 @@ describe("readEnvironmentFromWindowsShell", () => {
     }),
   );
 
-  const powerShellPath = "__T3CODE_ENV_PATH_START__\nC:\\PowerShell\n__T3CODE_ENV_PATH_END__\n";
+  const powerShellPath = "__AOKI_ENV_PATH_START__\nC:\\PowerShell\n__AOKI_ENV_PATH_END__\n";
 
   effectIt.effect(
     "expands only expandable registry entries against the inherited Windows environment",
@@ -326,7 +326,7 @@ effectIt.layer(NodeServices.layer)("resolveCommandPath", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "t3-listed-casing-" });
+      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-listed-casing-" });
       const executable = path.join(cwd, "audit-command.cmd");
       yield* fs.writeFileString(executable, "@echo off\n");
 
@@ -510,7 +510,7 @@ effectIt.layer(NodeServices.layer)("withPathScanIndex", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-path-scan-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-path-scan-" });
         const install = Effect.fn(function* (file: string, mode: number) {
           yield* fs.makeDirectory(path.dirname(path.join(root, file)), { recursive: true });
           yield* fs.writeFileString(path.join(root, file), "");

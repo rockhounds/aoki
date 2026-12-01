@@ -1,4 +1,4 @@
-import { VoiceTranscriptionDestination } from "@t3tools/contracts/settings";
+import { VoiceTranscriptionDestination } from "@aoki/contracts/settings";
 import * as Schema from "effect/Schema";
 
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";

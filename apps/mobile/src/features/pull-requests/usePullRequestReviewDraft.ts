@@ -12,7 +12,7 @@ import {
   mergeRestoredReviewDrafts,
   pullRequestReviewKey,
   type ReviewDraft,
-} from "@t3tools/client-runtime/pull-request-review-drafts";
+} from "@aoki/client-runtime/pull-request-review-drafts";
 import type { PullRequestParams } from "./usePullRequestDiff";
 
 const state = Atom.make<{
@@ -89,7 +89,7 @@ export function usePullRequestReviewDraft(params: PullRequestParams, discussionI
   const draft = useAtomValue(state, (current) => current.drafts[key] ?? EMPTY_REVIEW_DRAFT);
   const ready = useAtomValue(state, (current) => current.ready);
   const error = useAtomValue(state, (current) => current.error);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- loads review drafts from disk and persists them when AppState leaves active and on unmount
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- loads review drafts from disk and persists them when AppState leaves active and on unmount
   useEffect(() => {
     void load();
     const listener = AppState.addEventListener("change", (phase) => {

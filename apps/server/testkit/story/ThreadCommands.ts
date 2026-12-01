@@ -9,9 +9,9 @@ import {
   IsoDateTime,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/baseSchemas";
+import type { ChatAttachment } from "@aoki/contracts/chatAttachment";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import type {
   OrchestrationV2Command,
   OrchestrationV2LinkedSender,
@@ -21,14 +21,14 @@ import type {
   OrchestrationV2ServerCommand,
   OrchestrationV2StoredEvent,
   OrchestrationV2ThreadProjection,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import type {
   ProviderApprovalDecision,
   ProviderInteractionMode,
   ProviderUserInputAnswers,
   RuntimeMode,
-} from "@t3tools/contracts/providerPolicy";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/providerPolicy";
+import { ProviderDriverKind } from "@aoki/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

@@ -1,11 +1,11 @@
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
-import type { ResponseContextRecord } from "@t3tools/contracts/composerContext";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import { scopedThreadKey, scopeThreadRef } from "@aoki/client-runtime/environment";
+import type { AssistantCitation } from "@aoki/contracts/assistantCitations";
+import type { ResponseContextRecord } from "@aoki/contracts/composerContext";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import {
   assistantCitationLabel,
   serializeAssistantCitation,
-} from "@t3tools/shared/assistantCitations";
+} from "@aoki/shared/assistantCitations";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import { PencilIcon, QuoteIcon } from "lucide-react";
@@ -276,7 +276,7 @@ export function AssistantCitationChip({
   const sourceAnchor = commentEditor?.sourceAnchor;
   const source = pencil ? pencil.source : sourceAnchor;
   const activeSourceAnchor = pencil ? undefined : (scrolledSource ?? sourceAnchor);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- drops the uncommitted comment draft held in a ref once the parent closes the comment editor
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- drops the uncommitted comment draft held in a ref once the parent closes the comment editor
   useEffect(() => {
     if (!commentOpen) return;
     return () => {
@@ -307,7 +307,7 @@ export function AssistantCitationChip({
     });
     return !finishing && settleDraft(reason);
   };
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- observes the cited DOM source while the comment editor is open and reacts when it disappears
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- observes the cited DOM source while the comment editor is open and reacts when it disappears
   useEffect(() => {
     const trigger = triggerRef.current;
     if (!commentOpen || !trigger) return;

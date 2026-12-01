@@ -9,17 +9,17 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Queue from "effect/Queue";
 import * as Tracer from "effect/Tracer";
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@t3tools/contracts/environment";
-import { TextGenerationError } from "@t3tools/contracts/git";
-import type { PullRequestActivity, PullRequestRef } from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import * as TextGenerationOperations from "@t3tools/provider-core/server/textGenerationOperations";
+import { ProjectId } from "@aoki/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@aoki/contracts/environment";
+import { TextGenerationError } from "@aoki/contracts/git";
+import type { PullRequestActivity, PullRequestRef } from "@aoki/contracts/pullRequest";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
+import * as TextGenerationOperations from "@aoki/provider-core/server/textGenerationOperations";
 import type {
   ProviderChangeRequestDetail,
   ProviderChangeRequestStack,
-} from "@t3tools/source-control-core/server/PullRequestProvider";
-import { fakePullRequestProvider } from "@t3tools/source-control-testing/fakeSourceControlDriver";
+} from "@aoki/source-control-core/server/PullRequestProvider";
+import { fakePullRequestProvider } from "@aoki/source-control-testing/fakeSourceControlDriver";
 
 import * as ServerConfig from "../config.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
@@ -252,7 +252,7 @@ const makeService = (input: {
             : { worktreesDirectory: input.worktreesDirectory }),
         }),
       ),
-      Layer.provide(ServerConfig.layerTest(input.root, { prefix: "t3-review-guide-config-" })),
+      Layer.provide(ServerConfig.layerTest(input.root, { prefix: "aoki-review-guide-config-" })),
     );
     const context = yield* Layer.build(
       input.gitDriver === undefined

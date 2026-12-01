@@ -89,7 +89,7 @@ export class Incidents extends Context.Service<
       readonly author: string;
     }) => Effect.Effect<void, IncidentNotOpen | IncidentsStorageError>;
   }
->()("@t3tools/status/Incidents") {}
+>()("@aoki/status/Incidents") {}
 
 const IncidentRow = Schema.Struct({
   id: Schema.Int,

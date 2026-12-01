@@ -6,24 +6,24 @@ import {
   connectionRoutes,
   type EnvironmentPresentation,
   hostFreezeNotice,
-} from "@t3tools/client-runtime/connection";
+} from "@aoki/client-runtime/connection";
 import {
   environmentDraftAtom,
   renamingAtom,
   savingNameAtom,
-} from "@t3tools/client-runtime/environment-editing";
-import { environmentNameToSave } from "@t3tools/client-runtime/environment-identity";
+} from "@aoki/client-runtime/environment-editing";
+import { environmentNameToSave } from "@aoki/client-runtime/environment-identity";
 import {
   ENVIRONMENT_ACTIONS,
   type EnvironmentNote,
   environmentPageActions,
-} from "@t3tools/client-runtime/environment-page";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { firstSentence } from "@t3tools/client-runtime/provider-page-text";
-import { AuthAccessReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aoki/client-runtime/environment-page";
+import { offersLinkedEnvironments } from "@aoki/client-runtime/link-request";
+import { firstSentence } from "@aoki/client-runtime/provider-page-text";
+import { AuthAccessReadScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@aoki/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
 import { T, useGT, useMessages } from "gt-react-native";
 import { type ReactNode, useRef, useState } from "react";
 import { Keyboard, type ViewInstance } from "react-native";
@@ -381,13 +381,13 @@ function VersionRow(props: {
   const gt = useGT();
   const { note, onCheck, version } = props;
   if (note === null) {
-    return <ListRowLayout icon="cube" label="T3 Code" detail={version} oneLine />;
+    return <ListRowLayout icon="cube" label="Aoki" detail={version} oneLine />;
   }
   const { link } = note;
   return (
     <ListRow
       icon="cube"
-      label="T3 Code"
+      label="Aoki"
       detail={version}
       oneLine
       onPress={() =>

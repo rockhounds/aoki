@@ -1,4 +1,4 @@
-import { graphemePrefixByCodePoints } from "@t3tools/shared/graphemes";
+import { graphemePrefixByCodePoints } from "@aoki/shared/graphemes";
 
 import {
   type CommandId,
@@ -6,20 +6,20 @@ import {
   type RuntimeRequestId,
   type RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2Command,
-} from "@t3tools/contracts/orchestrationV2";
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
-import type { ProviderUserInputAnswers } from "@t3tools/contracts/providerPolicy";
-import { INDEFINITE_SNOOZE_UNTIL } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@aoki/contracts/orchestratorMcp";
+import type { ProviderUserInputAnswers } from "@aoki/contracts/providerPolicy";
+import { INDEFINITE_SNOOZE_UNTIL } from "@aoki/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { findProviderModel } from "@t3tools/shared/listedModels";
-import { findProviderOptionConflict, modelSelectionCommandType } from "@t3tools/shared/model";
-import { topOfPinnedRunOrderKey } from "@t3tools/shared/pinOrderKey";
+import { findProviderModel } from "@aoki/shared/listedModels";
+import { findProviderOptionConflict, modelSelectionCommandType } from "@aoki/shared/model";
+import { topOfPinnedRunOrderKey } from "@aoki/shared/pinOrderKey";
 
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";

@@ -1,4 +1,4 @@
-import type { HiddenSettingsState } from "@t3tools/client-runtime/hidden-settings";
+import type { HiddenSettingsState } from "@aoki/client-runtime/hidden-settings";
 
 import { useClientSettings } from "~/hooks/useSettings";
 import { useEnvironments } from "~/state/environments";

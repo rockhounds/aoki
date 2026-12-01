@@ -10,7 +10,7 @@ import * as Exit from "effect/Exit";
 import * as Hash from "effect/Hash";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { ProjectId } from "@aoki/contracts/baseSchemas";
 import {
   IssueOperationError,
   IssueTrackerKind,
@@ -41,10 +41,10 @@ import {
   type IssueTrackerSummary,
   type IssueTrackerProjectBinding,
   type IssueUpdateInput,
-} from "@t3tools/contracts/issue";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
+} from "@aoki/contracts/issue";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
+import * as SourceControlRateLimit from "@aoki/source-control-core/server/SourceControlRateLimit";
 import {
   IssueTrackerError,
   isStandaloneIssueTracker,
@@ -53,9 +53,9 @@ import {
   type StandaloneIssueTrackerApi,
   type TrackerIssueDetail,
   type TrackerIssueLink,
-} from "@t3tools/source-control-core/server/IssueTracker";
-import { asIssueTrackerAccount } from "@t3tools/source-control-core/server/IssueTrackerHost";
-import { parseUrl } from "@t3tools/shared/url";
+} from "@aoki/source-control-core/server/IssueTracker";
+import { asIssueTrackerAccount } from "@aoki/source-control-core/server/IssueTrackerHost";
+import { parseUrl } from "@aoki/shared/url";
 
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
 import {
@@ -289,7 +289,7 @@ export class IssueService extends Context.Service<
       IssueError
     >;
   }
->()("t3/issue/IssueService") {}
+>()("aoki/issue/IssueService") {}
 
 const make = Effect.gen(function* () {
   const registry = yield* IssueTrackerRegistry.IssueTrackerRegistry;
@@ -1069,7 +1069,7 @@ const make = Effect.gen(function* () {
         if (found === null) {
           return yield* new IssueOperationError({
             operation: "resolveUrl",
-            detail: `No project in T3 Code is on ${link.host}. Add any ${link.host} project to read its issues.`,
+            detail: `No project in Aoki is on ${link.host}. Add any ${link.host} project to read its issues.`,
           });
         }
         return found.resolved;

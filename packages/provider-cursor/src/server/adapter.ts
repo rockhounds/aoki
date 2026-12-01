@@ -8,17 +8,17 @@ import type {
   SettingSource,
   ToolCall,
 } from "@cursor/sdk";
-import { isSkillDisabled } from "@t3tools/shared/agentTools";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
-import { modelSelectionsEqual } from "@t3tools/shared/model";
-import { formatReadToolLabel, formatSearchToolLabel } from "@t3tools/shared/toolActivity";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { mcpServerVariableRecord } from "@t3tools/contracts/agentTools";
-import type { MessageId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import { isSkillDisabled } from "@aoki/shared/agentTools";
+import { splitsSurrogatePair } from "@aoki/shared/assistantCitations";
+import { imageMimeTypeFromBytes } from "@aoki/shared/image";
+import { viewedImagePreviewPath } from "@aoki/shared/mediaPreview";
+import { modelSelectionsEqual } from "@aoki/shared/model";
+import { formatReadToolLabel, formatSearchToolLabel } from "@aoki/shared/toolActivity";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { mcpServerVariableRecord } from "@aoki/contracts/agentTools";
+import type { MessageId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ChatAttachment } from "@aoki/contracts/chatAttachment";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   isOrchestrationV2WorkActive,
   type OrchestrationV2ConversationMessage,
@@ -32,13 +32,13 @@ import {
   type OrchestrationV2ProviderTurn,
   type OrchestrationV2Subagent,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   defaultInstanceIdForDriver,
   type ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { ServerProviderUsageLimits } from "@t3tools/contracts/providerUsageLimits";
-import type { ServerProviderModel } from "@t3tools/contracts/server";
+} from "@aoki/contracts/providerInstance";
+import type { ServerProviderUsageLimits } from "@aoki/contracts/providerUsageLimits";
+import type { ServerProviderModel } from "@aoki/contracts/server";
 import { cursorTurnFailure, cursorUsageLimitResetAt } from "./limitFailure.ts";
 import * as Cache from "effect/Cache";
 import * as DateTime from "effect/DateTime";
@@ -55,12 +55,12 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { backgroundWorkNotification } from "@t3tools/provider-core/server/notification";
-import { mcpToolPresentation } from "@t3tools/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
+import * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@aoki/provider-core/server/ProviderHost";
+import { backgroundWorkNotification } from "@aoki/provider-core/server/notification";
+import { mcpToolPresentation } from "@aoki/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@aoki/provider-core/server/mcpSession";
 import { makeCursorApprovals, T3_MCP_SERVER } from "./approvals.ts";
 import type { CursorEnabledPlugin } from "./enabledPlugins.ts";
 import { isCursorQuestionCall } from "./questions.ts";
@@ -100,24 +100,24 @@ import {
   withWorkspaceEnvironment,
 } from "./workerEnvironment.ts";
 import { cursorWorkspaceMcpServers } from "./workspaceMcpServers.ts";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import { buildRuntimeInstructions } from "@aoki/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
 import {
   knownProviderFailureMessage,
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@t3tools/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+} from "@aoki/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@aoki/provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@t3tools/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@aoki/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
+} from "@aoki/provider-core/server/subagentProjection";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import { CursorRunUsage } from "./runUsage.ts";
 import { isCursorSdkError } from "./sdk.ts";
@@ -307,9 +307,9 @@ export function makeCursorAgentOptions(input: {
   const policy = cursorRuntimeAgentPolicy(input.runtimePolicy, input.platform);
   return {
     model: cursorSdkModelSelection(input.modelSelection, input.models, input.sdkModels),
-    name: `T3 Code ${input.threadId}`,
+    name: `Aoki ${input.threadId}`,
     mode: input.runtimePolicy.interactionMode === "plan" ? "plan" : "agent",
-    // The SDK approves the agent's own mode switches and reports none of them, so only T3 sets
+    // The SDK approves the agent's own mode switches and reports none of them, so only Aoki sets
     // the mode. The SDK keeps this per open agent, while T3 can change the mode on any turn.
     disallowedTools: ["switchMode"],
     // A captain only coordinates through T3's MCP tools. The SDK does not save this limit.
@@ -368,7 +368,7 @@ function cursorBlockedMcpServersNotice(servers: ReadonlyArray<string>): string {
   return [
     ...(servers.includes(T3_MCP_SERVER)
       ? [
-          "Your Grok Build team's MCP policy blocks T3 Code's MCP server, so Grok Build runs in this thread without T3 Code tools such as delegation, thread tools, and device control. A Grok Build team admin can allow the t3-code server.",
+          "Your Grok Build team's MCP policy blocks Aoki's MCP server, so Grok Build runs in this thread without Aoki tools such as delegation, thread tools, and device control. A Grok Build team admin can allow the t3-code server.",
         ]
       : []),
     ...(others.length === 0
@@ -389,7 +389,7 @@ class CursorSandboxUnavailableError extends Schema.TaggedError<CursorSandboxUnav
   override get message(): string {
     return this.platform === "win32"
       ? "Grok Build has no command sandbox on Windows, and this thread's access mode needs one. Switch the thread to Supervised, Auto, or Full access."
-      : 'Grok Build could not start its command sandbox on this host. On Ubuntu 23.10 and later, AppArmor blocks it until you add a profile: follow "Sandbox blocked on Ubuntu" in https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-grok.md, then restart T3 Code. Full access runs without the sandbox.';
+      : 'Grok Build could not start its command sandbox on this host. On Ubuntu 23.10 and later, AppArmor blocks it until you add a profile: follow "Sandbox blocked on Ubuntu" in https://github.com/rockhounds/aoki/blob/main/docs/user/providers-grok.md, then restart Aoki. Full access runs without the sandbox.';
   }
 }
 
@@ -1079,7 +1079,7 @@ interface ActiveCursorTurn {
   /** The user text this run sent, without T3's instructions; absent for /compress and resume. */
   readonly prompt: string | undefined;
   readonly message: string | SDKUserMessage;
-  /** Digest of the T3 instructions this run delivers, recorded if Cursor keeps its prompt. */
+  /** Digest of the Aoki instructions this run delivers, recorded if Cursor keeps its prompt. */
   readonly instructions: string | undefined;
   readonly runtimeInstructions: string | undefined;
   /** Opens the failure of a compaction that a background shell kept off the selected model. */

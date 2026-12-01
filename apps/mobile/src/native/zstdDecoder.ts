@@ -1,13 +1,13 @@
-import { SocketZstdDecoder } from "@t3tools/client-runtime/rpc";
-import type { T3ZstdDecoder } from "@t3tools/mobile-zstd-native";
-import type { OpenSocketFrameDecoder } from "@t3tools/shared/socketFrameCodec";
+import { SocketZstdDecoder } from "@aoki/client-runtime/rpc";
+import type { AokiZstdDecoder } from "@aoki/mobile-zstd-native";
+import type { OpenSocketFrameDecoder } from "@aoki/shared/socketFrameCodec";
 import * as Layer from "effect/Layer";
 import { NitroModules } from "react-native-nitro-modules";
 
-// Missing from binaries built before modules/t3-zstd shipped; those keep permessage-deflate.
-const open: OpenSocketFrameDecoder | undefined = NitroModules.hasHybridObject("T3ZstdDecoder")
+// Missing from binaries built before modules/aoki-zstd shipped; those keep permessage-deflate.
+const open: OpenSocketFrameDecoder | undefined = NitroModules.hasHybridObject("AokiZstdDecoder")
   ? () => {
-      const decoder = NitroModules.createHybridObject<T3ZstdDecoder>("T3ZstdDecoder");
+      const decoder = NitroModules.createHybridObject<AokiZstdDecoder>("AokiZstdDecoder");
       return {
         decode: (frame) =>
           decoder.decode(

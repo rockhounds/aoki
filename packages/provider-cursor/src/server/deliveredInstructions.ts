@@ -1,15 +1,15 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Pure synchronous hashing keeps delivery records small without a runtime dependency.
 import * as NodeCrypto from "node:crypto";
-import type { OrchestrationV2ProviderThread } from "@t3tools/contracts/orchestrationV2";
+import type { OrchestrationV2ProviderThread } from "@aoki/contracts/orchestrationV2";
 import {
   t3OrchestrationPrompt,
   t3PendingOrchestrationInstructions,
-} from "@t3tools/provider-core/server/orchestrationInstructions";
+} from "@aoki/provider-core/server/orchestrationInstructions";
 
 import { CURSOR_QUESTION_INSTRUCTIONS } from "./questions.ts";
 
 const CURSOR_BACKGROUND_WAIT_INSTRUCTIONS =
-  'To wait for a background shell you started (tests, a build), call `t3_background_wait` with `taskIds: ["<shellId or pid>"]` (as strings) before you end your turn. It returns at once, and T3 wakes you when the shell exits. If it ends only after the user acts, such as approving a sign-in link you sent, also pass `needsUserAction: true`. Do not mark work you leave running, or PRs.';
+  'To wait for a background shell you started (tests, a build), call `t3_background_wait` with `taskIds: ["<shellId or pid>"]` (as strings) before you end your turn. It returns at once, and Aoki wakes you when the shell exits. If it ends only after the user acts, such as approving a sign-in link you sent, also pass `needsUserAction: true`. Do not mark work you leave running, or PRs.';
 
 /** The optional T3 tools a turn with T3's MCP server can use. */
 export interface ToolAccess {

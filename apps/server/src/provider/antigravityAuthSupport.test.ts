@@ -1,5 +1,5 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import { describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -11,7 +11,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as AcpErrors from "effect-acp/errors";
-import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
+import { symlinksSupported } from "@aoki/shared/testing/symlinks";
 
 import {
   ANTIGRAVITY_AUTH_BROWSER_MARKER,
@@ -167,15 +167,15 @@ describe("Antigravity process environment", () => {
     expect(personal.AGY_CLI_FORCE_FILE_TOKEN_STORAGE).toBe("1");
   });
 
-  it("keeps every T3 Code variable of a thread out of a process its siblings share", () => {
-    const instance = { PATH: "/bin", T3CODE_HOME: "/home/t3", T3CODE_THREAD_ID: "outer" };
+  it("keeps every Aoki variable of a thread out of a process its siblings share", () => {
+    const instance = { PATH: "/bin", AOKI_HOME: "/home/aoki", AOKI_THREAD_ID: "outer" };
     const split = (thread: string) =>
       splitSessionEnvironment(
         {
           ...instance,
           PROJECT_VARIABLE: "same for the project",
-          T3CODE_THREAD_ID: thread,
-          T3CODE_ADDED_LATER: `owner ${thread}`,
+          AOKI_THREAD_ID: thread,
+          AOKI_ADDED_LATER: `owner ${thread}`,
           T3_ACP_MCP_AUTHORIZATION: `Bearer ${thread}`,
         },
         instance,
@@ -183,13 +183,13 @@ describe("Antigravity process environment", () => {
     expect(split("one").process).toEqual(split("two").process);
     expect(split("one")).toEqual({
       session: {
-        T3CODE_THREAD_ID: "one",
-        T3CODE_ADDED_LATER: "owner one",
+        AOKI_THREAD_ID: "one",
+        AOKI_ADDED_LATER: "owner one",
         T3_ACP_MCP_AUTHORIZATION: "Bearer one",
       },
       process: {
         PATH: "/bin",
-        T3CODE_HOME: "/home/t3",
+        AOKI_HOME: "/home/aoki",
         PROJECT_VARIABLE: "same for the project",
       },
     });
@@ -426,11 +426,11 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         profileDirectory: path.join(directory, "profile"),
         baseEnv: { PATH: path.dirname(process.execPath) },
       });
-      expect(profile.browserCommand).not.toContain("/packaged/t3");
+      expect(profile.browserCommand).not.toContain("/packaged/aoki");
       expect(yield* fs.exists(profile.acpDirectory)).toBe(true);
     }).pipe(
       Effect.provideService(HostProcess.IsExecutable, true),
-      Effect.provideService(HostProcess.ExecutablePath, "/packaged/t3"),
+      Effect.provideService(HostProcess.ExecutablePath, "/packaged/aoki"),
     ),
   );
 
@@ -756,7 +756,7 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         yield* fs.writeFileString(path.join(userGemini, "config", "mcp_config.json"), "{}");
         yield* fs.writeFileString(profileSkillsJson, '{"entries":[]}');
         yield* fs.writeFileString(
-          path.join(profileDirectory, ".t3-rule-copies.json"),
+          path.join(profileDirectory, ".aoki-rule-copies.json"),
           JSON.stringify({ "config/skills.json": '{"entries":[]}' }),
         );
 
@@ -777,7 +777,9 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
           inherits: [{ path: userSkillsJson }],
         });
         expect(
-          decodeJson(yield* fs.readFileString(path.join(profileDirectory, ".t3-rule-copies.json"))),
+          decodeJson(
+            yield* fs.readFileString(path.join(profileDirectory, ".aoki-rule-copies.json")),
+          ),
         ).not.toHaveProperty("config/skills.json");
 
         yield* fs.writeFileString(path.join(userGemini, "AGENTS.md"), "edited agents rule");
@@ -793,7 +795,7 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         expect(yield* fs.readFileString(profileGemini)).toBe("profile's own rule");
         expect(yield* fs.exists(profileSkillsJson)).toBe(false);
 
-        const ruleCopiesPath = path.join(profileDirectory, ".t3-rule-copies.json");
+        const ruleCopiesPath = path.join(profileDirectory, ".aoki-rule-copies.json");
         yield* fs.writeFileString(userSkillsJson, '{"entries":[]}');
         yield* fs.writeFileString(profileSkillsJson, '{"entries":[{"path":"/own"}]}');
         yield* fs.writeFileString(

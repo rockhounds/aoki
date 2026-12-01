@@ -3,12 +3,12 @@ import {
   ProjectId,
   ThreadId,
   TrimmedNonEmptyString,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   type MilestoneEvent as MilestoneEventValue,
   type MilestoneFilter,
   MilestoneEvent,
-} from "@t3tools/contracts/milestones";
+} from "@aoki/contracts/milestones";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Base64Url from "effect/encoding/Base64Url";

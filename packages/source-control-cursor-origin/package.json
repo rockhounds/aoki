@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/source-control-cursor-origin",
+  "name": "@aoki/source-control-cursor-origin",
   "private": true,
   "type": "module",
   "exports": {
@@ -7,11 +7,11 @@
     "./server/driver": "./src/server/driver.ts"
   },
   "dependencies": {
+    "@aoki/contracts": "workspace:*",
+    "@aoki/provider-core": "workspace:*",
+    "@aoki/shared": "workspace:*",
+    "@aoki/source-control-core": "workspace:*",
     "@effect/platform-node": "catalog:",
-    "@t3tools/contracts": "workspace:*",
-    "@t3tools/provider-core": "workspace:*",
-    "@t3tools/shared": "workspace:*",
-    "@t3tools/source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

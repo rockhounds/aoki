@@ -1,7 +1,7 @@
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@t3tools/contracts/settings";
-import { applyServerSettingsPatch } from "@t3tools/shared/serverSettings";
-import { resolveWorktreeCleanup } from "@t3tools/shared/projectSettings";
+import { ProjectId } from "@aoki/contracts/baseSchemas";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@aoki/contracts/settings";
+import { applyServerSettingsPatch } from "@aoki/shared/serverSettings";
+import { resolveWorktreeCleanup } from "@aoki/shared/projectSettings";
 import { expect, it } from "vite-plus/test";
 
 import {

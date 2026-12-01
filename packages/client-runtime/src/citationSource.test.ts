@@ -1,6 +1,6 @@
-import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
-import { EnvironmentId, MessageId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { serializeAssistantCitation } from "@t3tools/shared/assistantCitations";
+import type { AssistantCitation } from "@aoki/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { serializeAssistantCitation } from "@aoki/shared/assistantCitations";
 import { expect, it } from "vite-plus/test";
 
 import { citationFromViewedThread } from "./citationSource.ts";

@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -27,7 +27,7 @@ it.live.runIf(HostProcess.Platform.defaultValue() === "linux")(
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs
-        .makeTempDirectoryScoped({ prefix: "t3-real-path-" })
+        .makeTempDirectoryScoped({ prefix: "aoki-real-path-" })
         .pipe(Effect.flatMap(fs.realPath));
       const deep = path.join(root, ...Array.from({ length: 40 }, () => "d"));
       yield* fs.makeDirectory(deep, { recursive: true });

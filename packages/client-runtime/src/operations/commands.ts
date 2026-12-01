@@ -1,7 +1,7 @@
 import { msg } from "gt-i18n";
 import { translatableMessage, withI18nMessage } from "../errors/translatable.ts";
-import { remapComposerContextAttachments } from "@t3tools/shared/composerContextReferences";
-import type { ThreadToolOverrides } from "@t3tools/contracts/agentTools";
+import { remapComposerContextAttachments } from "@aoki/shared/composerContextReferences";
+import type { ThreadToolOverrides } from "@aoki/contracts/agentTools";
 import {
   CommandId,
   CheckpointId,
@@ -16,11 +16,11 @@ import {
   type ThreadId,
   type GuestMessageId,
   type GuestShareId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment, UploadChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ThreadEnvMode } from "@t3tools/contracts/environment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { OrchestrationDispatchCommandError } from "@t3tools/contracts/orchestrationDispatch";
+} from "@aoki/contracts/baseSchemas";
+import type { ChatAttachment, UploadChatAttachment } from "@aoki/contracts/chatAttachment";
+import type { ThreadEnvMode } from "@aoki/contracts/environment";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { OrchestrationDispatchCommandError } from "@aoki/contracts/orchestrationDispatch";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2CheckpointUnavailableError,
@@ -29,22 +29,22 @@ import {
   type OrchestrationV2CreationSource,
   type OrchestrationV2GetThreadProjectionInput,
   type ThreadGroup,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import type {
   ProjectIconOverride,
   ProjectScript,
   ProjectTrackedFolder,
-} from "@t3tools/contracts/project";
+} from "@aoki/contracts/project";
 import type {
   ProviderApprovalDecision,
   ProviderInteractionMode,
   ProviderUserInputAnswers,
   RuntimeMode,
-} from "@t3tools/contracts/providerPolicy";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
-import type { ThreadLinkedPullRequest } from "@t3tools/contracts/threadPullRequest";
-import { derivePendingBackgroundWork } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import { visibleThreadPullRequests } from "@t3tools/shared/threadPullRequests";
+} from "@aoki/contracts/providerPolicy";
+import { WS_METHODS } from "@aoki/contracts/rpc";
+import type { ThreadLinkedPullRequest } from "@aoki/contracts/threadPullRequest";
+import { derivePendingBackgroundWork } from "@aoki/shared/orchestrationV2PendingBackgroundWork";
+import { visibleThreadPullRequests } from "@aoki/shared/threadPullRequests";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Context from "effect/Context";
@@ -159,7 +159,7 @@ export type MarkThreadUnreadInput = ThreadCommandInput;
 
 export interface UpdateThreadMetadataInput extends ThreadCommandInput {
   readonly limitRecovery?:
-    | import("@t3tools/contracts/orchestrationV2").OrchestrationV2LimitRecoveryUpdate
+    | import("@aoki/contracts/orchestrationV2").OrchestrationV2LimitRecoveryUpdate
     | null;
   readonly title?: string;
   readonly modelSelection?: ModelSelection;
@@ -241,8 +241,8 @@ export interface StartThreadTurnInput extends ThreadCommandInput {
     readonly role: "user";
     readonly text: string;
     readonly attachments: ReadonlyArray<ChatAttachment | UploadChatAttachment>;
-    readonly context?: import("@t3tools/contracts/composerContext").OrchestrationMessageContext;
-    readonly idleCompaction?: import("@t3tools/contracts/orchestrationV2").OrchestrationV2IdleCompaction;
+    readonly context?: import("@aoki/contracts/composerContext").OrchestrationMessageContext;
+    readonly idleCompaction?: import("@aoki/contracts/orchestrationV2").OrchestrationV2IdleCompaction;
   };
   readonly modelSelection?: ModelSelection;
   readonly titleSeed?: string;
@@ -280,7 +280,7 @@ export interface RespondToThreadUserInputInput extends ThreadCommandInput {
   readonly requestId: RuntimeRequestId;
   readonly answers: ProviderUserInputAnswers;
   readonly modelSelection?: ModelSelection;
-  readonly attachmentsByQuestionId?: import("@t3tools/contracts/providerPolicy").UserInputAttachments;
+  readonly attachmentsByQuestionId?: import("@aoki/contracts/providerPolicy").UserInputAttachments;
 }
 
 export interface DismissThreadUserInputInput extends ThreadCommandInput {
@@ -349,7 +349,7 @@ export interface EditQueuedRunInput extends ThreadCommandInput {
   readonly edit?: {
     readonly messageId: MessageId;
     readonly attachments: ReadonlyArray<ChatAttachment | UploadChatAttachment>;
-    readonly context?: import("@t3tools/contracts/composerContext").OrchestrationMessageContext;
+    readonly context?: import("@aoki/contracts/composerContext").OrchestrationMessageContext;
   };
 }
 

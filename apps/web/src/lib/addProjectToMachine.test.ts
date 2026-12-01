@@ -1,5 +1,5 @@
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ProjectCloneSnapshot } from "@t3tools/contracts/projectClone";
+import { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { ProjectCloneSnapshot } from "@aoki/contracts/projectClone";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -14,7 +14,7 @@ const { clonesAtom, startReply, startHandled, target } = vi.hoisted(() => ({
   target: { projectRoot: "/work/repo", files: new Map<string, string>() },
 }));
 
-vi.mock("@t3tools/client-runtime/state/runtime", async () => {
+vi.mock("@aoki/client-runtime/state/runtime", async () => {
   const { AsyncResult } = await import("effect/reactivity");
   const Cause = await import("effect/Cause");
   return {

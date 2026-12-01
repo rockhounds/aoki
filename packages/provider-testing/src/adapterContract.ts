@@ -1,12 +1,12 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderTurnId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2RuntimeRequest } from "@t3tools/contracts/orchestrationV2";
-import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { ProviderTurnId, RunId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2RuntimeRequest } from "@aoki/contracts/orchestrationV2";
+import type { ProviderDriverKind } from "@aoki/contracts/providerInstance";
 import type {
   ProviderApprovalDecision,
   ProviderUserInputAnswers,
-} from "@t3tools/contracts/providerPolicy";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@aoki/contracts/providerPolicy";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as Cause from "effect/Cause";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

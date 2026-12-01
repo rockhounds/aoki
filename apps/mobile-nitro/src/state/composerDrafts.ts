@@ -5,25 +5,25 @@ import {
   ProjectId,
   ThreadId,
   type RunId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   COMPOSER_CONTEXT_MAX_RECORDS,
   OrchestrationMessageContext,
   type ComposerContextRecord,
-} from "@t3tools/contracts/composerContext";
-import { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+} from "@aoki/contracts/composerContext";
+import { ThreadGroup } from "@aoki/contracts/orchestrationV2";
+import { ModelSelection } from "@aoki/contracts/modelSelection";
+import { RuntimeMode } from "@aoki/contracts/providerPolicy";
 import {
   createDraftSaveReporter,
   mergeSavedDraftAttachments,
   readSavedDrafts,
   UnreadableSavedDraft,
-} from "@t3tools/client-runtime/state/saved-drafts";
+} from "@aoki/client-runtime/state/saved-drafts";
 import {
   collectComposerContextReferences,
   replaceComposerContextReferences,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aoki/shared/composerContextReferences";
 import { msg } from "gt-i18n";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
@@ -153,7 +153,7 @@ const reportDraftSave = createDraftSaveReporter(() => {
   void import("../ui/uikit.ts").then(({ showAlert }) =>
     showAlert(
       m(msg("Draft not saved")),
-      m(msg("Storage may be full. Copy your text before you close T3 Code.")),
+      m(msg("Storage may be full. Copy your text before you close Aoki.")),
     ),
   );
 });

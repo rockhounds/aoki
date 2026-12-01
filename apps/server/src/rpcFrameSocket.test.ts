@@ -8,7 +8,7 @@ import {
   joinSocketFrameParts,
   SOCKET_FRAME_PART_BYTES,
   splitSocketFrame,
-} from "@t3tools/shared/socketFrameParts";
+} from "@aoki/shared/socketFrameParts";
 import * as Arr from "effect/Array";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

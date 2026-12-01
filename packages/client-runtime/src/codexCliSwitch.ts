@@ -1,12 +1,9 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath, type ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
-import type {
-  ProviderInstanceConfig,
-  ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import { isProviderAvailable, type ServerProvider } from "@t3tools/contracts/server";
-import type { ServerSettings } from "@t3tools/contracts/settings";
-import { usesChatGptSharing } from "@t3tools/shared/usageLimits";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { isManagedSettingPath, type ManagedPolicySummary } from "@aoki/contracts/managedPolicy";
+import type { ProviderInstanceConfig, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { isProviderAvailable, type ServerProvider } from "@aoki/contracts/server";
+import type { ServerSettings } from "@aoki/contracts/settings";
+import { usesChatGptSharing } from "@aoki/shared/usageLimits";
 import * as Schema from "effect/Schema";
 
 import {
@@ -16,7 +13,7 @@ import {
 } from "./providerInstanceSettings.ts";
 
 /**
- * Moving a Codex instance from its ChatGPT connection, where T3 Code runs its own Codex, to the
+ * Moving a Codex instance from its ChatGPT connection, where Aoki runs its own Codex, to the
  * Codex CLI and that CLI's sign-in, and back.
  */
 

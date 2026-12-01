@@ -8,7 +8,7 @@ import * as TestClock from "effect/testing/TestClock";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 
 import {
   makeAcpClientTerminals,
@@ -66,7 +66,7 @@ describe("AcpClientTerminals", () => {
             ? undefined
             : {
                 T3_ACP_MCP_AUTHORIZATION: sessionId === "session-a" ? "token-a" : "token-b",
-                T3CODE_THREAD_ID: sessionId,
+                AOKI_THREAD_ID: sessionId,
               },
       });
       yield* Effect.addFinalizer(() => terminals.disposeAll);
@@ -75,15 +75,15 @@ describe("AcpClientTerminals", () => {
       for (const [sessionId, expected] of [
         [
           "session-a",
-          "token-a||session-a|refreshed|T3CODE_LISTENER_OWNER=provider%2Fsession|T3_TEST_OVERRIDE=request",
+          "token-a||session-a|refreshed|AOKI_LISTENER_OWNER=provider%2Fsession|T3_TEST_OVERRIDE=request",
         ],
         [
           "session-b",
-          "token-b||session-b|refreshed|T3CODE_LISTENER_OWNER=provider%2Fsession|T3_TEST_OVERRIDE=request",
+          "token-b||session-b|refreshed|AOKI_LISTENER_OWNER=provider%2Fsession|T3_TEST_OVERRIDE=request",
         ],
         [
           "unknown",
-          "|||refreshed|T3CODE_LISTENER_OWNER=provider%2Fsession|T3_TEST_OVERRIDE=inherited",
+          "|||refreshed|AOKI_LISTENER_OWNER=provider%2Fsession|T3_TEST_OVERRIDE=inherited",
         ],
       ] as const) {
         const created = yield* terminals.create({
@@ -91,13 +91,13 @@ describe("AcpClientTerminals", () => {
           command: process.execPath,
           args: [
             "-e",
-            "const env = process.env; process.stdout.write([env.T3_ACP_MCP_AUTHORIZATION ?? '', env.t3_Acp_Mcp_Endpoint ?? '', env.T3CODE_THREAD_ID ?? '', env.T3_TEST_INHERITED, ...Object.keys(env).filter((name) => ['T3_TEST_OVERRIDE', 'T3CODE_LISTENER_OWNER'].includes(name.toUpperCase())).map((name) => name + '=' + env[name])].join('|'))",
+            "const env = process.env; process.stdout.write([env.T3_ACP_MCP_AUTHORIZATION ?? '', env.t3_Acp_Mcp_Endpoint ?? '', env.AOKI_THREAD_ID ?? '', env.T3_TEST_INHERITED, ...Object.keys(env).filter((name) => ['T3_TEST_OVERRIDE', 'AOKI_LISTENER_OWNER'].includes(name.toUpperCase())).map((name) => name + '=' + env[name])].join('|'))",
           ],
           ...(sessionId === "unknown"
             ? {}
             : {
                 env: [
-                  { name: "T3Code_Listener_Owner", value: "request-owner" },
+                  { name: "Aoki_Listener_Owner", value: "request-owner" },
                   { name: "T3_TEST_OVERRIDE", value: "first" },
                   { name: "t3_Test_Override", value: "second" },
                   { name: "T3_TEST_OVERRIDE", value: "request" },
@@ -113,8 +113,8 @@ describe("AcpClientTerminals", () => {
         ...process.env,
         T3_ACP_MCP_AUTHORIZATION: "launching-thread-token",
         t3_Acp_Mcp_Endpoint: "launching-thread-endpoint",
-        T3CODE_THREAD_ID: "launching-thread",
-        T3CODE_LISTENER_OWNER: "launching-session",
+        AOKI_THREAD_ID: "launching-thread",
+        AOKI_LISTENER_OWNER: "launching-session",
         T3_TEST_INHERITED: "kept",
         T3_TEST_OVERRIDE: "inherited",
       }),

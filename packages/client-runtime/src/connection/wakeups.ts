@@ -60,7 +60,7 @@ export class ConnectionWakeups extends Context.Service<
     /** Absent on web and desktop, which count as open for as long as they run. */
     readonly appState?: AppStateSource;
   }
->()("@t3tools/client-runtime/connection/wakeups/ConnectionWakeups") {}
+>()("@aoki/client-runtime/connection/wakeups/ConnectionWakeups") {}
 
 /** Ends once the app is in the background, at once if it is there already. Never on web and desktop. */
 export const awaitAppClosed = (appState: AppStateSource | undefined): Effect.Effect<void> =>

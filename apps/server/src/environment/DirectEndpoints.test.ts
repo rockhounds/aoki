@@ -1,9 +1,9 @@
 import * as FileSystem from "effect/FileSystem";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerDirectEndpoint } from "@t3tools/contracts/server";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ServerDirectEndpoint } from "@aoki/contracts/server";
 import { it as effectIt } from "@effect/vitest";
 import * as NodeNet from "node:net";
 import type * as NodeOS from "node:os";

@@ -4,9 +4,9 @@ import * as NodePath from "node:path";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
-import { CheckpointRef, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { VcsError } from "@t3tools/contracts/vcs";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { CheckpointRef, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { VcsError } from "@aoki/contracts/vcs";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -719,7 +719,7 @@ it.layer(layerTest)("CheckpointStore.layer", (it) => {
           checkpointRefs: [ref("3"), ref("4"), ref("in..valid")],
         });
 
-        expect(yield* git(tmp, ["for-each-ref", "refs/t3/"])).toBe("");
+        expect(yield* git(tmp, ["for-each-ref", "refs/aoki/"])).toBe("");
         expect(yield* fileSystem.readFileString(hookLog)).toBe("");
         // The hook does run for the user's own Git commands.
         yield* git(tmp, ["update-ref", "refs/heads/user", "HEAD"]);

@@ -1,22 +1,19 @@
 import { T, useGT, useMessages, plural, part } from "gt-react-native";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { cloudSpeechDisclosure } from "@t3tools/shared/speechCopy";
-import { setCloudSpeechKey } from "@t3tools/client-runtime/voice-input";
+import { cloudSpeechDisclosure } from "@aoki/shared/speechCopy";
+import { setCloudSpeechKey } from "@aoki/client-runtime/voice-input";
 import { OpenRouterSignIn } from "./OpenRouterSignIn";
 import { VoiceStatusRow } from "./VoiceModelSection";
 import { CatalogPicker } from "./CatalogPicker";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+import { hasFeatureFlag } from "@aoki/client-runtime/state/server";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@t3tools/client-runtime/secret-request";
-import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { SecretProviderId } from "@t3tools/contracts/secretReference";
-import type { VoiceTranscriptionDestination } from "@t3tools/contracts/settings";
-import {
-  isSecretReference,
-  type SettingsSecretValue,
-} from "@t3tools/contracts/settingsSecretValue";
+} from "@aoki/client-runtime/secret-request";
+import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@aoki/contracts/auth";
+import type { SecretProviderId } from "@aoki/contracts/secretReference";
+import type { VoiceTranscriptionDestination } from "@aoki/contracts/settings";
+import { isSecretReference, type SettingsSecretValue } from "@aoki/contracts/settingsSecretValue";
 import {
   CLOUD_SPEECH_LABELS,
   CLOUD_SPEECH_PROVIDER_NAMES,
@@ -25,7 +22,7 @@ import {
   DEFAULT_OPENROUTER_TRANSCRIPTION_MODEL,
   type CloudSpeechModelId,
   type CloudSpeechModel,
-} from "@t3tools/contracts/speech";
+} from "@aoki/contracts/speech";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { type ReactNode, useState } from "react";

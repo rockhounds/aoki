@@ -1,6 +1,6 @@
-import { workspaceAssetResource } from "@t3tools/client-runtime/workspace-asset-resource";
-import type { AssetResource } from "@t3tools/contracts/assets";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { workspaceAssetResource } from "@aoki/client-runtime/workspace-asset-resource";
+import type { AssetResource } from "@aoki/contracts/assets";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import { useMemo, useState } from "react";
 
 import { useImageAssetUrlState, useRefreshAssetUrl } from "../../state/assets";

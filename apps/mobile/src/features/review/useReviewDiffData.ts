@@ -1,6 +1,6 @@
 import { msg, useLocale, useMessages } from "gt-react-native";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { formatDiffCount } from "@t3tools/client-runtime/diff-count";
+import { formatDiffCount } from "@aoki/client-runtime/diff-count";
 
 import { parseReviewInlineComments, relocateDraftReviewComments } from "./reviewCommentSelection";
 import { diffIgnoreWhitespaceAtom } from "../../state/diff-preferences";
@@ -16,17 +16,17 @@ import {
   type ReviewSectionItem,
 } from "./reviewModel";
 
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationMessageContext } from "@aoki/contracts/composerContext";
 import {
   REVIEW_FILE_GROUP_LIMIT,
   type ReviewDiffFileStat,
   type ReviewDiffPreviewSource,
-} from "@t3tools/contracts/review";
+} from "@aoki/contracts/review";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
-import { reviewFileGroupSize, reviewFilePatchQueries } from "@t3tools/client-runtime/state/review";
+import { reviewFileGroupSize, reviewFilePatchQueries } from "@aoki/client-runtime/state/review";
 import { useEnvironmentServerConfig } from "../../state/entities";
 import { reviewEnvironment } from "../../state/review";
 import type { MessageResolver } from "../../i18n/messages";
@@ -327,7 +327,7 @@ export function useReviewDiffData(input: {
     () => formatHeaderDiffSummary(parsedDiff, selectedSection?.files),
     [parsedDiff, selectedSection?.files],
   );
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- queued comments live in the composer draft; a refreshed diff moves the lines they quote, so their chip, range and excerpt follow
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- queued comments live in the composer draft; a refreshed diff moves the lines they quote, so their chip, range and excerpt follow
   useEffect(() => {
     if (!threadKey || !selectedSectionId || parsedDiff.kind !== "files") return;
     const moved = relocateDraftReviewComments(
@@ -370,7 +370,7 @@ export function useReviewDiffData(input: {
   });
   const pendingReviewCommentCount = inlineReviewComments.length;
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- records review perf marks and diagnostic logs once a parsed diff has committed
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- records review perf marks and diagnostic logs once a parsed diff has committed
   useEffect(() => {
     if (parsedDiff.kind !== "files") {
       return;

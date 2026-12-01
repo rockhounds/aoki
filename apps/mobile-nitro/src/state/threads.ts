@@ -1,21 +1,21 @@
 import {
   type ActiveTurnComposerAction,
   resolveComposerDispatchMode,
-} from "@t3tools/client-runtime/state/composer-dispatch";
+} from "@aoki/client-runtime/state/composer-dispatch";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { parseScopedThreadKey, scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { createEnvironmentProjectAtoms } from "@t3tools/client-runtime/state/projects";
+import { parseScopedThreadKey, scopedThreadKey } from "@aoki/client-runtime/environment";
+import { createEnvironmentProjectAtoms } from "@aoki/client-runtime/state/projects";
 import {
   createAppReturningAtom,
   createShownConnectionPhaseAtom,
   createSteadyShellAtoms,
   type EnvironmentProject,
-} from "@t3tools/client-runtime/state/shell";
+} from "@aoki/client-runtime/state/shell";
 import {
   createCaptainRequestAtoms,
   createRunningCaptainAtom,
-} from "@t3tools/client-runtime/state/captain";
-import { createChildThreadApprovalsAtom } from "@t3tools/client-runtime/state/thread-requests";
+} from "@aoki/client-runtime/state/captain";
+import { createChildThreadApprovalsAtom } from "@aoki/client-runtime/state/thread-requests";
 import {
   createEnvironmentThreadDetailAtoms,
   createEnvironmentThreadShellAtoms,
@@ -28,21 +28,21 @@ import {
   createThreadFamilyAtoms,
   resolveListedAncestorThreadRef,
   unloadedOlderSettledCount,
-} from "@t3tools/client-runtime/state/threads";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/threads";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/models";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import {
   type EnvironmentId,
   type ProjectId,
   type ThreadId,
   MessageId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { restoreAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
-import { draftModelPickMatchesThread, modelSelectionsEqual } from "@t3tools/shared/model";
+} from "@aoki/contracts/baseSchemas";
+import type { ChatAttachment } from "@aoki/contracts/chatAttachment";
+import type { OrchestrationMessageContext } from "@aoki/contracts/composerContext";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
+import { restoreAttachmentOnlyBootstrapPrompt } from "@aoki/shared/composerContextReferences";
+import { draftModelPickMatchesThread, modelSelectionsEqual } from "@aoki/shared/model";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

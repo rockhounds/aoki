@@ -119,7 +119,7 @@ const installDebInBackground = async (
       updater._logger.warn(
         "dpkg installation failed, trying to fix broken dependencies with apt-get",
       );
-      // When a dependency is unavailable, apt's repair is to remove T3 Code itself.
+      // When a dependency is unavailable, apt's repair is to remove Aoki itself.
       return runWithSudoInBackground(updater, ["apt-get", "install", "-f", "-y", "--no-remove"]);
     });
   } finally {
@@ -203,7 +203,7 @@ export class ElectronUpdater extends Context.Service<
       listener: (...args: Args) => void,
     ) => Effect.Effect<void, never, Scope.Scope>;
   }
->()("@t3tools/desktop/electron/ElectronUpdater") {}
+>()("@aoki/desktop/electron/ElectronUpdater") {}
 
 const prepareInstall = (() => {
   type Preparation = Deferred.Deferred<void, ElectronUpdaterQuitAndInstallError>;

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "@effect/vitest";
-import { TokenStore } from "@t3tools/client-runtime/authorization";
-import { RelayConnectionTarget } from "@t3tools/client-runtime/connection";
+import { TokenStore } from "@aoki/client-runtime/authorization";
+import { RelayConnectionTarget } from "@aoki/client-runtime/connection";
 import {
   putRemoteDpopTokenInCatalog,
   removeConnectionFromCatalog,
-} from "@t3tools/client-runtime/platform";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/platform";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

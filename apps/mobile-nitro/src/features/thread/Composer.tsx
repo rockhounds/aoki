@@ -1,76 +1,76 @@
 import { updateNewChat } from "../../state/newChat.ts";
-import { leadingBoundary } from "@t3tools/client-runtime/composer-editor/inline-context-references";
+import { leadingBoundary } from "@aoki/client-runtime/composer-editor/inline-context-references";
 import { useAtomValue } from "@effect/atom-react";
 import {
   formatComposerModelMention,
   type ComposerModelMentionOccurrence,
-} from "@t3tools/client-runtime/composer-model-mentions";
+} from "@aoki/client-runtime/composer-model-mentions";
 import {
   type ComposerTriggerSnapshot,
   continueComposerTrigger,
   sameComposerTrigger,
-} from "@t3tools/client-runtime/composer-editor/trigger-continuation";
+} from "@aoki/client-runtime/composer-editor/trigger-continuation";
 import {
   isProviderSkillUserInvocable,
   providerSkillInstructions,
   resolveProviderSkillsForCwd,
   skillReloadRefresh,
-} from "@t3tools/client-runtime/providerSkills";
+} from "@aoki/client-runtime/providerSkills";
 import {
   readDraftSelection,
   saveDraftSelection,
-} from "@t3tools/client-runtime/composer-editor/selection";
+} from "@aoki/client-runtime/composer-editor/selection";
 import {
   atomCommandFailureMessage,
   executeAtomQuery,
   runAtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import {
   type ActiveTurnComposerAction,
   composerRunsDraftLocally,
   FORK_UNAVAILABLE,
-} from "@t3tools/client-runtime/state/composer-dispatch";
+} from "@aoki/client-runtime/state/composer-dispatch";
 import {
   hasNewApproval,
   type ThreadPendingApproval,
   type ThreadPendingUserInput,
-} from "@t3tools/client-runtime/state/thread-requests";
-import { isBackgroundWorkRefusal } from "@t3tools/client-runtime/state/thread-execution";
-import { parseCodexFeedbackCommand } from "@t3tools/client-runtime/state/threads";
+} from "@aoki/client-runtime/state/thread-requests";
+import { isBackgroundWorkRefusal } from "@aoki/client-runtime/state/thread-execution";
+import { parseCodexFeedbackCommand } from "@aoki/client-runtime/state/threads";
 import {
   pastedTextDisposition,
   replaceTextSelection,
   wouldTextPasteExceedLimit,
   PASTED_TEXT_ATTACHMENT_THRESHOLD_BYTES,
-} from "@t3tools/client-runtime/text-paste";
-import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+} from "@aoki/client-runtime/text-paste";
+import type { AssistantCitation } from "@aoki/contracts/assistantCitations";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
 import {
   type ChatAttachment,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-} from "@t3tools/contracts/chatAttachment";
+} from "@aoki/contracts/chatAttachment";
 import type {
   ComposerContextRecord,
   OrchestrationMessageContext,
-} from "@t3tools/contracts/composerContext";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { RunId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2PromptSuggestion } from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/composerContext";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { RunId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2PromptSuggestion } from "@aoki/contracts/orchestrationV2";
 import {
   collectAssistantCitations,
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@t3tools/shared/assistantCitations";
+} from "@aoki/shared/assistantCitations";
 import {
   collectComposerContextReferences,
   isInsideMarkdownCode,
   restoreAttachmentOnlyBootstrapPrompt,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aoki/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   resolveComposerChipRange,
   type ComposerInlineToken,
-} from "@t3tools/shared/composerInlineTokens";
+} from "@aoki/shared/composerInlineTokens";
 import {
   type ComposerTrigger,
   isClearComposerCommand,
@@ -79,14 +79,14 @@ import {
   parseCaptainCommand,
   parseSideChatCommand,
   replaceTextRange,
-} from "@t3tools/shared/composerTrigger";
+} from "@aoki/shared/composerTrigger";
 import {
   codexArtifactTemplatePromptToAppend,
   type CodexArtifactTemplate,
-} from "@t3tools/shared/codexArtifactTemplates";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { isUsageLimitsCommand } from "@t3tools/shared/usageLimits";
-import { trimMessageText } from "@t3tools/shared/model";
+} from "@aoki/shared/codexArtifactTemplates";
+import { voiceMessageDuration } from "@aoki/shared/speech";
+import { isUsageLimitsCommand } from "@aoki/shared/usageLimits";
+import { trimMessageText } from "@aoki/shared/model";
 import { msg } from "gt-i18n";
 import * as Cause from "effect/Cause";
 import * as Atom from "effect/reactivity/Atom";
@@ -197,7 +197,7 @@ import {
   pastedSecretsInEdit,
   removePastedSecrets,
   secretRequestPrivacyNote,
-} from "@t3tools/client-runtime/secret-request";
+} from "@aoki/client-runtime/secret-request";
 import {
   assistantCitationDraftWithinLimit,
   goToCitedMessage,

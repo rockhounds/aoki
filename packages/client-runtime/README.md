@@ -1,7 +1,7 @@
 # Client runtime
 
 Put shared client behavior here. Import the narrowest subpath in
-[package exports](package.json), such as `@t3tools/client-runtime/state/threads`.
+[package exports](package.json), such as `@aoki/client-runtime/state/threads`.
 There is no root or catch-all `state` export.
 
 Apps supply platform services and render state. The runtime owns connection supervision

@@ -25,7 +25,7 @@ Mobile lets you change Return behavior. The web and desktop shortcut editor and 
 
 ## Edit the configuration file
 
-Keybindings are stored on the environment's machine at `~/.t3/userdata/keybindings.json` as a JSON array:
+Keybindings are stored on the environment's machine at `~/.aoki/userdata/keybindings.json` as a JSON array:
 
 ```json
 [

@@ -1,12 +1,12 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   copyOfInstalledTheme,
   MAX_THEME_FILE_BYTES,
   readMobileThemeImport,
   withMobileTheme,
-} from "@t3tools/client-runtime/theme-editor";
-import { customThemesPatch } from "@t3tools/shared/mobileTheme";
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
+} from "@aoki/client-runtime/theme-editor";
+import { customThemesPatch } from "@aoki/shared/mobileTheme";
+import type { ThemeDefinition } from "@aoki/shared/themePalettes";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";

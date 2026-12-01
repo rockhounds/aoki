@@ -1,7 +1,7 @@
-import { buildProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
-import { createProjectEnvironmentAtoms } from "@t3tools/client-runtime/state/projects";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import { buildProjectGroups } from "@aoki/client-runtime/state/project-grouping";
+import { createProjectEnvironmentAtoms } from "@aoki/client-runtime/state/projects";
+import type { EnvironmentProject } from "@aoki/client-runtime/state/shell";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";

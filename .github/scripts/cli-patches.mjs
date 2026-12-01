@@ -19,7 +19,7 @@ const sha256 = (bytes) => NodeCrypto.createHash("sha256").update(bytes).digest("
 const gunzip = NodeUtil.promisify(NodeZlib.gunzip);
 
 const BASE_URL =
-  process.env.T3CODE_RELEASE_BASE_URL || "https://github.com/pingdotgg/t3code/releases/download";
+  process.env.AOKI_RELEASE_BASE_URL || "https://github.com/pingdotgg/t3code/releases/download";
 // Publishing waits for this script, so it starts no patch after this long.
 const BUDGET_MS = 60_000;
 // Bounds the memory a server needs to apply a patch.
@@ -213,7 +213,9 @@ async function main([previousTag, version, archivesDir, outputDir]) {
       file: NodePath.join(archivesDir, archive),
       name: archive.replace(/\.tar\.gz$/, `.from-${base}.patch`),
       before: settle(
-        download(`${BASE_URL}/${previousTag}/${archive.replace(`t3-${version}-`, `t3-${base}-`)}`),
+        download(
+          `${BASE_URL}/${previousTag}/${archive.replace(`aoki-${version}-`, `aoki-${base}-`)}`,
+        ),
       ),
       after: settle(NodeFSP.readFile(NodePath.join(archivesDir, archive)).then(unpack)),
     }));

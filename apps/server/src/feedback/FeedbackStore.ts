@@ -6,15 +6,15 @@ import {
   type AgentFeedbackRequestStatus,
   type AgentFeedbackTrace,
   AgentFeedbackRequestError,
-} from "@t3tools/contracts/agentFeedback";
+} from "@aoki/contracts/agentFeedback";
 import {
   CommandId,
   TurnItemId,
   type NodeId,
   type RunId,
   type ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { AgentFeedbackMode } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/baseSchemas";
+import type { AgentFeedbackMode } from "@aoki/contracts/settings";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -84,7 +84,7 @@ export class FeedbackStore extends Context.Service<
       input: AgentFeedbackAnswerInput,
     ) => Effect.Effect<void, AgentFeedbackRequestError>;
   }
->()("t3/feedback/FeedbackStore") {}
+>()("aoki/feedback/FeedbackStore") {}
 
 const storageError = (cause: unknown) => new FeedbackStorageError({ cause });
 const TraceJson = Schema.NullOr(Schema.fromJsonString(FeedbackTrace));

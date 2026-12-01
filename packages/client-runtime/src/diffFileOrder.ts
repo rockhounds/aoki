@@ -2,7 +2,7 @@ import {
   classifyChangedFile,
   generatedFlutterLocalizationBases,
   isFlutterLocalizationBase,
-} from "@t3tools/shared/changedFileKind";
+} from "@aoki/shared/changedFileKind";
 
 /** Source files, then tests, then generated files. */
 function reviewTier(path: string): number {

@@ -1,5 +1,5 @@
-import type { DeviceScreenSize } from "@t3tools/client-runtime/device/stream";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { DeviceScreenSize } from "@aoki/client-runtime/device/stream";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 
 export const deviceScreenKey = (environmentId: EnvironmentId, hostId: string, deviceId: string) =>

@@ -1,17 +1,17 @@
-import type { RunAttemptId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerProviderUsageWindow } from "@t3tools/contracts/providerUsageLimits";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { ProviderInstance } from "@t3tools/provider-core/server/driver";
+import type { RunAttemptId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@aoki/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerProviderUsageWindow } from "@aoki/contracts/providerUsageLimits";
+import type { ServerProvider } from "@aoki/contracts/server";
+import type { ProviderInstance } from "@aoki/provider-core/server/driver";
 import {
   type UsageReport,
   usageCredentialKeys,
   usageProbeTime,
   usageReports,
   workspaceUsage,
-} from "@t3tools/provider-core/server/usageLimits";
-import { exhaustedUsageWindow, windowLimitsModel } from "@t3tools/shared/usageLimits";
+} from "@aoki/provider-core/server/usageLimits";
+import { exhaustedUsageWindow, windowLimitsModel } from "@aoki/shared/usageLimits";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -432,7 +432,7 @@ export class DelegateLaunches extends Context.Service<
       },
     ) => Effect.Effect<void>;
   }
->()("t3/orchestration-v2/DelegateLaunches") {}
+>()("aoki/orchestration-v2/DelegateLaunches") {}
 
 const make = Effect.gen(function* () {
   const instances = yield* ProviderInstanceRegistry.ProviderInstanceRegistry;

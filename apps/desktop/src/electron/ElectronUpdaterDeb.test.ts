@@ -12,7 +12,7 @@ import { afterAll, vi } from "vite-plus/test";
 // electron-updater requires Electron natively and picks its autoUpdater class from
 // resources/package-type the first time the singleton is read.
 const electronApp = await vi.hoisted(async () => {
-  const { Platform } = await import("@t3tools/shared/HostProcess");
+  const { Platform } = await import("@aoki/shared/HostProcess");
   const isLinux = Platform.defaultValue() === "linux";
   const NodeModule = process.getBuiltinModule("node:module");
   const NodeEvents = process.getBuiltinModule("node:events");
@@ -37,7 +37,7 @@ const electronApp = await vi.hoisted(async () => {
   electronModule.exports = {
     app: {
       getVersion: () => "1.0.0",
-      getName: () => "T3 Code",
+      getName: () => "Aoki",
       isPackaged: true,
       relaunch: () => {
         state.relaunches += 1;
@@ -88,7 +88,7 @@ describe.skipIf(!electronApp.isLinux)("ElectronUpdater .deb install", () => {
       Object.assign(autoUpdater, {
         quitAndInstallCalled: false,
         downloadedUpdateHelper: {
-          file: path.join(dir, "t3-code_1.0.1_amd64.deb"),
+          file: path.join(dir, "aoki-code_1.0.1_amd64.deb"),
           downloadedFileInfo: { isAdminRightsRequired: false },
         },
       });
@@ -103,7 +103,7 @@ describe.skipIf(!electronApp.isLinux)("ElectronUpdater .deb install", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-deb-repair-" });
+      const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-deb-repair-" });
       const available = path.join(dir, "dependency-available");
       const { quit, install } = yield* setup(
         dir,
@@ -127,7 +127,7 @@ describe.skipIf(!electronApp.isLinux)("ElectronUpdater .deb install", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-deb-install-" });
+      const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-deb-install-" });
       const startedPath = path.join(dir, "started");
       const releasedPath = path.join(dir, "released");
       const installedPath = path.join(dir, "installed");
@@ -164,7 +164,7 @@ describe.skipIf(!electronApp.isLinux)("ElectronUpdater .deb install", () => {
 
       assert.strictEqual(
         (yield* fileSystem.readFileString(installedPath)).trim(),
-        `-i ${path.join(dir, "t3-code_1.0.1_amd64.deb")}`,
+        `-i ${path.join(dir, "aoki-code_1.0.1_amd64.deb")}`,
       );
       assert.strictEqual(electronApp.relaunches, 1);
     }).pipe(Effect.provide([ElectronUpdater.layer, NodeServices.layer])),

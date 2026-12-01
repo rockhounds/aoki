@@ -1,7 +1,7 @@
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { scrubModelId } from "@t3tools/shared/telemetryScrub";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { OrchestrationV2ThreadShell } from "@aoki/contracts/orchestrationV2";
+import type { ServerProvider } from "@aoki/contracts/server";
+import { scrubModelId } from "@aoki/shared/telemetryScrub";
 
 import { BUNDLED_MODEL_MANIFEST } from "../provider/ModelManifest.ts";
 

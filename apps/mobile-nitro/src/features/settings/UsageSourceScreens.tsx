@@ -1,6 +1,6 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
+import { MACHINE_SYMBOLS } from "@aoki/client-runtime/machine-symbols";
 import { useAtomValue } from "@effect/atom-react";
-import { settleFormSave, startFormSave } from "@t3tools/client-runtime/environment-form";
+import { settleFormSave, startFormSave } from "@aoki/client-runtime/environment-form";
 import {
   environmentWriteFailure,
   followMatrixRow,
@@ -8,9 +8,9 @@ import {
   matrixState,
   matrixStateLabel,
   sortMatrixEnvironments,
-} from "@t3tools/client-runtime/environment-matrix";
-import type { ProvidersEnvironment } from "@t3tools/client-runtime/providers-matrix";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/environment-matrix";
+import type { ProvidersEnvironment } from "@aoki/client-runtime/providers-matrix";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import {
   buildUsageSourceRows,
   hasUsageSourceInput,
@@ -27,7 +27,7 @@ import {
   usageSourceRowNote,
   usageSourceSwitchTargets,
   usageSourceView,
-} from "@t3tools/client-runtime/usage-sources";
+} from "@aoki/client-runtime/usage-sources";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";

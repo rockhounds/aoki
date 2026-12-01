@@ -1,5 +1,5 @@
 import * as Dialog from "../../components/ui/Dialog";
-import { sessionHasLegacyPermissions } from "@t3tools/contracts/auth";
+import { sessionHasLegacyPermissions } from "@aoki/contracts/auth";
 import * as Atom from "effect/reactivity/Atom";
 import * as SecureStore from "expo-secure-store";
 import { getMessages, msg } from "gt-react-native";
@@ -11,7 +11,7 @@ import { launchFreshAtom } from "../../state/launch-fresh";
 import { environmentPresentations } from "../../state/presentation";
 import { environmentSession } from "../../state/session";
 
-const storageKey = "t3code.permission-update.v1";
+const storageKey = "aoki.permission-update.v1";
 
 const legacyPermissionEnvironmentsAtom = Atom.make((get) =>
   get(launchFreshAtom)

@@ -2,8 +2,8 @@ import type { ToolCall } from "@cursor/sdk";
 import type {
   OrchestrationV2TurnItem,
   OrchestrationV2WebSearchResult,
-} from "@t3tools/contracts/orchestrationV2";
-import { truncate } from "@t3tools/shared/String";
+} from "@aoki/contracts/orchestrationV2";
+import { truncate } from "@aoki/shared/String";
 
 /** A web search or fetch Cursor ran on its servers, shaped like the SDK's own tool calls. */
 export interface CursorWebToolCall {

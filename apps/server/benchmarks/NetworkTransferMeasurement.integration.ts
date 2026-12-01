@@ -3,16 +3,16 @@ import * as NodeHttp from "node:http";
 import * as NodeZlib from "node:zlib";
 
 import * as NodeWS from "@effect/platform-node/NodeWS";
-import { WsRpcGroup } from "@t3tools/contracts/rpc";
+import { WsRpcGroup } from "@aoki/contracts/rpc";
 import {
   decodeSocketFrames,
   SOCKET_FRAME_CODECS_QUERY_PARAM,
   SOCKET_ZSTD_CODEC,
-} from "@t3tools/shared/socketFrameCodec";
+} from "@aoki/shared/socketFrameCodec";
 import {
   joinSocketFrameParts,
   SOCKET_FRAME_PARTS_QUERY_PARAM,
-} from "@t3tools/shared/socketFrameParts";
+} from "@aoki/shared/socketFrameParts";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";

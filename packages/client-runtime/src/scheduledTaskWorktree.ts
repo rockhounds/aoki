@@ -1,6 +1,6 @@
-import { trimAsciiWhitespace } from "@t3tools/contracts/baseSchemas";
-import type { VcsRef } from "@t3tools/contracts/git";
-import { refSearchMatcher, sanitizeNewRefName } from "@t3tools/shared/git";
+import { trimAsciiWhitespace } from "@aoki/contracts/baseSchemas";
+import type { VcsRef } from "@aoki/contracts/git";
+import { refSearchMatcher, sanitizeNewRefName } from "@aoki/shared/git";
 
 /** An empty base is automatic: the project's default branch, else `main`, `master` or the only branch. */
 export function scheduledTaskWorktreeBaseRef(

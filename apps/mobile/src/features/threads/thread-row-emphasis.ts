@@ -1,4 +1,4 @@
-import type { ThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
+import type { ThreadListStatus } from "@aoki/client-runtime/state/thread-status";
 
 /** The card dims while its thread is busy. */
 export function shouldFadeThreadRow(input: {

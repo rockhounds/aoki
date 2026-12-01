@@ -10,15 +10,15 @@ import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Builds FIFO paths outside Effect services.
 import * as NodePath from "node:path";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
 import {
   defaultProviderContinuationIdentity,
   type ProviderInstance,
-} from "@t3tools/provider-core/server/driver";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenanceResolver";
-import { fromRunner } from "@t3tools/provider-core/server/textGenerationOperations";
-import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@aoki/provider-core/server/driver";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@aoki/provider-core/server/maintenanceResolver";
+import { fromRunner } from "@aoki/provider-core/server/textGenerationOperations";
+import * as FeatureFlags from "@aoki/shared/FeatureFlags";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import { assert, it } from "@effect/vitest";
 import {
   AuthAccessReadScope,
@@ -26,7 +26,7 @@ import {
   AuthOrchestrationReadScope,
   AuthSettingsWriteScope,
   type AuthAccessStreamEvent,
-} from "@t3tools/contracts/auth";
+} from "@aoki/contracts/auth";
 import {
   AuthSessionId,
   CheckpointId,
@@ -41,14 +41,14 @@ import {
   TurnItemId,
   ProviderSessionId,
   RunId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   ORCHESTRATION_PROTOCOL_VERSION,
   ORCHESTRATION_PROTOCOL_QUERY_PARAM,
-} from "@t3tools/contracts/environment";
-import { GitManagerError } from "@t3tools/contracts/git";
-import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+} from "@aoki/contracts/environment";
+import { GitManagerError } from "@aoki/contracts/git";
+import type { ProviderOptionDescriptor } from "@aoki/contracts/model";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2ThreadFamily,
@@ -63,16 +63,16 @@ import {
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { UsageLimitSourceSnapshot } from "@t3tools/contracts/providerUsageLimits";
-import { CALM_HOST_PRESSURE } from "@t3tools/contracts/resourceTelemetry";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { UsageLimitSourceSnapshot } from "@aoki/contracts/providerUsageLimits";
+import { CALM_HOST_PRESSURE } from "@aoki/contracts/resourceTelemetry";
 import {
   WS_METHODS,
   WsRpcGroup,
   WsServerRefreshProvidersRpc,
   WsSubscribeServerConfigRpc,
-} from "@t3tools/contracts/rpc";
+} from "@aoki/contracts/rpc";
 import {
   ServerConfigStreamEvent,
   applyServerProviderDeltas,
@@ -80,18 +80,18 @@ import {
   expandProviderModelCapabilities,
   serverConfigSnapshotDigest,
   type ServerProvider,
-} from "@t3tools/contracts/server";
+} from "@aoki/contracts/server";
 import {
   SERVER_SETTINGS_DEFAULTS_DIGEST,
   ServerSettingsUpdateResult,
   applyServerSettingsWirePatch,
-} from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
+} from "@aoki/contracts/settings";
+import { UsageLimitSourceId } from "@aoki/contracts/usageLimitSourceId";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   KEYBINDINGS_DEFAULTS_DIGEST,
   mergeWithDefaultKeybindings,
-} from "@t3tools/shared/keybindings";
+} from "@aoki/shared/keybindings";
 import * as Deferred from "effect/Deferred";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -122,12 +122,12 @@ import {
   decodeSocketFrames,
   SOCKET_FRAME_CODECS_QUERY_PARAM,
   SOCKET_ZSTD_ACCEPTED,
-} from "@t3tools/shared/socketFrameCodec";
+} from "@aoki/shared/socketFrameCodec";
 import {
   joinSocketFrameParts,
   SOCKET_FRAME_PART_BYTES,
   SOCKET_FRAME_PARTS_QUERY_PARAM,
-} from "@t3tools/shared/socketFrameParts";
+} from "@aoki/shared/socketFrameParts";
 import { openNodeZstdDecoder } from "../testkit/SocketFrameDecoders.ts";
 import * as RpcTest from "effect/rpc/RpcTest";
 import * as SqlClient from "effect/sql/SqlClient";
@@ -163,7 +163,7 @@ import * as RpcInstrumentation from "./observability/RpcInstrumentation.ts";
 import { RPC_WEBSOCKET_OPTIONS } from "./rpcFrameSocket.ts";
 import * as HostResources from "./resourceTelemetry/HostResources.ts";
 import * as SecretResolver from "./secrets/SecretResolver.ts";
-import { USAGE_LIMITS_COMMAND } from "@t3tools/shared/usageLimits";
+import { USAGE_LIMITS_COMMAND } from "@aoki/shared/usageLimits";
 import * as ServerSettings from "./serverSettings.ts";
 
 import { CodexProviderCapabilities } from "./orchestration-v2/Adapters/CodexAdapterSupport.ts";
@@ -446,7 +446,7 @@ const makeServerConfigRpcLayer = (id: string, scopes: ReadonlyArray<AuthEnvironm
 
 const makeLayerConfigSources = () => {
   const base = ServerEnvironment.layerIdentity.pipe(
-    Layer.provideMerge(makeMcpTestBaseLayer({ prefix: "t3-ws-config-" })),
+    Layer.provideMerge(makeMcpTestBaseLayer({ prefix: "aoki-ws-config-" })),
   );
   const platform = Layer.mergeAll(
     FeatureFlags.layer,
@@ -550,7 +550,7 @@ const ReplayTestLayer = Layer.mergeAll(
   OrchestrationEventStore.layer,
   ThreadViewers.layer,
   CommandOutputHub.layer,
-).pipe(Layer.provideMerge(makeMcpTestBaseLayer({ prefix: "t3-ws-replay-" })));
+).pipe(Layer.provideMerge(makeMcpTestBaseLayer({ prefix: "aoki-ws-replay-" })));
 
 // These fixtures insert directly, bypassing the sink that normally publishes committed rows.
 const seedReplay = (
@@ -1781,7 +1781,7 @@ it.live.each([
   Effect.gen(function* () {
     const url = yield* serveWebSocketRoute(subject);
     const socket = yield* Effect.acquireRelease(
-      Effect.sync(() => new WebSocket(url, { origin: "t3code://app" })),
+      Effect.sync(() => new WebSocket(url, { origin: "aoki://app" })),
       (socket) => Effect.sync(() => socket.terminate()),
     );
     yield* Effect.promise(
@@ -1857,7 +1857,7 @@ it.live.skipIf(HostProcess.Platform.defaultValue() !== "linux")(
 
       yield* Effect.acquireRelease(
         Effect.sync(() => {
-          const dir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-ws-wedge-"));
+          const dir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "aoki-ws-wedge-"));
           const fifos = Array.from({ length: 4 }, (_, index) => NodePath.join(dir, `${index}`));
           NodeChildProcess.execFileSync("mkfifo", fifos);
           for (const fifo of fifos) NodeFS.open(fifo, "r", () => {});
@@ -1927,7 +1927,7 @@ it.live.each([
       Layer.provide(
         Layer.succeed(Socket.WebSocketConstructor, (socketUrl) => {
           const socket = new WebSocket(socketUrl, {
-            origin: "t3code://app",
+            origin: "aoki://app",
             perMessageDeflate: extension,
           });
           socket.once("open", () => {

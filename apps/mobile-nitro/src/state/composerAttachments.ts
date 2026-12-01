@@ -1,20 +1,20 @@
 import { useAtomValue } from "@effect/atom-react";
-import { ConnectionTransientError } from "@t3tools/client-runtime/connection";
+import { ConnectionTransientError } from "@aoki/client-runtime/connection";
 import {
   errorDisplayMessage,
   resolveMarkedText,
   translatableDetail,
   translatableError,
-} from "@t3tools/client-runtime/errors";
-import { decodeUndeclaredUtf8Html } from "@t3tools/client-runtime/file-preview";
-import { IMAGE_ATTACHMENT_MAX_EDGE } from "@t3tools/client-runtime/image-attachment-size";
+} from "@aoki/client-runtime/errors";
+import { decodeUndeclaredUtf8Html } from "@aoki/client-runtime/file-preview";
+import { IMAGE_ATTACHMENT_MAX_EDGE } from "@aoki/client-runtime/image-attachment-size";
 import {
   ATTACHMENT_UPLOADS_PER_ENVIRONMENT,
   attachmentUploadAdvice,
   attachmentUploadError,
   type AttachmentUploadStatus,
   createAttachmentUploadRegistry,
-} from "@t3tools/client-runtime/state/attachment-uploads";
+} from "@aoki/client-runtime/state/attachment-uploads";
 import {
   type AttachmentAddition,
   beginAttachmentAddition,
@@ -27,20 +27,20 @@ import {
   runAttachmentUploadCycle,
   serverFileAttachmentLimit,
   verifyPersistedAttachmentUpload,
-} from "@t3tools/client-runtime/state/attachments";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { nextPastedTextFileName } from "@t3tools/client-runtime/text-paste";
-import { VoiceTranscriptionError } from "@t3tools/client-runtime/voice-input";
-import { filePreviewKind } from "@t3tools/shared/filePreview";
+} from "@aoki/client-runtime/state/attachments";
+import { resolveAssetUrl } from "@aoki/client-runtime/state/assets";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { nextPastedTextFileName } from "@aoki/client-runtime/text-paste";
+import { VoiceTranscriptionError } from "@aoki/client-runtime/voice-input";
+import { filePreviewKind } from "@aoki/shared/filePreview";
 import {
   encodeSpeechWav,
   m4aRecordingName,
   type SelectableAudioModel,
   voiceMessageDuration,
-} from "@t3tools/shared/speech";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/shared/speech";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   type ChatFileAttachment,
   type ChatImageAttachment,
@@ -49,8 +49,8 @@ import {
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   PROVIDER_SEND_TURN_SUPPORTED_IMAGE_MIME_TYPES,
-} from "@t3tools/contracts/chatAttachment";
-import type { ServerConfig } from "@t3tools/contracts/server";
+} from "@aoki/contracts/chatAttachment";
+import type { ServerConfig } from "@aoki/contracts/server";
 import { T3UIKit, type PickedAttachment } from "app-t3uikit";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

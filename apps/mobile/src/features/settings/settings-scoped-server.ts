@@ -1,20 +1,20 @@
-import { patchProjectOverrides } from "@t3tools/client-runtime/scoped-settings";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
+import { patchProjectOverrides } from "@aoki/client-runtime/scoped-settings";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import { isManagedSettingPath } from "@aoki/contracts/managedPolicy";
 import {
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
   type ProjectScopedServerSettingKey,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@t3tools/contracts/settings";
+} from "@aoki/contracts/settings";
 import * as Equal from "effect/Equal";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
-} from "@t3tools/shared/projectSettings";
+} from "@aoki/shared/projectSettings";
 
-import { environmentWorktreeCleanupPatch } from "@t3tools/client-runtime/worktree-cleanup-settings";
-import { supportsSharedSettingsSync } from "@t3tools/client-runtime/state/shared-settings";
+import { environmentWorktreeCleanupPatch } from "@aoki/client-runtime/worktree-cleanup-settings";
+import { supportsSharedSettingsSync } from "@aoki/client-runtime/state/shared-settings";
 import { mSource, msg } from "gt-react-native";
 
 import type { MessageResolver } from "../../i18n/messages";

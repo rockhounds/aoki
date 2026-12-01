@@ -1,9 +1,9 @@
-import { minuteTick } from "@t3tools/client-runtime/clock";
+import { minuteTick } from "@aoki/client-runtime/clock";
 import {
   formatCompactRelativeTime,
   formatRelativeTimeSentence,
   type RelativeTimeSentence,
-} from "@t3tools/client-runtime/relative-time";
+} from "@aoki/client-runtime/relative-time";
 import { Text } from "nitro-ui-renderer";
 import { type ComponentProps, useSyncExternalStore } from "react";
 

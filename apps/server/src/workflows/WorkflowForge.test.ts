@@ -1,16 +1,16 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { RepositoryIdentity } from "@t3tools/contracts/environment";
-import { IssueTrackerKind } from "@t3tools/contracts/issue";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import { ProjectId } from "@aoki/contracts/baseSchemas";
+import type { RepositoryIdentity } from "@aoki/contracts/environment";
+import { IssueTrackerKind } from "@aoki/contracts/issue";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import type {
   IssueTrackerApi,
   TrackerIssueDetail,
-} from "@t3tools/source-control-core/server/IssueTracker";
-import type { ProviderChangeRequestDetail } from "@t3tools/source-control-core/server/PullRequestProvider";
-import { fakePullRequestProvider } from "@t3tools/source-control-testing/fakeSourceControlDriver";
+} from "@aoki/source-control-core/server/IssueTracker";
+import type { ProviderChangeRequestDetail } from "@aoki/source-control-core/server/PullRequestProvider";
+import { fakePullRequestProvider } from "@aoki/source-control-testing/fakeSourceControlDriver";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -191,7 +191,7 @@ const makeForge = (
 it.effect("what a step does through the forge is kept against it, one key per thing", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "t3-workflow-forge-" });
+    const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-workflow-forge-" });
     yield* Effect.gen(function* () {
       const { issues, pullRequests } = yield* WorkflowForge.WorkflowForge;
       const noted: Array<ReferenceInput> = [];
@@ -287,7 +287,7 @@ const issueListResult = {
 it.effect("an issue listing missing a tracker scope says it is incomplete", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "t3-workflow-forge-" });
+    const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-workflow-forge-" });
     let current = issueListResult;
     yield* Effect.gen(function* () {
       const { issues } = yield* WorkflowForge.WorkflowForge;
@@ -305,7 +305,7 @@ it.effect("an issue listing missing a tracker scope says it is incomplete", () =
 it.effect("pullRequests.act pins merges to expectedHeadSha", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-    const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "t3-workflow-forge-" });
+    const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-workflow-forge-" });
     const seen: Array<string | undefined> = [];
     const pr = { project: workspaceRoot, url: "https://github.com/Me/App/pull/7" };
     yield* Effect.gen(function* () {

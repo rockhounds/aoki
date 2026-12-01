@@ -2,35 +2,35 @@ import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import {
   withRememberedModelOptions,
   withStoredModelOptions,
-} from "@t3tools/client-runtime/model-option-memory";
-import { rankModelPickerSearch } from "@t3tools/client-runtime/model-search";
+} from "@aoki/client-runtime/model-option-memory";
+import { rankModelPickerSearch } from "@aoki/client-runtime/model-search";
 import {
   isReasoningSelect,
   selectableProviderOptionChoices,
-} from "@t3tools/client-runtime/model-traits";
-import { textGenerationConfig } from "@t3tools/client-runtime/settings-models";
+} from "@aoki/client-runtime/model-traits";
+import { textGenerationConfig } from "@aoki/client-runtime/settings-models";
 import {
   createModelFavoriteWrites,
   favoriteModelPatch,
   shownModelFavorites,
-} from "@t3tools/client-runtime/provider-models";
-import { pinnedQueuedEditModel } from "@t3tools/client-runtime/queued-run-edit";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { resolveUnstartedThreadModelSelection } from "@t3tools/client-runtime/state/unstarted-thread-model";
-import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { managedRuntimeModeDenial } from "@t3tools/contracts/managedPolicy";
-import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/provider-models";
+import { pinnedQueuedEditModel } from "@aoki/client-runtime/queued-run-edit";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { resolveUnstartedThreadModelSelection } from "@aoki/client-runtime/state/unstarted-thread-model";
+import type { EnvironmentId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { managedRuntimeModeDenial } from "@aoki/contracts/managedPolicy";
+import type { ProviderOptionDescriptor } from "@aoki/contracts/model";
+import type { ServerProvider } from "@aoki/contracts/server";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
+import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
 import {
   getProviderOptionCurrentLabel,
   getProviderOptionCurrentValue,
   normalizeSelectionOptions,
-} from "@t3tools/shared/model";
-import { themeColorWithAlpha } from "@t3tools/shared/mobileTheme";
-import { resolveModelFavoriteSlug, resolveModelPreferences } from "@t3tools/shared/serverSettings";
+} from "@aoki/shared/model";
+import { themeColorWithAlpha } from "@aoki/shared/mobileTheme";
+import { resolveModelFavoriteSlug, resolveModelPreferences } from "@aoki/shared/serverSettings";
 import { T3UIKit } from "app-t3uikit";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";

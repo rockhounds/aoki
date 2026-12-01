@@ -1,22 +1,22 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { SimlockDeviceHostConfig } from "@t3tools/contracts/device";
-import type { ManagedPolicyDocument } from "@t3tools/contracts/managedPolicy";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProjectScript } from "@t3tools/contracts/project";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { SecretProviderId } from "@t3tools/contracts/secretReference";
+import { ProjectId } from "@aoki/contracts/baseSchemas";
+import type { SimlockDeviceHostConfig } from "@aoki/contracts/device";
+import type { ManagedPolicyDocument } from "@aoki/contracts/managedPolicy";
+import { ModelSelection } from "@aoki/contracts/modelSelection";
+import { ProjectScript } from "@aoki/contracts/project";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { SecretProviderId } from "@aoki/contracts/secretReference";
 import {
   DEFAULT_SERVER_SETTINGS,
   ServerSettings,
   ServerSettingsPatch,
   UsageLimitSourceConfig,
-} from "@t3tools/contracts/settings";
-import type { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
-import { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
-import { mcpServerStartsEagerly } from "@t3tools/shared/agentTools";
-import { createModelSelection } from "@t3tools/shared/model";
+} from "@aoki/contracts/settings";
+import type { SettingsSecretValue } from "@aoki/contracts/settingsSecretValue";
+import { UsageLimitSourceId } from "@aoki/contracts/usageLimitSourceId";
+import { mcpServerStartsEagerly } from "@aoki/shared/agentTools";
+import { createModelSelection } from "@aoki/shared/model";
 import { assert, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -34,8 +34,8 @@ import * as ServerSecretStore from "./auth/ServerSecretStore.ts";
 import { sourceControlHostSecretName } from "./sourceControl/sourceControlHostSecrets.ts";
 import * as ServerConfig from "./config.ts";
 import * as SqlitePersistence from "./persistence/Sqlite.ts";
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import { redactConfiguredUrl } from "@t3tools/shared/httpObservability";
+import { writeFileStringAtomically } from "@aoki/shared/atomicWrite";
+import { redactConfiguredUrl } from "@aoki/shared/httpObservability";
 import * as ServerSettingsModule from "./serverSettings.ts";
 import { SECRET_REDACTED } from "./settingsSecrets.ts";
 import * as ManagedPolicy from "./policy/ManagedPolicy.ts";
@@ -61,7 +61,7 @@ const layerServerSettings = (policy?: ManagedPolicyDocument) =>
     Layer.provideMerge(
       Layer.fresh(
         ServerConfig.layerTest(process.cwd(), {
-          prefix: "t3code-server-settings-test-",
+          prefix: "aoki-server-settings-test-",
         }),
       ),
     ),
@@ -75,7 +75,7 @@ const layerServerSettingsWithSecrets = () =>
     Layer.provideMerge(
       Layer.fresh(
         ServerConfig.layerTest(process.cwd(), {
-          prefix: "t3code-server-settings-test-",
+          prefix: "aoki-server-settings-test-",
         }),
       ),
     ),
@@ -255,7 +255,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
     }).pipe(
       Effect.provide(
         Layer.mergeAll(
-          ServerConfig.ServerConfig.layerTest(process.cwd(), { prefix: "t3-settings-disk-" }),
+          ServerConfig.ServerConfig.layerTest(process.cwd(), { prefix: "aoki-settings-disk-" }),
           ManagedPolicy.layerTest(),
         ),
       ),
@@ -620,7 +620,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       Layer.provideMerge(Layer.fresh(SqlitePersistence.layerMemory)),
       Layer.provideMerge(
         Layer.fresh(
-          ServerConfig.layerTest(process.cwd(), { prefix: "t3code-settings-secret-cache-test-" }),
+          ServerConfig.layerTest(process.cwd(), { prefix: "aoki-settings-secret-cache-test-" }),
         ),
       ),
     );
@@ -2510,7 +2510,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
       const shared = ServerSecretStore.layer.pipe(
         Layer.provideMerge(Layer.fresh(SqlitePersistence.layerMemory)),
         Layer.provideMerge(
-          Layer.fresh(ServerConfig.layerTest(process.cwd(), { prefix: "t3code-hidden-secret-" })),
+          Layer.fresh(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-hidden-secret-" })),
         ),
       );
       const withPolicy = <A, E>(

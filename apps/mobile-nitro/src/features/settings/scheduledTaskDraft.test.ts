@@ -1,13 +1,8 @@
 import { describe, expect, it } from "@effect/vitest";
-import {
-  ProjectId,
-  EnvironmentId,
-  ScheduledTaskId,
-  ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ScheduledTask } from "@t3tools/contracts/scheduledTask";
-import { cannotInheritWebhookSettings } from "@t3tools/client-runtime/scheduled-task-webhook";
+import { ProjectId, EnvironmentId, ScheduledTaskId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ScheduledTask } from "@aoki/contracts/scheduledTask";
+import { cannotInheritWebhookSettings } from "@aoki/client-runtime/scheduled-task-webhook";
 
 import {
   changeDraftProject,

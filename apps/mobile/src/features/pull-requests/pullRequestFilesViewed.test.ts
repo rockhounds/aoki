@@ -1,4 +1,4 @@
-import { NO_FILES_VIEWED_READS } from "@t3tools/client-runtime/pull-request-files-viewed";
+import { NO_FILES_VIEWED_READS } from "@aoki/client-runtime/pull-request-files-viewed";
 import { describe, expect, it } from "vite-plus/test";
 import { viewedOverlay } from "./pullRequestFilesViewed";
 

@@ -1,18 +1,18 @@
-import { captainsFor, type ListedCaptain } from "@t3tools/client-runtime/state/captain";
+import { captainsFor, type ListedCaptain } from "@aoki/client-runtime/state/captain";
 import {
   captainClaimEnvironments,
   type CaptainMove,
   sendCaptainMoves,
-} from "@t3tools/client-runtime/state/captain-moves";
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+} from "@aoki/client-runtime/state/captain-moves";
+import { scopedThreadKey, scopeThreadRef } from "@aoki/client-runtime/environment";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/models";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import * as ThreadUndo from "@t3tools/client-runtime/state/thread-undo";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+} from "@aoki/client-runtime/state/runtime";
+import * as ThreadUndo from "@aoki/client-runtime/state/thread-undo";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import { msg, useMessages } from "gt-react";
 
 import { offerCaptainLink } from "../captainLinkStore";

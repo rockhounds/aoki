@@ -5,7 +5,7 @@ import {
   type ProviderThreadId,
   type ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@aoki/contracts/baseSchemas";
 import {
   type OrchestrationV2AppThread,
   type OrchestrationV2Command,
@@ -15,14 +15,14 @@ import {
   type OrchestrationV2TurnItem,
   awaitsCaptainReply,
   isListedThreadLineage,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   CAPTAIN_ROLE_ITEM_PREFIX,
   MESSAGE_USER_TOOL_NAME,
   sentMessageFromToolItem,
   USER_STATUS_UPDATE_TOOL_NAME,
-} from "@t3tools/shared/toolOutput";
-import { latestExecutedRun } from "@t3tools/shared/orchestrationV2ThreadError";
+} from "@aoki/shared/toolOutput";
+import { latestExecutedRun } from "@aoki/shared/orchestrationV2ThreadError";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -252,9 +252,9 @@ export function withUntoldMoves(
     .join("; ");
   return [
     text,
-    ...(taken === "" ? [] : [`[T3 Code: ${TAKEN_PROMPT} ${taken}]`]),
-    ...(givenBack === "" ? [] : [`[T3 Code: ${GIVEN_BACK_PROMPT} ${givenBack}]`]),
-    ...(said === "" ? [] : [`[T3 Code: ${SAID_PROMPT} ${said}]`]),
+    ...(taken === "" ? [] : [`[Aoki: ${TAKEN_PROMPT} ${taken}]`]),
+    ...(givenBack === "" ? [] : [`[Aoki: ${GIVEN_BACK_PROMPT} ${givenBack}]`]),
+    ...(said === "" ? [] : [`[Aoki: ${SAID_PROMPT} ${said}]`]),
   ].join("\n\n");
 }
 
@@ -323,9 +323,7 @@ export function captainBrief(
     (thread.captain == null &&
       heardSince.length > 0 &&
       !heard.some(({ sameConversation }) => sameConversation));
-  return told
-    ? ""
-    : `[T3 Code: ${thread.captain ? custom?.text || PROMOTED_PROMPT : DEMOTED_PROMPT}]`;
+  return told ? "" : `[Aoki: ${thread.captain ? custom?.text || PROMOTED_PROMPT : DEMOTED_PROMPT}]`;
 }
 
 const captainNotification = (
@@ -371,10 +369,10 @@ export const withCaptainNote = (
     ? text
     : `${text}\n\n${
         custom?.text
-          ? `[T3 Code: you are the captain. The user sees only \`${MESSAGE_USER_TOOL_NAME}\`. Follow your captain instructions.]`
+          ? `[Aoki: you are the captain. The user sees only \`${MESSAGE_USER_TOOL_NAME}\`. Follow your captain instructions.]`
           : message.createdBy === "user" && message.scheduledTaskId === undefined
-            ? `[T3 Code: you are the captain; never do work yourself. The user sees only \`${MESSAGE_USER_TOOL_NAME}\`. Call it before any other tool: answer from fresh facts if you know it, or reply in one sentence and delegate in the same step, then send results later. Keep your sidebar status current with \`${USER_STATUS_UPDATE_TOOL_NAME}\`.]`
-            : `[T3 Code: you are the captain; never do work yourself. Call \`${MESSAGE_USER_TOOL_NAME}\` only when a request finishes (one combined result), an action needs an explicit yes or a user decision holds up work, review fixes hit the two-round or scope limit, or a finding is urgent or changes scope. Skip routine per-thread, review, commit, and CI updates, and never relay thread chatter or questions. Keep status current; each \`${USER_STATUS_UPDATE_TOOL_NAME}\` must stand alone.]`
+            ? `[Aoki: you are the captain; never do work yourself. The user sees only \`${MESSAGE_USER_TOOL_NAME}\`. Call it before any other tool: answer from fresh facts if you know it, or reply in one sentence and delegate in the same step, then send results later. Keep your sidebar status current with \`${USER_STATUS_UPDATE_TOOL_NAME}\`.]`
+            : `[Aoki: you are the captain; never do work yourself. Call \`${MESSAGE_USER_TOOL_NAME}\` only when a request finishes (one combined result), an action needs an explicit yes or a user decision holds up work, review fixes hit the two-round or scope limit, or a finding is urgent or changes scope. Skip routine per-thread, review, commit, and CI updates, and never relay thread chatter or questions. Keep status current; each \`${USER_STATUS_UPDATE_TOOL_NAME}\` must stand alone.]`
       }`;
 
 /** A thread forked from another keeps it as its parent, and works for it only as a subagent. */

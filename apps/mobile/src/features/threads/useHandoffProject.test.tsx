@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import { act, type ReactNode, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vite-plus/test";
@@ -69,7 +69,7 @@ it("does not offer No project as the destination of a Git checkout", () => {
       id: "scratch",
       environmentId,
       title: "No project",
-      workspaceRoot: "/home/me/.t3/scratch",
+      workspaceRoot: "/home/me/.aoki/scratch",
       isScratch: true,
     },
   ];

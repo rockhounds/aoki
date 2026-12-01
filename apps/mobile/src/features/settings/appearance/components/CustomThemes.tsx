@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   copyOfInstalledTheme,
   readMobileThemeImport,
@@ -8,8 +8,8 @@ import {
   themeDraftProblem,
   themeDraftSections,
   themeFromDraft,
-} from "@t3tools/client-runtime/theme-editor";
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
+} from "@aoki/client-runtime/theme-editor";
+import type { ThemeDefinition } from "@aoki/shared/themePalettes";
 import * as Clipboard from "expo-clipboard";
 import { useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
@@ -160,7 +160,7 @@ export function AddThemeCard(props: { readonly disabled: boolean; readonly onCre
           tintColorClassName="accent-icon-muted"
           type="monochrome"
         />
-        <Text className="text-lg font-t3-medium" numberOfLines={1}>
+        <Text className="text-lg font-aoki-medium" numberOfLines={1}>
           {gt`Add theme`}
         </Text>
       </Pressable>

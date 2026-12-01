@@ -11,17 +11,17 @@ import {
   isAccessSettingSaving,
   tunnelOffQuestion,
   tunnelProblems,
-} from "@t3tools/client-runtime/access-settings";
-import type { AccessEnvironment } from "@t3tools/client-runtime/access-matrix";
+} from "@aoki/client-runtime/access-settings";
+import type { AccessEnvironment } from "@aoki/client-runtime/access-matrix";
 import {
   createCloudLinkCommands,
   createCloudLinkStateAtom,
   requireRelayClient,
-} from "@t3tools/client-runtime/cloud-link";
-import { environmentWriteFailure } from "@t3tools/client-runtime/environment-matrix";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { managedRelaySessionAtom } from "@t3tools/client-runtime/relay";
-import { scopedSwitch } from "@t3tools/client-runtime/scoped-switch";
+} from "@aoki/client-runtime/cloud-link";
+import { environmentWriteFailure } from "@aoki/client-runtime/environment-matrix";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { managedRelaySessionAtom } from "@aoki/client-runtime/relay";
+import { scopedSwitch } from "@aoki/client-runtime/scoped-switch";
 import * as Effect from "effect/Effect";
 import { getMessages, msg, useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";

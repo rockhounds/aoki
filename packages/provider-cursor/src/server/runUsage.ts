@@ -1,5 +1,5 @@
 import type { InteractionUpdate } from "@cursor/sdk";
-import type { TurnTokenUsage } from "@t3tools/contracts/providerRuntime";
+import type { TurnTokenUsage } from "@aoki/contracts/providerRuntime";
 
 type CursorTokenUsage = NonNullable<Extract<InteractionUpdate, { type: "turn-ended" }>["usage"]>;
 

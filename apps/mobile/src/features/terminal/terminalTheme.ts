@@ -1,4 +1,4 @@
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
+import type { ThemeDefinition } from "@aoki/shared/themePalettes";
 import {
   flattenThemeColor,
   getMobileThemeColors,

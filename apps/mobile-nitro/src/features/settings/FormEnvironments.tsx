@@ -1,12 +1,12 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
+import { MACHINE_SYMBOLS } from "@aoki/client-runtime/machine-symbols";
 import {
   type environmentFormTargets,
   environmentFormFixedNote,
   environmentFormProblem,
   type FormEnvironment,
-} from "@t3tools/client-runtime/environment-form";
-import type { MatrixEnvironment } from "@t3tools/client-runtime/environment-matrix";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/environment-form";
+import type { MatrixEnvironment } from "@aoki/client-runtime/environment-matrix";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import { msg, type Msg } from "gt-i18n";
 
 import { useMessages } from "../../i18n/messages.ts";

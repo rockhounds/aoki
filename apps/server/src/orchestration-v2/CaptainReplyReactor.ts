@@ -1,10 +1,10 @@
-import { CommandId, MessageId } from "@t3tools/contracts/baseSchemas";
+import { CommandId, MessageId } from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { backgroundWorkNeedsUserAction } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import { sentMessageFromToolItem } from "@t3tools/shared/toolOutput";
+} from "@aoki/contracts/orchestrationV2";
+import { backgroundWorkNeedsUserAction } from "@aoki/shared/orchestrationV2PendingBackgroundWork";
+import { sentMessageFromToolItem } from "@aoki/shared/toolOutput";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -75,7 +75,7 @@ export class CaptainReplyReactor extends Context.Service<
     /** Reopens a settled captain once it, or a thread it runs, has something for the user. */
     readonly handleNews: (event: OrchestrationV2DomainEvent) => Effect.Effect<void>;
   }
->()("t3/orchestration-v2/CaptainReplyReactor") {}
+>()("aoki/orchestration-v2/CaptainReplyReactor") {}
 
 const make = Effect.gen(function* () {
   const engine = yield* Orchestrator.OrchestratorV2;

@@ -1,24 +1,18 @@
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import type { EditQueuedRunInput } from "@t3tools/client-runtime/operations";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import {
-  MessageId,
-  RunId,
-  EnvironmentId,
-  ProjectId,
-  ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+import { scopedThreadKey } from "@aoki/client-runtime/environment";
+import type { EditQueuedRunInput } from "@aoki/client-runtime/operations";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import { MessageId, RunId, EnvironmentId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
 import {
   ChatAttachmentId,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@t3tools/contracts/chatAttachment";
-import { ComposerContextId } from "@t3tools/contracts/composerContext";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/chatAttachment";
+import { ComposerContextId } from "@aoki/contracts/composerContext";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import {
   formatComposerContextReference,
   threadContextRecord,
-} from "@t3tools/shared/composerContextReferences";
+} from "@aoki/shared/composerContextReferences";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
@@ -107,8 +101,8 @@ vi.mock("./server.ts", () => ({
   serverEnvironment: { configValueAtom: (id: string) => configAtoms.get(id) },
   sessionHasScope: () => true,
 }));
-vi.mock("@t3tools/client-runtime/state/attachments", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@t3tools/client-runtime/state/attachments")>()),
+vi.mock("@aoki/client-runtime/state/attachments", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aoki/client-runtime/state/attachments")>()),
   createAttachmentEnvironmentAtoms: () => ({}),
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload: () => Effect.succeed({ status: "verified" }),

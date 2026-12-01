@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import { appCommitUrl, COMMIT_TAP_COUNT } from "@t3tools/client-runtime/app-commit";
-import { storeReviewUrl } from "@t3tools/client-runtime/app-store";
+import { appCommitUrl, COMMIT_TAP_COUNT } from "@aoki/client-runtime/app-commit";
+import { storeReviewUrl } from "@aoki/client-runtime/app-store";
 import { T, useGT } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import * as Application from "expo-application";
 import Constants from "expo-constants";
-import { settlePromise } from "@t3tools/client-runtime/state/runtime";
-import { commit } from "@t3tools/mobile-build-info";
+import { settlePromise } from "@aoki/client-runtime/state/runtime";
+import { commit } from "@aoki/mobile-build-info";
 import { useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -145,7 +145,7 @@ function AppSettingsSection() {
       )}
       <SettingsRow
         icon="star"
-        label={gt`Rate T3 Code`}
+        label={gt`Rate Aoki`}
         onPress={() => void tryOpenExternalUrl(storeReviewUrl(storePlatform))}
       />
       <SettingsRow icon="internaldrive" label={gt`Client Storage`} target="SettingsClientStorage" />

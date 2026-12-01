@@ -1,6 +1,6 @@
-import { CommandId, ThreadId, type RunId } from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import { CommandId, ThreadId, type RunId } from "@aoki/contracts/baseSchemas";
+import type { ChatAttachment } from "@aoki/contracts/chatAttachment";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   type OrchestrationV2Command,
   type OrchestrationV2ConversationMessage,
@@ -10,18 +10,18 @@ import {
   OrchestrationV2ProviderCapabilities,
   OrchestrationV2ThreadProjection,
   isNativeMaintenanceCommand,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { isSlashCommand } from "@t3tools/shared/composerTrigger";
-import { modelSelectionsEqual } from "@t3tools/shared/model";
-import { latestExecutedRun } from "@t3tools/shared/orchestrationV2ThreadError";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { isSlashCommand } from "@aoki/shared/composerTrigger";
+import { modelSelectionsEqual } from "@aoki/shared/model";
+import { latestExecutedRun } from "@aoki/shared/orchestrationV2ThreadError";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
 export const CanRememberProjectApproval = Context.Reference<boolean>(
-  "t3/orchestration-v2/CanRememberProjectApproval",
+  "aoki/orchestration-v2/CanRememberProjectApproval",
   { defaultValue: () => false },
 );
 
@@ -338,7 +338,7 @@ export interface CommandPolicyV2Shape {
 }
 
 export class CommandPolicyV2 extends Context.Service<CommandPolicyV2, CommandPolicyV2Shape>()(
-  "t3/orchestration-v2/CommandPolicy/CommandPolicyV2",
+  "aoki/orchestration-v2/CommandPolicy/CommandPolicyV2",
 ) {}
 
 function unsupported(

@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { compactBranchLabel } from "@t3tools/client-runtime/checkout-branch";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import { compactBranchLabel } from "@aoki/client-runtime/checkout-branch";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@aoki/client-runtime/state/shell";
 import {
   requiresDefaultBranchConfirmation,
   resolveQuickAction,
   vcsActionLabelText,
-} from "@t3tools/client-runtime/state/vcs";
-import { AuthSourceControlWriteScope } from "@t3tools/contracts/auth";
-import type { VcsStatusResult } from "@t3tools/contracts/git";
+} from "@aoki/client-runtime/state/vcs";
+import { AuthSourceControlWriteScope } from "@aoki/contracts/auth";
+import type { VcsStatusResult } from "@aoki/contracts/git";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";

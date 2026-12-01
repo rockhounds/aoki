@@ -1,9 +1,9 @@
-import type { ServerDirectEndpoint } from "@t3tools/contracts/server";
+import type { ServerDirectEndpoint } from "@aoki/contracts/server";
 import {
   buildTailscaleHttpsBaseUrl,
   probeTailscaleHttpsEndpoint,
   readTailscaleStatus,
-} from "@t3tools/tailscale";
+} from "@aoki/tailscale";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -21,13 +21,13 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as NodeNet from "node:net";
 import * as NodeOS from "node:os";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import {
   formatHostForUrl,
   isBenchmarkingAddressHost,
   isTailnetHost,
   isWildcardHost,
-} from "@t3tools/shared/hostClassification";
+} from "@aoki/shared/hostClassification";
 
 import * as ManagedEndpointRuntime from "../cloud/ManagedEndpointRuntime.ts";
 import * as ServerConfig from "../config.ts";
@@ -54,7 +54,7 @@ export class DirectEndpoints extends Context.Service<
     /** Emits each time T3 Connect has opened or closed this server's addresses. */
     readonly subscribeChanges: Effect.Effect<Stream.Stream<void>, never, Scope.Scope>;
   }
->()("t3/environment/DirectEndpoints") {}
+>()("aoki/environment/DirectEndpoints") {}
 
 // Credentials travel over HTTP; public IPs leak them and hostnames can resolve differently per client.
 // Wildcard binds stay IPv4: the private-network listener check accepts only IPv4 peers.

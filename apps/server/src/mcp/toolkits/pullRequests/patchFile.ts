@@ -1,7 +1,7 @@
-import type { PullRequestOmittedFileStat } from "@t3tools/contracts/pullRequest";
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
-import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
-import { parseDiffFilePaths } from "@t3tools/source-control-core/server/diffFileRevisions";
+import type { PullRequestOmittedFileStat } from "@aoki/contracts/pullRequest";
+import { writeFileStringAtomically } from "@aoki/shared/atomicWrite";
+import { quoteGitPatchPath } from "@aoki/shared/gitPatchPath";
+import { parseDiffFilePaths } from "@aoki/source-control-core/server/diffFileRevisions";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

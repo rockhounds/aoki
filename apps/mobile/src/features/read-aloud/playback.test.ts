@@ -1,6 +1,6 @@
-import { startSpeechSynthesis } from "@t3tools/client-runtime/voice-input";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { DEFAULT_READ_ALOUD_SETTINGS } from "@t3tools/contracts/readAloud";
+import { startSpeechSynthesis } from "@aoki/client-runtime/voice-input";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { DEFAULT_READ_ALOUD_SETTINGS } from "@aoki/contracts/readAloud";
 import { expect, it, vi } from "vite-plus/test";
 import * as Speech from "expo-speech";
 import { AppState, Platform } from "react-native";
@@ -54,7 +54,7 @@ vi.mock("../../state/preferences", () => ({ mobilePreferencesAtom: {} }));
 vi.mock("../../state/session", () => ({
   environmentSession: { preparedConnectionValueAtom: () => null },
 }));
-vi.mock("@t3tools/client-runtime/voice-input", () => ({
+vi.mock("@aoki/client-runtime/voice-input", () => ({
   startSpeechSynthesis: vi.fn(() => ({ kind: "audio" })),
   stopSpeechSynthesis: vi.fn(() => ({ kind: "stop" })),
   getSpeechSynthesisTimings: vi.fn(() => ({ kind: "timings" })),
@@ -64,7 +64,7 @@ vi.mock("@t3tools/client-runtime/voice-input", () => ({
   })),
 }));
 vi.mock("../voice-input/voiceDestination", async () => {
-  const { EMPTY_SPEECH_SYNTHESIS_CATALOG } = await import("@t3tools/contracts/readAloud");
+  const { EMPTY_SPEECH_SYNTHESIS_CATALOG } = await import("@aoki/contracts/readAloud");
   return {
     runSpeech: async (operation: { kind: string; provider?: string }) =>
       operation.kind === "catalog"

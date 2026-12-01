@@ -1,28 +1,28 @@
 import { useAtomValue } from "@effect/atom-react";
-import { environmentDraftAtom } from "@t3tools/client-runtime/environment-editing";
+import { environmentDraftAtom } from "@aoki/client-runtime/environment-editing";
 import {
   connectionDiagnosisText,
   type EnvironmentPresentation,
   environmentMcpUrl,
   hasRelayRoute,
   hasSavedBearerRoute,
-} from "@t3tools/client-runtime/connection";
+} from "@aoki/client-runtime/connection";
 import {
   environmentIconLock,
   environmentRenameLock,
-} from "@t3tools/client-runtime/environment-identity";
+} from "@aoki/client-runtime/environment-identity";
 import {
   activeConnectionRoute,
   type EnvironmentAction,
-} from "@t3tools/client-runtime/environment-page";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+} from "@aoki/client-runtime/environment-page";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/state/runtime";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ServerSettingsPatch } from "@aoki/contracts/settings";
 import * as Option from "effect/Option";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";

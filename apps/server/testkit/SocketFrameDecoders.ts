@@ -1,6 +1,6 @@
 import * as NodeZlib from "node:zlib";
 
-import type { SocketFrameDecoder } from "@t3tools/shared/socketFrameCodec";
+import type { SocketFrameDecoder } from "@aoki/shared/socketFrameCodec";
 
 /** Decodes a server's zstd socket frames with Node's zlib, standing in for a client. */
 export function openNodeZstdDecoder(): SocketFrameDecoder {

@@ -1,14 +1,14 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { canonicalJsonDigest } from "@t3tools/contracts/canonicalDigest";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { canonicalJsonDigest } from "@aoki/contracts/canonicalDigest";
 import {
   CompactServerConfig,
   ServerConfig,
   ServerProvider,
   ServerProviderSkill,
   ServerProviderSlashCommand,
-} from "@t3tools/contracts/server";
-import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@t3tools/contracts/settings";
-import { KEYBINDINGS_DEFAULTS_DIGEST } from "@t3tools/shared/keybindings";
+} from "@aoki/contracts/server";
+import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@aoki/contracts/settings";
+import { KEYBINDINGS_DEFAULTS_DIGEST } from "@aoki/shared/keybindings";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

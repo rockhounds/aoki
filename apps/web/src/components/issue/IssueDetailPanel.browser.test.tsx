@@ -1,7 +1,7 @@
 import "~/index.css";
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { IssueDetail } from "@t3tools/contracts/issue";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { IssueDetail } from "@aoki/contracts/issue";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";

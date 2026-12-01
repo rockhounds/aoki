@@ -1,6 +1,6 @@
 import * as NodeZlib from "node:zlib";
 
-import { SOCKET_ZSTD_ACCEPTED } from "@t3tools/shared/socketFrameCodec";
+import { SOCKET_ZSTD_ACCEPTED } from "@aoki/shared/socketFrameCodec";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Semaphore from "effect/Semaphore";

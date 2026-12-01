@@ -21,12 +21,12 @@ describe("resolveFeedbackSubject", () => {
   it.effect("keeps every listed t3 command as the subject", () =>
     Effect.gen(function* () {
       const paths = listedPaths(yield* makeCli({ cloudEnabled: true }), "");
-      expect(paths).toContain("t3 thread send");
+      expect(paths).toContain("aoki thread send");
       expect(paths.filter((path) => resolveFeedbackSubject(path, []) !== path)).toEqual([]);
     }),
   );
 
-  it("resolves an unlisted T3 tool under single- or double-underscore prefixes", () => {
+  it("resolves an unlisted Aoki tool under single- or double-underscore prefixes", () => {
     const tools = ["t3_feedback", "tool_search", "tool_call"];
     for (const [name, subject] of [
       ["mcp_t3-code_tool_search", "tool_search"],

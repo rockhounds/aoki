@@ -25,7 +25,7 @@ interface RecordedRegistration {
 }
 
 const ICON_BYTES = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
-const HANDLER_PATH = "/home/alice/.local/share/com.t3tools.T3Code/open-url";
+const HANDLER_PATH = "/home/alice/.local/share/io.github.rockhounds.Aoki/open-url";
 const CURRENT_HANDLER = DesktopLinuxUrlHandler.renderAppImageUrlHandler({
   appImagePath: "/home/alice/Applications/T3-Code.AppImage",
   executablePath: process.execPath,
@@ -38,8 +38,8 @@ const makeEnvironment = (path: Path.Path, overrides: Record<string, unknown> = {
     platform: "linux",
     isPackaged: true,
     isDevelopment: false,
-    displayName: "T3 Code (Alpha)",
-    linuxDesktopEntryName: "com.t3tools.T3Code.desktop",
+    displayName: "Aoki (Alpha)",
+    linuxDesktopEntryName: "io.github.rockhounds.Aoki.desktop",
     linuxApplicationsDir: "/home/alice/.local/share/applications",
     desktopLauncherPath: Option.none(),
     appImagePath: Option.some("/home/alice/Applications/T3-Code.AppImage"),
@@ -213,7 +213,7 @@ describe("DesktopLinuxUrlHandler", () => {
     for (const dir of ["/home/alice/Applications", '/home/al ice/My "100%" $Apps\\x']) {
       const previous = dir + "/" + from;
       const previousEntry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-        displayName: "T3 Code (Beta)",
+        displayName: "Aoki (Beta)",
         execTarget: previous,
         scheme: "t3code",
       });
@@ -239,14 +239,14 @@ describe("DesktopLinuxUrlHandler", () => {
         assert.equal(recorded.files.length, 1);
         assert.equal(
           recorded.files[0]?.path,
-          `/home/alice/.local/share/applications/com.t3tools.T3Code.desktop.${process.pid}.tmp`,
+          `/home/alice/.local/share/applications/io.github.rockhounds.Aoki.desktop.${process.pid}.tmp`,
         );
         assert.include(recorded.files[0]?.content, `Exec=${HANDLER_PATH} %U`);
-        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/t3code;");
+        assert.include(recorded.files[0]?.content, "MimeType=x-scheme-handler/aoki;");
         assert.deepEqual(recorded.renames, [
           {
             from: recorded.files[0]?.path,
-            to: "/home/alice/.local/share/applications/com.t3tools.T3Code.desktop",
+            to: "/home/alice/.local/share/applications/io.github.rockhounds.Aoki.desktop",
           },
         ]);
         assert.deepEqual(recorded.commands, [
@@ -256,7 +256,7 @@ describe("DesktopLinuxUrlHandler", () => {
           },
           {
             command: "xdg-mime",
-            args: ["default", "com.t3tools.T3Code.desktop", "x-scheme-handler/t3code"],
+            args: ["default", "io.github.rockhounds.Aoki.desktop", "x-scheme-handler/aoki"],
           },
         ]);
       });
@@ -270,7 +270,7 @@ describe("DesktopLinuxUrlHandler", () => {
       yield* runRegister(recorded, { existingHandler: "" });
 
       assert.equal(recorded.files[0]?.content, CURRENT_HANDLER);
-      assert.notInclude(CURRENT_HANDLER, "T3CODE_HOME");
+      assert.notInclude(CURRENT_HANDLER, "AOKI_HOME");
       assert.deepEqual(recorded.renames[0], { from: recorded.files[0]?.path, to: HANDLER_PATH });
       assert.include(recorded.files[1]?.content, `Exec=${HANDLER_PATH} %U`);
 
@@ -281,7 +281,7 @@ describe("DesktopLinuxUrlHandler", () => {
       });
       assert.include(
         refreshed.files[0]?.content,
-        `[ -n "$T3CODE_HOME" ] || export T3CODE_HOME='/home/alice/T3'"'"'s $HOME'`,
+        `[ -n "$AOKI_HOME" ] || export AOKI_HOME='/home/alice/T3'"'"'s $HOME'`,
       );
       assert.deepEqual(refreshed.renames[0], { from: refreshed.files[0]?.path, to: HANDLER_PATH });
     });
@@ -296,10 +296,10 @@ describe("DesktopLinuxUrlHandler", () => {
       assert.include(
         recorded.files[0]?.content,
         DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
-          displayName: "T3 Code (Alpha)",
+          displayName: "Aoki (Alpha)",
           execTarget: process.execPath,
-          scheme: "t3code",
-          iconPath: "/home/alice/.local/share/icons/com.t3tools.T3Code.desktop.png",
+          scheme: "aoki",
+          iconPath: "/home/alice/.local/share/icons/io.github.rockhounds.Aoki.desktop.png",
         }),
       );
     });
@@ -310,7 +310,7 @@ describe("DesktopLinuxUrlHandler", () => {
     const execPath = process.execPath;
 
     return Effect.gen(function* () {
-      process.execPath = "/opt/T3 Code (Beta)/t3code";
+      process.execPath = "/opt/Aoki (Beta)/aoki";
       yield* runRegister(recorded, { environment: { appImagePath: Option.none() } });
 
       // xdg-open's generic path takes the first Exec word without unquoting it.
@@ -343,7 +343,8 @@ describe("DesktopLinuxUrlHandler", () => {
           module: "FileSystem",
           method: "writeFileString",
           description: "read-only filesystem",
-          pathOrDescriptor: "/home/alice/.local/share/applications/com.t3tools.T3Code.desktop",
+          pathOrDescriptor:
+            "/home/alice/.local/share/applications/io.github.rockhounds.Aoki.desktop",
         }),
       });
 

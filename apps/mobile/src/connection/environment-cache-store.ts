@@ -16,14 +16,14 @@ import {
   storedThreadIsOlderThan,
   writeHomeShell,
   yieldToHostTimer,
-} from "@t3tools/client-runtime/platform";
-import { safeErrorLogAttributes } from "@t3tools/client-runtime/errors";
-import { decodeStoredShellSnapshot } from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2ShellSnapshot } from "@t3tools/contracts/orchestrationV2";
-import { VcsListRefsResult } from "@t3tools/contracts/git";
-import { ServerProviders } from "@t3tools/contracts/server";
-import { ServerSettings } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/platform";
+import { safeErrorLogAttributes } from "@aoki/client-runtime/errors";
+import { decodeStoredShellSnapshot } from "@aoki/client-runtime/state/shell";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2ShellSnapshot } from "@aoki/contracts/orchestrationV2";
+import { VcsListRefsResult } from "@aoki/contracts/git";
+import { ServerProviders } from "@aoki/contracts/server";
+import { ServerSettings } from "@aoki/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

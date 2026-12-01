@@ -1,17 +1,17 @@
 import { describe, expect, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { EasDeviceHostConfig } from "@t3tools/contracts/device";
-import { SecretProviderId } from "@t3tools/contracts/secretReference";
-import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
+import { ThreadId } from "@aoki/contracts/baseSchemas";
+import type { EasDeviceHostConfig } from "@aoki/contracts/device";
+import { SecretProviderId } from "@aoki/contracts/secretReference";
+import * as SecretResolver from "@aoki/secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Scope from "effect/Scope";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
@@ -125,7 +125,7 @@ const fakeExpo = (
                           node: {
                             id: "someone-else",
                             status: "IN_PROGRESS",
-                            name: "T3 Code · Expo Simulators · 000000",
+                            name: "Aoki · Expo Simulators · 000000",
                           },
                         },
                       ],

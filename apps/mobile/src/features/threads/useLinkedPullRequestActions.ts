@@ -1,25 +1,22 @@
 import {
   pullRequestLinkProject,
   resolveLinkPullRequestInput,
-} from "@t3tools/client-runtime/pull-request-link-input";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+} from "@aoki/client-runtime/pull-request-link-input";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import {
   canStartThreadPullRequestWatch,
   planThreadPullRequestMutation,
-} from "@t3tools/client-runtime/thread-pull-request-compatibility";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+} from "@aoki/client-runtime/thread-pull-request-compatibility";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
 import { useMessages, useGT, select } from "gt-react-native";
 
 import * as Dialog from "../../components/ui/Dialog";

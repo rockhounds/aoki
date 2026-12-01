@@ -3,9 +3,9 @@ import * as NodeChildProcess from "node:child_process";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderSessionId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { AgentScope } from "@t3tools/shared/AgentScope";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { ProviderSessionId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { AgentScope } from "@aoki/shared/AgentScope";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -55,7 +55,7 @@ rl.on("line", (line) => {
       return;
     }
     rawWrite("non-json noise that must be ignored\\n");
-    const agentId = mode === "env-probe" ? [process.env.T3_ENV_PROBE || process.env.T3CODE_CURSOR_STORE_HOME || "none", process.env.CURSOR_API_KEY].join(":") : "agent-worker-1";
+    const agentId = mode === "env-probe" ? [process.env.T3_ENV_PROBE || process.env.AOKI_CURSOR_STORE_HOME || "none", process.env.CURSOR_API_KEY].join(":") : "agent-worker-1";
     send({ type: "response", id: req.id, ok: true, result: { agentId } });
     return;
   }

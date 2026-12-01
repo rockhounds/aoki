@@ -1,22 +1,22 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { writeAgentMcpServerOff } from "@aoki/client-runtime/state/server";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+} from "@aoki/client-runtime/state/runtime";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
 import type {
   EnvironmentId,
   ProjectId,
   ProviderThreadId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
-import type { ServerSettings } from "@t3tools/contracts/settings";
-import { isAgentMcpServerOff, isT3McpServer } from "@t3tools/shared/agentTools";
+} from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2TurnItem } from "@aoki/contracts/orchestrationV2";
+import type { ServerSettings } from "@aoki/contracts/settings";
+import { isAgentMcpServerOff, isAokiMcpServer } from "@aoki/shared/agentTools";
 import { T3UIKit } from "app-t3uikit";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-i18n";
@@ -160,7 +160,7 @@ function McpSignIn(props: {
   const ownServer =
     !gateway &&
     settings != null &&
-    !isT3McpServer(settings, props.target.server) &&
+    !isAokiMcpServer(settings, props.target.server) &&
     !props.target.server.includes(".");
   const [url, setUrl] = useState<string | null>(null);
   const callbackUrl = useRef("");

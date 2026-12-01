@@ -1,5 +1,5 @@
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ThreadPullRequestKey } from "@t3tools/contracts/threadPullRequest";
+import type { ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ThreadPullRequestKey } from "@aoki/contracts/threadPullRequest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -38,7 +38,7 @@ export class AgentPullRequestEnds extends Context.Service<
     /** Tool merges that ended and still need the read that lets them go. */
     readonly endedMerges: Queue.Dequeue<{ readonly threadId: ThreadId; readonly id: string }>;
   }
->()("t3/orchestration-v2/AgentPullRequestEnds") {}
+>()("aoki/orchestration-v2/AgentPullRequestEnds") {}
 
 const make = Effect.gen(function* () {
   const byThread = new Map<ThreadId, Map<string, AgentPullRequestEnd>>();

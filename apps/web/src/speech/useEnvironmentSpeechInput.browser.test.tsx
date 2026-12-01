@@ -3,20 +3,20 @@ import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import type { PreparedConnection } from "@t3tools/client-runtime/connection";
-import { EnvironmentId, type ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import type { PreparedConnection } from "@aoki/client-runtime/connection";
+import { EnvironmentId, type ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
 import { composerTargetKey, useComposerDraftStore } from "../composerDraftStore";
-import { encodeSpeechWav } from "@t3tools/shared/speech";
+import { encodeSpeechWav } from "@aoki/shared/speech";
 import { discardComposerDraft } from "../lib/discardComposerDraft";
-import { DEFAULT_CLIENT_SETTINGS, DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+import { DEFAULT_CLIENT_SETTINGS, DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
 import type {
   EnvironmentSpeechModel,
   EnvironmentSpeechStatus,
   SpeechCustomWords,
   SpeechPostProcessingOptions,
   SpeechTranscriptionOptions,
-} from "@t3tools/contracts/speech";
+} from "@aoki/contracts/speech";
 
 import { act, render, stubGlobal } from "../../test/render";
 import { GlobalVoiceInputIndicator } from "../components/chat/GlobalVoiceInputIndicator";
@@ -170,8 +170,8 @@ vi.mock("./runEnvironmentSpeech", () => ({ runEnvironmentSpeech: Effect.runPromi
 vi.mock("../components/ui/toast", () => ({ toastManager: { add: vi.fn() } }));
 vi.mock("../hooks/showThreadUndoNotice", () => ({ showThreadUndoNotice: vi.fn() }));
 vi.mock("../lib/attachmentUploadQueue", () => ({ releaseDraftAttachments: vi.fn() }));
-vi.mock("@t3tools/client-runtime/voice-input", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@t3tools/client-runtime/voice-input")>()),
+vi.mock("@aoki/client-runtime/voice-input", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@aoki/client-runtime/voice-input")>()),
   getEnvironmentSpeechStatus: (prepared: PreparedConnection) =>
     Effect.sync(() => {
       mocks.statusRequests.push(prepared.environmentId);

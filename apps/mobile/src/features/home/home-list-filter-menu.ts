@@ -1,6 +1,6 @@
-import { orderPinnedEnvironmentsFirst } from "@t3tools/client-runtime/state/presentation";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
+import { orderPinnedEnvironmentsFirst } from "@aoki/client-runtime/state/presentation";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { EnvironmentMachineKind } from "@aoki/contracts/environment";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 

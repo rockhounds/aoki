@@ -1,7 +1,7 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect has no free-space query.
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ThreadId } from "@aoki/contracts/baseSchemas";
 import {
   type HostDiskSnapshot,
   type HostPressure,
@@ -13,10 +13,10 @@ import {
   CALM_HOST_PRESSURE,
   HOST_PRESSURE_KINDS,
   hostPressureRanking,
-} from "@t3tools/contracts/resourceTelemetry";
-import * as AgentScope from "@t3tools/shared/AgentScope";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { windowsPowerShellPath } from "@t3tools/shared/windowsSystem";
+} from "@aoki/contracts/resourceTelemetry";
+import * as AgentScope from "@aoki/shared/AgentScope";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { windowsPowerShellPath } from "@aoki/shared/windowsSystem";
 import * as Cache from "effect/Cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -54,7 +54,7 @@ export class HostResources extends Context.Service<
       HostPressure & { readonly unmeasured: ReadonlyArray<HostPressureKind> }
     >;
   }
->()("t3/resourceTelemetry/HostResources") {}
+>()("aoki/resourceTelemetry/HostResources") {}
 
 interface HostCpuSample {
   readonly times: {
@@ -81,7 +81,7 @@ export const HostSystemProbes = Context.Reference<{
   readonly freemem: () => number;
   readonly loadavg: () => ReadonlyArray<number>;
   readonly availableParallelism: () => number;
-}>("t3/resourceTelemetry/HostResources/HostSystemProbes", {
+}>("aoki/resourceTelemetry/HostResources/HostSystemProbes", {
   defaultValue: () => ({
     statfs: (path) => NodeFSP.statfs(path),
     realpath: (path) => NodeFSP.realpath(path),
@@ -457,7 +457,7 @@ const prefersMountCandidate = (
 /**
  * Local storage mounts from Linux `/proc/self/mountinfo`, deduplicated across bind mounts and
  * btrfs subvolumes. Matches `t3Dirs` before deduplicating so a bind mount such as
- * `~/.t3 -> /work/.t3` maps back to `/work`.
+ * `~/.aoki -> /work/.aoki` maps back to `/work`.
  */
 export function parseLinuxMounts(
   mountInfo: string,
@@ -889,7 +889,7 @@ const make = Effect.fn("makeHostResources")(function* () {
 
   const resolvedStorageDirs = new Map<string, string>();
 
-  // Resolve symlinked storage dirs (e.g. `~/.t3 -> /work/.t3`) once per discovery TTL before matching mounts.
+  // Resolve symlinked storage dirs (e.g. `~/.aoki -> /work/.aoki`) once per discovery TTL before matching mounts.
   const resolveStorageDir = (directory: string) =>
     Effect.promise<string | null>(() => {
       if (

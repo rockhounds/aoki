@@ -1,8 +1,8 @@
-import { captainMoveMenu, type ListedCaptain } from "@t3tools/client-runtime/state/captain";
-import type { ContextMenuItem } from "@t3tools/contracts/ipc";
-import type { KeybindingCommand } from "@t3tools/contracts/keybindings";
-import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
-import type { SnoozePreset } from "@t3tools/client-runtime/state/thread-settled";
+import { captainMoveMenu, type ListedCaptain } from "@aoki/client-runtime/state/captain";
+import type { ContextMenuItem } from "@aoki/contracts/ipc";
+import type { KeybindingCommand } from "@aoki/contracts/keybindings";
+import type { ThreadGroup } from "@aoki/contracts/orchestrationV2";
+import type { SnoozePreset } from "@aoki/client-runtime/state/thread-settled";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../i18n/messages";

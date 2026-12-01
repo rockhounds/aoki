@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/shared",
+  "name": "@aoki/shared",
   "private": true,
   "type": "module",
   "exports": {
@@ -78,7 +78,7 @@
     "./projectSettings": "./src/projectSettings.ts",
     "./repositoryProjects": "./src/repositoryProjects.ts",
     "./listedModels": "./src/listedModels.ts",
-    "./t3ProjectFile": "./src/t3ProjectFile.ts",
+    "./aokiProjectFile": "./src/aokiProjectFile.ts",
     "./orchestrationTiming": "./src/orchestrationTiming.ts",
     "./remote": "./src/remote.ts",
     "./relaySigning": "./src/relaySigning.ts",
@@ -158,8 +158,8 @@
     "./orchestrationV2BoundedSnapshot": "./src/orchestrationV2BoundedSnapshot.ts",
     "./orchestrationV2DedupedBodies": "./src/orchestrationV2DedupedBodies.ts",
     "./orchestrationV2Timeline": "./src/orchestrationV2Timeline.ts",
-    "./t3McpToolPresentation": "./src/t3McpToolPresentation.ts",
-    "./t3McpToolPresentationCopy": "./src/t3McpToolPresentationCopy.ts",
+    "./aokiMcpToolPresentation": "./src/aokiMcpToolPresentation.ts",
+    "./aokiMcpToolPresentationCopy": "./src/aokiMcpToolPresentationCopy.ts",
     "./Array": "./src/Array.ts",
     "./orchestrationV2PendingBackgroundWork": "./src/orchestrationV2PendingBackgroundWork.ts",
     "./orchestrationV2ManualContinuation": "./src/orchestrationV2ManualContinuation.ts",
@@ -224,13 +224,17 @@
     "./threadFindBlockTags": "./src/threadFindBlockTags.ts",
     "./assistantInsights": "./src/assistantInsights.ts",
     "./hostRequest": "./src/hostRequest.ts",
-    "./turnFoldReplies": "./src/turnFoldReplies.ts"
+    "./turnFoldReplies": "./src/turnFoldReplies.ts",
+    "./aokiBrand": {
+      "types": "./src/aokiBrand.ts",
+      "import": "./src/aokiBrand.ts"
+    }
   },
   "dependencies": {
+    "@aoki/contracts": "workspace:*",
     "@lezer/markdown": "1.8.3",
     "@noble/curves": "catalog:",
     "@noble/hashes": "catalog:",
-    "@t3tools/contracts": "workspace:*",
     "culori": "catalog:",
     "effect": "catalog:",
     "ffi-rs": "1.3.7",

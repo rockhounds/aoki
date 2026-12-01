@@ -2,7 +2,7 @@ import {
   DesktopThreadNotificationTarget,
   type DesktopThreadNotification,
   type DesktopThreadNotificationEvent,
-} from "@t3tools/contracts/ipc";
+} from "@aoki/contracts/ipc";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -61,7 +61,7 @@ export class DesktopThreadNotifications extends Context.Service<
     readonly close: (id: string) => Effect.Effect<void>;
     readonly setRendererReady: (ready: boolean) => Effect.Effect<void>;
   }
->()("@t3tools/desktop/app/DesktopThreadNotifications") {}
+>()("@aoki/desktop/app/DesktopThreadNotifications") {}
 
 const { logWarning } = makeComponentLogger("desktop-thread-notifications");
 

@@ -1,37 +1,37 @@
-import type { CaptainStatus } from "@t3tools/client-runtime/state/captain";
+import type { CaptainStatus } from "@aoki/client-runtime/state/captain";
 import { useAtomValue } from "@effect/atom-react";
-import { toServerClock } from "@t3tools/client-runtime/clock";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { toServerClock } from "@aoki/client-runtime/clock";
+import { scopedThreadKey } from "@aoki/client-runtime/environment";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { CodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplates";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { formatMessageTimestamp } from "@t3tools/shared/messageTimestamp";
-import { commandNotificationLabel } from "@t3tools/shared/toolActivity";
-import { notificationChildThreadId } from "@t3tools/client-runtime/state/thread-execution";
-import { workspacePreparationRetryRunIds } from "@t3tools/client-runtime/state/turn-item-presentation";
+} from "@aoki/client-runtime/state/runtime";
+import type { CodexArtifactTemplate } from "@aoki/shared/codexArtifactTemplates";
+import { voiceMessageDuration } from "@aoki/shared/speech";
+import { formatMessageTimestamp } from "@aoki/shared/messageTimestamp";
+import { commandNotificationLabel } from "@aoki/shared/toolActivity";
+import { notificationChildThreadId } from "@aoki/client-runtime/state/thread-execution";
+import { workspacePreparationRetryRunIds } from "@aoki/client-runtime/state/turn-item-presentation";
 import {
   type SubagentThreadTarget,
   subagentThreadTarget,
-} from "@t3tools/client-runtime/state/thread-subagents";
+} from "@aoki/client-runtime/state/thread-subagents";
 import {
   resolveUserMessageFileCards,
   resolveUserMessageDelivery,
   resolveUserMessagePresentation,
   splitUserMessageFileQuotes,
   withoutVoiceReferences,
-} from "@t3tools/client-runtime/user-message";
+} from "@aoki/client-runtime/user-message";
 import {
   isJsonToolText,
   threadReadTarget,
   toolCallLines,
   turnItemDetailRevision,
   turnItemOutputText,
-} from "@t3tools/client-runtime/work-log/item-detail";
+} from "@aoki/client-runtime/work-log/item-detail";
 import {
   formatItemFullDetail,
   formatLiveThoughtPreview,
@@ -42,40 +42,40 @@ import {
   type ThreadFeedEntry,
   type WorkRowCopyRequest,
   workEntryRowLabel,
-} from "@t3tools/client-runtime/work-log/thread-feed";
+} from "@aoki/client-runtime/work-log/thread-feed";
 import {
   getQuestionAnswerHistory,
   userInputRequestQuestions,
-} from "@t3tools/client-runtime/work-log/user-input";
+} from "@aoki/client-runtime/work-log/user-input";
 import {
   resolveWorkEntryToolPresentation,
   type ToolGroupSummaryKind,
   toolGroupAction,
-} from "@t3tools/client-runtime/work-log/presentation";
-import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import { type EnvironmentId, type RunId, MessageId } from "@t3tools/contracts/baseSchemas";
-import type { ToolActivityIcon } from "@t3tools/contracts/providerRuntime";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ReviewCommentContextRecord } from "@t3tools/contracts/composerContext";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadGuestMessage } from "@t3tools/contracts/guestShare";
+} from "@aoki/client-runtime/work-log/presentation";
+import type { AssistantCitation } from "@aoki/contracts/assistantCitations";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import { type EnvironmentId, type RunId, MessageId } from "@aoki/contracts/baseSchemas";
+import type { ToolActivityIcon } from "@aoki/contracts/providerRuntime";
+import type { ChatAttachment } from "@aoki/contracts/chatAttachment";
+import type { ReviewCommentContextRecord } from "@aoki/contracts/composerContext";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ThreadGuestMessage } from "@aoki/contracts/guestShare";
 import {
   ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
   type OrchestrationV2ProjectedTurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { isThreadMoveMessage } from "@t3tools/contracts/orchestratorMcp";
+} from "@aoki/contracts/orchestrationV2";
+import { isThreadMoveMessage } from "@aoki/contracts/orchestratorMcp";
 import {
   assistantCitationLabel,
   assistantCitationsToPlainText,
   collectAssistantCitations,
-} from "@t3tools/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@t3tools/shared/composerContextReferences";
-import { composerFileLinksToPlainText } from "@t3tools/shared/composerInlineTokens";
-import { blankCodexQuestionFences } from "@t3tools/shared/codexQuestionBlocks";
-import { formatWholeSecondsDuration } from "@t3tools/shared/orchestrationTimingCopy";
-import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@t3tools/shared/proposedPlanText";
-import { hostedThreadLink } from "@t3tools/shared/threadLinks";
+} from "@aoki/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@aoki/shared/composerContextReferences";
+import { composerFileLinksToPlainText } from "@aoki/shared/composerInlineTokens";
+import { blankCodexQuestionFences } from "@aoki/shared/codexQuestionBlocks";
+import { formatWholeSecondsDuration } from "@aoki/shared/orchestrationTimingCopy";
+import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "@aoki/shared/proposedPlanText";
+import { hostedThreadLink } from "@aoki/shared/threadLinks";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg, plural, part } from "gt-i18n";
@@ -935,14 +935,14 @@ const UserMessage = memo(function UserMessage(props: {
   return (
     <View>
       <View layout={USER_OUTER_LAYOUT}>
-        {presentation.attribution === "t3code" ? (
+        {presentation.attribution === "aoki" ? (
           <Text
             fontSize={11}
             fontWeight="medium"
             color={theme.muted}
             layout={USER_ATTRIBUTION_LAYOUT}
           >
-            {m(msg("Sent by T3 Code"))}
+            {m(msg("Sent by Aoki"))}
           </Text>
         ) : presentation.attribution === "guest" ? (
           <GuestMessageName name={presentation.guestName ?? m(msg("Guest"))} />
@@ -1810,7 +1810,7 @@ const WorkRow = memo(function WorkRow(props: {
   const readTitle = readShellTitle || readTarget?.title;
   const mcpSignIn = useMcpSignIn(threadRef.environmentId, item);
   const sourceIcon = row.workEntry.toolIcon ?? row.workEntry.toolSource?.icon;
-  // The icon T3 found for the row's MCP server, when the provider sent none.
+  // The icon Aoki found for the row's MCP server, when the provider sent none.
   const serverIcon = useMcpServerIcon(
     threadRef.environmentId,
     sourceIcon === undefined ? row.workEntry.toolSource?.key : undefined,

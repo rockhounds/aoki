@@ -1,19 +1,19 @@
-import { changeRequestMediaHost } from "@t3tools/client-runtime/source-control-clients";
-import { videoMimeType } from "@t3tools/shared/video";
+import { changeRequestMediaHost } from "@aoki/client-runtime/source-control-clients";
+import { videoMimeType } from "@aoki/shared/video";
 import { useAtomValue } from "@effect/atom-react";
-import { mediaReferenceFileName } from "@t3tools/client-runtime/media-reference";
+import { mediaReferenceFileName } from "@aoki/client-runtime/media-reference";
 import {
   expandGithubEmojiAliasesInMarkdown,
   makePullRequestMediaKindAtom,
   splitPullRequestBody,
   type PullRequestBodySegment,
-} from "@t3tools/client-runtime/pull-request-markdown";
+} from "@aoki/client-runtime/pull-request-markdown";
 import {
   resolveChangeRequestMediaUrl,
   resolveRelativeArtifactLink,
-} from "@t3tools/client-runtime/pull-request-references";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { normalizeMarkdownLinkDestination } from "@t3tools/shared/markdownLinks";
+} from "@aoki/client-runtime/pull-request-references";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import { normalizeMarkdownLinkDestination } from "@aoki/shared/markdownLinks";
 import { msg } from "gt-i18n";
 import {
   createContext,

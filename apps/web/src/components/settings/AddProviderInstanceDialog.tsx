@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
-import { acpRegistryAgentConfig } from "@t3tools/client-runtime/acp-agents";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { acpRegistryAgentConfig } from "@aoki/client-runtime/acp-agents";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 import {
   acpManualProblems,
   defaultNewProviderName,
@@ -11,23 +11,23 @@ import {
   newProviderInstanceIdProblem,
   newProviderNameProblem,
   takenProviderInstanceIds,
-} from "@t3tools/client-runtime/new-provider";
+} from "@aoki/client-runtime/new-provider";
 import {
   deriveProviderInstanceRows,
   managedInstanceLocks,
-} from "@t3tools/client-runtime/provider-instance-settings";
-import { deriveProviderSettingsFields } from "@t3tools/client-runtime/provider-settings-form";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { AcpRegistrySearchAgent } from "@t3tools/contracts/acpRegistry";
-import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { isManagedDriverAllowed } from "@t3tools/contracts/managedPolicy";
+} from "@aoki/client-runtime/provider-instance-settings";
+import { deriveProviderSettingsFields } from "@aoki/client-runtime/provider-settings-form";
+import { squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
+import type { AcpRegistrySearchAgent } from "@aoki/contracts/acpRegistry";
+import { AuthProvidersManageScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { isManagedDriverAllowed } from "@aoki/contracts/managedPolicy";
 import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ProviderInstanceEnvironmentVariable,
-} from "@t3tools/contracts/providerInstance";
-import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
+} from "@aoki/contracts/providerInstance";
+import type { ProviderClientDefinition } from "@aoki/provider-core/client";
 import * as Schema from "effect/Schema";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { AlertTriangleIcon, CheckIcon, ChevronRightIcon, ExternalLinkIcon } from "lucide-react";
@@ -210,7 +210,7 @@ function CodexAccountChoice({
       <AlertDescription>
         <p className="text-muted-foreground">
           <T>
-            With a ChatGPT account, T3 Code installs its own copy of Codex and signs it in with your
+            With a ChatGPT account, Aoki installs its own copy of Codex and signs it in with your
             browser.
           </T>
         </p>

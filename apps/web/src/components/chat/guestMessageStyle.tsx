@@ -7,7 +7,7 @@ export function guestBubbleClassName(pending: boolean): string {
     : "bg-guest-surface [--code-block-backdrop:var(--guest-surface)]";
 }
 
-/** The guest's name above their message, where "Sent by T3 Code" sits for server messages. */
+/** The guest's name above their message, where "Sent by Aoki" sits for server messages. */
 export function GuestMessageName({ name }: { readonly name: string }) {
   const gt = useGT();
   return (

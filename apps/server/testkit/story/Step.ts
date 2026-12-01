@@ -1,11 +1,11 @@
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ThreadId } from "@aoki/contracts/baseSchemas";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2Run,
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@aoki/contracts/orchestrationV2";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import type * as Duration from "effect/Duration";
 import type * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -177,7 +177,7 @@ export const browserFocus = (threadId: ThreadId, expected: boolean): Step => ({
 
 export const resumeQueuedRuns = (): Step => ({ _tag: "ResumeQueuedRuns" });
 
-/** T3 Code closes the thread's provider session, as a sign-out or an instance replacement does. */
+/** Aoki closes the thread's provider session, as a sign-out or an instance replacement does. */
 export const closeSession = (threadId: ThreadId): Step => ({ _tag: "CloseSession", threadId });
 
 /** While `failing`, every event write fails with SQLITE_FULL, or with a constraint when "refused". */

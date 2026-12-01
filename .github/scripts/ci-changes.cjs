@@ -21,31 +21,31 @@ const RUNS_EVERYTHING = [
 // Includes cross-package reads absent from package.json dependencies.
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
-  [/^scripts\/lib\//, ["@t3tools/desktop", "@t3tools/mobile", "@t3tools/web", "t3"]],
+  [/^scripts\/lib\//, ["@aoki/desktop", "@aoki/mobile", "@aoki/web", "aoki"]],
   // scripts/build-desktop-artifact.ts reads the GNOME extension manifest.
-  [/^apps\/desktop\/gnome-extension\//, ["@t3tools/scripts"]],
-  [/^native\/browser-secret\//, ["@t3tools/desktop"]],
-  [/^native\/kde-snap-shot\//, ["@t3tools/desktop"]],
-  [/^native\/mac-modifier-pair\//, ["@t3tools/desktop"]],
-  [/^native\/libghostty-vt\//, ["@t3tools/web", "@t3tools/mobile-nitro"]],
+  [/^apps\/desktop\/gnome-extension\//, ["@aoki/scripts"]],
+  [/^native\/browser-secret\//, ["@aoki/desktop"]],
+  [/^native\/kde-snap-shot\//, ["@aoki/desktop"]],
+  [/^native\/mac-modifier-pair\//, ["@aoki/desktop"]],
+  [/^native\/libghostty-vt\//, ["@aoki/web", "@aoki/mobile-nitro"]],
   // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
-  [/^docs\/user\/t3-connect-troubleshooting\.md$/, ["t3"]],
+  [/^docs\/user\/t3-connect-troubleshooting\.md$/, ["aoki"]],
   // apps/mobile-nitro imports/bundles/symlinks shared catalogs, assets, browser streams, and native sources from apps/mobile.
-  [/^apps\/mobile\/gt\.config\.json$/, ["@t3tools/mobile-nitro"]],
-  [/^apps\/mobile\/src\/i18n\/translations\//, ["@t3tools/mobile-nitro"]],
-  [/^apps\/mobile\/assets\//, ["@t3tools/mobile-nitro"]],
+  [/^apps\/mobile\/gt\.config\.json$/, ["@aoki/mobile-nitro"]],
+  [/^apps\/mobile\/src\/i18n\/translations\//, ["@aoki/mobile-nitro"]],
+  [/^apps\/mobile\/assets\//, ["@aoki/mobile-nitro"]],
   [
     /^apps\/mobile\/src\/features\/(browser\/preview-stream|devices\/device-stream)\.browser\.ts$/,
-    ["@t3tools/mobile-nitro"],
+    ["@aoki/mobile-nitro"],
   ],
-  [/^apps\/mobile\/modules\/(t3-highlights|t3-terminal|t3-zstd)\//, ["@t3tools/mobile-nitro"]],
+  [/^apps\/mobile\/modules\/(aoki-highlights|aoki-terminal|aoki-zstd)\//, ["@aoki/mobile-nitro"]],
   [
-    /^apps\/mobile\/modules\/t3-preview-tunnel\/ios\/T3SocksListener\.swift$/,
-    ["@t3tools/mobile-nitro"],
+    /^apps\/mobile\/modules\/aoki-preview-tunnel\/ios\/AokiSocksListener\.swift$/,
+    ["@aoki/mobile-nitro"],
   ],
   [
-    /^apps\/mobile\/modules\/t3-native-controls\/android\/src\/main\/java\/com\/t3tools\/media\//,
-    ["@t3tools/mobile-nitro"],
+    /^apps\/mobile\/modules\/aoki-native-controls\/android\/src\/main\/java\/com\/aoki\/media\//,
+    ["@aoki/mobile-nitro"],
   ],
 ];
 const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
@@ -54,24 +54,18 @@ const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 const TEST_ONLY_DEPS = {
   // Evals import the server's source to test its real model-facing text, and each client's search
   // order to test where results land.
-  "@t3tools/evals": [
-    "t3",
-    "@t3tools/client-runtime",
-    "@t3tools/mobile",
-    "@t3tools/mobile-nitro",
-    "@t3tools/web",
+  "@aoki/evals": [
+    "aoki",
+    "@aoki/client-runtime",
+    "@aoki/mobile",
+    "@aoki/mobile-nitro",
+    "@aoki/web",
   ],
-  "@t3tools/provider-pi": ["@t3tools/client-runtime"],
-  "@t3tools/scripts": [
-    "@t3tools/desktop",
-    "@t3tools/mobile",
-    "@t3tools/web",
-    "t3",
-    "@t3tools/provider-cursor",
-  ],
+  "@aoki/provider-pi": ["@aoki/client-runtime"],
+  "@aoki/scripts": ["@aoki/desktop", "@aoki/mobile", "@aoki/web", "aoki", "@aoki/provider-cursor"],
 };
 // The server bundles the web build without importing it.
-const BUILD_ONLY_DEPS = { t3: ["@t3tools/web"] };
+const BUILD_ONLY_DEPS = { aoki: ["@aoki/web"] };
 
 const MOBILE_NATIVE =
   /^apps\/mobile\/.*\.(swift|kt|kts)$|^apps\/mobile\/(\.swiftlint\.yml|detekt\.yml|\.editorconfig|Brewfile)$|^scripts\/mobile-native-static-check\.ts$|^package\.json$|^\.github\/workflows\/ci\.yml$|^\.github\/scripts\/ci-changes\.cjs$|^\.github\/actions\/ci-changes\//s;
@@ -93,50 +87,50 @@ const DESKTOP_LAUNCH = [
 
 // The vendored terminal library, and what builds it or checks it.
 const GHOSTTY =
-  /^native\/libghostty-vt\/|^packages\/terminal-ghostty\/src\/vendor\/|^apps\/mobile\/modules\/t3-terminal\/(Vendor|scripts|android\/src\/main\/jniLibs)\/|^apps\/web\/scripts\/(build-libghostty-wasm\.sh|ghostty-write-pty\.zig)$|^\.github\/scripts\/ghostty-binaries\.sh$/;
+  /^native\/libghostty-vt\/|^packages\/terminal-ghostty\/src\/vendor\/|^apps\/mobile\/modules\/aoki-terminal\/(Vendor|scripts|android\/src\/main\/jniLibs)\/|^apps\/web\/scripts\/(build-libghostty-wasm\.sh|ghostty-write-pty\.zig)$|^\.github\/scripts\/ghostty-binaries\.sh$/;
 
-const OWN_TEST_JOB = new Set(["t3", "@t3tools/web", "@t3tools/monorepo"]);
+const OWN_TEST_JOB = new Set(["aoki", "@aoki/web", "@aoki/monorepo"]);
 // Packages whose `test` task lives in vite.config.ts (for Vite+ caching) rather than package.json scripts.
 const VITE_TASK_TEST_PACKAGES = new Set([
-  "@t3tools/client-runtime",
-  "@t3tools/contracts",
-  "@t3tools/desktop",
-  "@t3tools/evals",
-  "@t3tools/issue-tracker-jira",
-  "@t3tools/issue-tracker-linear",
-  "@t3tools/marketing",
-  "@t3tools/mobile",
-  "@t3tools/oxlint-plugin-t3code",
-  "@t3tools/provider-acp",
-  "@t3tools/provider-acp-registry",
-  "@t3tools/provider-copilot",
-  "@t3tools/provider-core",
-  "@t3tools/provider-cursor",
-  "@t3tools/provider-fx",
-  "@t3tools/provider-kiro",
-  "@t3tools/provider-muse",
-  "@t3tools/provider-opencode",
-  "@t3tools/provider-pi",
-  "@t3tools/provider-testing",
-  "@t3tools/secret-provider-core",
-  "@t3tools/secret-provider-onepassword",
-  "@t3tools/shared",
-  "@t3tools/source-control-azure-devops",
-  "@t3tools/source-control-bitbucket",
-  "@t3tools/source-control-bitbucket-data-center",
-  "@t3tools/source-control-core",
-  "@t3tools/source-control-cursor-origin",
-  "@t3tools/source-control-forgejo",
-  "@t3tools/source-control-gitcafe",
-  "@t3tools/source-control-github",
-  "@t3tools/source-control-gitlab",
-  "@t3tools/source-control-tanstack-source",
-  "@t3tools/ssh",
-  "@t3tools/tailscale",
-  "@t3tools/task-cache",
+  "@aoki/client-runtime",
+  "@aoki/contracts",
+  "@aoki/desktop",
+  "@aoki/evals",
+  "@aoki/issue-tracker-jira",
+  "@aoki/issue-tracker-linear",
+  "@aoki/marketing",
+  "@aoki/mobile",
+  "@aoki/oxlint-plugin-aoki",
+  "@aoki/provider-acp",
+  "@aoki/provider-acp-registry",
+  "@aoki/provider-copilot",
+  "@aoki/provider-core",
+  "@aoki/provider-cursor",
+  "@aoki/provider-fx",
+  "@aoki/provider-kiro",
+  "@aoki/provider-muse",
+  "@aoki/provider-opencode",
+  "@aoki/provider-pi",
+  "@aoki/provider-testing",
+  "@aoki/secret-provider-core",
+  "@aoki/secret-provider-onepassword",
+  "@aoki/shared",
+  "@aoki/source-control-azure-devops",
+  "@aoki/source-control-bitbucket",
+  "@aoki/source-control-bitbucket-data-center",
+  "@aoki/source-control-core",
+  "@aoki/source-control-cursor-origin",
+  "@aoki/source-control-forgejo",
+  "@aoki/source-control-gitcafe",
+  "@aoki/source-control-github",
+  "@aoki/source-control-gitlab",
+  "@aoki/source-control-tanstack-source",
+  "@aoki/ssh",
+  "@aoki/tailscale",
+  "@aoki/task-cache",
   "effect-acp",
   "effect-codex-app-server",
-  "t3code-relay",
+  "aoki-relay",
 ]);
 
 function readWorkspace() {
@@ -186,7 +180,7 @@ function ownersOf(file, roots) {
   if (path.posix.basename(file) === "package.json") return null;
   if (RUNS_EVERYTHING.some((pattern) => pattern.test(file))) return null;
   // scripts/build-desktop-artifact.test.ts reads the crates' sources.
-  if (RUST.test(file)) return ["@t3tools/scripts", ...extra];
+  if (RUST.test(file)) return ["@aoki/scripts", ...extra];
 
   let end = file.lastIndexOf("/");
   while (end > 0) {
@@ -230,7 +224,7 @@ function decide(files, packages, full) {
         }
       }
     }
-    scriptsChanged = affected.has("@t3tools/scripts");
+    scriptsChanged = affected.has("@aoki/scripts");
     for (const [name, deps] of Object.entries(TEST_ONLY_DEPS)) {
       if (deps.some((dep) => affected.has(dep))) affected.add(name);
     }
@@ -249,13 +243,13 @@ function decide(files, packages, full) {
   return {
     affected: [...affected].sort(),
     outputs: {
-      build: has("@t3tools/desktop") || has("t3") || has("@t3tools/web") || desktopLaunch,
+      build: has("@aoki/desktop") || has("aoki") || has("@aoki/web") || desktopLaunch,
       desktop_launch: desktopLaunch,
       test: tested.length > 0,
       // Empty means every package the Test job covers.
       test_packages: everything ? "" : tested.map((pkg) => pkg.name).join(" "),
-      test_web: has("@t3tools/web"),
-      test_server: has("t3"),
+      test_web: has("@aoki/web"),
+      test_server: has("aoki"),
       rust: everything || rust,
       release_smoke: scriptsChanged,
       ghostty: files === null || files.some((file) => GHOSTTY.test(file)),

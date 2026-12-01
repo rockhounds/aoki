@@ -11,15 +11,15 @@ import {
   PositiveInt,
   ProjectId,
   EnvironmentId,
-} from "@t3tools/contracts/baseSchemas";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/baseSchemas";
+import { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   OrchestrationV2ThreadForkSourcePoint,
   OrchestrationV2ContextTransfer,
   OrchestrationV2DispatchCommandResult,
   OrchestrationV2RunStatus,
   ThreadGroup,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   OrchestratorMcpCaptainClaimInput,
   OrchestratorMcpCaptainClaimResult,
@@ -29,17 +29,17 @@ import {
   OrchestratorMcpFailure,
   OrchestratorMcpModelSelection,
   clampedPositiveInt,
-} from "@t3tools/contracts/orchestratorMcp";
+} from "@aoki/contracts/orchestratorMcp";
 import {
   RuntimeMode,
   ProviderInteractionMode,
   ProviderUserInputAnswers,
-} from "@t3tools/contracts/providerPolicy";
-import { ScheduledTask } from "@t3tools/contracts/scheduledTask";
+} from "@aoki/contracts/providerPolicy";
+import { ScheduledTask } from "@aoki/contracts/scheduledTask";
 import {
   OrchestrationSearchThreadsInput,
   OrchestrationThreadSearchMatch,
-} from "@t3tools/contracts/threadSearch";
+} from "@aoki/contracts/threadSearch";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Schema from "effect/Schema";
 import * as McpSchema from "effect/ai/McpSchema";

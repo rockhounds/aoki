@@ -1,11 +1,11 @@
-import { groupUpdates } from "@t3tools/client-runtime/state/grouped-updates";
+import { groupUpdates } from "@aoki/client-runtime/state/grouped-updates";
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
 import * as Atom from "effect/reactivity/Atom";
 import { useMessages } from "gt-react-native";
 import { useMemo } from "react";
-import { visibleThreadRefs } from "@t3tools/client-runtime/state/threads";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import { visibleThreadRefs } from "@aoki/client-runtime/state/threads";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
 import {
   buildPendingNewTasks,
   isQueuedCreationSending,

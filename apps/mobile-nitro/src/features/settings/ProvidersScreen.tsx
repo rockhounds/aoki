@@ -6,9 +6,9 @@ import {
   chatGptSignOutWarning,
   savedChatGptAccounts,
   signInChoices,
-} from "@t3tools/client-runtime/chatgpt-accounts";
-import { canSignOutOfAcpAgent } from "@t3tools/client-runtime/acp-sessions";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+} from "@aoki/client-runtime/chatgpt-accounts";
+import { canSignOutOfAcpAgent } from "@aoki/client-runtime/acp-sessions";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   isDiscoveringSignInMethods,
   isProviderSignedIn,
@@ -21,34 +21,31 @@ import {
   providerSignOutNote,
   providerUsesCredentials,
   signsInOutsideApp,
-} from "@t3tools/client-runtime/provider-sign-in";
-import { newProviderEnvironments, newProviderOptions } from "@t3tools/client-runtime/new-provider";
+} from "@aoki/client-runtime/provider-sign-in";
+import { newProviderEnvironments, newProviderOptions } from "@aoki/client-runtime/new-provider";
 import {
   type ProviderAccountRow,
   providerCellKey,
   providerRowNote,
   providerRowVersion,
   providersReadOnlyNote,
-} from "@t3tools/client-runtime/providers-matrix";
-import { refreshProvidersOn } from "@t3tools/client-runtime/refresh-providers";
+} from "@aoki/client-runtime/providers-matrix";
+import { refreshProvidersOn } from "@aoki/client-runtime/refresh-providers";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import type { AcpRegistryUrlAuthAction } from "@t3tools/contracts/acpRegistry";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import {
-  providerInstallStep,
-  providerNeedsInstall,
-} from "@t3tools/client-runtime/provider-install";
+} from "@aoki/client-runtime/state/runtime";
+import type { AcpRegistryUrlAuthAction } from "@aoki/contracts/acpRegistry";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { providerInstallStep, providerNeedsInstall } from "@aoki/client-runtime/provider-install";
 import type {
   ProviderAuthMethod,
   ProviderAuthResponse,
   ProviderInstallState,
-} from "@t3tools/contracts/providerSetup";
-import type { ServerProvider } from "@t3tools/contracts/server";
+} from "@aoki/contracts/providerSetup";
+import type { ServerProvider } from "@aoki/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";

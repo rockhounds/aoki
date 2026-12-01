@@ -1,6 +1,6 @@
-import { TrimmedNonEmptyString } from "@t3tools/contracts/baseSchemas";
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
-import { WorkflowHook } from "@t3tools/contracts/workflow";
+import { TrimmedNonEmptyString } from "@aoki/contracts/baseSchemas";
+import { OrchestratorMcpFailure } from "@aoki/contracts/orchestratorMcp";
+import { WorkflowHook } from "@aoki/contracts/workflow";
 import * as Schema from "effect/Schema";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as McpSchema from "effect/ai/McpSchema";

@@ -4,9 +4,9 @@ import {
   NonNegativeInt,
   PositiveInt,
   TrimmedNonEmptyString,
-} from "@t3tools/contracts/baseSchemas";
-import { OrchestrationV2DynamicToolInput } from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, isProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/baseSchemas";
+import { OrchestrationV2DynamicToolInput } from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, isProviderDriverKind } from "@aoki/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

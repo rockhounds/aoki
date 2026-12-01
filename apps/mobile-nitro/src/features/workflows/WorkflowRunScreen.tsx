@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { askedAgo, workflowStartedAgo } from "@t3tools/client-runtime/relative-time";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { askedAgo, workflowStartedAgo } from "@aoki/client-runtime/relative-time";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import {
   allWorkflowRunNodes,
   groupWorkflowRuns,
@@ -13,9 +13,9 @@ import {
   type WorkflowQuestionChoice,
   type WorkflowRunNode,
   withWorkflowRun,
-} from "@t3tools/client-runtime/workflows";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { WorkflowQuestion } from "@t3tools/contracts/workflow";
+} from "@aoki/client-runtime/workflows";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { WorkflowQuestion } from "@aoki/contracts/workflow";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useRef, useState } from "react";

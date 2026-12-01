@@ -1,5 +1,5 @@
-import { SocketZstdDecoder } from "@t3tools/client-runtime/rpc";
-import type { SocketFrameDecoder } from "@t3tools/shared/socketFrameCodec";
+import { SocketZstdDecoder } from "@aoki/client-runtime/rpc";
+import type { SocketFrameDecoder } from "@aoki/shared/socketFrameCodec";
 import * as Layer from "effect/Layer";
 
 import zstdWasmUrl from "./zstd/zstdStream.wasm?url&no-inline";

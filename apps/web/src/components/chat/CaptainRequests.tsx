@@ -1,31 +1,31 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 import {
   type CaptainRequest,
   captainRequestText,
   isCaptainsOwn,
   pickCaptainRequest,
-} from "@t3tools/client-runtime/state/captain";
+} from "@aoki/client-runtime/state/captain";
 import {
   buildPendingUserInputAnswers,
   setPendingUserInputCustomAnswer,
   togglePendingUserInputOptionSelection,
   type PendingUserInputDraftAnswer,
-} from "@t3tools/client-runtime/state/pending-user-input";
+} from "@aoki/client-runtime/state/pending-user-input";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import {
   questionAnswerModel,
   seedUserInputDraftAnswers,
   userInputDraftKey,
   displacedCustomAnswer,
-} from "@t3tools/client-runtime/state/thread-requests";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { UserInputAttachments } from "@t3tools/contracts/providerPolicy";
+} from "@aoki/client-runtime/state/thread-requests";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { UserInputAttachments } from "@aoki/contracts/providerPolicy";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react";
 import { use, useState, type FormEvent, type ReactNode } from "react";

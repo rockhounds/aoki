@@ -4,7 +4,7 @@ import {
   iconPickerAtom,
   renamingAtom,
   savingNameAtom,
-} from "@t3tools/client-runtime/environment-editing";
+} from "@aoki/client-runtime/environment-editing";
 import {
   connectionErrorText,
   connectionRouteId,
@@ -13,22 +13,22 @@ import {
   type EnvironmentPresentation,
   hostFreezeNotice,
   pendingRouteOrder,
-} from "@t3tools/client-runtime/connection";
-import { environmentNameToSave } from "@t3tools/client-runtime/environment-identity";
+} from "@aoki/client-runtime/connection";
+import { environmentNameToSave } from "@aoki/client-runtime/environment-identity";
 import {
   connectionRouteStatus,
   CONNECTION_ROUTE_ICONS,
   ENVIRONMENT_ACTIONS,
   environmentPageActions,
   isReachedPastTunnel,
-} from "@t3tools/client-runtime/environment-page";
-import { Discovery } from "@t3tools/client-runtime/relay";
-import { connectionRouteKind } from "@t3tools/client-runtime/connection";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { firstSentence } from "@t3tools/client-runtime/provider-page-text";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { AuthAccessReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/environment-page";
+import { Discovery } from "@aoki/client-runtime/relay";
+import { connectionRouteKind } from "@aoki/client-runtime/connection";
+import { offersLinkedEnvironments } from "@aoki/client-runtime/link-request";
+import { firstSentence } from "@aoki/client-runtime/provider-page-text";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { AuthAccessReadScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
@@ -593,7 +593,7 @@ function VersionRow(props: {
   return (
     <GroupedRow
       icon="cube"
-      title="T3 Code"
+      title="Aoki"
       detail={props.version}
       {...(note === null ? {} : { chevron: true, onPress: () => void show() })}
     />

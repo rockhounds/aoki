@@ -1,19 +1,19 @@
-import { scopeProjectRef, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
-import { resolveSubagentMetadata } from "@t3tools/client-runtime/state/subagent-display";
-import { formatSubagentEffort } from "@t3tools/client-runtime/state/thread-execution";
+import { scopeProjectRef, scopeThreadRef } from "@aoki/client-runtime/environment";
+import { resolveProviderInstanceDisplayName } from "@aoki/client-runtime/state/provider-instance-display";
+import { resolveSubagentMetadata } from "@aoki/client-runtime/state/subagent-display";
+import { formatSubagentEffort } from "@aoki/client-runtime/state/thread-execution";
 import {
   type BadgedServerProvider,
   resolveBadgedServerProviders,
-} from "@t3tools/client-runtime/state/thread-provider-instance";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+} from "@aoki/client-runtime/state/thread-provider-instance";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
 import type {
   OrchestrationV2Subagent,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerConfig } from "@t3tools/contracts/server";
+} from "@aoki/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerConfig } from "@aoki/contracts/server";
 import { msg, T, useMessages, Var } from "gt-react-native";
 import type { ComponentProps, ReactNode } from "react";
 import { View } from "react-native";
@@ -67,7 +67,7 @@ export function SubagentRow(props: {
           <View className="min-w-0 flex-1 flex-row items-baseline gap-1.5">
             <Text
               numberOfLines={1}
-              className="min-w-0 shrink font-t3-medium text-sm text-foreground"
+              className="min-w-0 shrink font-aoki-medium text-sm text-foreground"
             >
               {presentation.title}
             </Text>
@@ -80,7 +80,7 @@ export function SubagentRow(props: {
             </Text>
             <Text
               className={cn(
-                "shrink-0 text-xs font-t3-medium",
+                "shrink-0 text-xs font-aoki-medium",
                 SUBAGENT_TONE_TEXT_CLASS[presentation.tone],
               )}
             >

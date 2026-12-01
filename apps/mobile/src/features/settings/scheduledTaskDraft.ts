@@ -1,6 +1,6 @@
-import type { ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import type { ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
 import {
   isWebhookDedupeTemplate,
   scheduledTaskEffectiveIntervalMs,
@@ -10,9 +10,9 @@ import {
   type ScheduledTaskSendMode,
   type ScheduledTaskUpsertSchedule,
   type ScheduledTaskWebhookSignature,
-} from "@t3tools/contracts/scheduledTask";
+} from "@aoki/contracts/scheduledTask";
 
-import { toAsciiDigits } from "@t3tools/client-runtime/ascii-digits";
+import { toAsciiDigits } from "@aoki/client-runtime/ascii-digits";
 import {
   parseMaxDeliveryAge,
   parseWebhookFilterDrafts,
@@ -22,7 +22,7 @@ import {
   webhookFilterDraftsChanged,
   type WebhookDedupeDraft,
   type WebhookFilterDraft,
-} from "@t3tools/client-runtime/scheduled-task-webhook";
+} from "@aoki/client-runtime/scheduled-task-webhook";
 
 export type ScheduleDraft = WebhookDedupeDraft & {
   readonly mode: "fixed_time" | "once" | "interval" | "webhook";

@@ -244,6 +244,19 @@ from = "@t3tools/"
 to = "@aoki/"
 prefix = true
 
+# The desktop launcher's whole identity. It must come before the `com.t3tools.` prefix below, which would
+# otherwise rename only the first part.
+[[rules]]
+from = "com.t3tools.T3Code"
+to = "io.github.rockhounds.Aoki"
+prefix = true
+
+# The mobile app ids, for the same reason: the `com.t3tools.` prefix would leave `.t3code` behind.
+[[rules]]
+from = "com.t3tools.t3code"
+to = "io.github.rockhounds.aoki"
+prefix = true
+
 # Reverse-DNS IDs rename as a whole; word by word, `com -> io` would also hit prose.
 [[rules]]
 from = "com.t3tools."
@@ -500,6 +513,10 @@ paths = ["packages/shared/src/paletteSearch.ts"]
 from = "T3Menu"
 to = "AokiMenu"
 prefix = true
+
+[[rules]]
+from = "t3 auth connect-device"
+to = "aoki auth connect-device"
 
 # Aoki's program and branch names, where the changes themselves give no clear answer.
 [[rules]]

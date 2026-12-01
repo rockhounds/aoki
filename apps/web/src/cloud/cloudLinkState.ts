@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthRelayReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentCloudLinkStateResult } from "@t3tools/contracts/environmentHttp";
-import { type CloudLinkTarget, createCloudLinkStateAtom } from "@t3tools/client-runtime/cloud-link";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { AuthRelayReadScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { EnvironmentCloudLinkStateResult } from "@aoki/contracts/environmentHttp";
+import { type CloudLinkTarget, createCloudLinkStateAtom } from "@aoki/client-runtime/cloud-link";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 import * as Cause from "effect/Cause";
 import { useGT, useMessages } from "gt-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -80,7 +80,7 @@ export function useCloudLinkStatePoll(
   const runRefresh = useEffectEvent(refresh);
   const view = useOwnerWindow();
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- polling interval tied to window visibility; the server has no push for link state
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- polling interval tied to window visibility; the server has no push for link state
   useEffect(() => {
     if (!enabled) return;
     const shouldPoll = () => whileHidden || isWindowInView(view);

@@ -1,10 +1,10 @@
-import { toServerClock } from "@t3tools/client-runtime/clock";
+import { toServerClock } from "@aoki/client-runtime/clock";
 import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
-} from "@t3tools/client-runtime/state/thread-execution";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { isOrchestrationV2WorkActive } from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/client-runtime/state/thread-execution";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { isOrchestrationV2WorkActive } from "@aoki/contracts/orchestrationV2";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { MaskedView, Text, View } from "nitro-ui-renderer";

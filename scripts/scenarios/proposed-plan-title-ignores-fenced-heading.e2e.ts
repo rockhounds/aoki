@@ -1,7 +1,7 @@
 import { expect } from "e2e";
 
 import { withProposedPlan } from "./proposed-plan-fixture.ts";
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./aoki.ts";
 
 const PLAN = "```md\n```\u00a0\n# Sample heading\n```\n\n# Release plan\n\nRun a smoke check.";
 

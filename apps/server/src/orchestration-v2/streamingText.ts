@@ -1,4 +1,4 @@
-import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
+import type { OrchestrationV2DomainEvent } from "@aoki/contracts/orchestrationV2";
 
 import { extendsPrefix } from "./assistantStreaming.ts";
 

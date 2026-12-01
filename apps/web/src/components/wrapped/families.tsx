@@ -1,6 +1,6 @@
-import { getProviderClient } from "@t3tools/client-runtime/provider-clients";
-import type { WrappedFamily } from "@t3tools/contracts/wrapped";
-import type { WrappedReport } from "@t3tools/shared/wrappedReport";
+import { getProviderClient } from "@aoki/client-runtime/provider-clients";
+import type { WrappedFamily } from "@aoki/contracts/wrapped";
+import type { WrappedReport } from "@aoki/shared/wrappedReport";
 import type { CSSProperties } from "react";
 
 import { CLAUDE_LOGO_PATH, OPENAI_LOGO_PATH } from "../logoPaths";

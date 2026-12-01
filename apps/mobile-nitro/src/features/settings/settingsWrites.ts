@@ -1,12 +1,12 @@
-import { environmentWriteFailure } from "@t3tools/client-runtime/environment-matrix";
+import { environmentWriteFailure } from "@aoki/client-runtime/environment-matrix";
 import {
   createSettingsSaveQueue,
   createSettingsSaveReporter,
   saveScopedWrites,
-} from "@t3tools/client-runtime/settings-save-queue";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSettings, ServerSettingsPatch } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/settings-save-queue";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ServerSettings, ServerSettingsPatch } from "@aoki/contracts/settings";
 import { msg } from "gt-i18n";
 
 import { m } from "../../i18n/messages.ts";

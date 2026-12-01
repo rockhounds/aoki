@@ -1,4 +1,4 @@
-import { createReviewPrompt } from "@t3tools/client-runtime/app-store";
+import { createReviewPrompt } from "@aoki/client-runtime/app-store";
 
 import { t3Platform } from "../../platform/native.ts";
 import {

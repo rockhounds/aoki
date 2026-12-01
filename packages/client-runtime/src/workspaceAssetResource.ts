@@ -1,10 +1,7 @@
-import type { AssetResource } from "@t3tools/contracts/assets";
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
-import {
-  isWorkspaceAudioPreviewPath,
-  isWorkspaceVideoPreviewPath,
-} from "@t3tools/shared/filePreview";
-import { isAbsolutePath, resolveWorkspaceFilePath } from "@t3tools/shared/path";
+import type { AssetResource } from "@aoki/contracts/assets";
+import type { ThreadId } from "@aoki/contracts/baseSchemas";
+import { isWorkspaceAudioPreviewPath, isWorkspaceVideoPreviewPath } from "@aoki/shared/filePreview";
+import { isAbsolutePath, resolveWorkspaceFilePath } from "@aoki/shared/path";
 
 import { mediaFileReference } from "./mediaReference.ts";
 

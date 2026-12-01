@@ -48,7 +48,7 @@ private constructor(
     val view = nativeState.view
     // A menu over a whole row belongs to the value at the row's end.
     val gravity = if (!opensOnLongPress && view.width > view.rootView.width / 2) Gravity.END else Gravity.START
-    val menu = T3Menu.show(view, sections, gravity = gravity, onDismiss = { feedback.open = false }) { id ->
+    val menu = AokiMenu.show(view, sections, gravity = gravity, onDismiss = { feedback.open = false }) { id ->
       onSelectListener?.callAndForget(id)
     }
     if (menu != null) feedback.open = true

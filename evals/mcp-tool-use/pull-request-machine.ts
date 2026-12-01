@@ -1,4 +1,4 @@
-// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-timers, t3code/no-global-process-runtime -- runs sandboxed child processes, outside any Effect service
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-timers, aoki/no-global-process-runtime -- runs sandboxed child processes, outside any Effect service
 /**
  * The computer for cases about a pull request's diff: throwaway git repositories, because a model
  * cannot play `sed` over a 160 KB patch faithfully. macOS's sandbox denies the agent's commands
@@ -14,7 +14,7 @@ import { PULL_REQUEST_FIXTURES } from "./pull-request-diffs.ts";
 const HOME = "/home/user";
 /** The checkout of acme/app, on main with no local copy of any PR. */
 export const MACHINE_CWD = `${HOME}/app`;
-const PATCHES = `${HOME}/.t3/userdata/attachments/pull-request-diffs`;
+const PATCHES = `${HOME}/.aoki/userdata/attachments/pull-request-diffs`;
 const TIMEOUT_MS = 20_000;
 const MAX_OUTPUT = 4_000_000;
 const TOOLS_PATH = "/opt/homebrew/bin:/usr/bin:/bin";

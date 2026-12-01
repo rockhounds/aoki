@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
-import { EnvironmentId, MessageId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { AssistantCitation } from "@aoki/contracts/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@aoki/contracts/baseSchemas";
 import {
   assistantCitationsToPlainText,
   collectAssistantCitations,

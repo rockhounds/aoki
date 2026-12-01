@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/secret-provider-onepassword",
+  "name": "@aoki/secret-provider-onepassword",
   "private": true,
   "type": "module",
   "exports": {
@@ -7,10 +7,10 @@
     "./server/driver": "./src/server/driver.ts"
   },
   "dependencies": {
-    "@t3tools/contracts": "workspace:*",
-    "@t3tools/provider-core": "workspace:*",
-    "@t3tools/secret-provider-core": "workspace:*",
-    "@t3tools/shared": "workspace:*",
+    "@aoki/contracts": "workspace:*",
+    "@aoki/provider-core": "workspace:*",
+    "@aoki/secret-provider-core": "workspace:*",
+    "@aoki/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

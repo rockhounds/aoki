@@ -1,9 +1,9 @@
-import { createRelaySessionRestore } from "@t3tools/client-runtime/relay";
+import { createRelaySessionRestore } from "@aoki/client-runtime/relay";
 import * as SecureStore from "expo-secure-store";
 
 import { appAtomRegistry } from "../../state/atom-registry";
 
-const RELAY_ACCOUNT_KEY = "t3code.cloud.relay-account";
+const RELAY_ACCOUNT_KEY = "aoki.cloud.relay-account";
 
 /**
  * Clerk loads well after the saved machines have answered. Without the account, each of their

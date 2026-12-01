@@ -12,7 +12,7 @@ import {
   withCodexSetupMode,
   withProviderAccentColor,
   withProviderEnabled,
-} from "@t3tools/client-runtime/provider-instance-settings";
+} from "@aoki/client-runtime/provider-instance-settings";
 import {
   applyProviderDraft,
   clearedProviderDraft,
@@ -24,15 +24,15 @@ import {
   savedProviderText,
   withProviderDraftArguments,
   withProviderDraftText,
-} from "@t3tools/client-runtime/provider-instance-draft";
+} from "@aoki/client-runtime/provider-instance-draft";
 import {
   getProviderRestartNotice,
   isProviderUpdateActive,
-} from "@t3tools/client-runtime/provider-update";
-import { providerPageStatus } from "@t3tools/client-runtime/provider-page-text";
-import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
-import type { ProviderSecretSetting } from "@t3tools/client-runtime/provider-secret-forms";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/client-runtime/provider-update";
+import { providerPageStatus } from "@aoki/client-runtime/provider-page-text";
+import { normalizeProviderAccentColor } from "@aoki/client-runtime/state/provider-instance-display";
+import type { ProviderSecretSetting } from "@aoki/client-runtime/provider-secret-forms";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
@@ -438,7 +438,7 @@ function ProviderDetail(props: {
               footer={
                 (row.driver === "grok" ? provider?.unavailableReason : undefined) ??
                 m(
-                  msg`This provider uses ${{ driver: String(row.driver) }}, which this version of T3 Code doesn't include. Its settings are kept.`,
+                  msg`This provider uses ${{ driver: String(row.driver) }}, which this version of Aoki doesn't include. Its settings are kept.`,
                 )
               }
             >

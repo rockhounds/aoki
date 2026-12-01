@@ -3,7 +3,7 @@ import { assert, describe, it } from "@effect/vitest";
 import type {
   ProviderReplayEntry,
   ProviderReplayTranscript,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import * as Effect from "effect/Effect";
 
 import {

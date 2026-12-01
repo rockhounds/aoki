@@ -1,6 +1,6 @@
 import { expect, it } from "vite-plus/test";
-import { AuthMcpClientAccess } from "@t3tools/contracts/auth";
-import { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import { AuthMcpClientAccess } from "@aoki/contracts/auth";
+import { RuntimeMode } from "@aoki/contracts/providerPolicy";
 
 import {
   agentRedirectUrl,

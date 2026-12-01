@@ -1,5 +1,5 @@
-import { wrappedWebDocument } from "@t3tools/client-runtime/state/wrapped";
-import type { WrappedReport } from "@t3tools/shared/wrappedReport";
+import { wrappedWebDocument } from "@aoki/client-runtime/state/wrapped";
+import type { WrappedReport } from "@aoki/shared/wrappedReport";
 import { msg } from "gt-i18n";
 import { Platform } from "nitro-ui-core";
 import { View } from "nitro-ui-renderer";

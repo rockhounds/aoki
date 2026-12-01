@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
-import { readPlainHttpUrl } from "@t3tools/shared/url";
+import { readPlainHttpUrl } from "@aoki/shared/url";
 
 import { environmentEndpointUrl } from "../environment/endpoint.ts";
 import { makeEnvironmentHttpApiGroupClient, makeEnvironmentHttpApiUrlBuilder } from "./http.ts";

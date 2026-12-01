@@ -1,8 +1,8 @@
-import { handoffTargetProjects } from "@t3tools/client-runtime/handoff-request";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ThreadHandoffProjectChoice } from "@t3tools/contracts/rpc";
-import { projectsWithRepository } from "@t3tools/shared/repositoryProjects";
+import { handoffTargetProjects } from "@aoki/client-runtime/handoff-request";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ThreadHandoffProjectChoice } from "@aoki/contracts/rpc";
+import { projectsWithRepository } from "@aoki/shared/repositoryProjects";
 import { useGT } from "gt-react";
 import { useState } from "react";
 

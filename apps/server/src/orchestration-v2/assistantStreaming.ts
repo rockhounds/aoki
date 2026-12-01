@@ -1,6 +1,6 @@
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ResponseStreamingMode } from "@t3tools/contracts/settings";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import type { ThreadId } from "@aoki/contracts/baseSchemas";
+import type { ResponseStreamingMode } from "@aoki/contracts/settings";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 
 // List fences can open at any indentation; closers may be at most three spaces deeper.
 // A backtick fence's info string cannot contain a backtick, so "```npm test``` runs" is inline code.

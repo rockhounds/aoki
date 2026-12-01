@@ -3,15 +3,15 @@ import type { Messages } from "./en";
 
 export const pl: Messages = {
   layout: {
-    defaultTitle: "T3 Code",
-    defaultDescription: "T3 Code. Najlepszy sposób na zarządzanie agentami.",
+    defaultTitle: "Aoki",
+    defaultDescription: "Aoki. Najlepszy sposób na zarządzanie agentami.",
     socialImageAlt:
-      "T3 Code: najlepszy sposób na zarządzanie agentami. Claude Code, Codex, OpenCode, Grok Build, Muse Code, Antigravity",
-    homeLabel: "Strona główna T3 Code",
+      "Aoki: najlepszy sposób na zarządzanie agentami. Claude Code, Codex, OpenCode, Grok Build, Muse Code, Antigravity",
+    homeLabel: "Strona główna Aoki",
     docs: "Dokumentacja",
     webApp: "Wersja webowa",
     download: "Pobierz",
-    starsLabel: "Oznacz T3 Code gwiazdką na GitHubie, {stars} gwiazdek",
+    starsLabel: "Oznacz Aoki gwiazdką na GitHubie, {stars} gwiazdek",
     githubStars: "{stars} gwiazdek na GitHubie",
     language: "Język",
     mitLicensed: "Licencja MIT",
@@ -22,11 +22,10 @@ export const pl: Messages = {
     security: "Bezpieczeństwo",
   },
   home: {
-    title: "T3 Code | Najlepszy sposób na zarządzanie agentami",
-    description: "T3 Code. Najlepszy sposób na zarządzanie agentami.",
+    title: "Aoki | Najlepszy sposób na zarządzanie agentami",
+    description: "Aoki. Najlepszy sposób na zarządzanie agentami.",
     heroTitle: ["Najlepszy sposób", "na zarządzanie", "agentami."],
-    heroSub:
-      "Stworzony dla Twoich komputerów, Twoich agentów i {subs}. T3 Code działa ze wszystkim.",
+    heroSub: "Stworzony dla Twoich komputerów, Twoich agentów i {subs}. Aoki działa ze wszystkim.",
     heroSubs: "Twoich subskrypcji",
     downloadForMac: "Pobierz na macOS",
     downloadForWindows: "Pobierz na Windows",
@@ -37,12 +36,12 @@ export const pl: Messages = {
     heroSource: "Ukradnij nasz kod",
     appOfTheYear: "Aplikacja roku",
     sourceLink: "Ukradnij nasz kod (legalnie)",
-    screenshotAlt: "T3 Code uruchamiający subagenty Claude, Codex, Muse i Gemini w jednym wątku",
+    screenshotAlt: "Aoki uruchamiający subagenty Claude, Codex, Muse i Gemini w jednym wątku",
     endorsementsTitle: "Tolerowany przez ponad {users} programistów",
     harnessTitle: ["Przynieś własną", "subskrypcję."],
     googleSignIn: "Logowanie Google",
     browserSignIn: "Logowanie w przeglądarce",
-    phoneAlt: "T3 Code na telefonie z wątkami agentów z trzech maszyn",
+    phoneAlt: "Aoki na telefonie z wątkami agentów z trzech maszyn",
     phonesTitle: ["Nasza apka zdobywa nagrody,", "ich wciąż się ładują"],
     phoneCaptions: {
       threads: "Wszyscy agenci i maszyny w jednej skrzynce.",
@@ -76,11 +75,11 @@ export const pl: Messages = {
     ctaTitle: ["Twoi agenci zasługują na coś", "lepszego niż terminal."],
   },
   download: {
-    title: "Pobierz T3 Code na macOS, Windows i Linux | T3 Code",
+    title: "Pobierz Aoki na macOS, Windows i Linux | Aoki",
     description:
-      "Pobierz oficjalną aplikację desktopową T3 Code na macOS, Windows lub Linux albo pobierz aplikacje na iOS i Androida. t3.codes to jedyna oficjalna strona pobierania.",
+      "Pobierz oficjalną aplikację desktopową Aoki na macOS, Windows lub Linux albo pobierz aplikacje na iOS i Androida. t3.codes to jedyna oficjalna strona pobierania.",
     breadcrumb: "Pobierz",
-    heading: "Pobierz T3 Code",
+    heading: "Pobierz Aoki",
     channelLabel: "Kanał wydań",
     stable: "Stabilna",
     nightly: "Nightly",

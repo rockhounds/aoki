@@ -1,4 +1,4 @@
-import { decodeGitRemotePathSeparators } from "@t3tools/shared/git";
+import { decodeGitRemotePathSeparators } from "@aoki/shared/git";
 import { decodeGitCafePath } from "../shared/definition.ts";
 
 export const GITCAFE_HOSTS = ["git.cafe", "staging.git.cafe"] as const;

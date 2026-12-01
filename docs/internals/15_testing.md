@@ -94,7 +94,7 @@ scenario job per checkout. If `ghdrop` fails, upload the local captures before p
 Exit codes are 0 for failure on base and success on head, 1 for inconclusive, 2 for setup
 or app failure and 3 for failure before the assertion.
 
-- One test per file. Use `WEB` from `./t3.ts` or `IOS` from `./t3-mobile.ts`. Seed with `t3.project`
+- One test per file. Use `WEB` from `./aoki.ts` or `IOS` from `./aoki-mobile.ts`. Seed with `t3.project`
   and `t3.thread` before opening to bypass first-run setup. On web open the thread or settings path
   directly unless testing navigation.
 - Assert only the broken behavior with `expect`. Capture it with `app.screenshot("label")` for

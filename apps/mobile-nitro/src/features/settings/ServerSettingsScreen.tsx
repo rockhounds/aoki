@@ -5,22 +5,22 @@ import {
   projectToolApprovals,
   revokeToolApprovalWrites,
   supportsSharedSettingsSync,
-} from "@t3tools/client-runtime/state/shared-settings";
-import { managedRuntimeModeDenial } from "@t3tools/client-runtime/contract-labels";
-import type { ModelSettingKey } from "@t3tools/client-runtime/settings-models";
-import { scopedSettingsAreMixed } from "@t3tools/client-runtime/scoped-settings";
-import { settingSwitch } from "@t3tools/client-runtime/scoped-switch";
+} from "@aoki/client-runtime/state/shared-settings";
+import { managedRuntimeModeDenial } from "@aoki/client-runtime/contract-labels";
+import type { ModelSettingKey } from "@aoki/client-runtime/settings-models";
+import { scopedSettingsAreMixed } from "@aoki/client-runtime/scoped-settings";
+import { settingSwitch } from "@aoki/client-runtime/scoped-switch";
 import {
   TEXT_SETTINGS,
   type TextSettingKey,
   textSettingValue,
-} from "@t3tools/client-runtime/settings-text";
-import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ThreadEnvMode, WorktreeSubmodules } from "@t3tools/contracts/environment";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
-import type { PullRequestMergeMethod } from "@t3tools/contracts/pullRequest";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+} from "@aoki/client-runtime/settings-text";
+import { AuthSettingsWriteScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ThreadEnvMode, WorktreeSubmodules } from "@aoki/contracts/environment";
+import { isManagedSettingPath } from "@aoki/contracts/managedPolicy";
+import type { PullRequestMergeMethod } from "@aoki/contracts/pullRequest";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
 import {
   type AgentFeedbackMode,
   type ProjectScopedServerSettingKey,
@@ -32,7 +32,7 @@ import {
   MAX_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
   MIN_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
-} from "@t3tools/contracts/settings";
+} from "@aoki/contracts/settings";
 import { msg, part, plural, type Msg } from "gt-i18n";
 import { type ReactNode, useRef, useState } from "react";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
@@ -141,7 +141,7 @@ const WORKSPACE_CHOICES: ReadonlyArray<Choice<ThreadEnvMode | null>> = [
   {
     value: null,
     title: msg({ context: "use the inherited value" })`Inherit`,
-    description: msg("Use the repository's t3.json, or the current checkout."),
+    description: msg("Use the repository's aoki.json, or the current checkout."),
   },
   {
     value: "local",
@@ -195,7 +195,7 @@ const SUBMODULE_CHOICES: ReadonlyArray<Choice<WorktreeSubmodules | null>> = [
   {
     value: null,
     title: msg({ context: "use the inherited value" })`Inherit`,
-    description: msg("Use the repository's t3.json, or initialize recursively."),
+    description: msg("Use the repository's aoki.json, or initialize recursively."),
   },
   {
     value: "recursive",
@@ -1185,7 +1185,7 @@ function MaintenanceSections(props: {
         <Note key="feedback-note">
           {m(
             msg(
-              "Reports go to the T3 team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
+              "Reports go to the Aoki team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
             ),
           )}
         </Note>
@@ -1199,7 +1199,7 @@ const AGENT_FEEDBACK_CHOICES: ReadonlyArray<{
   readonly title: string;
   readonly description: string;
 }> = [
-  { mode: "off", title: msg("Off"), description: msg("Agents send no feedback to the T3 team.") },
+  { mode: "off", title: msg("Off"), description: msg("Agents send no feedback to the Aoki team.") },
   {
     mode: "on-request",
     title: msg("When I ask"),
@@ -1208,7 +1208,7 @@ const AGENT_FEEDBACK_CHOICES: ReadonlyArray<{
   {
     mode: "auto",
     title: msg("Automatic"),
-    description: msg("Agents also report T3 Code problems they hit on their own."),
+    description: msg("Agents also report Aoki problems they hit on their own."),
   },
 ];
 

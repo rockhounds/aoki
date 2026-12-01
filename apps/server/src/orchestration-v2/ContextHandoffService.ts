@@ -1,5 +1,5 @@
-import { graphemePrefix } from "@t3tools/shared/graphemes";
-import { ProviderThreadId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { graphemePrefix } from "@aoki/shared/graphemes";
+import { ProviderThreadId, RunId, ThreadId } from "@aoki/contracts/baseSchemas";
 import {
   type OrchestrationV2AppThread,
   type OrchestrationV2TurnItem,
@@ -7,12 +7,12 @@ import {
   type OrchestrationV2RunAttempt,
   type OrchestrationV2ThreadProjection,
   OrchestrationV2ContextHandoff,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import type {
   ElementContextDetails,
   KnownComposerContextRecord,
-} from "@t3tools/contracts/composerContext";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@aoki/contracts/composerContext";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -33,13 +33,13 @@ import {
   limitCommandOutput,
   renderHistory,
   selectHistory,
-} from "@t3tools/provider-core/server/handoffBudget";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+} from "@aoki/provider-core/server/handoffBudget";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
 import {
   collectComposerContextReferences,
   formatComposerContextProviderPayload,
-} from "@t3tools/shared/composerContextReferences";
-import { createOrchestrationV2TurnItemVisibility } from "@t3tools/shared/orchestrationV2Timeline";
+} from "@aoki/shared/composerContextReferences";
+import { createOrchestrationV2TurnItemVisibility } from "@aoki/shared/orchestrationV2Timeline";
 import { turnItemsSinceContextBoundary } from "./contextBoundary.ts";
 import type {
   HandoffHistoryItem,
@@ -132,7 +132,7 @@ export interface ContextHandoffServiceV2Shape {
 export class ContextHandoffServiceV2 extends Context.Service<
   ContextHandoffServiceV2,
   ContextHandoffServiceV2Shape
->()("t3/orchestration-v2/ContextHandoffService/ContextHandoffServiceV2") {}
+>()("aoki/orchestration-v2/ContextHandoffService/ContextHandoffServiceV2") {}
 
 function compactText(text: string, maxLength = 240): string {
   const compacted = text.replace(/\s+/g, " ").trim();

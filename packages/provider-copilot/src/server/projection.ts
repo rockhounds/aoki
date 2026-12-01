@@ -1,4 +1,4 @@
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ThreadId } from "@aoki/contracts/baseSchemas";
 import {
   TOOL_STOPPED_AWAITING_APPROVAL,
   type OrchestrationV2AppThread,
@@ -8,16 +8,16 @@ import {
   type OrchestrationV2ProviderTurn,
   type OrchestrationV2Subagent,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@aoki/contracts/orchestrationV2";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
-import { appendGeneratedImageEmbeds } from "@t3tools/shared/generatedImageMarkdown";
+} from "@aoki/provider-core/server/subagentProjection";
+import { appendGeneratedImageEmbeds } from "@aoki/shared/generatedImageMarkdown";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

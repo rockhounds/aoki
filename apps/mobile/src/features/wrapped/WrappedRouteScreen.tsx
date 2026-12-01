@@ -1,16 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation } from "@react-navigation/native";
-import { managedRelaySessionAtom } from "@t3tools/client-runtime/relay";
+import { managedRelaySessionAtom } from "@aoki/client-runtime/relay";
 import {
   connectableWrappedEnvironments,
   deduplicateWrappedEnvironments,
   WRAPPED_START as START,
   type WrappedMachineStatus,
   wrappedWebDocument,
-} from "@t3tools/client-runtime/state/wrapped";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { RelayClientEnvironmentRecord } from "@t3tools/contracts/relay";
-import { WRAPPED_MIN_PROMPTS, type WrappedReport } from "@t3tools/shared/wrappedReport";
+} from "@aoki/client-runtime/state/wrapped";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { RelayClientEnvironmentRecord } from "@aoki/contracts/relay";
+import { WRAPPED_MIN_PROMPTS, type WrappedReport } from "@aoki/shared/wrappedReport";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 import { T, useGT, useLocale } from "gt-react-native";
@@ -59,7 +59,7 @@ function SlideButton(props: {
       }}
     >
       <Text
-        className="font-t3-medium"
+        className="font-aoki-medium"
         style={{ color: props.primary ? "#FFFFFF" : START.ink, fontSize: 16 }}
       >
         {props.label}
@@ -120,18 +120,18 @@ function WrappedWebViewStage({
   const [fileUri, setFileUri] = useState<string | null>(null);
   const [isDarkSlide, setIsDarkSlide] = useState(false);
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- sync native stack statusBarStyle with active WebView slide contrast
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- sync native stack statusBarStyle with active WebView slide contrast
   useEffect(() => {
     onStatusBarTone(isDarkSlide);
   }, [isDarkSlide, onStatusBarTone]);
 
   const bundleVersion = wrappedBundle.js.length;
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- write standalone HTML bundle to cache dir so Android/iOS WebView loads via file:// without Binder IPC limits
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- write standalone HTML bundle to cache dir so Android/iOS WebView loads via file:// without Binder IPC limits
   useEffect(() => {
     let active = true;
     const dir = FileSystem.cacheDirectory ?? FileSystem.documentDirectory;
     if (!dir) return;
-    const uri = `${dir}t3-wrapped-${report.year}-${appearance}-${locale}-${bundleVersion}.html`;
+    const uri = `${dir}aoki-wrapped-${report.year}-${appearance}-${locale}-${bundleVersion}.html`;
     const html = wrappedWebDocument({
       bundle: wrappedBundle,
       report,
@@ -217,7 +217,7 @@ function useConnectableMachines(live: ReturnType<typeof useWrapped>) {
   const refreshOnOpen = useEffectEvent(() => {
     if (!relayDiscovery.isRefreshing) void refreshRelayEnvironments();
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- look for the account's machines once Wrapped opens signed in
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- look for the account's machines once Wrapped opens signed in
   useEffect(() => {
     if (signedIn) refreshOnOpen();
   }, [signedIn]);
@@ -249,12 +249,12 @@ export function WrappedRouteScreen() {
   const [playing, setPlaying] = useState<WrappedReport | null>(null);
   const [statusBarDark, setStatusBarDark] = useState(false);
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a deep link or /wrapped opens this screen without the Usage card
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- a deep link or /wrapped opens this screen without the Usage card
   useEffect(() => {
     markWrappedOpened();
   }, []);
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- sync native stack statusBarStyle with active Wrapped screen tone on iOS
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- sync native stack statusBarStyle with active Wrapped screen tone on iOS
   useEffect(() => {
     const dark = playing !== null && statusBarDark;
     navigation.setOptions({ statusBarStyle: dark ? "light" : "dark" });
@@ -270,7 +270,7 @@ export function WrappedRouteScreen() {
     ready: null,
     loading: gt`reading…`,
     offline: gt`offline`,
-    outdated: gt`update T3 Code there`,
+    outdated: gt`update Aoki there`,
     denied: gt`no access to its history`,
     failed: gt`could not be read`,
   };
@@ -337,7 +337,7 @@ export function WrappedRouteScreen() {
       <StatusBar barStyle="dark-content" />
 
       <Text
-        className="font-t3-bold"
+        className="font-aoki-bold"
         style={{
           color: START.ink,
           fontSize: 48,
@@ -347,7 +347,7 @@ export function WrappedRouteScreen() {
           paddingHorizontal: 24,
         }}
       >
-        {isTooFew ? <T>Not enough prompts.</T> : <T>Your year in T3 Code.</T>}
+        {isTooFew ? <T>Not enough prompts.</T> : <T>Your year in Aoki.</T>}
       </Text>
 
       <Animated.View entering={FadeIn.duration(650).easing(EASE)}>

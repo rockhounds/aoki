@@ -1,8 +1,8 @@
 /* oxlint-disable shadcn/no-unknown-classes -- The chapters own their palette */
 
-import type { WrappedFamily } from "@t3tools/contracts/wrapped";
-import type { WrappedMachine } from "@t3tools/shared/wrappedMachines";
-import { startedCurve, type WrappedReport, type WrappedTrend } from "@t3tools/shared/wrappedReport";
+import type { WrappedFamily } from "@aoki/contracts/wrapped";
+import type { WrappedMachine } from "@aoki/shared/wrappedMachines";
+import { startedCurve, type WrappedReport, type WrappedTrend } from "@aoki/shared/wrappedReport";
 import { Num, part, Plural, plural, T, useGT, useLocale, Var } from "gt-react";
 import {
   type CSSProperties,
@@ -204,9 +204,9 @@ export const ENDING: SlideLook = {
 };
 
 /**
- * What the machines slide can say: how much of all spend was in T3 Code, or the least it was when
+ * What the machines slide can say: how much of all spend was in Aoki, or the least it was when
  * other tools could not be counted everywhere. Without them it is the person's place among others,
- * else which machine spent the most, as the spend slide has already told T3 Code's total.
+ * else which machine spent the most, as the spend slide has already told Aoki's total.
  */
 function machinesStory({
   machines,
@@ -279,7 +279,7 @@ function Count({
   const initialVal = prefersReducedMotion() ? to : 0;
   const initialText = fmt ? fmt(initialVal) : Math.round(initialVal).toLocaleString("en-US");
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- drive one-shot 120fps requestAnimationFrame count-up directly on the DOM text node without React re-renders
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- drive one-shot 120fps requestAnimationFrame count-up directly on the DOM text node without React re-renders
   useEffect(() => {
     const el = spanRef.current;
     if (!el) return;
@@ -352,7 +352,7 @@ function Passed({
   const zerosRef = useRef<HTMLSpanElement>(null);
   const sorted = [...marks].sort((a, b) => a - b).join(" ");
   const total = format.count(marks.length, locale);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- one pass of requestAnimationFrame writes the text, so the slide does not render on every frame
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- one pass of requestAnimationFrame writes the text, so the slide does not render on every frame
   useEffect(() => {
     const element = ref.current;
     if (!element || prefersReducedMotion()) return;
@@ -1560,7 +1560,7 @@ export function SpendSlide({ report, vp }: SlideProps) {
           <Key>
             <Count to={Math.round(spend.totalUsd)} fmt={(n) => format.dollars(n, locale)} />
           </Key>{" "}
-          worth of agents in T3 Code.
+          worth of agents in Aoki.
         </T>
       }
       line={
@@ -1807,7 +1807,7 @@ export function MachinesSlide({ report, vp }: SlideProps) {
   const { list } = machines;
   const boxRef = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState(0);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the machines fill the room the sentence leaves, which only the browser knows
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- the machines fill the room the sentence leaves, which only the browser knows
   useLayoutEffect(() => {
     const box = boxRef.current!;
     return observeResize(box, () => setRoom(box.clientHeight));
@@ -1873,7 +1873,7 @@ export function MachinesSlide({ report, vp }: SlideProps) {
             <Key>
               <Var>{format.percent(share, locale)}</Var>
             </Key>{" "}
-            was in T3 Code.
+            was in Aoki.
           </T>
         ) : story === "atLeast" ? (
           <T>
@@ -1889,7 +1889,7 @@ export function MachinesSlide({ report, vp }: SlideProps) {
             <Key>
               <Var>{format.beatPercent(spend.topPercent!, locale)}</Var>
             </Key>{" "}
-            of people in T3 Code.
+            of people in Aoki.
           </T>
         ) : (
           <T>
@@ -1907,7 +1907,7 @@ export function MachinesSlide({ report, vp }: SlideProps) {
             <b>
               <Var>{format.dollars(list[0]!.usd, locale)}</Var>
             </b>{" "}
-            of your <Var>{format.dollars(machines.usd, locale)}</Var> in T3 Code.
+            of your <Var>{format.dollars(machines.usd, locale)}</Var> in Aoki.
           </T>
         ) : (
           <T>
@@ -1915,7 +1915,7 @@ export function MachinesSlide({ report, vp }: SlideProps) {
             <b>
               <Var>{format.dollars(spend.recentUsd, locale)}</Var>
             </b>{" "}
-            in T3 Code in the last 30 days.
+            in Aoki in the last 30 days.
           </T>
         )
       }
@@ -2003,10 +2003,10 @@ export function MachinesSlide({ report, vp }: SlideProps) {
                   <div style={{ color: "var(--hg-accent)" }}>
                     {machine.countsOtherTools ? (
                       <T>
-                        <Var>{format.percent(machine.t3Usd / machine.usd, locale)}</Var> in T3 Code
+                        <Var>{format.percent(machine.t3Usd / machine.usd, locale)}</Var> in Aoki
                       </T>
                     ) : (
-                      <T>T3 Code only</T>
+                      <T>Aoki only</T>
                     )}
                   </div>
                 )}
@@ -2023,7 +2023,7 @@ export function MachinesSlide({ report, vp }: SlideProps) {
           {spend.topPercent === undefined ? null : (
             <>
               {" "}
-              <T>The ranking only compares what people spent in T3 Code.</T>
+              <T>The ranking only compares what people spent in Aoki.</T>
             </>
           )}
         </Label>
@@ -2949,7 +2949,7 @@ export function RankingSlide({ report, vp }: SlideProps) {
       </svg>
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, gap: 16 }}>
         <Label vp={vp}>
-          <T>Everyone in T3 Code</T>
+          <T>Everyone in Aoki</T>
         </Label>
         <ComparedDays report={report} vp={vp} />
       </div>
@@ -3368,7 +3368,7 @@ export function LongestThreadSlide({ report, vp, threadTitle }: SlideProps) {
   const day = pointed?.day ?? null;
   const { portrait } = vp;
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the thread fills the room the sentence leaves, which only the browser knows
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- the thread fills the room the sentence leaves, which only the browser knows
   useLayoutEffect(() => {
     const box = boxRef.current!;
     return observeResize(box, () => {
@@ -3378,7 +3378,7 @@ export function LongestThreadSlide({ report, vp, threadTitle }: SlideProps) {
     });
   }, [threadId, prompts, days]);
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- paints the canvas on every frame while the thread grows, then once for each day pointed at
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- paints the canvas on every frame while the thread grows, then once for each day pointed at
   useEffect(() => {
     const context = canvasRef.current?.getContext("2d");
     if (!context || !thread) return;
@@ -3533,7 +3533,7 @@ export function WorkdaySlide({ report, vp, threadTitle }: SlideProps) {
   const [pointed, setPointed] = useState<ReturnType<typeof partAt>>(null);
   const thread = pointed?.thread ?? null;
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- paints the canvas on every frame while the clock runs, then once for each thread pointed at
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- paints the canvas on every frame while the clock runs, then once for each thread pointed at
   useEffect(() => {
     const context = canvasRef.current?.getContext("2d");
     if (!context) return;
@@ -3554,7 +3554,7 @@ export function WorkdaySlide({ report, vp, threadTitle }: SlideProps) {
     return () => cancelAnimationFrame(frame);
   }, [workday, laps, radius, thread]);
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the sentence takes the room beside the clock, and only the browser knows how a language wraps in it
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- the sentence takes the room beside the clock, and only the browser knows how a language wraps in it
   useLayoutEffect(() => {
     const text = textRef.current!;
     const title = text.querySelector("h2")!;
@@ -3808,7 +3808,7 @@ export function TitleSlide({ report, vp }: SlideProps) {
     tag.style.transform = `translate(${x}px, ${top - 12}px) translate(-50%, -100%)`;
   });
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- one pass of requestAnimationFrame paints the city on its canvas, and a new size lays it out again
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- one pass of requestAnimationFrame paints the city on its canvas, and a new size lays it out again
   useEffect(() => {
     const [canvas, text] = [canvasRef.current, textRef.current];
     if (!canvas || !text) return;

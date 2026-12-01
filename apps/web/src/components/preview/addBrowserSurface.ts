@@ -1,9 +1,6 @@
-import {
-  mapAtomCommandResult,
-  type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { PreviewSessionSnapshot } from "@t3tools/contracts/preview";
+import { mapAtomCommandResult, type AtomCommandResult } from "@aoki/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { PreviewSessionSnapshot } from "@aoki/contracts/preview";
 
 import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/openFileInPreview";
 import { selectThreadRightPanelState, startPanelOpen, useRightPanelStore } from "~/rightPanelStore";

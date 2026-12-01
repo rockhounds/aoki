@@ -1,12 +1,12 @@
 /// <reference lib="dom" />
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ProjectSearchEntriesInput } from "@t3tools/contracts/project";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ProjectSearchEntriesInput } from "@aoki/contracts/project";
 import { expect } from "e2e";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./aoki.ts";
 
 const CITED = "cited-note.txt";
 const PICKED = "picker-note.txt";

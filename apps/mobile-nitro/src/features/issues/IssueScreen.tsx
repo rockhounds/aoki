@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { createIssueCommentPager } from "@t3tools/client-runtime/state/issues";
-import { executeAtomQuery, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { visibleLinkedThreads } from "@t3tools/client-runtime/state/threads";
-import { workflowRunsAboutIssue } from "@t3tools/client-runtime/workflows";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
+import { createIssueCommentPager } from "@aoki/client-runtime/state/issues";
+import { executeAtomQuery, runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { visibleLinkedThreads } from "@aoki/client-runtime/state/threads";
+import { workflowRunsAboutIssue } from "@aoki/client-runtime/workflows";
 import type {
   IssueActor,
   IssueComment,
@@ -13,7 +13,7 @@ import type {
   IssueReaction,
   IssueState,
   IssueSummary,
-} from "@t3tools/contracts/issue";
+} from "@aoki/contracts/issue";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, plural, part } from "gt-i18n";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
@@ -50,7 +50,7 @@ import { copyText, shareUrl } from "../../ui/uikit.ts";
 import { ForgeChangeRequest, ForgeMarkdown } from "../forge/ForgeMarkdown.tsx";
 import { CommentComposer, LabelPills, ListMessage, TextButton } from "../forge/ForgeUI.tsx";
 import { ReactionPills } from "../forge/ReactionPills.tsx";
-import { closedAgo, openedAgo } from "@t3tools/client-runtime/relative-time";
+import { closedAgo, openedAgo } from "@aoki/client-runtime/relative-time";
 import { pullRequestStatus, toneColor } from "../pull-requests/pullRequestPresentation.ts";
 import {
   type IssueParams,

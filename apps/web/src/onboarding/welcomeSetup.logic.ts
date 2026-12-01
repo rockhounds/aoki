@@ -2,11 +2,11 @@ import type {
   ProviderAuthInteraction,
   ProviderAuthState,
   ProviderInstallState,
-} from "@t3tools/contracts/providerSetup";
-import { isProviderAvailable, type ServerProvider } from "@t3tools/contracts/server";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/providerSetup";
+import { isProviderAvailable, type ServerProvider } from "@aoki/contracts/server";
+import type { ServerSettings } from "@aoki/contracts/settings";
 
-import { readCodexSetupMode } from "@t3tools/client-runtime/provider-instance-settings";
+import { readCodexSetupMode } from "@aoki/client-runtime/provider-instance-settings";
 import { isBrokenVersion, welcomeAgentState } from "./welcomePage.logic";
 
 type ComputerSettings = Pick<ServerSettings, "providerInstances" | "projectSettingsOverrides">;

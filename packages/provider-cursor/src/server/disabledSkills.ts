@@ -1,7 +1,7 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Pure synchronous hashing keeps skill names out of the request.
 import * as NodeCrypto from "node:crypto";
 import type { SDKJsonValue } from "@cursor/sdk";
-import { isSkillDisabled } from "@t3tools/shared/agentTools";
+import { isSkillDisabled } from "@aoki/shared/agentTools";
 
 import { loadCursorPluginSkillNamer } from "./skills.ts";
 

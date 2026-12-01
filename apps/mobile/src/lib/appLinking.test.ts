@@ -14,11 +14,11 @@ import {
 } from "./appLinking";
 
 describe("shouldHandleAppLink", () => {
-  it.each(["t3code://"])("ignores scheme-only URL %s", (url) => {
+  it.each(["aoki://"])("ignores scheme-only URL %s", (url) => {
     expect(shouldHandleAppLink(url, true)).toBe(false);
   });
 
-  it.each(["t3code://threads/env-1/thread-1", "t3code://pair?pairingUrl=x"])(
+  it.each(["aoki://threads/env-1/thread-1", "aoki://pair?pairingUrl=x"])(
     "handles path-bearing URL %s",
     (url) => {
       expect(shouldHandleAppLink(url, true)).toBe(true);
@@ -28,7 +28,7 @@ describe("shouldHandleAppLink", () => {
 
 describe("consumeInitialAppURL", () => {
   it("clears a handled Android launch URL once consumed so a later reload does not reopen it", async () => {
-    let activityUrl: string | null = "t3code://threads/env-1/settled-thread";
+    let activityUrl: string | null = "aoki://threads/env-1/settled-thread";
     const clearInitialURL = vi.fn();
     const consumeNativeLaunchIntent = vi.fn(async () => {
       if (activityUrl === null) return false;
@@ -44,7 +44,7 @@ describe("consumeInitialAppURL", () => {
         isAndroid: true,
       });
 
-    await expect(read()).resolves.toBe("t3code://threads/env-1/settled-thread");
+    await expect(read()).resolves.toBe("aoki://threads/env-1/settled-thread");
     expect(clearInitialURL).toHaveBeenCalledTimes(1);
     expect(consumeNativeLaunchIntent).toHaveBeenCalledTimes(1);
 
@@ -54,7 +54,7 @@ describe("consumeInitialAppURL", () => {
   });
 
   it("does not reopen a handled iOS launch URL after a JS reload", async () => {
-    let launchUrl: string | null = "t3code://threads/env-1/launch-thread";
+    let launchUrl: string | null = "aoki://threads/env-1/launch-thread";
     const read = () =>
       consumeInitialAppURL({
         getInitialURL: async () => launchUrl,
@@ -66,12 +66,12 @@ describe("consumeInitialAppURL", () => {
         isAndroid: false,
       });
 
-    await expect(read()).resolves.toBe("t3code://threads/env-1/launch-thread");
+    await expect(read()).resolves.toBe("aoki://threads/env-1/launch-thread");
     await expect(read()).resolves.toBeNull();
   });
 
   it("drops an iOS launch URL that an earlier JS instance consumed", async () => {
-    const url = "t3code://threads/env-1/launch-thread";
+    const url = "aoki://threads/env-1/launch-thread";
     let consumedUrl: string | null = null;
     const read = () =>
       consumeInitialAppURL({
@@ -95,24 +95,23 @@ describe("consumeInitialAppURL", () => {
 
     await expect(
       consumeInitialAppURL({
-        getInitialURL: async () =>
-          "t3code-dev://expo-development-client/?url=http%3A%2F%2F127.0.0.1",
+        getInitialURL: async () => "aoki-dev://expo-development-client/?url=http%3A%2F%2F127.0.0.1",
         clearInitialURL,
         consumeNativeLaunchIntent,
         cloudConfigured: true,
         isAndroid: true,
       }),
-    ).resolves.toBe("t3code-dev://expo-development-client/?url=http%3A%2F%2F127.0.0.1");
+    ).resolves.toBe("aoki-dev://expo-development-client/?url=http%3A%2F%2F127.0.0.1");
 
     await expect(
       consumeInitialAppURL({
-        getInitialURL: async () => "t3code://expo-sharing/anything",
+        getInitialURL: async () => "aoki://expo-sharing/anything",
         clearInitialURL,
         consumeNativeLaunchIntent,
         cloudConfigured: true,
         isAndroid: true,
       }),
-    ).resolves.toBe("t3code://expo-sharing/anything");
+    ).resolves.toBe("aoki://expo-sharing/anything");
 
     expect(clearInitialURL).not.toHaveBeenCalled();
     expect(consumeNativeLaunchIntent).not.toHaveBeenCalled();
@@ -130,13 +129,13 @@ describe("consumeInitialAppURL", () => {
     try {
       await expect(
         consumeInitialAppURL({
-          getInitialURL: async () => "t3code://threads/env-1/thread-1",
+          getInitialURL: async () => "aoki://threads/env-1/thread-1",
           clearInitialURL,
           consumeNativeLaunchIntent,
           cloudConfigured: true,
           isAndroid: true,
         }),
-      ).resolves.toBe("t3code://threads/env-1/thread-1");
+      ).resolves.toBe("aoki://threads/env-1/thread-1");
 
       expect(clearInitialURL).toHaveBeenCalledTimes(1);
       expect(consumeNativeLaunchIntent).toHaveBeenCalledTimes(1);
@@ -160,7 +159,7 @@ describe("takeCachedAndroidNotificationPath", () => {
   }
 
   it("opens a notification tap that arrived before navigation was ready, once", () => {
-    const linking = cachedLinking("t3code-preview://threads/env-1/thread-1");
+    const linking = cachedLinking("aoki-preview://threads/env-1/thread-1");
 
     expect(takeCachedAndroidNotificationPath(linking)).toBe("/threads/env-1/thread-1");
     expect(takeCachedAndroidNotificationPath(linking)).toBeUndefined();
@@ -168,12 +167,12 @@ describe("takeCachedAndroidNotificationPath", () => {
   });
 
   it("leaves other cached links and a newer cached tap alone", () => {
-    const other = cachedLinking("t3code://pair?pairingUrl=x");
+    const other = cachedLinking("aoki://pair?pairingUrl=x");
     expect(takeCachedAndroidNotificationPath(other)).toBeUndefined();
 
-    const newer = cachedLinking("t3code://threads/env-1/thread-2");
+    const newer = cachedLinking("aoki://threads/env-1/thread-2");
     expect(
-      takeCachedAndroidNotificationPath(newer, "t3code://threads/env-1/thread-1"),
+      takeCachedAndroidNotificationPath(newer, "aoki://threads/env-1/thread-1"),
     ).toBeUndefined();
     expect(other.clearInitialURL).not.toHaveBeenCalled();
     expect(newer.clearInitialURL).not.toHaveBeenCalled();
@@ -207,12 +206,12 @@ describe("file deep links", () => {
 });
 
 describe("cloud-only deep links", () => {
-  it.each(["t3code://connect-onboarding"])("ignores %s without cloud config", (url) => {
+  it.each(["aoki://connect-onboarding"])("ignores %s without cloud config", (url) => {
     expect(shouldHandleAppLink(url, false)).toBe(false);
     expect(shouldHandleAppLink(url, true)).toBe(true);
   });
 
-  it.each(["t3code://settings"])("still handles %s without cloud config", (url) => {
+  it.each(["aoki://settings"])("still handles %s without cloud config", (url) => {
     expect(shouldHandleAppLink(url, false)).toBe(true);
   });
 });

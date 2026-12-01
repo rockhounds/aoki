@@ -1,19 +1,19 @@
-import { groupDraft, threadGroupEdits } from "@t3tools/client-runtime/thread-group-editor";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import { groupDraft, threadGroupEdits } from "@aoki/client-runtime/thread-group-editor";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
 import {
   threadGroupEditTargets,
   threadGroupName,
   type ThreadGroupDestination,
-} from "@t3tools/client-runtime/state/thread-groups";
+} from "@aoki/client-runtime/state/thread-groups";
 import {
   resolveThreadGroupHeadingAction,
   type ThreadGroupHeadingAction,
   type ThreadListGroupHeading,
-} from "@t3tools/client-runtime/state/thread-list";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/client-runtime/state/thread-list";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { ThreadGroup } from "@aoki/contracts/orchestrationV2";
 import * as Cause from "effect/Cause";
 import { msg, part, plural } from "gt-i18n";
 

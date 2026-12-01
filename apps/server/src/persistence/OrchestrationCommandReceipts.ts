@@ -4,8 +4,8 @@ import {
   NonNegativeInt,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+} from "@aoki/contracts/baseSchemas";
+import * as NodeSqliteClient from "@aoki/shared/nodeSqliteClient";
 import * as SqlClient from "effect/sql/SqlClient";
 import type * as Statement from "effect/sql/Statement";
 import * as SqlSchema from "effect/sql/SqlSchema";
@@ -66,7 +66,7 @@ export class OrchestrationCommandReceiptRepository extends Context.Service<
       OrchestrationCommandReceiptRepositoryError
     >;
   }
->()("t3/persistence/OrchestrationCommandReceipts/OrchestrationCommandReceiptRepository") {}
+>()("aoki/persistence/OrchestrationCommandReceipts/OrchestrationCommandReceiptRepository") {}
 
 const makeOrchestrationCommandReceiptRepository = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

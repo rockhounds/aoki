@@ -4,11 +4,11 @@ import {
   ICON_PICKER,
   iconPickerAtom,
   iconPickerFrame,
-} from "@t3tools/client-runtime/environment-editing";
-import { ENVIRONMENT_MACHINE_KIND_LABELS } from "@t3tools/client-runtime/environment-identity";
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+} from "@aoki/client-runtime/environment-editing";
+import { ENVIRONMENT_MACHINE_KIND_LABELS } from "@aoki/client-runtime/environment-identity";
+import { MACHINE_SYMBOLS } from "@aoki/client-runtime/machine-symbols";
+import type { EnvironmentMachineKind } from "@aoki/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
 import { msg } from "gt-i18n";
 import { useNavigation } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";

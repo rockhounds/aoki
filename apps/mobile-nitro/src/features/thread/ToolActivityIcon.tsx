@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ToolActivityIcon } from "@t3tools/contracts/providerRuntime";
-import { toolActivityFaviconUrl } from "@t3tools/shared/favicon";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ToolActivityIcon } from "@aoki/contracts/providerRuntime";
+import { toolActivityFaviconUrl } from "@aoki/shared/favicon";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { useEffect, useState } from "react";
@@ -46,7 +46,7 @@ const mcpServerIconsAtom = Atom.family((environmentId: EnvironmentId) =>
 );
 
 /**
- * The icon T3 found for the MCP server a tool call came from, when T3 serves that server.
+ * The icon Aoki found for the MCP server a tool call came from, when T3 serves that server.
  * `sourceKey` is the call's `toolSource.key`, such as `mcp:axiom`; any other row asks nothing.
  */
 export function useMcpServerIcon(

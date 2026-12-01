@@ -1,11 +1,11 @@
 import type { NavigationState, PartialState } from "@react-navigation/native";
-import { DEFAULT_HOSTED_APP_URL } from "@t3tools/shared/connectAuth";
+import { DEFAULT_HOSTED_APP_URL } from "@aoki/shared/connectAuth";
 
 /** The URL prefixes of app links, besides the one this build's own scheme gives. */
 export const APP_LINK_PREFIXES = [
-  "t3code://",
-  "t3code-dev://",
-  "t3code-preview://",
+  "aoki://",
+  "aoki-dev://",
+  "aoki-preview://",
   DEFAULT_HOSTED_APP_URL,
 ];
 
@@ -24,7 +24,7 @@ export function shouldHandleAppLink(url: string, cloudConfigured: boolean): bool
   return (
     !route.includes("://expo-development-client") &&
     !route.includes("://expo-sharing") &&
-    !/^t3code(-dev|-preview)?:\/*$/.test(url) &&
+    !/^aoki(-dev|-preview)?:\/*$/.test(url) &&
     (cloudConfigured || !CLOUD_ONLY_LINK_PATH.test(route))
   );
 }
@@ -77,7 +77,7 @@ export function takeCachedAndroidNotificationPath(
 ): string | undefined {
   const url = linking.getLinkingURL();
   if (!url || (receivedURL !== undefined && receivedURL !== url)) return undefined;
-  const path = /^t3code(?:-dev|-preview)?:\/\/(threads\/[^/?#]+\/[^/?#]+)$/.exec(url)?.[1];
+  const path = /^aoki(?:-dev|-preview)?:\/\/(threads\/[^/?#]+\/[^/?#]+)$/.exec(url)?.[1];
   if (!path) return undefined;
   linking.clearInitialURL();
   try {

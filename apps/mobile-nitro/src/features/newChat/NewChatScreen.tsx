@@ -1,17 +1,17 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
+import { MACHINE_SYMBOLS } from "@aoki/client-runtime/machine-symbols";
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { createWorktreeWhileTyping } from "@t3tools/client-runtime/state/vcs";
-import { AuthFilesystemReadScope } from "@t3tools/contracts/auth";
-import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
-import { truncate } from "@t3tools/shared/String";
+} from "@aoki/client-runtime/state/runtime";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
+import { createWorktreeWhileTyping } from "@aoki/client-runtime/state/vcs";
+import { AuthFilesystemReadScope } from "@aoki/contracts/auth";
+import type { OrchestrationMessageContext } from "@aoki/contracts/composerContext";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
+import { truncate } from "@aoki/shared/String";
 import * as Atom from "effect/reactivity/Atom";
 import { msg, part, select } from "gt-i18n";
 import { useEffect, useEffectEvent, useRef, useState } from "react";

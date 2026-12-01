@@ -3,13 +3,13 @@ import {
   type FileDiffFoldChoices,
   isFileDiffCollapsed,
   withFileDiffFold,
-} from "@t3tools/client-runtime/pull-request-diff-fold";
+} from "@aoki/client-runtime/pull-request-diff-fold";
 import {
   pullRequestReviewKey,
   reviewDraftReplacement,
-} from "@t3tools/client-runtime/pull-request-review-drafts";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { isTestChangedFile } from "@t3tools/shared/changedFileKind";
+} from "@aoki/client-runtime/pull-request-review-drafts";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { isTestChangedFile } from "@aoki/shared/changedFileKind";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -43,7 +43,7 @@ import {
   withoutTestFiles,
 } from "./pullRequestDiff.ts";
 import { PullRequestFilesScreen } from "./PullRequestFilesScreen.tsx";
-import { guideFocusedRows } from "@t3tools/client-runtime/review-guide-tour";
+import { guideFocusedRows } from "@aoki/client-runtime/review-guide-tour";
 import { annotatePullRequestDiff, reviewPosition } from "./pullRequestDiffComments.ts";
 import { usePullRequestPermissions } from "./pullRequestPermissions.ts";
 

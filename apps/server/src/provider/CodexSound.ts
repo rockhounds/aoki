@@ -1,4 +1,4 @@
-import type { ChatFileAttachment } from "@t3tools/contracts/chatAttachment";
+import type { ChatFileAttachment } from "@aoki/contracts/chatAttachment";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -50,8 +50,8 @@ export function codexSoundDeliveryFailure(item: McpItem, reason: "save" | "turn-
     error: {
       message:
         reason === "turn-ended"
-          ? "The turn ended before T3 Code could deliver the audio."
-          : "T3 Code could not save the generated audio.",
+          ? "The turn ended before Aoki could deliver the audio."
+          : "Aoki could not save the generated audio.",
     },
     result: null,
   };

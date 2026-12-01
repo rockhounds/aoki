@@ -3,15 +3,15 @@ import {
   OrchestrationV2ThreadShell,
   ORCHESTRATION_V2_WS_METHODS,
   withCompactShellStreamItemWire,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   RpcScopeAuthorization,
   WS_METHODS,
   WsOrchestrationV2SubscribeShellRpc,
   WsRpcGroup,
   WsSubscribeServerConfigRpc,
-} from "@t3tools/contracts/rpc";
-import { ServerConfigStreamEvent } from "@t3tools/contracts/server";
+} from "@aoki/contracts/rpc";
+import { ServerConfigStreamEvent } from "@aoki/contracts/server";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as RpcSchema from "effect/rpc/RpcSchema";

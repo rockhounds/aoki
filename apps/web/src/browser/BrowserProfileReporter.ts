@@ -1,7 +1,7 @@
-import { type AtomCommandResult, runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { AuthPreviewOperateScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ClientSettings } from "@t3tools/contracts/settings";
+import { type AtomCommandResult, runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { AuthPreviewOperateScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ClientSettings } from "@aoki/contracts/settings";
 import * as Equal from "effect/Equal";
 import * as Atom from "effect/reactivity/Atom";
 

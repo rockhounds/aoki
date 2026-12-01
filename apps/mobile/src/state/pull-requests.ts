@@ -1,7 +1,7 @@
 import {
   NO_FILES_VIEWED_READS,
   recordFilesViewedRead,
-} from "@t3tools/client-runtime/pull-request-files-viewed";
+} from "@aoki/client-runtime/pull-request-files-viewed";
 import {
   createPullRequestEnvironmentAtoms,
   editHeldPullRequestListEntries,
@@ -9,9 +9,9 @@ import {
   patchPullRequestListEntries,
   pullRequestPendingEditsAtom,
   withObservedPullRequestMergeability,
-} from "@t3tools/client-runtime/state/pull-requests";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PullRequestListInput, PullRequestRef } from "@t3tools/contracts/pullRequest";
+} from "@aoki/client-runtime/state/pull-requests";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { PullRequestListInput, PullRequestRef } from "@aoki/contracts/pullRequest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

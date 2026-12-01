@@ -9,7 +9,7 @@ import {
   exitCodeBlockOnClosingFence,
   exitCodeBlockOnTrailingBlankLines,
   indentedNewlineInCodeBlock,
-} from "@t3tools/client-runtime/composer-editor/code-block";
+} from "@aoki/client-runtime/composer-editor/code-block";
 import StarterKit from "@tiptap/starter-kit";
 
 import {
@@ -19,7 +19,7 @@ import {
   flatToMarkdown,
   pmToFlat,
   serializeEditorDoc,
-} from "@t3tools/client-runtime/composer-editor/rich-text-doc";
+} from "@aoki/client-runtime/composer-editor/rich-text-doc";
 
 const extensions = [
   StarterKit.configure({ codeBlock: false, trailingNode: false }),

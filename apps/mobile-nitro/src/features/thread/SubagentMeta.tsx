@@ -1,24 +1,24 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { resolveSubagentMetadata } from "@t3tools/client-runtime/state/subagent-display";
-import { isActiveSubagentStatus } from "@t3tools/client-runtime/state/subagentRuntime";
-import { formatSubagentEffort } from "@t3tools/client-runtime/state/thread-execution";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { resolveProviderInstanceDisplayName } from "@aoki/client-runtime/state/provider-instance-display";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
+import { resolveSubagentMetadata } from "@aoki/client-runtime/state/subagent-display";
+import { isActiveSubagentStatus } from "@aoki/client-runtime/state/subagentRuntime";
+import { formatSubagentEffort } from "@aoki/client-runtime/state/thread-execution";
 import {
   type BadgedServerProvider,
   resolveBadgedServerProviders,
-} from "@t3tools/client-runtime/state/thread-provider-instance";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+} from "@aoki/client-runtime/state/thread-provider-instance";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationProjectShell } from "@aoki/contracts/orchestrationProject";
 import type {
   OrchestrationV2Subagent,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ServerConfig } from "@t3tools/contracts/server";
-import { deriveSubagentElapsedMs } from "@t3tools/shared/orchestrationTiming";
-import { formatDuration, formatLiveDuration } from "@t3tools/shared/orchestrationTimingCopy";
+} from "@aoki/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ServerConfig } from "@aoki/contracts/server";
+import { deriveSubagentElapsedMs } from "@aoki/shared/orchestrationTiming";
+import { formatDuration, formatLiveDuration } from "@aoki/shared/orchestrationTimingCopy";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { type ComponentProps, useMemo } from "react";

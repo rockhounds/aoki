@@ -149,7 +149,7 @@ const detachedChildProfile = (input: {
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-stopped-" });
+    const profile = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-agy-stopped-" });
     const write = (segments: ReadonlyArray<string>, body: string) => {
       const file = path.join(profile, "antigravity-acp", "brain", ...segments);
       return fs
@@ -603,7 +603,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-idle-" });
+      const profile = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-agy-idle-" });
       const writeJson = (segments: ReadonlyArray<string>, value: unknown) => {
         const file = path.join(profile, "antigravity-acp", "brain", ...segments);
         return fs
@@ -653,7 +653,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-full-inbox-" });
+      const profile = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-agy-full-inbox-" });
       const generated = (id: string, directory: string) =>
         path.join(profile, "antigravity-acp", "brain", id, ".system_generated", directory);
       const rootInbox = generated(ROOT, "messages");
@@ -760,7 +760,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-long-session-" });
+        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-agy-long-session-" });
         const writeJson = (segments: ReadonlyArray<string>, value: unknown) => {
           const file = path.join(profile, "antigravity-acp", "brain", ...segments);
           return fs
@@ -1848,7 +1848,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-swarm-activity-" });
+        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-agy-swarm-activity-" });
         const workerOne = "11111111-1111-4000-8000-111111111111";
         const workerTwo = "22222222-2222-4000-8000-222222222222";
         const brainFile = (segments: ReadonlyArray<string>) =>
@@ -2181,7 +2181,7 @@ it.layer(NodeServices.layer)("readAntigravityChildWork", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "t3-agy-batch-" });
+        const profile = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-agy-batch-" });
         const write = (conversation: string, relative: string, content: string) =>
           Effect.gen(function* () {
             const target = path.join(

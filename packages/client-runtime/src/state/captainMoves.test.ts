@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { CaptainLinkedThreadError } from "@t3tools/contracts/peerLink";
+import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
+import { CaptainLinkedThreadError } from "@aoki/contracts/peerLink";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it } from "vite-plus/test";

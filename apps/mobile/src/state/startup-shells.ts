@@ -1,6 +1,6 @@
-import { EMPTY_SHELL_STATE, type EnvironmentShellState } from "@t3tools/client-runtime/state/shell";
-import type { ThreadListSettings } from "@t3tools/client-runtime/state/server";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EMPTY_SHELL_STATE, type EnvironmentShellState } from "@aoki/client-runtime/state/shell";
+import type { ThreadListSettings } from "@aoki/client-runtime/state/server";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 

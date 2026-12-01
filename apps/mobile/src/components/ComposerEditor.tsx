@@ -1,29 +1,29 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { providerSkillHasFile } from "@t3tools/client-runtime/providerSkills";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { providerSkillHasFile } from "@aoki/client-runtime/providerSkills";
 import {
   pastedSecretReferenceFiles,
   secretRequestPrivacyNote,
-} from "@t3tools/client-runtime/secret-request";
+} from "@aoki/client-runtime/secret-request";
 import * as Dialog from "./ui/Dialog";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { ComposerContextId } from "@t3tools/contracts/composerContext";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import { ComposerContextId } from "@aoki/contracts/composerContext";
 import { useAtomValue } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
 import { useMessages, T, useGT, plural, part } from "gt-react-native";
 import { useEffect, useState } from "react";
-import { encodeComposerContextFragment } from "@t3tools/shared/composerContextClipboard";
-import { collectComposerContextReferences } from "@t3tools/shared/composerContextReferences";
-import { resolveComposerChipRange } from "@t3tools/shared/composerInlineTokens";
+import { encodeComposerContextFragment } from "@aoki/shared/composerContextClipboard";
+import { collectComposerContextReferences } from "@aoki/shared/composerContextReferences";
+import { resolveComposerChipRange } from "@aoki/shared/composerInlineTokens";
 import {
   collectAssistantCitations,
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@t3tools/shared/assistantCitations";
+} from "@aoki/shared/assistantCitations";
 import { AssistantCitationSheet } from "./AssistantCitationSheet";
-import { ComposerEditor as NativeComposerEditor } from "../native/T3ComposerEditor";
-import type { ComposerEditorProps as NativeComposerEditorProps } from "../native/T3ComposerEditor";
+import { ComposerEditor as NativeComposerEditor } from "../native/AokiComposerEditor";
+import type { ComposerEditorProps as NativeComposerEditorProps } from "../native/AokiComposerEditor";
 import {
   appendComposerDraftAttachments,
   composerContextImportsAtom,
@@ -93,7 +93,7 @@ export function ComposerEditor({
     ? preferencesResult.value.composerEnterBehavior
     : undefined;
   const contextHistory = createComposerDraftContextHistory();
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- releases the attachment file leases held for native text undo when the history is replaced or unmounts
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- releases the attachment file leases held for native text undo when the history is replaced or unmounts
   useEffect(() => () => contextHistory.dispose(), [contextHistory]);
   const changeText = (text: string) => {
     const restored = contextHistory.restore(
@@ -407,4 +407,4 @@ export type {
   ComposerEditorHandle,
   ComposerEditorSelection,
   ComposerTextPaste,
-} from "../native/T3ComposerEditor";
+} from "../native/AokiComposerEditor";

@@ -1,18 +1,18 @@
-import { AuthStandardClientScopes, type AuthEnvironmentScope } from "@t3tools/contracts/auth";
-import { ClientActivityReportInput } from "@t3tools/contracts/background";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { AuthStandardClientScopes, type AuthEnvironmentScope } from "@aoki/contracts/auth";
+import { ClientActivityReportInput } from "@aoki/contracts/background";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   ORCHESTRATION_PROTOCOL_VERSION,
   type ExecutionEnvironmentDescriptor,
-} from "@t3tools/contracts/environment";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+} from "@aoki/contracts/environment";
+import { WS_METHODS } from "@aoki/contracts/rpc";
 import {
   ServerConfig,
   ServerConfigStreamEvent,
   type ServerConfig as ServerConfigType,
   type ServerConfigStreamEvent as ServerConfigStreamEventType,
-} from "@t3tools/contracts/server";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
+} from "@aoki/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

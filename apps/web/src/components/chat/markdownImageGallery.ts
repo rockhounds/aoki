@@ -1,11 +1,11 @@
-import { mediaKindFromPath } from "@t3tools/shared/mediaPreview";
-import { mediaUrlReference } from "@t3tools/client-runtime/media-reference";
+import { mediaKindFromPath } from "@aoki/shared/mediaPreview";
+import { mediaUrlReference } from "@aoki/client-runtime/media-reference";
 import {
   resolveMarkdownMediaPreview,
   type ExpandedImageItem,
   type ExpandedImagePreview,
 } from "./ExpandedImagePreview";
-import { pullRequestMediaResource } from "@t3tools/client-runtime/pull-request-markdown";
+import { pullRequestMediaResource } from "@aoki/client-runtime/pull-request-markdown";
 import { resolveExternalWebLinkHost } from "./externalLinkContextMenu";
 import { resolveProtocolRelativeMediaUrl } from "../media/mediaContent";
 

@@ -1,1 +1,1 @@
-../../../../mobile/modules/t3-zstd/cpp/ZstdFrameDecoder.hpp
+../../../../mobile/modules/aoki-zstd/cpp/ZstdFrameDecoder.hpp

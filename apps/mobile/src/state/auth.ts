@@ -1,4 +1,4 @@
-import { createAuthEnvironmentAtoms } from "@t3tools/client-runtime/state/auth";
+import { createAuthEnvironmentAtoms } from "@aoki/client-runtime/state/auth";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "../connection/runtime";

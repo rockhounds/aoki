@@ -3,7 +3,7 @@ import {
   COLOR_SWATCH_ROWS,
   shortHexColor,
   typedHexColor,
-} from "@t3tools/client-runtime/color-picker";
+} from "@aoki/client-runtime/color-picker";
 import { useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
 import { Keyboard, Pressable, View } from "react-native";

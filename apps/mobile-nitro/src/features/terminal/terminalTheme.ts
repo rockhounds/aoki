@@ -1,11 +1,11 @@
-import type { ThemeDefinition } from "@t3tools/shared/themePalettes";
+import type { ThemeDefinition } from "@aoki/shared/themePalettes";
 import {
   flattenThemeColor,
   getMobileThemeColors,
   getMobileThemeVariables,
   themeColorToNativeColor,
   type MobileThemeId,
-} from "@t3tools/shared/mobileTheme";
+} from "@aoki/shared/mobileTheme";
 
 export type TerminalAppearanceScheme = "light" | "dark";
 

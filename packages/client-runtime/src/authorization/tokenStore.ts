@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { RelayManagedEndpoint } from "@t3tools/contracts/relay";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import { RelayManagedEndpoint } from "@aoki/contracts/relay";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";
@@ -8,7 +8,7 @@ import * as Schema from "effect/Schema";
 import type { ConnectionAttemptError } from "../connection/model.ts";
 
 export class RemoteDpopAccessToken extends Schema.Class<RemoteDpopAccessToken>(
-  "@t3tools/client-runtime/authorization/RemoteDpopAccessToken",
+  "@aoki/client-runtime/authorization/RemoteDpopAccessToken",
 )({
   environmentId: EnvironmentId,
   accountId: Schema.optionalKey(Schema.String),
@@ -35,7 +35,7 @@ export class RemoteDpopAccessTokenStore extends Context.Service<
       tunnelUrl: string,
     ) => Effect.Effect<void, ConnectionAttemptError>;
   }
->()("@t3tools/client-runtime/authorization/tokenStore/RemoteDpopAccessTokenStore") {}
+>()("@aoki/client-runtime/authorization/tokenStore/RemoteDpopAccessTokenStore") {}
 
 export const make = (service: RemoteDpopAccessTokenStore["Service"]) =>
   RemoteDpopAccessTokenStore.of(service);

@@ -1,6 +1,6 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
-import { sortMatrixEnvironments } from "@t3tools/client-runtime/environment-matrix";
-import { installedProviderVersion } from "@t3tools/client-runtime/provider-status";
+import { MACHINE_SYMBOLS } from "@aoki/client-runtime/machine-symbols";
+import { sortMatrixEnvironments } from "@aoki/client-runtime/environment-matrix";
+import { installedProviderVersion } from "@aoki/client-runtime/provider-status";
 import {
   findProviderRow,
   openProviderPage,
@@ -9,7 +9,7 @@ import {
   providerEnvironmentState,
   type ProvidersEnvironment,
   providersReadOnlyNote,
-} from "@t3tools/client-runtime/providers-matrix";
+} from "@aoki/client-runtime/providers-matrix";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
 import { View } from "nitro-ui-renderer";

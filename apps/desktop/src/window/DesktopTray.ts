@@ -25,7 +25,7 @@ export class DesktopTray extends Context.Service<
     readonly initialize: Effect.Effect<void>;
     readonly configure: (enabled: boolean) => Effect.Effect<void>;
   }
->()("@t3tools/desktop/window/DesktopTray") {}
+>()("@aoki/desktop/window/DesktopTray") {}
 
 const { logWarning } = makeComponentLogger("desktop-tray");
 

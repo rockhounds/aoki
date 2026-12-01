@@ -1,6 +1,6 @@
-import { type EnvironmentId, TrimmedNonEmptyString } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { WS_METHODS } from "@t3tools/contracts/rpc";
+import { type EnvironmentId, TrimmedNonEmptyString } from "@aoki/contracts/baseSchemas";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import { WS_METHODS } from "@aoki/contracts/rpc";
 import {
   isProviderWorkspaceSnapshotPending,
   type ServerConfig,
@@ -10,9 +10,9 @@ import {
   type ServerLifecycleWelcomePayload,
   type ServerSelfUpdateOutcome,
   type ServerProviderWorkspaceSnapshot,
-} from "@t3tools/contracts/server";
-import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@t3tools/contracts/settings";
-import { KEYBINDINGS_DEFAULTS_DIGEST } from "@t3tools/shared/keybindings";
+} from "@aoki/contracts/server";
+import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@aoki/contracts/settings";
+import { KEYBINDINGS_DEFAULTS_DIGEST } from "@aoki/shared/keybindings";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -703,7 +703,7 @@ export class EnvironmentServers extends Context.Service<
       reply: ProviderRefreshReply,
     ) => Effect.Effect<void>;
   }
->()("@t3tools/client-runtime/state/environmentServers") {}
+>()("@aoki/client-runtime/state/environmentServers") {}
 
 // Matches the idle TTL the config and welcome atoms had.
 const IDLE_TIME_TO_LIVE = "5 minutes";

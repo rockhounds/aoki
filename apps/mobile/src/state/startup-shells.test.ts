@@ -1,5 +1,5 @@
-import { Persistence } from "@t3tools/client-runtime/platform";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { Persistence } from "@aoki/client-runtime/platform";
+import { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 

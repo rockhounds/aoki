@@ -1,6 +1,6 @@
-import { nextTerminalId } from "@t3tools/shared/terminalLabels";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { nextTerminalId } from "@aoki/shared/terminalLabels";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { EnvironmentId, RunId, ThreadId } from "@aoki/contracts/baseSchemas";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { useClosedViewStore } from "./closedViewStore";

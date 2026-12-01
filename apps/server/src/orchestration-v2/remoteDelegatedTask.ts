@@ -1,7 +1,7 @@
 import {
   isListedThreadLineage,
   type OrchestrationV2AppThread,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 
 /**
  * An app-owned subagent row for a task delegated to another environment: it has no child thread

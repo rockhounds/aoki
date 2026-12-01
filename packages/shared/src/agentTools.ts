@@ -1,6 +1,6 @@
-import type { ThreadToolOverrides } from "@t3tools/contracts/agentTools";
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ServerSettings } from "@t3tools/contracts/settings";
+import type { ThreadToolOverrides } from "@aoki/contracts/agentTools";
+import type { ProjectId } from "@aoki/contracts/baseSchemas";
+import type { ServerSettings } from "@aoki/contracts/settings";
 
 import { mergeProjectDisabledSkills } from "./projectSettings.ts";
 
@@ -12,7 +12,7 @@ export function isSkillDisabled(disabledSkills: ReadonlyArray<string>, name: str
 }
 
 /** Whether T3 itself gives agents a server named `name`, on the environment or in any project. */
-export function isT3McpServer(
+export function isAokiMcpServer(
   settings: Pick<ServerSettings, "mcpServers" | "projectSettingsOverrides">,
   name: string,
 ): boolean {
@@ -35,7 +35,7 @@ export function isAgentMcpServerOff(
   >,
   name: string,
 ): boolean {
-  return settings.disabledAgentMcpServers.includes(name) && !isT3McpServer(settings, name);
+  return settings.disabledAgentMcpServers.includes(name) && !isAokiMcpServer(settings, name);
 }
 
 /** Whether a command server starts with every session. A project's own server has its own choice. */

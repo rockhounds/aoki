@@ -1,14 +1,14 @@
-import { usageAccessReadsSentence } from "@t3tools/client-runtime/state/usage-access";
+import { usageAccessReadsSentence } from "@aoki/client-runtime/state/usage-access";
 import {
   readInstanceCustomModels,
   withCustomModels,
-} from "@t3tools/client-runtime/custom-model-editor";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+} from "@aoki/client-runtime/custom-model-editor";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 import {
   nextProviderEnvironmentWithFieldSecret,
   nextProviderEnvironmentWithFieldValue,
   providerEnvironmentWithoutNames,
-} from "@t3tools/client-runtime/provider-environment-variables";
+} from "@aoki/client-runtime/provider-environment-variables";
 import {
   canManageProviderAccount,
   managedInstanceLocks,
@@ -21,21 +21,21 @@ import {
   withProviderEnvironment,
   missingProviderProgram,
   signInKeyText,
-} from "@t3tools/client-runtime/provider-instance-settings";
-import { providerModelsForDisplay } from "@t3tools/client-runtime/provider-models";
-import type { AcpRegistryUrlAuthAction } from "@t3tools/contracts/acpRegistry";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
+} from "@aoki/client-runtime/provider-instance-settings";
+import { providerModelsForDisplay } from "@aoki/client-runtime/provider-models";
+import type { AcpRegistryUrlAuthAction } from "@aoki/contracts/acpRegistry";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import { isManagedSettingPath } from "@aoki/contracts/managedPolicy";
 import {
   isProviderDriverKind,
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   type ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { resolveProviderInstanceEnabled } from "@t3tools/contracts/settings";
-import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
-import type { CustomModelDefinition } from "@t3tools/shared/model";
+} from "@aoki/contracts/providerInstance";
+import type { ServerProvider } from "@aoki/contracts/server";
+import { resolveProviderInstanceEnabled } from "@aoki/contracts/settings";
+import type { ProviderClientDefinition } from "@aoki/provider-core/client";
+import type { CustomModelDefinition } from "@aoki/shared/model";
 import { T, useGT, useMessages, Var } from "gt-react";
 import {
   AlertTriangleIcon,
@@ -234,7 +234,7 @@ export function ProviderInstanceDetail({
   }) => ReactNode;
   /** Moves Codex between its ChatGPT connection and the CLI's sign-in; null where neither applies. */
   readonly codexCliSwitch: { readonly notice: ReactNode; readonly switchBack: ReactNode };
-  /** Replaces the launch fields where T3 Code manages the runtime itself. */
+  /** Replaces the launch fields where Aoki manages the runtime itself. */
   readonly managedRuntime: ReactNode;
   readonly acpProjects?: typeof NO_PROJECTS | undefined;
   readonly hiddenModels: ReadonlyArray<string>;
@@ -567,7 +567,7 @@ export function ProviderInstanceDetail({
                   <InlineCodeText>{problem}</InlineCodeText>
                 </p>
               ) : null}
-              {/* Shown where T3 Code can't run it, or its own try did not work. */}
+              {/* Shown where Aoki can't run it, or its own try did not work. */}
               {advisory.updateCommand && (!canRunUpdate || problem) ? (
                 <ManualCommand command={advisory.updateCommand} name={name} />
               ) : null}
@@ -667,7 +667,7 @@ export function ProviderInstanceDetail({
                     <code className="text-foreground">
                       <Var>{String(instance.driver)}</Var>
                     </code>
-                    , which this version of T3 Code doesn't include. Its settings are kept.
+                    , which this version of Aoki doesn't include. Its settings are kept.
                   </T>
                 )
               }

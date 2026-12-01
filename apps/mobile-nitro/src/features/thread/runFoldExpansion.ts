@@ -1,7 +1,7 @@
-import { runFoldsAfterLatestRunChange } from "@t3tools/client-runtime/work-log/run-folds";
-import type { ThreadFeedEntry } from "@t3tools/client-runtime/work-log/thread-feed";
-import type { RunId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2RunStatus } from "@t3tools/contracts/orchestrationV2";
+import { runFoldsAfterLatestRunChange } from "@aoki/client-runtime/work-log/run-folds";
+import type { ThreadFeedEntry } from "@aoki/client-runtime/work-log/thread-feed";
+import type { RunId } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2RunStatus } from "@aoki/contracts/orchestrationV2";
 
 export interface RunFoldExpansionState {
   readonly expandedRuns: ReadonlySet<RunId>;

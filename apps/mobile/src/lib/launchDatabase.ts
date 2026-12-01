@@ -1,6 +1,6 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 
-const DATABASE_NAME = "t3code-client.db";
+const DATABASE_NAME = "aoki-client.db";
 
 let launchOpen: Promise<SQLiteDatabase> | undefined;
 

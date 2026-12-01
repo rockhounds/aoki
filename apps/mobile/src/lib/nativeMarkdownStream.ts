@@ -1,9 +1,9 @@
-import { markdownWithWholeDisplayMath } from "@t3tools/shared/markdownDisplayMath";
+import { markdownWithWholeDisplayMath } from "@aoki/shared/markdownDisplayMath";
 import {
   markdownWithInertLinkLabels,
   mayShareUnfinishedHtmlTag,
-} from "@t3tools/shared/markdownNativeAutolinks";
-import { createMarkdownBlockFold } from "@t3tools/shared/markdownStreamBlocks";
+} from "@aoki/shared/markdownNativeAutolinks";
+import { createMarkdownBlockFold } from "@aoki/shared/markdownStreamBlocks";
 import {
   type FileLinkChecks,
   fileLinkChecks,

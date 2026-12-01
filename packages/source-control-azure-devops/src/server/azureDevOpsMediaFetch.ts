@@ -1,4 +1,4 @@
-import type { SourceControlMediaRequest } from "@t3tools/source-control-core/server/driver";
+import type { SourceControlMediaRequest } from "@aoki/source-control-core/server/driver";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -39,7 +39,7 @@ export const make = Effect.gen(function* () {
 
   const download = Effect.fn("AzureDevOpsMediaFetch.download")(function* (fetchUrl: string) {
     const attachment = azureDevOpsAttachment(new URL(fetchUrl))!;
-    const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-azure-media-" });
+    const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-azure-media-" });
     const file = "attachment";
     yield* azure.execute({
       cwd: directory,

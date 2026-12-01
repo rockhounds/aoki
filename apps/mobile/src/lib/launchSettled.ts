@@ -1,4 +1,4 @@
-import { quietOrLeft, stayedUntilQuiet } from "@t3tools/client-runtime/platform";
+import { quietOrLeft, stayedUntilQuiet } from "@aoki/client-runtime/platform";
 import { AppState } from "react-native";
 
 // Machines connect and their live rows arrive in the second after the first frame.
@@ -24,7 +24,7 @@ interface LaunchSettledState {
 
 // Kept on globalThis so a Fast Refresh of this module after the splash hid does not leave
 // whenLaunchSettled() waiting on a fresh promise that nothing will resolve.
-const stateKey: unique symbol = Symbol.for("t3code.mobile.launchSettled");
+const stateKey: unique symbol = Symbol.for("aoki.mobile.launchSettled");
 
 function createState(): LaunchSettledState {
   let settle: () => void = () => {};

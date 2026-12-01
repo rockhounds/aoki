@@ -10,17 +10,17 @@ import {
   ProjectId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import type {
   OrchestrationV2DelegatedFrom,
   OrchestrationV2DomainEvent,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import type { ServerProvider } from "@t3tools/contracts/server";
-import { checkpointWorkspace } from "@t3tools/provider-testing/replayWorkspace";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
+import type { ServerProvider } from "@aoki/contracts/server";
+import { checkpointWorkspace } from "@aoki/provider-testing/replayWorkspace";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -101,7 +101,7 @@ const clientLaunchHarness = (input: {
   const workspaceRoot = input.workspaceRoot ?? "/projects/client-target";
 
   const layerBase = McpToolkitSupport.makeMcpTestBaseLayer({
-    prefix: "t3-client-launch-",
+    prefix: "aoki-client-launch-",
     name: "mcp-project-handlers",
     environmentDescriptor: {
       environmentId,
@@ -1081,7 +1081,7 @@ it.effect("a launch that omits its workspace follows the new-threads-in-a-worktr
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const branch = "topic\u00a0";
-    for (const source of ["setting", "t3.json"] as const) {
+    for (const source of ["setting", "aoki.json"] as const) {
       const repo = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-launch-env-mode-" });
       const launched: Array<ThreadLaunch.ThreadLaunchInput> = [];
       const { projectId, built, call } = yield* clientLaunchHarness({
@@ -1103,9 +1103,9 @@ it.effect("a launch that omits its workspace follows the new-threads-in-a-worktr
       ]) {
         yield* git.execute({ operation: "test.setupRepo", cwd: repo, args });
       }
-      if (source === "t3.json")
+      if (source === "aoki.json")
         yield* fileSystem.writeFileString(
-          `${repo}/t3.json`,
+          `${repo}/aoki.json`,
           JSON.stringify({ defaultThreadEnvMode: "worktree" }),
         );
       for (const workspaceStrategy of [
@@ -1396,7 +1396,7 @@ it.live("notifyOnCompletion wakes the caller after a restart resumes the launche
     });
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const directory = yield* fs.makeTempDirectoryScoped({ prefix: "t3-launch-notice-" });
+    const directory = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-launch-notice-" });
     const databaseLayer = SqlitePersistence.layerFromPath(
       path.join(directory, "state.sqlite"),
     ).pipe(Layer.provide(NodeServices.layer));
@@ -1407,7 +1407,7 @@ it.live("notifyOnCompletion wakes the caller after a restart resumes the launche
         Layer.provideMerge(
           Layer.mergeAll(
             McpToolkitSupport.makeMcpTestBaseLayer({
-              prefix: "t3-launch-notice-",
+              prefix: "aoki-launch-notice-",
               name: "launch-notice-restart",
               databaseLayer,
               adapterRegistry: ProviderAdapterRegistry.layerSingle(adapter),

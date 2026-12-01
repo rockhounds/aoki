@@ -1,4 +1,4 @@
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
 import { type M, msg } from "gt-react-native";
 
 export const saveFailure = (result: Parameters<typeof squashAtomCommandFailure>[0], m: M) => {

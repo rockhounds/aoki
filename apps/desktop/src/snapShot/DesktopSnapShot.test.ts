@@ -1,7 +1,7 @@
 import * as MacPermissions from "../permissions/MacPermissions.ts";
 import { assert, it } from "@effect/vitest";
-import { DesktopPendingSnapShot, type DesktopSnapShotEvent } from "@t3tools/contracts/ipc";
-import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@t3tools/contracts/settings";
+import { DesktopPendingSnapShot, type DesktopSnapShotEvent } from "@aoki/contracts/ipc";
+import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@aoki/contracts/settings";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -487,9 +487,9 @@ const layerTest = (
           DesktopEnvironment.DesktopEnvironment,
           DesktopEnvironment.DesktopEnvironment.of({
             platform,
-            displayName: "T3 Code (Dev)",
+            displayName: "Aoki (Dev)",
             stateDir: "/state",
-            linuxDesktopEntryName: "com.t3tools.T3Code.desktop",
+            linuxDesktopEntryName: "io.github.rockhounds.Aoki.desktop",
             appRoot: "/repo",
             rootDir: "/repo",
             processArch: "arm64",
@@ -1235,7 +1235,7 @@ it.effect("flags revoked macOS permissions on read and re-registers once they re
       const revoked = yield* service.state;
       assert.equal(
         revoked.message,
-        "Allow Screen Recording in System Settings, then restart T3 Code.",
+        "Allow Screen Recording in System Settings, then restart Aoki.",
       );
       assert.deepEqual(revoked.macPermissions, { screenRecording: false, accessibility: true });
 
@@ -1248,7 +1248,7 @@ it.effect("flags revoked macOS permissions on read and re-registers once they re
       const blocked = yield* service.state;
       assert.equal(
         blocked.message,
-        "Allow Screen Recording in System Settings, then restart T3 Code.",
+        "Allow Screen Recording in System Settings, then restart Aoki.",
       );
       assert.isFalse(blocked.shortcutRegistered);
 
@@ -1572,7 +1572,7 @@ it.effect("cleans up after testing macOS capture without publishing it", () => {
     platform: "macos",
     id: 42,
     title: "Setup",
-    owner: { name: "T3 Code", processId: 123, path: "/Applications/T3 Code.app" },
+    owner: { name: "Aoki", processId: 123, path: "/Applications/Aoki.app" },
     bounds: { x: 0, y: 0, width: 800, height: 600 },
   };
   activeWindowMock.mockReset().mockResolvedValue(active);

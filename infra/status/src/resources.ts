@@ -11,7 +11,7 @@ export const StatusDeployment = Effect.gen(function* () {
   const { stage } = yield* Alchemy.Stack;
   const suffix = stage === "prod" ? "" : `-${stage.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}`;
   return {
-    databaseName: `t3-status${suffix}`,
+    databaseName: `aoki-status${suffix}`,
     publicDomain: `status${suffix}.${ZONE}`,
     adminDomain: `status-admin${suffix}.${ZONE}`,
   };

@@ -231,7 +231,7 @@ export const page = (input: {
       </head>
       <body>
         <main>
-          <div class="brand" role="img" aria-label="T3 Code Status">
+          <div class="brand" role="img" aria-label="Aoki Status">
             ${WORDMARK}<span>Code Status</span>
           </div>
           ${input.body}

@@ -1,17 +1,17 @@
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   isProviderCheckoutInvestigationCapable,
   isProviderTextGenerationCapable,
   type ServerProvider,
-} from "@t3tools/contracts/server";
+} from "@aoki/contracts/server";
 import {
   resolveReportedProviderEnabled,
   textGeneratorForSelection,
   type ServerSettings,
   type SourceControlWritingStyleMode,
   type SourceControlWritingStyleSettings,
-} from "@t3tools/contracts/settings";
+} from "@aoki/contracts/settings";
 import { type M, msg } from "gt-i18n";
 
 export const SOURCE_CONTROL_WRITING_STYLES: Readonly<

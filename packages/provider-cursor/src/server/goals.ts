@@ -7,8 +7,8 @@ import {
   OrchestrationV2ProviderGoal,
   type OrchestrationV2ProviderTurn,
   parseGoalCommand,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProviderAdapterTurnInput } from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@aoki/contracts/orchestrationV2";
+import type { ProviderAdapterTurnInput } from "@aoki/provider-core/server/ProviderAdapter";
 import * as Schema from "effect/Schema";
 
 import type { CursorNativeGoal } from "./nativeGoal.ts";

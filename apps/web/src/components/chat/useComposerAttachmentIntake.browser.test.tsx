@@ -1,15 +1,15 @@
 import { useEffect } from "react";
-import { EnvironmentId, RuntimeRequestId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, RuntimeRequestId, ThreadId } from "@aoki/contracts/baseSchemas";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
-} from "@t3tools/contracts/chatAttachment";
-import { inlineContextReferenceReplacement } from "@t3tools/client-runtime/composer-editor/inline-context-references";
-import { collectComposerContextReferences } from "@t3tools/shared/composerContextReferences";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { makeThreadRequestsResolvedAnnouncer } from "@t3tools/client-runtime/state/thread-requests";
-import { PASTED_TEXT_ATTACHMENT_THRESHOLD_BYTES } from "@t3tools/client-runtime/text-paste";
+} from "@aoki/contracts/chatAttachment";
+import { inlineContextReferenceReplacement } from "@aoki/client-runtime/composer-editor/inline-context-references";
+import { collectComposerContextReferences } from "@aoki/shared/composerContextReferences";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { makeThreadRequestsResolvedAnnouncer } from "@aoki/client-runtime/state/thread-requests";
+import { PASTED_TEXT_ATTACHMENT_THRESHOLD_BYTES } from "@aoki/client-runtime/text-paste";
 import { expect, it, vi } from "vite-plus/test";
 import { act, render } from "../../../test/render";
 import {

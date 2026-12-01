@@ -31,7 +31,7 @@ export default defineConfig({
     include: (await cachedTestInclude()) ?? ["**/*.{test,spec,story}.?(c|m)[jt]s?(x)"],
     exclude: [
       "**/.repos/**",
-      "**/.t3/**",
+      "**/.aoki/**",
       "**/node_modules/**",
       "**/dist/**",
       "**/dist-electron/**",

@@ -13,22 +13,22 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@aoki/contracts/baseSchemas";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
 import {
   type OrchestrationV2ProviderTurn,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import { spawnAndCollect } from "@t3tools/provider-core/server/snapshotProbe";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
-import { toolOutputImages } from "@t3tools/shared/toolOutput";
+} from "@aoki/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import { makeProviderFailure } from "@aoki/provider-core/server/failure";
+import type * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import { spawnAndCollect } from "@aoki/provider-core/server/snapshotProbe";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { symlinksSupported } from "@aoki/shared/testing/symlinks";
+import { toolOutputImages } from "@aoki/shared/toolOutput";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -865,7 +865,7 @@ describe("CursorAdapter", () => {
     }).pipe(Effect.scoped, Effect.provide(CURSOR_TEST_LAYER)),
   );
 
-  it.effect("gives a captain only T3's tools and other threads every tool", () =>
+  it.effect("gives a captain only Aoki's tools and other threads every tool", () =>
     Effect.gen(function* () {
       const threadId = ThreadId.make("cursor-captain-thread");
       const turns: Array<{
@@ -925,7 +925,7 @@ describe("CursorAdapter", () => {
     }).pipe(Effect.scoped, Effect.provide(CURSOR_TEST_LAYER)),
   );
 
-  it.effect("sends T3 instructions to each Cursor conversation that lacks them", () =>
+  it.effect("sends Aoki instructions to each Cursor conversation that lacks them", () =>
     Effect.gen(function* () {
       const threadId = ThreadId.make("cursor-device-thread");
       const sentMessages: Array<string> = [];
@@ -1063,9 +1063,9 @@ describe("CursorAdapter", () => {
         const sent = sentMessages.at(-1)!;
         assert.notInclude(sent, "use your native tool", "Cursor's own subagents block the turn");
         return [
-          sent.includes("## T3 Code orchestration"),
-          sent.includes("## T3 Code devices"),
-          sent.includes("## T3 Code browser"),
+          sent.includes("## Aoki orchestration"),
+          sent.includes("## Aoki devices"),
+          sent.includes("## Aoki browser"),
           sent.includes("<runtime_info>"),
         ] as const;
       });
@@ -1231,7 +1231,7 @@ describe("CursorAdapter", () => {
       assert.deepEqual(
         yield* send(),
         told(false, false, true),
-        "turns without T3's tools keep what was delivered before",
+        "turns without Aoki's tools keep what was delivered before",
       );
 
       durable = true;
@@ -1239,12 +1239,12 @@ describe("CursorAdapter", () => {
       assert.deepEqual(yield* send(), told(false, false, true));
       assert.deepEqual(yield* send(), told(false, false, false));
       assert.include(durableInstructions, "Use `delegate_task` for subagents");
-      assert.include(durableInstructions, "## T3 Code devices");
+      assert.include(durableInstructions, "## Aoki devices");
       teamBlocksT3 = true;
       yield* send();
       assert.isUndefined(sentServers.at(-1));
       assert.include(durableInstructions, "ask_user_question", "the question tool outlives MCP");
-      assert.notInclude(durableInstructions, "## T3 Code orchestration");
+      assert.notInclude(durableInstructions, "## Aoki orchestration");
       teamBlocksT3 = false;
       durable = false;
       yield* reopen();
@@ -1342,7 +1342,7 @@ describe("CursorAdapter", () => {
       assert.lengthOf(sentMessages, 0);
 
       const instructionCopies = (index: number) =>
-        sentMessages[index]!.split("## T3 Code orchestration").length - 1;
+        sentMessages[index]!.split("## Aoki orchestration").length - 1;
       const savedInstructions = () =>
         thread.currentProviderThread().nativeMetadata?.deliveredInstructions?.instructions;
 
@@ -2807,7 +2807,7 @@ describe("CursorAdapter", () => {
       }).pipe(Effect.scoped, Effect.provide(CURSOR_TEST_LAYER)),
   );
 
-  it.live("keeps T3 instructions in the request context and out of the user message", () =>
+  it.live("keeps Aoki instructions in the request context and out of the user message", () =>
     Effect.gen(function* () {
       const { home, backend } = yield* liveCursorEnv("cursor-request-context-");
       const runner = yield* CursorAgentSdk.makeCursorAgentSdkRunner(() => undefined).pipe(
@@ -2843,16 +2843,16 @@ describe("CursorAdapter", () => {
       yield* thread.startTurn("What is 17 + 25?");
 
       const context = yield* Deferred.await(backend.requestContext);
-      assert.isTrue(context.includes("## T3 Code orchestration"));
-      assert.isTrue(context.includes("## T3 Code browser"));
-      assert.isFalse(context.includes("## T3 Code devices"));
+      assert.isTrue(context.includes("## Aoki orchestration"));
+      assert.isTrue(context.includes("## Aoki browser"));
+      assert.isFalse(context.includes("## Aoki devices"));
       // Global type (3), user source (4) and isSavedUserRule (18): Cursor rereads only such
       // rules on every turn, so a change in tool access applies before the next compaction.
       assert.isTrue(
         protoGet(context, 2)?.subarray(-9).equals(Buffer.from("1a020a002002900101", "hex")),
       );
       assert.include(sent[0], "What is 17 + 25?");
-      assert.notInclude(sent[0], "## T3 Code orchestration");
+      assert.notInclude(sent[0], "## Aoki orchestration");
     }).pipe(Effect.scoped, Effect.provide(CURSOR_TEST_LAYER)),
   );
 
@@ -3030,7 +3030,7 @@ describe("CursorAdapter", () => {
             mcpServers: {
               "t3-code": {
                 type: "http",
-                url: `${origin}/t3`,
+                url: `${origin}/aoki`,
                 headers: { Authorization: `Bearer ${token}` },
               },
             },
@@ -3064,7 +3064,7 @@ describe("CursorAdapter", () => {
       assert.deepEqual((yield* turn("two")).connections, ["/t3 Bearer two", "/wiki"]);
 
       // The SDK rereads team settings after ten minutes.
-      backend.teamPolicy = { allowOnly: `${origin}/t3` };
+      backend.teamPolicy = { allowOnly: `${origin}/aoki` };
       vi.setSystemTime(openedAt + 11 * 60_000);
       assert.deepEqual((yield* turn("two")).connections, ["/t3 Bearer two"]);
       backend.teamPolicy = {};

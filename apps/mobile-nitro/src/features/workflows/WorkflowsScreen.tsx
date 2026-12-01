@@ -10,9 +10,9 @@ import {
   workflowRunState,
   type WorkflowListTab,
   type WorkflowRunNode,
-} from "@t3tools/client-runtime/workflows";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { WorkflowRunsSnapshot } from "@t3tools/contracts/workflow";
+} from "@aoki/client-runtime/workflows";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { WorkflowRunsSnapshot } from "@aoki/contracts/workflow";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, type Msg } from "gt-i18n";

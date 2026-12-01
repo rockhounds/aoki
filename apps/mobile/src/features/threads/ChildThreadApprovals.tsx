@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { ChildThreadApproval } from "@t3tools/client-runtime/state/thread-requests";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { ScopedThreadRef } from "@aoki/contracts/environment";
+import type { ChildThreadApproval } from "@aoki/client-runtime/state/thread-requests";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import { T, useGT, Var } from "gt-react-native";
 import { useState } from "react";
 import { useEnvironmentScope } from "../../state/session";
@@ -90,7 +90,7 @@ export function ChildThreadApprovals({
             ])}
             className="mx-3.5 my-2 gap-2"
           >
-            <AppText className="font-t3-bold text-sm text-foreground">
+            <AppText className="font-aoki-bold text-sm text-foreground">
               <T>
                 Approval from <Var>{entry.title}</Var>
               </T>

@@ -1,20 +1,20 @@
-import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
+import type { AssistantCitation } from "@aoki/contracts/assistantCitations";
 
-import type { readHtmlRenderSelection } from "@t3tools/shared/htmlRender";
-import { MARKDOWN_CHROME_SELECTOR, mathWrapperOf } from "@t3tools/shared/markdownClipboard";
+import type { readHtmlRenderSelection } from "@aoki/shared/htmlRender";
+import { MARKDOWN_CHROME_SELECTOR, mathWrapperOf } from "@aoki/shared/markdownClipboard";
 import type { MouseEvent } from "react";
 
 export {
   createAssistantTextSelector,
   findAssistantCitationText,
-} from "@t3tools/shared/assistantCitations";
+} from "@aoki/shared/assistantCitations";
 import {
   createAssistantTextSelector,
   findAssistantCitationText,
   splitsSurrogatePair,
   type AssistantTextSelector,
-} from "@t3tools/shared/assistantCitations";
-export type { AssistantTextSelector } from "@t3tools/shared/assistantCitations";
+} from "@aoki/shared/assistantCitations";
+export type { AssistantTextSelector } from "@aoki/shared/assistantCitations";
 
 /** A quote in a sandboxed frame, whose text this page can place but not reach. */
 type FrameQuote = { frame: HTMLIFrameElement; getBoundingClientRect: () => DOMRect };

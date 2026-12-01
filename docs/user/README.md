@@ -2,15 +2,15 @@
 slug: index
 ---
 
-# T3 Code user guide
+# Aoki user guide
 
-1. [Install T3 Code](./install.md) on the computer with your code. Sign in to one [coding agent](./install.md#providers) with your own subscription or API key.
+1. [Install Aoki](./install.md) on the computer with your code. Sign in to one [coding agent](./install.md#providers) with your own subscription or API key.
 2. Open a folder and choose [New thread](./thread-sidebar.md#start-a-thread). For parallel work in a Git repo, choose **New worktree** to give each thread its own branch and files.
 3. Check the [permission mode](./permission-modes.md) before sending your request.
 
 To work from a [phone or browser](./remote-access.md), keep that computer awake. Each computer running your agents is an **environment**.
 
-![Desktop, web, and phone clients connect to the T3 Code server on your host, which drives the coding agents installed there; agents talk directly to your provider](./images/how-it-works.svg)
+![Desktop, web, and phone clients connect to the Aoki server on your host, which drives the coding agents installed there; agents talk directly to your provider](./images/how-it-works.svg)
 
 ## Documentation index
 
@@ -40,7 +40,7 @@ To work from a [phone or browser](./remote-access.md), keep that computer awake.
 ### Projects, automation & customization
 
 - [Project settings, cleanup and scheduled tasks](./project-settings.md)
-- [Project configuration (`t3.json`) and actions](./t3-json.md)
+- [Project configuration (`aoki.json`) and actions](./aoki-json.md)
 - [Projects with several repositories](./multi-repo-projects.md)
 - [Workflows](./workflows.md)
 - [Text generation models](./text-generation.md)
@@ -73,10 +73,10 @@ To work from a [phone or browser](./remote-access.md), keep that computer awake.
 
 ### Operations, monitoring & admin
 
-- [Running T3 Code in the background](./background-service.md)
+- [Running Aoki in the background](./background-service.md)
 - [Updates and V1 recovery](./updating.md)
 - [Usage, pricing and limits](./usage.md)
 - [Diagnostics, power and issue triage](./diagnostics.md)
-- [CLI reference (`t3`)](./cli.md)
+- [CLI reference (`aoki`)](./cli.md)
 - [Privacy, telemetry and crash reports](./telemetry.md)
 - [Managed policy](./managed-policy.md)

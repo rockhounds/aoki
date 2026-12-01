@@ -10,23 +10,23 @@ import {
   ScheduledTaskId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { ChatImageAttachment } from "@t3tools/contracts/chatAttachment";
+} from "@aoki/contracts/baseSchemas";
+import { ChatImageAttachment } from "@aoki/contracts/chatAttachment";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@aoki/contracts/orchestrationV2";
 import {
   OrchestratorMcpFailure,
   OrchestratorMcpThreadReadResult,
-} from "@t3tools/contracts/orchestratorMcp";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ScheduledTask } from "@t3tools/contracts/scheduledTask";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import { formatAssistantCitationHref } from "@t3tools/shared/assistantCitations";
-import { htmlRenderFromToolItem } from "@t3tools/shared/toolOutput";
+} from "@aoki/contracts/orchestratorMcp";
+import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
+import type { ScheduledTask } from "@aoki/contracts/scheduledTask";
+import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import { formatAssistantCitationHref } from "@aoki/shared/assistantCitations";
+import { htmlRenderFromToolItem } from "@aoki/shared/toolOutput";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -389,7 +389,7 @@ it.effect("returns an HTML render reference that Codex and Claude tool rows both
         Layer.provide(PreviewBrowser.layer),
         Layer.provide(
           layerCoreSupport({
-            prefix: "t3-mcp-html-render-",
+            prefix: "aoki-mcp-html-render-",
             seedThreads: [
               McpToolAccessTestkit.liveThreadShell(threadId, {
                 runtimeMode: "approval-required",
@@ -1168,7 +1168,7 @@ it.effect.each([
 );
 
 it.effect(
-  "t3_background_wait marks work from a turn Claude started before T3 started its run and reports unmatched tasks as task_not_found",
+  "t3_background_wait marks work from a turn Claude started before Aoki started its run and reports unmatched tasks as task_not_found",
   () =>
     Effect.gen(function* () {
       const server = yield* McpServer.McpServer;
@@ -1347,7 +1347,7 @@ it.effect("only the caller that prepared a pending upload can discard it", () =>
         Layer.provide(AssetSigner.layer),
         Layer.provide(
           layerCoreSupport({
-            prefix: "t3-mcp-attachment-",
+            prefix: "aoki-mcp-attachment-",
             seedThreads: [
               McpToolAccessTestkit.liveThreadShell(threadId, {
                 activeRunId: RunId.make("run:mcp-core-attachment-1"),

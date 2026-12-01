@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EditorId } from "@t3tools/contracts/editor";
-import type { ServerConfigIssue } from "@t3tools/contracts/server";
-import { keybindingIssueReason } from "@t3tools/client-runtime/keybinding-issues";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
+import { AuthOrchestrationOperateScope } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import type { EditorId } from "@aoki/contracts/editor";
+import type { ServerConfigIssue } from "@aoki/contracts/server";
+import { keybindingIssueReason } from "@aoki/client-runtime/keybinding-issues";
+import { squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
 import { useMessages, T, useGT, Var } from "gt-react";
 
 import { useOpenInPreferredEditor } from "../editorPreferences";

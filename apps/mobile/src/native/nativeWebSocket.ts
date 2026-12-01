@@ -40,7 +40,7 @@ function layerFromLegacyAndroidModule(native: LegacyAndroidModule) {
   });
 }
 
-const native = requireOptionalNativeModule<NativeModule | LegacyAndroidModule>("T3WebSocket");
+const native = requireOptionalNativeModule<NativeModule | LegacyAndroidModule>("AokiWebSocket");
 
 export const supportsHeaders =
   native !== null && (native.connect === undefined || native.connectWithHeaders !== undefined);

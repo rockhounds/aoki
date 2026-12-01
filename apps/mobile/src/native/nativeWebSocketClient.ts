@@ -3,7 +3,7 @@ import * as Layer from "effect/Layer";
 import * as Socket from "effect/socket/Socket";
 
 import { holdMessagesForLaunch } from "../lib/launchPaintGate";
-import { runEach } from "@t3tools/client-runtime/platform";
+import { runEach } from "@aoki/client-runtime/platform";
 
 type EventType = "open" | "message" | "error" | "close";
 

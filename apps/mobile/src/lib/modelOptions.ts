@@ -2,21 +2,21 @@ import {
   createProviderInstanceBadgeResolver,
   type ProviderInstanceBadge,
   resolveProviderInstanceDisplayName,
-} from "@t3tools/client-runtime/state/provider-instance-display";
+} from "@aoki/client-runtime/state/provider-instance-display";
 import { msg, type M, mSource } from "gt-react-native";
 
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
-import { isManagedDriverAllowed } from "@t3tools/contracts/managedPolicy";
-import type { ModelCapabilities } from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { isProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import type { ServerConfig as T3ServerConfig } from "@t3tools/contracts/server";
-import { resolveReportedProviderEnabled } from "@t3tools/contracts/settings";
-import { normalizeSelectionOptions } from "@t3tools/shared/model";
-import { resolveModelShortName } from "@t3tools/client-runtime/provider-clients";
-import { resolveProvidersForCwd } from "@t3tools/client-runtime/providerSkills";
-import { resolveUnstartedThreadModelSelection } from "@t3tools/client-runtime/state/unstarted-thread-model";
+import type { ProjectId } from "@aoki/contracts/baseSchemas";
+import { isManagedDriverAllowed } from "@aoki/contracts/managedPolicy";
+import type { ModelCapabilities } from "@aoki/contracts/model";
+import type { ModelSelection } from "@aoki/contracts/modelSelection";
+import { isProviderDriverKind } from "@aoki/contracts/providerInstance";
+import type { RuntimeMode } from "@aoki/contracts/providerPolicy";
+import type { ServerConfig as AokiServerConfig } from "@aoki/contracts/server";
+import { resolveReportedProviderEnabled } from "@aoki/contracts/settings";
+import { normalizeSelectionOptions } from "@aoki/shared/model";
+import { resolveModelShortName } from "@aoki/client-runtime/provider-clients";
+import { resolveProvidersForCwd } from "@aoki/client-runtime/providerSkills";
+import { resolveUnstartedThreadModelSelection } from "@aoki/client-runtime/state/unstarted-thread-model";
 
 /** The contracts `disallowedProviderMessage` English, as translatable sentences. */
 function disallowedProviderText(m: M, organization: string | undefined, label: string): string {
@@ -47,11 +47,11 @@ export type ModelOption = {
   readonly capabilities: ModelCapabilities | null;
   readonly selection: ModelSelection;
   readonly providerUpdateRequired?: ProviderUpdateRequired;
-  readonly providerSubProviders?: T3ServerConfig["providers"][number]["subProviders"];
+  readonly providerSubProviders?: AokiServerConfig["providers"][number]["subProviders"];
 };
 
 type ProviderUpdateRequired = Pick<
-  T3ServerConfig["providers"][number],
+  AokiServerConfig["providers"][number],
   "driver" | "updateRequiredModels" | "versionAdvisory"
 >;
 
@@ -76,8 +76,8 @@ function providerDisplayLabel(provider: {
 }
 
 function isProviderEnabledForProject(
-  config: T3ServerConfig | null | undefined,
-  provider: T3ServerConfig["providers"][number] | undefined,
+  config: AokiServerConfig | null | undefined,
+  provider: AokiServerConfig["providers"][number] | undefined,
   projectId: ProjectId | null,
 ): boolean {
   if (!provider) {
@@ -89,7 +89,7 @@ function isProviderEnabledForProject(
 }
 
 function isProjectDisabledOverride(
-  config: T3ServerConfig | null | undefined,
+  config: AokiServerConfig | null | undefined,
   instanceId: ModelSelection["instanceId"],
   projectId: ProjectId | null,
 ): boolean {
@@ -103,8 +103,8 @@ function isProjectDisabledOverride(
 }
 
 function isDisabledForProject(
-  config: T3ServerConfig | null | undefined,
-  provider: T3ServerConfig["providers"][number] | undefined,
+  config: AokiServerConfig | null | undefined,
+  provider: AokiServerConfig["providers"][number] | undefined,
   instanceId: ModelSelection["instanceId"],
   projectId: ProjectId | null,
 ): boolean {
@@ -115,7 +115,7 @@ function isDisabledForProject(
 }
 
 function selectionDriver(
-  config: T3ServerConfig | null | undefined,
+  config: AokiServerConfig | null | undefined,
   instanceId: ModelSelection["instanceId"],
 ): string | undefined {
   return (
@@ -125,7 +125,10 @@ function selectionDriver(
 }
 
 /** Whether the environment's managed policy leaves this driver out; the server refuses its turns. */
-function isDriverDisallowed(config: T3ServerConfig | null | undefined, driver: string | undefined) {
+function isDriverDisallowed(
+  config: AokiServerConfig | null | undefined,
+  driver: string | undefined,
+) {
   // Most environments have no policy, and the driver kind check runs a schema per provider.
   const policy = config?.managedPolicy;
   return (
@@ -136,13 +139,13 @@ function isDriverDisallowed(config: T3ServerConfig | null | undefined, driver: s
   );
 }
 
-const configsForCwd = new WeakMap<T3ServerConfig, Map<string | null, T3ServerConfig>>();
+const configsForCwd = new WeakMap<AokiServerConfig, Map<string | null, AokiServerConfig>>();
 
 /**
  * The config as a project at `cwd` sees it, with that project's own provider models. The same
  * config and cwd give the same object, so options built from it stay cached.
  */
-export function serverConfigForCwd<C extends T3ServerConfig | null | undefined>(
+export function serverConfigForCwd<C extends AokiServerConfig | null | undefined>(
   config: C,
   cwd: string | null,
 ): C {
@@ -163,7 +166,7 @@ export function serverConfigForCwd<C extends T3ServerConfig | null | undefined>(
 
 /** A saved selection can name a model by an alias, such as Antigravity's default. */
 export function findSelectedModel(
-  provider: T3ServerConfig["providers"][number] | undefined,
+  provider: AokiServerConfig["providers"][number] | undefined,
   model: string,
 ) {
   return (
@@ -174,7 +177,7 @@ export function findSelectedModel(
 
 /** Require explicit projectId or null so omissions cannot bypass project provider disablement. */
 export function isModelSelectionUnavailable(
-  config: T3ServerConfig | null | undefined,
+  config: AokiServerConfig | null | undefined,
   selection: ModelSelection | null | undefined,
   projectId: ProjectId | null,
 ): boolean {
@@ -203,7 +206,7 @@ export function isModelSelectionUnavailable(
 }
 
 export function describeUnavailableModelSelection(
-  config: T3ServerConfig | null | undefined,
+  config: AokiServerConfig | null | undefined,
   selection: ModelSelection,
   projectId: ProjectId | null,
   m: M = mSource,
@@ -241,7 +244,7 @@ export function describeUnavailableModelSelection(
 }
 
 export function resolveSelectableModelSelection(
-  config: T3ServerConfig | null | undefined,
+  config: AokiServerConfig | null | undefined,
   selection: ModelSelection | null,
   projectId: ProjectId | null,
 ): ModelSelection | null {
@@ -276,7 +279,7 @@ export function resolveSelectableModelSelection(
 }
 
 export function resolveDefaultableModelSelection(
-  config: T3ServerConfig | null | undefined,
+  config: AokiServerConfig | null | undefined,
   selection: ModelSelection | null,
   projectId: ProjectId | null,
 ): ModelSelection | null {
@@ -307,7 +310,7 @@ export function resolveNewTaskModelSelection(input: {
 
 /** The thread's model, or the first usable one when its unstarted seed's agent can't run. */
 export function resolveThreadModelSelection(
-  config: T3ServerConfig | null | undefined,
+  config: AokiServerConfig | null | undefined,
   thread: Parameters<typeof resolveUnstartedThreadModelSelection>[0] & {
     readonly projectId: ProjectId;
   },
@@ -324,10 +327,10 @@ export function resolveThreadModelSelection(
 
 // A config is replaced, never changed, when the server pushes one. Thread screens, drafts and
 // settings each rebuild options for every model it offers, hundreds with some providers.
-const modelOptionsCache = new WeakMap<T3ServerConfig, Map<string, ReadonlyArray<ModelOption>>>();
+const modelOptionsCache = new WeakMap<AokiServerConfig, Map<string, ReadonlyArray<ModelOption>>>();
 
 export function buildModelOptions(
-  config: T3ServerConfig | null | undefined,
+  config: AokiServerConfig | null | undefined,
   fallbackModelSelection: ModelSelection | null,
   providerInstanceId: ModelSelection["instanceId"] | undefined,
   projectId: ProjectId | null,
@@ -368,7 +371,7 @@ export function buildModelOptions(
 }
 
 function computeModelOptions(
-  config: T3ServerConfig | null | undefined,
+  config: AokiServerConfig | null | undefined,
   fallbackModelSelection: ModelSelection | null,
   providerInstanceId: ModelSelection["instanceId"] | undefined,
   projectId: ProjectId | null,
@@ -378,7 +381,7 @@ function computeModelOptions(
   const lockedProvider = config?.providers.find(
     (provider) => provider.instanceId === providerInstanceId,
   );
-  const matchesLockedProvider = (provider: T3ServerConfig["providers"][number]) => {
+  const matchesLockedProvider = (provider: AokiServerConfig["providers"][number]) => {
     if (providerInstanceId === undefined || provider.instanceId === providerInstanceId) return true;
     if (!lockedProvider || provider.driver !== lockedProvider.driver) return false;
     const groupKey = lockedProvider.continuation?.groupKey;

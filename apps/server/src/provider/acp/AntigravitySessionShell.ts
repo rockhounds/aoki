@@ -1,4 +1,4 @@
-import { resolveCommandPath } from "@t3tools/shared/shell";
+import { resolveCommandPath } from "@aoki/shared/shell";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

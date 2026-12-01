@@ -15,7 +15,7 @@ export function CaptainWorkerBar(props: {
   return (
     <View className="flex-row items-center gap-2 pb-1 ps-6 pe-4">
       <View className="min-w-0 flex-1">
-        <Text numberOfLines={1} className="font-t3-bold text-sm text-foreground">
+        <Text numberOfLines={1} className="font-aoki-bold text-sm text-foreground">
           {props.captainTitle}
         </Text>
         <Text numberOfLines={1} className="font-sans text-xs text-foreground-secondary">

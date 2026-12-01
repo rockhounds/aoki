@@ -1,5 +1,5 @@
-import { type OrchestrationV2Run, parseGoalCommand } from "@t3tools/contracts/orchestrationV2";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
+import { type OrchestrationV2Run, parseGoalCommand } from "@aoki/contracts/orchestrationV2";
+import { splitsSurrogatePair } from "@aoki/shared/assistantCitations";
 import * as Effect from "effect/Effect";
 import * as JsonSchema from "effect/JsonSchema";
 import * as Result from "effect/Result";

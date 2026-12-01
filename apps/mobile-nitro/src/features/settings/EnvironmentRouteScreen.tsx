@@ -1,5 +1,5 @@
 import { useAtom, useAtomValue } from "@effect/atom-react";
-import { environmentDraftAtom } from "@t3tools/client-runtime/environment-editing";
+import { environmentDraftAtom } from "@aoki/client-runtime/environment-editing";
 import {
   canRemoveRoute,
   ConnectionOnboarding,
@@ -15,15 +15,15 @@ import {
   isRelayLearnedRoute,
   routeHttpBaseUrl,
   signsInThroughConnect,
-} from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { rowMoves } from "@t3tools/client-runtime/grouped-row-drag";
+} from "@aoki/client-runtime/connection";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { rowMoves } from "@aoki/client-runtime/grouped-row-drag";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import * as Option from "effect/Option";
 import { msg } from "gt-i18n";
 import { useNavigation, useRoute } from "nitro-ui-navigation";

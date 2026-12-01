@@ -1,8 +1,8 @@
 import * as NodeUtil from "node:util";
 import * as NodeZlib from "node:zlib";
 
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
-import { ThreadHandoffError } from "@t3tools/contracts/peerLink";
+import { OrchestratorMcpFailure } from "@aoki/contracts/orchestratorMcp";
+import { ThreadHandoffError } from "@aoki/contracts/peerLink";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as IgnoreFile from "effect/IgnoreFile";

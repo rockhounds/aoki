@@ -2,14 +2,14 @@ import {
   markedTextEnglish,
   type MarkedText,
   thrownErrorMessage,
-} from "@t3tools/client-runtime/errors";
-import type { AuthBrowserSessionResult, AuthSessionState } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+} from "@aoki/client-runtime/errors";
+import type { AuthBrowserSessionResult, AuthSessionState } from "@aoki/contracts/auth";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import {
   EnvironmentHttpCommonError,
   type EnvironmentHttpCommonError as EnvironmentHttpCommonErrorType,
-} from "@t3tools/contracts/environmentHttp";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@t3tools/contracts/ipc";
+} from "@aoki/contracts/environmentHttp";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID } from "@aoki/contracts/ipc";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as HttpClientError from "effect/http/HttpClientError";
@@ -17,7 +17,7 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import {
   getPairingTokenFromUrl,
   stripPairingTokenFromUrl as stripPairingTokenUrl,
-} from "@t3tools/shared/remote";
+} from "@aoki/shared/remote";
 
 import { PrimaryEnvironmentHttpClient } from "./httpClient";
 import { readDesktopPrimaryBearerToken } from "./desktopAuth";
@@ -139,7 +139,7 @@ let explicitPairingRequested = false;
 const AUTH_SESSION_ESTABLISH_TIMEOUT_MS = 2_000;
 const AUTH_SESSION_ESTABLISH_STEP_MS = 100;
 
-const EARLY_START_ABANDONED_KEY = "t3code:early-start-abandoned";
+const EARLY_START_ABANDONED_KEY = "aoki:early-start-abandoned";
 const noEarlyStart = () => ({
   /** The local server, registered before it answered. */
   environmentId: null as EnvironmentId | null,

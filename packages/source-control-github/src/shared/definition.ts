@@ -1,5 +1,5 @@
-import { makeProviderSettingsSchema } from "@t3tools/contracts/settings";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import { makeProviderSettingsSchema } from "@aoki/contracts/settings";
+import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -14,8 +14,8 @@ import {
   projectChangeRequestHost,
   remoteWebOrigin,
   type SourceControlAppSignIn,
-} from "@t3tools/source-control-core/shared/definition";
-import { tokenizeCliArgs } from "@t3tools/shared/cliArgs";
+} from "@aoki/source-control-core/shared/definition";
+import { tokenizeCliArgs } from "@aoki/shared/cliArgs";
 
 import { gitHubMediaUrl, gitHubRawFileUrl } from "./gitHubMedia.ts";
 import { icon } from "./icon.ts";

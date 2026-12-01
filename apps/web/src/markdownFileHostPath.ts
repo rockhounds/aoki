@@ -1,6 +1,6 @@
-import { formatFilePathPosition, resolveLiteralFilePath } from "@t3tools/shared/fileLinks";
+import { formatFilePathPosition, resolveLiteralFilePath } from "@aoki/shared/fileLinks";
 
-import { workspaceRelativeFilePath } from "@t3tools/shared/path";
+import { workspaceRelativeFilePath } from "@aoki/shared/path";
 import type { MarkdownFileLinkMeta } from "./markdown-links";
 
 interface MarkdownFileHostPath {

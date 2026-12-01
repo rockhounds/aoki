@@ -1,7 +1,7 @@
 import type { SDKCustomTool, SDKJsonValue } from "@cursor/sdk";
-import { TrimmedNonEmptyString } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2UserInputQuestion } from "@t3tools/contracts/orchestrationV2";
-import type { ProviderUserInputAnswers } from "@t3tools/contracts/providerPolicy";
+import { TrimmedNonEmptyString } from "@aoki/contracts/baseSchemas";
+import type { OrchestrationV2UserInputQuestion } from "@aoki/contracts/orchestrationV2";
+import type { ProviderUserInputAnswers } from "@aoki/contracts/providerPolicy";
 import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
