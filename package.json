@@ -1,5 +1,6 @@
 {
   "name": "@aoki/monorepo",
+  "version": "0.3.9",
   "private": true,
   "type": "module",
   "scripts": {

@@ -4,10 +4,7 @@ import {
 } from "@aoki/client-runtime/state/composer-dispatch";
 import { useAtomMount } from "@effect/atom-react";
 import { createEnvironmentProjectAtoms } from "@aoki/client-runtime/state/projects";
-import {
-  createSteadyShellAtoms,
-  type EnvironmentProject,
-} from "@aoki/client-runtime/state/shell";
+import { createSteadyShellAtoms, type EnvironmentProject } from "@aoki/client-runtime/state/shell";
 import { createChildThreadApprovalsAtom } from "@aoki/client-runtime/state/thread-requests";
 import {
   createEnvironmentThreadDetailAtoms,

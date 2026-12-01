@@ -144,9 +144,7 @@ const make = Effect.gen(function* () {
                 ),
               );
               if (!writing && operation !== "telemetry") yield* checkLimit(operation);
-              const scope = yield* protocol("scope", () =>
-                getScope(bindings.INDEX, "aoki", stats),
-              );
+              const scope = yield* protocol("scope", () => getScope(bindings.INDEX, "aoki", stats));
               if (operation === "telemetry") {
                 let identity = developer ?? undefined;
                 if (identity === undefined) {

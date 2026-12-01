@@ -108,10 +108,7 @@ import { useMissingWorkspace } from "./useThreadWorkspace";
 import { useThreadComposerState } from "../../state/use-thread-composer-state";
 import { resolveMergeBackTargetThreadId } from "@aoki/client-runtime/state/thread-relationships";
 import { resolveProjectDisplayTitle } from "@aoki/client-runtime/state/project-grouping";
-import {
-  type EnvironmentProject,
-  SYNCING_SHOW_DELAY_MS,
-} from "@aoki/client-runtime/state/shell";
+import { type EnvironmentProject, SYNCING_SHOW_DELAY_MS } from "@aoki/client-runtime/state/shell";
 import { resolveLatestMergeBackRun } from "@aoki/client-runtime/state/thread-workflows";
 import { threadEnvironment, unconfirmedEnvironmentAtom } from "../../state/threads";
 import { threadErrorText } from "@aoki/client-runtime/state/threads";

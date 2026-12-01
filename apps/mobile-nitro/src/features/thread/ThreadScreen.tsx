@@ -15,10 +15,7 @@ import {
   runAtomCommand,
   squashAtomCommandFailure,
 } from "@aoki/client-runtime/state/runtime";
-import {
-  type EnvironmentProject,
-  SYNCING_SHOW_DELAY_MS,
-} from "@aoki/client-runtime/state/shell";
+import { type EnvironmentProject, SYNCING_SHOW_DELAY_MS } from "@aoki/client-runtime/state/shell";
 import {
   deriveProviderSubagentStatus,
   deriveRunlessWorkStartedAt,
