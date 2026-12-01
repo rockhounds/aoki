@@ -1,5 +1,7 @@
 apply plugin: 'com.android.library'
-apply plugin: 'org.jetbrains.kotlin.android'
+// Compiles in the types of the values the module returns. Without it Expo throws at launch for a type
+// that no module loaded earlier has returned, and `aoki-*` loads before `expo-*`.
+apply plugin: 'expo-module-gradle-plugin'
 
 group = 'io.github.rockhounds.aoki.voicetranscription'
 version = '0.0.0'

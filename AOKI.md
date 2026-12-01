@@ -56,7 +56,7 @@ jj config set --repo aliases.sync '["util", "exec", "--", "bash", "-c", "exec \"
 ○ L4  feat(aoki): publish and self-update from rockhounds/aoki and @rockhounds/aoki
 ○ L5  feat(aoki): usage limits and history for Command Code, Factory Droid, and Devin
 ○ L6  feat(aoki): allow stateful t3_thread_send follow-ups and rebrand agent runtime prompts
-○ L7  build(aoki): configure independent iPhone Expo and EAS builds
+○ L7  build(aoki): configure independent iPhone and Android builds
 ○ L8  feat(swift-ios): native SwiftUI iOS client for Aoki
 ○ L9  chore(aoki): stamp unified version, upstream base, and generated i18n catalogs   ← main
 ```

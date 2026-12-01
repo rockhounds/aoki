@@ -22,7 +22,7 @@ Run `aoki` to open the web app, `aoki serve` for a headless server or [`aoki up`
 
 ### Intel Macs
 
-Use the [desktop app](https://github.com/rockhounds/aoki/releases). There is no standalone `aoki` binary for Intel Macs. To run a server from source, [set up Node and Vite+](https://github.com/pingdotgg/t3code/blob/main/docs/operations/00_development.md#first-checkout), then run:
+Use the [desktop app](https://github.com/rockhounds/aoki/releases). There is no standalone `aoki` binary for Intel Macs. To run a server from source, [set up Node and Vite+](https://github.com/rockhounds/aoki/blob/main/docs/operations/00_development.md#first-checkout), then run:
 
 ```sh
 git clone https://github.com/rockhounds/aoki
