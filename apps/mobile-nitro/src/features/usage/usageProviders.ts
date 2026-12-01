@@ -13,6 +13,9 @@ export const PROVIDER_ORDER: readonly UsageProviderKind[] = [
   "antigravity",
   "pi",
   "muse",
+  "commandCode",
+  "devin",
+  "factoryDroid",
 ];
 
 export function usageProviderKind(driver: string): UsageProviderKind | null {
@@ -29,4 +32,7 @@ export const PROVIDER_LABEL: Record<UsageProviderKind, string> = {
   antigravity: "Antigravity",
   pi: "Pi",
   muse: "Muse Code",
+  commandCode: "Command Code",
+  devin: "Devin",
+  factoryDroid: "Factory Droid",
 };

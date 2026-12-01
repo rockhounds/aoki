@@ -1780,10 +1780,25 @@ export function createServerEnvironmentAtoms<R, E>(
           readBaseInput.ifRevision !== undefined || base?.revision === undefined
             ? readBaseInput
             : { ...readBaseInput, ifRevision: base.revision };
-        const summary = hydrateUsageSummary(
-          yield* request(WS_METHODS.serverGetUsageSummary, readInput),
-          base,
+        const kept = base;
+        const read = request(WS_METHODS.serverGetUsageSummary, readInput).pipe(
+          Effect.map((reply) => ({ summary: hydrateUsageSummary(reply, kept), fresh: true })),
         );
+        const first = yield* kept === null
+          ? read
+          : read.pipe(
+              Effect.catchIf(
+                (error) => error._tag !== "EnvironmentAuthorizationError",
+                (error) =>
+                  Effect.logWarning("Could not refresh usage summary.").pipe(
+                    Effect.annotateLogs({ ...safeErrorLogAttributes(error) }),
+                    Effect.as({ summary: kept, fresh: false }),
+                  ),
+              ),
+            );
+        // A failed first read keeps the summary already showing, unless access was refused.
+        if (!first.fresh) return first.summary;
+        const summary = first.summary;
         if (settled(summary)) return summary;
         yield* emit(summary);
         const refreshInput: UsageSummaryInput =

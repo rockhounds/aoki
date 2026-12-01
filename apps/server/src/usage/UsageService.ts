@@ -108,17 +108,24 @@ const PERSISTED_SUMMARY_LIMIT = 6;
 const SUMMARY_DISK_CACHE_FILE_NAME = "usage-summary-cache-v1.json";
 const FILE_ROLLUP_CONTEXT_LIMIT = 2;
 
-const transcriptReaders = BUILT_IN_USAGE_DRIVERS.flatMap((driver) =>
-  driver.usage?.kind === "transcripts" ? [{ driver, reader: driver.usage }] : [],
+const usageReaders = BUILT_IN_USAGE_DRIVERS.flatMap((driver) =>
+  (driver.usage ? ("kind" in driver.usage ? [driver.usage] : driver.usage) : []).map((reader) => ({
+    driver,
+    reader,
+  })),
 );
 
-const scanReaders = BUILT_IN_USAGE_DRIVERS.flatMap((driver) =>
-  driver.usage?.kind === "scan" ? [{ driver, reader: driver.usage }] : [],
+const transcriptReaders = usageReaders.flatMap(({ driver, reader }) =>
+  reader.kind === "transcripts" ? [{ driver, reader }] : [],
+);
+
+const scanReaders = usageReaders.flatMap(({ driver, reader }) =>
+  reader.kind === "scan" ? [{ driver, reader }] : [],
 );
 
 const providerRateModels = new Map(
-  BUILT_IN_USAGE_DRIVERS.flatMap(({ usage }) =>
-    usage?.rateModel === undefined ? [] : [[usage.provider, usage.rateModel] as const],
+  usageReaders.flatMap(({ reader }) =>
+    reader.rateModel === undefined ? [] : [[reader.provider, reader.rateModel] as const],
   ),
 );
 
@@ -776,9 +783,7 @@ export const make = Effect.gen(function* () {
     settings: ServerSettingsValue,
   ) {
     const requests: Array<UsageAccessRequest> = [];
-    for (const driver of BUILT_IN_USAGE_DRIVERS) {
-      const reader = driver.usage;
-      if (reader === undefined) continue;
+    for (const { driver, reader } of usageReaders) {
       for (const instance of yield* usageInstances(driver, settings, "unasked")) {
         const paths =
           reader.kind === "transcripts"

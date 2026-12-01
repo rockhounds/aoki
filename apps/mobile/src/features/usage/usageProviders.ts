@@ -4,6 +4,7 @@ import {
   type UsageProviderKind,
 } from "@aoki/contracts";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
+import { AOKI_USAGE_PROVIDERS, AOKI_USAGE_PROVIDER_LABELS } from "./aokiUsageProviders";
 import { providerColors } from "./providerColors";
 
 export const PROVIDER_ORDER: readonly UsageProviderKind[] = [
@@ -15,6 +16,7 @@ export const PROVIDER_ORDER: readonly UsageProviderKind[] = [
   "antigravity",
   "pi",
   "muse",
+  ...AOKI_USAGE_PROVIDERS,
 ];
 
 export function usageProviderKind(driver: string): UsageProviderKind | null {
@@ -31,6 +33,7 @@ export const PROVIDER_LABEL: Record<UsageProviderKind, string> = {
   antigravity: "Antigravity",
   pi: "Pi",
   muse: "Muse Code",
+  ...AOKI_USAGE_PROVIDER_LABELS,
 };
 
 export function useProviderColors(): Record<UsageProviderKind, string> {
