@@ -5,10 +5,7 @@ import {
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import { parseScopedThreadKey, scopedThreadKey } from "@aoki/client-runtime/environment";
 import { createEnvironmentProjectAtoms } from "@aoki/client-runtime/state/projects";
-import {
-  createSteadyShellAtoms,
-  type EnvironmentProject,
-} from "@aoki/client-runtime/state/shell";
+import { createSteadyShellAtoms, type EnvironmentProject } from "@aoki/client-runtime/state/shell";
 import { createChildThreadApprovalsAtom } from "@aoki/client-runtime/state/thread-requests";
 import {
   createEnvironmentThreadDetailAtoms,
