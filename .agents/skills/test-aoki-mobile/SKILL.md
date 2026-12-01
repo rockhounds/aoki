@@ -1,21 +1,42 @@
 ---
 name: test-aoki-mobile
-description: Test Aoki's native iOS and Android app through its Device panel and returned AgentDevice command. Use for mobile verification, native-client builds, Metro launch, and mobile pairing against isolated development state.
+description: Test Aoki's native iOS and Android apps, including simulator verification and explicitly requested physical-device installs. Use for mobile verification, native-client builds, Metro launch, and mobile pairing.
 ---
 
 # Test Aoki Mobile
 
 Select the client before building. `apps/mobile` is React Native for iOS and Android. `apps/swift-ios` is the separate native SwiftUI iOS app. They have separate builds, identities, and pairing routes.
 
+## Physical iPhone installation
+
+An explicitly requested install on a user's physical iPhone is separate from
+the isolated simulator verification below. It does not require the Device panel
+or AgentDevice. Use the existing Mac and physical-device workflow when available;
+if the checkout is on another machine, transfer the exact requested source over
+an already authorized private route and verify it on the Mac before building.
+Do not push or expose a port just to transfer it. If no route is available,
+report the specific blocker rather than installing an older build.
+
+For React Native, use the self-contained Release and Personal Team instructions
+in [the mobile README](../../../apps/mobile/README.md). Preserve the installed
+app's bundle identifier and signing team when updating it, and verify the
+build's source, identity, version and successful installation on the phone.
+Do not uninstall the app or inspect its data container. Do not manually close
+or interact with it unless requested. An install does not by itself verify UI
+behavior; report those separately.
+
 ## Open the device
+
+For isolated mobile verification:
 
 Call `device_list`, then `device_open` with the selected host and device IDs.
 Aoki boots the device and shows its live stream in the Device panel. Follow its
 returned `quickStart`, using the exact `agentDevice.command` and all `targetArgs`
 on every operation. Use `device_screenshot` to inspect the screen.
 
-If Aoki device tools or the selected device are unavailable, report the blocker
-and stop verification. Do not install or switch to another automation system.
+If Aoki device tools or the selected simulator are unavailable, report the
+blocker and stop this verification. Do not switch to another automation system.
+This does not block a separately requested physical-device install.
 
 ## Use an isolated backend
 
