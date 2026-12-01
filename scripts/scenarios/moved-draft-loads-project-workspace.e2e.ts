@@ -1,6 +1,6 @@
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./aoki.ts";
 
 test(
   "A moved draft loads the workspace default of a project it has never opened",

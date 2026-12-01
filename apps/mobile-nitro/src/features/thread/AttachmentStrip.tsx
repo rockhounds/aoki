@@ -1,6 +1,6 @@
-import { wholeUploadPercent } from "@t3tools/client-runtime/upload-progress";
-import type { ChatAttachment, EnvironmentId } from "@t3tools/contracts";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
+import { wholeUploadPercent } from "@aoki/client-runtime/upload-progress";
+import type { ChatAttachment, EnvironmentId } from "@aoki/contracts";
+import { voiceMessageDuration } from "@aoki/shared/speech";
 import { msg } from "gt-i18n";
 import { Image, ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";
 import { ImageLoader } from "nitro-ui-renderer/hybrids";

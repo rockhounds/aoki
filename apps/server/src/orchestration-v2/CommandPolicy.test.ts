@@ -10,12 +10,12 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as Effect from "effect/Effect";
 
 import { ClaudeProviderCapabilities } from "./Adapters/ClaudeAdapter.ts";
 import { CodexProviderCapabilities } from "./Adapters/CodexAdapter.ts";
-import { CursorProviderCapabilities } from "@t3tools/provider-cursor/testing";
+import { CursorProviderCapabilities } from "@aoki/provider-cursor/testing";
 import * as CommandPolicy from "./CommandPolicy.ts";
 
 const commandId = CommandId.make("command-policy-test");

@@ -17,14 +17,14 @@ import {
   ProviderInstanceId,
   type ServerProvider,
   ThreadId,
-} from "@t3tools/contracts";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+} from "@aoki/contracts";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
 import {
   decodeProviderReplayNdjson,
   materializeReplayTranscriptWorkspace,
-} from "@t3tools/provider-testing/replayTranscript";
-import { checkpointWorkspace } from "@t3tools/provider-testing/replayWorkspace";
+} from "@aoki/provider-testing/replayTranscript";
+import { checkpointWorkspace } from "@aoki/provider-testing/replayWorkspace";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -155,7 +155,7 @@ describe("orchestrator MCP toolkit", () => {
       );
       const layerDatabase = SqlitePersistence.layerMemory.pipe(Layer.provide(NodeServices.layer));
       const layerConfig = ServerConfig.layerTest(process.cwd(), {
-        prefix: "t3-orchestrator-mcp-toolkit-",
+        prefix: "aoki-orchestrator-mcp-toolkit-",
       }).pipe(Layer.provide(NodeServices.layer));
       const layerSettings = ServerSettings.layerTest();
       const environmentId = EnvironmentId.make("environment:mcp-replay");

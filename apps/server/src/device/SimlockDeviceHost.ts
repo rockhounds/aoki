@@ -14,7 +14,7 @@ import {
   type ServerSettingsError,
   type SettingsSecretValue,
   type SimlockDeviceHostConfig,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
@@ -27,11 +27,11 @@ import * as Random from "effect/Random";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { truncate } from "@t3tools/shared/String";
-import type { NodeRuntimeUnavailableError } from "@t3tools/shared/nodeRuntime";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { truncate } from "@aoki/shared/String";
+import type { NodeRuntimeUnavailableError } from "@aoki/shared/nodeRuntime";
 
-import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@aoki/secret-provider-core/server/SecretResolver";
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import { requireSettingsSecret } from "../secrets/settingsSecretValue.ts";
@@ -196,7 +196,7 @@ export const resolveSimlockToken = Effect.fn("SimlockDeviceHost.resolveToken")(f
 export const describeGatewayFailure = (cause: unknown, gatewayUrl: string, tokenOwner: string) => {
   if (Cause.isTimeoutError(cause)) return `Could not reach the Simlock gateway at ${gatewayUrl}.`;
   if (!HttpClientError.isHttpClientError(cause))
-    return `The Simlock gateway at ${gatewayUrl} sent an answer T3 could not read.`;
+    return `The Simlock gateway at ${gatewayUrl} sent an answer Aoki could not read.`;
   if (cause.reason._tag === "StatusCodeError") {
     const status = cause.reason.response.status;
     return status === 401 || status === 403
@@ -205,7 +205,7 @@ export const describeGatewayFailure = (cause: unknown, gatewayUrl: string, token
   }
   return cause.reason._tag === "TransportError"
     ? `Could not reach the Simlock gateway at ${gatewayUrl}.`
-    : `The Simlock gateway at ${gatewayUrl} sent an answer T3 could not read.`;
+    : `The Simlock gateway at ${gatewayUrl} sent an answer Aoki could not read.`;
 };
 
 const decodeIdentity = Schema.decodeUnknownEffect(

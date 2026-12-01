@@ -15,12 +15,12 @@ import {
   type PullRequestActivity,
   type PullRequestRef,
   type RepositoryIdentity,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import type {
   ProviderChangeRequestDetail,
   ProviderChangeRequestStack,
-} from "@t3tools/source-control-core/server/PullRequestProvider";
-import { fakePullRequestProvider } from "@t3tools/source-control-testing/fakeSourceControlDriver";
+} from "@aoki/source-control-core/server/PullRequestProvider";
+import { fakePullRequestProvider } from "@aoki/source-control-testing/fakeSourceControlDriver";
 
 import * as ServerConfig from "../config.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
@@ -247,7 +247,7 @@ const makeService = (input: {
             : { worktreesDirectory: input.worktreesDirectory }),
         }),
       ),
-      Layer.provide(ServerConfig.layerTest(input.root, { prefix: "t3-review-guide-config-" })),
+      Layer.provide(ServerConfig.layerTest(input.root, { prefix: "aoki-review-guide-config-" })),
     );
     const context = yield* Layer.build(
       input.gitDriver === undefined

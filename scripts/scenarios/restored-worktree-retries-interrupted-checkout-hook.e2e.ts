@@ -1,6 +1,6 @@
 import * as NodeNet from "node:net";
-import { writeFakeCli } from "@t3tools/provider-testing/fakeCli";
-import { ThreadId } from "@t3tools/contracts";
+import { writeFakeCli } from "@aoki/provider-testing/fakeCli";
+import { ThreadId } from "@aoki/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,7 +9,7 @@ import * as Stream from "effect/Stream";
 
 import { T3_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 const decodeThread = Schema.decodeUnknownSync(
   Schema.fromJsonString(Schema.Struct({ threadId: ThreadId })),

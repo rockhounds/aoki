@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@t3tools/contracts";
-import { splitFilePathPosition } from "@t3tools/shared/fileLinks";
+import type { EnvironmentId } from "@aoki/contracts";
+import { splitFilePathPosition } from "@aoki/shared/fileLinks";
 import { type M, msg } from "gt-react";
 
 import type { MarkdownFileLinkMeta } from "../../markdown-links";

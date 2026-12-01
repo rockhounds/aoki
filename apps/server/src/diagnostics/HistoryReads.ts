@@ -3,9 +3,9 @@ import type {
   OrchestrationV2TurnItem,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts";
-import { makeAsyncRotatingFileSink } from "@t3tools/shared/logging";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+} from "@aoki/contracts";
+import { makeAsyncRotatingFileSink } from "@aoki/shared/logging";
+import * as NodeSqliteClient from "@aoki/shared/nodeSqliteClient";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -48,9 +48,12 @@ type Observe = (
       ]
 ) => void;
 
-export class HistoryReads extends Context.Reference<Observe | null>("t3/diagnostics/HistoryReads", {
-  defaultValue: () => null,
-}) {}
+export class HistoryReads extends Context.Reference<Observe | null>(
+  "aoki/diagnostics/HistoryReads",
+  {
+    defaultValue: () => null,
+  },
+) {}
 
 const age = (ms: number) => {
   const days = ms / 86_400_000;
@@ -95,7 +98,7 @@ const batch = () => ({
 });
 
 const encode = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
-const flag = Config.String("T3CODE_DEBUG_HISTORY_READS").pipe(Config.withDefault(""));
+const flag = Config.String("AOKI_DEBUG_HISTORY_READS").pipe(Config.withDefault(""));
 
 const make = Effect.gen(function* () {
   if ((yield* flag.parse(ConfigProvider.fromEnv())) !== "1") return null;

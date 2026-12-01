@@ -3,7 +3,7 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
+import * as KeyedLock from "@aoki/shared/KeyedLock";
 import { check, lock } from "proper-lockfile";
 import * as Effect from "effect/Effect";
 import * as Ref from "effect/Ref";
@@ -65,7 +65,7 @@ const withMachineLock = <A, E, R>(
     // A compromised lease rejects on release; the update has already finished by then.
     (release) => Effect.promise(() => release().catch(() => undefined)),
   ).pipe(
-    // oxlint-disable-next-line t3code/no-unbounded-retry -- lock wait: retries only while another server holds the update lock; ends when it is released or its lease goes stale
+    // oxlint-disable-next-line aoki/no-unbounded-retry -- lock wait: retries only while another server holds the update lock; ends when it is released or its lease goes stale
     Effect.retry({ while: (error) => error.held, schedule: Schedule.spaced("1 second") }),
     Effect.catch((error) =>
       Effect.logWarning("Could not lock provider update across servers", {
@@ -110,7 +110,7 @@ export const workLease = Effect.fn("providerMaintenanceCommandCoordinator.workLe
 });
 
 /**
- * Whether any T3 server on this machine, this one included, holds a live work lease. A missing
+ * Whether any Aoki server on this machine, this one included, holds a live work lease. A missing
  * directory means none has published work; a lease or directory that cannot be read counts as work.
  */
 export const machineHasWork = (directory = lockDirectory()) =>

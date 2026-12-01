@@ -4,9 +4,9 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProjectId, RunId, ThreadId } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
+import { ProjectId, RunId, ThreadId } from "@aoki/contracts";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import * as NetService from "@aoki/shared/Net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -129,7 +129,7 @@ it.effect("list includes delegated threads across pages and still leaves out sub
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { T3CODE_PORT: "3773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { AOKI_PORT: "3773" } })),
       ),
     ),
   ),
@@ -139,7 +139,7 @@ it.effect("list shows that a thread is waiting for an answer, not only that it i
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-thread-list-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-thread-list-" });
     yield* persistServerRuntimeState({
       path: path.join(baseDir, "userdata", "server-runtime.json"),
       state: yield* makePersistedServerRuntimeState({
@@ -211,7 +211,7 @@ it.effect("list shows that a thread is waiting for an answer, not only that it i
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { T3CODE_PORT: "3773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { AOKI_PORT: "3773" } })),
       ),
     ),
   ),
@@ -221,7 +221,7 @@ it.effect("send answers the question a thread waits on instead of queuing behind
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-thread-send-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-thread-send-" });
     yield* persistServerRuntimeState({
       path: path.join(baseDir, "userdata", "server-runtime.json"),
       state: yield* makePersistedServerRuntimeState({
@@ -278,7 +278,7 @@ it.effect("send answers the question a thread waits on instead of queuing behind
     }
     assert.strictEqual((yield* TestConsole.logLines).at(-1), "Answered.");
 
-    const unanswered = `Thread ${threadId} is waiting on a question this message does not answer. Answer it in T3 Code.`;
+    const unanswered = `Thread ${threadId} is waiting on a question this message does not answer. Answer it in Aoki.`;
     for (const { pending, message, detail } of [
       {
         pending: [
@@ -286,7 +286,7 @@ it.effect("send answers the question a thread waits on instead of queuing behind
           { id: "size", options: [] },
         ],
         message: "blue",
-        detail: `Thread ${threadId} is waiting on 2 questions. Answer them in T3 Code.`,
+        detail: `Thread ${threadId} is waiting on 2 questions. Answer them in Aoki.`,
       },
       { pending: [fixed], message: "red", detail: unanswered },
       { pending: [fixed], message: "blue ", detail: unanswered },
@@ -312,7 +312,7 @@ it.effect("send answers the question a thread waits on instead of queuing behind
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { T3CODE_PORT: "3773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { AOKI_PORT: "3773" } })),
       ),
     ),
   ),
@@ -449,7 +449,7 @@ it.effect(
           NodeServices.layer,
           NodeCrypto.layer,
           NetService.layer,
-          ConfigProvider.layer(ConfigProvider.fromEnv({ env: { T3CODE_PORT: "3773" } })),
+          ConfigProvider.layer(ConfigProvider.fromEnv({ env: { AOKI_PORT: "3773" } })),
         ),
       ),
     ),
@@ -635,7 +635,7 @@ it.effect("configure sets the model, then prints what the thread now uses", () =
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-thread-configure-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-thread-configure-" });
     yield* persistServerRuntimeState({
       path: path.join(baseDir, "userdata", "server-runtime.json"),
       state: yield* makePersistedServerRuntimeState({
@@ -694,7 +694,7 @@ it.effect("configure sets the model, then prints what the thread now uses", () =
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { T3CODE_PORT: "3773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { AOKI_PORT: "3773" } })),
       ),
     ),
   ),

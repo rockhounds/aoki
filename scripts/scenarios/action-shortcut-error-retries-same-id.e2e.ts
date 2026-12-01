@@ -1,11 +1,11 @@
 /// <reference lib="dom" />
-import { WS_METHODS, type ServerSettings } from "@t3tools/contracts";
+import { WS_METHODS, type ServerSettings } from "@aoki/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 function matchingActions(settings: ServerSettings) {
   return Object.values(settings.projectSettingsOverrides)

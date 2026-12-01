@@ -1,8 +1,8 @@
 import * as NodeNet from "node:net";
 
 import { it as effectIt } from "@effect/vitest";
-import { ThreadId, type DiscoveredLocalServer } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { ThreadId, type DiscoveredLocalServer } from "@aoki/contracts";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -771,7 +771,7 @@ effectIt.effect.each(["linux", "darwin"] as const)(
   },
 );
 
-// https://github.com/pingdotgg/t3code/issues/51779
+// https://github.com/pingdotgg/aoki/issues/51779
 effectIt.effect.each(["linux", "darwin"] as const)(
   "does not list loopback ports of stdio MCP servers the agent CLI runs on %s",
   (platform) => {

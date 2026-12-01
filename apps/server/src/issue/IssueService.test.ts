@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@aoki/shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -11,20 +11,20 @@ import {
   SourceControlProviderKind,
   type OrchestrationProjectShell,
   type ProjectId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import {
   IssueTrackerError,
   type IssueTrackerApi,
   type StandaloneIssueTrackerApi,
   type TrackerIssueDetail,
-} from "@t3tools/source-control-core/server/IssueTracker";
-import { IssueTrackerAccount } from "@t3tools/source-control-core/server/IssueTrackerHost";
+} from "@aoki/source-control-core/server/IssueTracker";
+import { IssueTrackerAccount } from "@aoki/source-control-core/server/IssueTrackerHost";
 
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
 import IssueTrackerBindingsMigration from "../persistence/Migrations/097_IssueTrackerBindings.ts";
 import IssueTrackerAdditionalScopesMigration from "../persistence/Migrations/103_IssueTrackerAdditionalScopes.ts";
 import IssueTrackerAccountsMigration from "../persistence/Migrations/109_IssueTrackerAccounts.ts";
-import { normalizeGitRemoteUrl } from "@t3tools/shared/git";
+import { normalizeGitRemoteUrl } from "@aoki/shared/git";
 
 import * as ProjectService from "../project/ProjectService.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";

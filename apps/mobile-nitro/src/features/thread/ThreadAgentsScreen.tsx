@@ -1,18 +1,18 @@
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import { offersLinkedEnvironments } from "@aoki/client-runtime/link-request";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
 import {
   deriveWorkflowGroups,
   projectedSubagentsToRuntime,
   type SubagentWorkflowGroup,
-} from "@t3tools/client-runtime/state/subagentRuntime";
+} from "@aoki/client-runtime/state/subagentRuntime";
 import {
   deriveThreadSubagentsOverview,
   hasAnyThreadSubagents,
   type SubagentThreadTarget,
   subagentThreadTarget,
   type ThreadSubagentOverviewRow,
-} from "@t3tools/client-runtime/state/thread-subagents";
+} from "@aoki/client-runtime/state/thread-subagents";
 import type {
   EnvironmentId,
   OrchestrationV2Subagent,
@@ -20,7 +20,7 @@ import type {
   OrchestrationV2ThreadShell,
   ScopedThreadRef,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as DateTime from "effect/DateTime";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg, part, plural } from "gt-i18n";

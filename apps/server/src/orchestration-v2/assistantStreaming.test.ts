@@ -1,5 +1,5 @@
-import { MessageId, ProviderDriverKind, ThreadId } from "@t3tools/contracts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import { MessageId, ProviderDriverKind, ThreadId } from "@aoki/contracts";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
 import { assert, it } from "vite-plus/test";
 import { makeAssistantStreamingFilter } from "./assistantStreaming.ts";

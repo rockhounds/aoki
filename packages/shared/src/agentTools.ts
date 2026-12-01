@@ -1,4 +1,4 @@
-import type { ServerSettings, ThreadToolOverrides } from "@t3tools/contracts";
+import type { ServerSettings, ThreadToolOverrides } from "@aoki/contracts";
 
 import { mergeProjectDisabledSkills } from "./projectSettings.ts";
 
@@ -10,7 +10,7 @@ export function isSkillDisabled(disabledSkills: ReadonlyArray<string>, name: str
 }
 
 /** Whether T3 itself gives agents a server named `name`, on the environment or in any project. */
-export function isT3McpServer(
+export function isAokiMcpServer(
   settings: Pick<ServerSettings, "mcpServers" | "projectSettingsOverrides">,
   name: string,
 ): boolean {
@@ -33,7 +33,7 @@ export function isAgentMcpServerOff(
   >,
   name: string,
 ): boolean {
-  return settings.disabledAgentMcpServers.includes(name) && !isT3McpServer(settings, name);
+  return settings.disabledAgentMcpServers.includes(name) && !isAokiMcpServer(settings, name);
 }
 
 function switchesEqual(

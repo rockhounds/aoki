@@ -4,7 +4,7 @@ import {
   type AuthEnvironmentScope,
   type DpopFailureReason,
   ORCHESTRATION_PROTOCOL_VERSION,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -51,7 +51,7 @@ const layerClientPresentation = Layer.succeed(
   ClientCapabilities.ClientPresentation,
   ClientCapabilities.ClientPresentation.of({
     metadata: {
-      label: "T3 Code Test",
+      label: "Aoki Test",
       deviceType: "desktop",
       os: "Test OS",
     },
@@ -291,7 +291,7 @@ describe("connection onboarding", () => {
       const tokenParams = new URLSearchParams(tokenBody);
       expect(tokenParams.get("subject_token")).toBe("pairing-token");
       expect(tokenParams.has("scope")).toBe(false);
-      expect(tokenParams.get("client_label")).toBe("T3 Code Test");
+      expect(tokenParams.get("client_label")).toBe("Aoki Test");
       expect(tokenParams.get("client_device_type")).toBe("desktop");
       expect(tokenParams.get("client_os")).toBe("Test OS");
     }),
@@ -917,7 +917,7 @@ describe("pairing directly over T3 Connect", () => {
       const registered: Array<ConnectionRegistration> = [];
       const error = yield* run({ calls, registered, sessionKeyPairing: false }).pipe(Effect.flip);
 
-      expect(error.message).toContain("Update T3 Code");
+      expect(error.message).toContain("Update Aoki");
       expect(calls).toEqual([]);
       expect(registered).toEqual([]);
     }),

@@ -1,6 +1,6 @@
-import { isActiveSubagentStatus } from "@t3tools/client-runtime/state/subagentRuntime";
-import type { OrchestrationV2Subagent } from "@t3tools/contracts";
-import { formatDuration, formatLiveDuration } from "@t3tools/shared/orchestrationTimingCopy";
+import { isActiveSubagentStatus } from "@aoki/client-runtime/state/subagentRuntime";
+import type { OrchestrationV2Subagent } from "@aoki/contracts";
+import { formatDuration, formatLiveDuration } from "@aoki/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 
 import { mSource } from "gt-react-native";

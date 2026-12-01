@@ -1,8 +1,8 @@
-import { type RemoteOpenTarget } from "@t3tools/contracts";
-import { isLocalLoopbackHost, isTailnetHost } from "@t3tools/shared/hostClassification";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
-import { readTailscaleSshEnabled, readTailscaleStatus } from "@t3tools/tailscale";
+import { type RemoteOpenTarget } from "@aoki/contracts";
+import { isLocalLoopbackHost, isTailnetHost } from "@aoki/shared/hostClassification";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import * as NetService from "@aoki/shared/Net";
+import { readTailscaleSshEnabled, readTailscaleStatus } from "@aoki/tailscale";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -22,7 +22,7 @@ export class RemoteOpenTargets extends Context.Service<
     /** Waits for an expired value's refresh instead of answering stale. */
     readonly resolveSettledTargets: () => Effect.Effect<ReadonlyArray<RemoteOpenTarget>>;
   }
->()("t3/environment/RemoteOpenTargets") {}
+>()("aoki/environment/RemoteOpenTargets") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

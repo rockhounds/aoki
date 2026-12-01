@@ -1,5 +1,5 @@
-import { ProviderDriverKind } from "@t3tools/contracts";
-import { defineProviderClient } from "@t3tools/provider-core/client";
+import { ProviderDriverKind } from "@aoki/contracts";
+import { defineProviderClient } from "@aoki/provider-core/client";
 
 import { OpenCodeSettings } from "./settings.ts";
 

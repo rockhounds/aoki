@@ -1,11 +1,11 @@
-import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@t3tools/contracts";
-import { expandHomePath } from "@t3tools/shared/fileLinks";
+import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@aoki/contracts";
+import { expandHomePath } from "@aoki/shared/fileLinks";
 import {
   isAbsolutePath,
   isNetworkPath,
   isWindowsAbsolutePath,
   resolveWorkspaceFilePath,
-} from "@t3tools/shared/path";
+} from "@aoki/shared/path";
 
 export const WORKSPACE_BASENAME_LOOKUP_LIMIT = 25;
 

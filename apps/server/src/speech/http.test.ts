@@ -1,4 +1,4 @@
-import { encodeSpeechPcmRequest } from "@t3tools/shared/speech";
+import { encodeSpeechPcmRequest } from "@aoki/shared/speech";
 // oxlint-disable effecttsgo/global-fetch-in-effect -- real HTTP streaming boundary test.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
@@ -21,7 +21,7 @@ import {
   EnvironmentAuthenticatedPrincipal,
   type EnvironmentSpeechModel,
   EnvironmentVoiceHttpApi,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
@@ -134,7 +134,7 @@ const makeSpeechService = (overrides: Partial<SpeechService.SpeechService["Servi
     }),
   );
 
-const serverConfigLayer = ServerConfig.layerTest(process.cwd(), { prefix: "t3-speech-http-" });
+const serverConfigLayer = ServerConfig.layerTest(process.cwd(), { prefix: "aoki-speech-http-" });
 const serverSettingsLayer = ServerSettings.ServerSettingsService.layerTest();
 const baseDependencies = Layer.mergeAll(
   ProviderRegistry.layerEmpty,

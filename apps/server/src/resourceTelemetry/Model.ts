@@ -8,9 +8,9 @@ import type {
   ResourceTelemetryAggregate,
   ResourceTelemetryProcess,
   ResourceTelemetryProcessCategory,
-} from "@t3tools/contracts";
-import { ThreadId } from "@t3tools/contracts";
-import type { AgentProcess } from "@t3tools/shared/AgentScope";
+} from "@aoki/contracts";
+import { ThreadId } from "@aoki/contracts";
+import type { AgentProcess } from "@aoki/shared/AgentScope";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 

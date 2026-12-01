@@ -1,4 +1,4 @@
-import type { ModelSelection, ServerProvider } from "@t3tools/contracts";
+import type { ModelSelection, ServerProvider } from "@aoki/contracts";
 
 import type { EnvironmentThreadShell } from "./models.ts";
 

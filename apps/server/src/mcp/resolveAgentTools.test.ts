@@ -4,8 +4,8 @@ import {
   ProviderInstanceId,
   type ServerProvider,
   type ServerSettings,
-} from "@t3tools/contracts";
-import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
+} from "@aoki/contracts";
+import { isAgentMcpServerOff } from "@aoki/shared/agentTools";
 import { describe, expect, it } from "vite-plus/test";
 
 import { listAgentTools, resolveAgentTools } from "./resolveAgentTools.ts";
@@ -94,7 +94,7 @@ describe("listAgentTools", () => {
 });
 
 describe("resolveAgentTools", () => {
-  it("turns off only the agents' own servers, never one T3 gives them", () => {
+  it("turns off only the agents' own servers, never one Aoki gives them", () => {
     const off = { ...settings, disabledAgentMcpServers: ["figma", "docs", "tracker", "figma"] };
     const tools = resolveAgentTools(off, projectId);
     expect(tools.disabledAgentMcpServers).toEqual(["figma"]);

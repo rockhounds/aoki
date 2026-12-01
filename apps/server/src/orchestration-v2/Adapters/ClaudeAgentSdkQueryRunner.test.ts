@@ -7,7 +7,7 @@ import * as NodePath from "node:path";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderSessionId, ThreadId } from "@t3tools/contracts";
+import { ProviderSessionId, ThreadId } from "@aoki/contracts";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Deferred from "effect/Deferred";
@@ -18,11 +18,11 @@ import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { AgentScope } from "@t3tools/shared/AgentScope";
-import { ProviderEventLoggers } from "@t3tools/provider-core/server/ProviderEventLoggers";
-import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import { signalProcessGroup } from "@t3tools/provider-core/server/processGroup";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { AgentScope } from "@aoki/shared/AgentScope";
+import { ProviderEventLoggers } from "@aoki/provider-core/server/ProviderEventLoggers";
+import { makeProviderFailure } from "@aoki/provider-core/server/failure";
+import { signalProcessGroup } from "@aoki/provider-core/server/processGroup";
 import * as PortScanner from "../../preview/PortScanner.ts";
 import {
   ClaudeAgentSdkQueryRunner,
@@ -217,7 +217,7 @@ it.effect(
       const secondRegistration = async (servers: Record<string, ClaudeSdk.McpServerConfig>) => {
         secondRegistrationCalls.push(servers);
         return {
-          added: ["tracker", "offline", "t3-code"],
+          added: ["tracker", "offline", "aoki-code"],
           removed: [],
           errors: { offline: "connection timed out" },
         };
@@ -474,7 +474,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
               Layer.succeed(AgentScope, {
                 ...AgentScope.defaultValue(),
                 wrap: ({ command, args }) =>
-                  Effect.succeed({ command, args, unit: "t3code-claude-test.scope" }),
+                  Effect.succeed({ command, args, unit: "aoki-claude-test.scope" }),
                 stop: (unit) => Deferred.succeed(stopped, unit).pipe(Effect.asVoid),
               }),
             ),
@@ -484,7 +484,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
       yield* Effect.promise(() => leftoverStarted);
       yield* session.close;
       yield* Effect.promise(() => leftoverStopped);
-      assert.strictEqual(yield* Deferred.await(stopped), "t3code-claude-test.scope");
+      assert.strictEqual(yield* Deferred.await(stopped), "aoki-claude-test.scope");
     }),
   );
 
@@ -633,7 +633,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("Claude CLI pro
 
   it.effect("spares LaunchServices .app bundles but still stops other marked macOS jobs", () =>
     Effect.gen(function* () {
-      const marker = "T3CODE_CLAUDE_CLI=cli-test-id";
+      const marker = "AOKI_CLAUDE_CLI=cli-test-id";
       const rows = [
         processRow(4728, 1, 10),
         processRow(4729, 4728, 11),

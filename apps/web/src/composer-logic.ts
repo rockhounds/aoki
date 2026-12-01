@@ -1,20 +1,16 @@
-import type { ClientSettings } from "@t3tools/contracts/settings";
-import type {
-  AssistantCitation,
-  EnvironmentId,
-  ResolvedKeybindingsConfig,
-} from "@t3tools/contracts";
-import type { ComposerPathSearchTarget } from "@t3tools/client-runtime/state/threads";
+import type { ClientSettings } from "@aoki/contracts/settings";
+import type { AssistantCitation, EnvironmentId, ResolvedKeybindingsConfig } from "@aoki/contracts";
+import type { ComposerPathSearchTarget } from "@aoki/client-runtime/state/threads";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@t3tools/shared/assistantCitations";
+} from "@aoki/shared/assistantCitations";
 import {
   detectComposerPullRequestTrigger,
   detectComposerPathTrigger,
   detectComposerSkillTrigger,
   isPathWord,
-} from "@t3tools/shared/composerTrigger";
+} from "@aoki/shared/composerTrigger";
 import {
   splitPromptIntoComposerSegments,
   type ComposerPromptSegment,
@@ -343,4 +339,4 @@ export function extendReplacementRangeForTrailingSpace(
   return text[rangeEnd] === " " ? rangeEnd + 1 : rangeEnd;
 }
 
-export { replaceTextRange } from "@t3tools/shared/composerTrigger";
+export { replaceTextRange } from "@aoki/shared/composerTrigger";

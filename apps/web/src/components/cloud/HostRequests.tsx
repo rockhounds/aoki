@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 import {
   hostRequestObservedLabel,
   verifiedHostRequestCode,
   type HostRequestDecision,
-} from "@t3tools/client-runtime/relay";
+} from "@aoki/client-runtime/relay";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { RelayHostRequest } from "@t3tools/contracts/relay";
+} from "@aoki/client-runtime/state/runtime";
+import type { RelayHostRequest } from "@aoki/contracts/relay";
 import { MonitorSmartphoneIcon } from "lucide-react";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
@@ -25,7 +25,7 @@ import { ClerkUserProfileRow } from "../clerk/ClerkUserProfilePage";
 import { Button } from "../ui/button";
 import { toastManager } from "../ui/toast";
 
-/** Machines asking to join this account through `t3 connect --for`. Hidden when there are none. */
+/** Machines asking to join this account through `aoki connect --for`. Hidden when there are none. */
 export function T3ConnectHostRequests() {
   const gt = useGT();
   const m = useMessages();
@@ -52,8 +52,8 @@ export function T3ConnectHostRequests() {
   const list = requests.data ?? [];
   if (list.length === 0 && !requests.error) return null;
   return (
-    <section className="border-t py-4" aria-labelledby="t3-connect-host-requests">
-      <h3 id="t3-connect-host-requests" className="text-sm font-medium text-foreground">
+    <section className="border-t py-4" aria-labelledby="aoki-connect-host-requests">
+      <h3 id="aoki-connect-host-requests" className="text-sm font-medium text-foreground">
         <T>Machines waiting to join</T>
       </h3>
       {requests.error ? (
@@ -80,8 +80,7 @@ export function T3ConnectHostRequests() {
                   <h4 className="truncate text-sm font-medium text-foreground">{hostName}</h4>
                   <p className="mt-1">
                     <T>
-                      Reported: <Var>{platform}</Var> <Var>{arch}</Var>, T3 Code{" "}
-                      <Var>{version}</Var>
+                      Reported: <Var>{platform}</Var> <Var>{arch}</Var>, Aoki <Var>{version}</Var>
                     </T>
                   </p>
                   {observed ? (

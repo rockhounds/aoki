@@ -18,7 +18,7 @@ import {
   ThreadId,
   type ThreadPullRequestLink,
   TurnItemId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -67,7 +67,7 @@ const emptyDispatchResult: Orchestrator.OrchestratorV2DispatchResult = {
 };
 
 const layerBase = McpToolkitSupport.makeMcpTestBaseLayer({
-  prefix: "t3-mcp-activity-test-",
+  prefix: "aoki-mcp-activity-test-",
   name: "mcp-activity-test",
   environmentDescriptor,
 });
@@ -810,7 +810,7 @@ it.layer(layerBase)("OrchestratorMcpService activity", (it) => {
             thread: undefined,
             client: {
               sessionId: "laptop",
-              label: "T3 Code · laptop",
+              label: "Aoki · laptop",
               access: "auto",
               linked: true,
             },

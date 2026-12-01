@@ -30,9 +30,9 @@ function sidebarFromReadme() {
 }
 
 export default defineConfig({
-  title: "T3 Code Docs",
+  title: "Aoki Docs",
   description:
-    "How to install, use, and run T3 Code, the open-source control plane for coding agents.",
+    "How to install, use, and run Aoki, the open-source control plane for coding agents.",
   logo: { image: "/logo.svg", text: "Code", href: "https://t3.codes" },
   github: { owner: "pingdotgg", repo: "t3code", dir: "apps/docs" },
   theme: { mode: "dark", toggle: false },
@@ -56,7 +56,7 @@ export default defineConfig({
       },
       {
         label: "Android app",
-        href: "https://play.google.com/store/apps/details?id=com.t3tools.t3code",
+        href: "https://play.google.com/store/apps/details?id=io.github.rockhounds.aoki",
       },
       { label: "Terms", href: "https://t3.codes/terms-of-service" },
       { label: "Privacy", href: "https://t3.codes/privacy-policy" },
