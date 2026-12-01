@@ -42,6 +42,9 @@ describe("buildPeriodColumns", () => {
       { provider: "antigravity", value: 0 },
       { provider: "pi", value: 5 },
       { provider: "muse", value: 7 },
+      { provider: "commandCode", value: 0 },
+      { provider: "devin", value: 0 },
+      { provider: "factoryDroid", value: 0 },
     ]);
   });
 });

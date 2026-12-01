@@ -1,4 +1,5 @@
-import type { UsageProviderKind } from "@t3tools/contracts";
+import type { UsageProviderKind } from "@aoki/contracts";
+import { AOKI_USAGE_PROVIDER_COLORS } from "./aokiUsageProviders";
 
 export function providerColors(scheme: "light" | "dark"): Record<UsageProviderKind, string> {
   return {
@@ -10,5 +11,6 @@ export function providerColors(scheme: "light" | "dark"): Record<UsageProviderKi
     antigravity: "#8c7bd1",
     pi: "#4d9f8a",
     muse: "#0866ff",
+    ...AOKI_USAGE_PROVIDER_COLORS,
   };
 }
