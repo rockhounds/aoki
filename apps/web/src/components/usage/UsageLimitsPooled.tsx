@@ -696,6 +696,10 @@ function PoolWindowCard({
 
 type ExternalUsageLink = ReturnType<typeof collectExternalUsageLinks>[number];
 
+function externalLinkMatchesPool(link: ExternalUsageLink, pool: LimitPool): boolean {
+  return link.driver === pool.driver && link.agent === pool.agent?.key;
+}
+
 function ExternalUsageMessage({ link }: { readonly link: ExternalUsageLink }) {
   return link.url === CHATGPT_USAGE_URL ? (
     <T>
@@ -762,7 +766,7 @@ function PoolSection({
   readonly links: readonly ExternalUsageLink[];
 }) {
   const color = barColor(pool.driver);
-  const label = providerClients.get(pool.driver)?.label ?? String(pool.driver);
+  const label = pool.agent?.name ?? providerClients.get(pool.driver)?.label ?? String(pool.driver);
   const windows = displayLimitWindows(pool);
   const m = useMessages();
   return (
@@ -772,6 +776,7 @@ function PoolSection({
           <ProviderInstanceIcon
             driverKind={pool.driver}
             displayName={label}
+            acpRegistryIconUrl={pool.agent?.iconUrl}
             indicatorBackground="var(--background)"
             className="size-5"
             iconClassName="size-4 text-foreground/80"
@@ -779,7 +784,7 @@ function PoolSection({
           {label}
         </h2>
         {links.map((link) => (
-          <ExternalUsageInfo key={`${link.driver}:${link.url}`} link={link} />
+          <ExternalUsageInfo key={`${link.driver}:${link.agent ?? ""}:${link.url}`} link={link} />
         ))}
       </div>
       {windows.map((window) => {
@@ -817,7 +822,7 @@ export function UsageLimitsPooled({
   const notices = collectLimitNotices(presentations, m);
   const externalLinks = collectExternalUsageLinks(presentations, m);
   const unplacedLinks = externalLinks.filter(
-    (link) => !pools.some((pool) => pool.driver === link.driver),
+    (link) => !pools.some((pool) => externalLinkMatchesPool(link, pool)),
   );
   return (
     <div className="flex flex-col gap-8">
@@ -831,11 +836,11 @@ export function UsageLimitsPooled({
       ) : null}
       <SegmentPopoverContext value={segmentPopover}>
         {pools.map((pool) => (
-          <Fragment key={pool.driver}>
+          <Fragment key={pool.key}>
             <PoolSection
               pool={pool}
               now={now}
-              links={externalLinks.filter((link) => link.driver === pool.driver)}
+              links={externalLinks.filter((link) => externalLinkMatchesPool(link, pool))}
             />
           </Fragment>
         ))}
@@ -883,7 +888,7 @@ export function UsageLimitsPooled({
       ))}
       {unplacedLinks.map((link) => (
         <section
-          key={`${link.driver}:${link.url}`}
+          key={`${link.driver}:${link.agent ?? ""}:${link.url}`}
           className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4"
         >
           <div className="flex min-w-0 flex-1 items-center gap-3">

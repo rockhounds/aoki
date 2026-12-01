@@ -862,6 +862,25 @@ describe("AcpAdapter", () => {
       }).pipe(Effect.provide(layerTest)),
   );
 
+  it("keeps the Command Code quota reset without treating transient 429s as plan limits", () => {
+    const resetAt = "2026-12-15T07:31:24.935Z";
+    const failure = (message: string, agent = "command-code") =>
+      acpRegistryPromptFailure(
+        agent,
+        new EffectAcpErrors.AcpRequestError({
+          code: -32603,
+          errorMessage: `POST /v1/generate → 429 error: ${message}`,
+        }),
+      );
+    const quota = "You've reached your weekly usage limit for your plan.";
+    const limited = failure(`${quota} Your limit resets at ${resetAt}. Please wait.`);
+    assert.equal(limited.class, "usage_limit");
+    assert.equal(limited.resetAt, resetAt);
+    assert.equal(failure(quota).resetAt, undefined);
+    assert.equal(failure("Too many requests.").class, "provider_error");
+    assert.equal(failure(quota, "other").class, "provider_error");
+  });
+
   it.effect("projects Mistral retry notices and their failed outcome", () =>
     Effect.gen(function* () {
       const acp = yield* openAcpHarness({

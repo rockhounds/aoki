@@ -663,7 +663,7 @@ export function useUsageLimitBlocks(props: {
     }
     for (const link of externalLinks) {
       blocks.push({
-        key: `limits:link:${link.driver}:${link.url}`,
+        key: `limits:link:${link.driver}:${link.agent ?? ""}:${link.url}`,
         signature: JSON.stringify(link),
         node: <ExternalUsageLinkCard link={link} />,
       });
