@@ -1,5 +1,8 @@
 # SwiftUI mobile
 
+The SwiftUI app is deprecated. Use [Aoki’s React Native app](../../apps/mobile/README.md)
+for new features and fixes. Pair your computer again there. Your threads stay on your computer.
+
 The native SwiftUI app connects to one or more Aoki computers. Each server owns the settled
 state of its threads. Change automatic settlement in an environment's connection details.
 These user preferences also apply to other connected environments that support them. Offline

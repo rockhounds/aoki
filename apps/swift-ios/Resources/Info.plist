@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AOKIUpstreamVersion</key>
+	<string>$(AOKI_UPSTREAM_VERSION)</string>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).refresh</string>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>Aoki Routes</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(AOKI_URL_SCHEME)</string>
+				<string>t3-thread</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>T3ConnectClerkJWTTemplate</key>
+	<string>$(AOKI_CLERK_JWT_TEMPLATE)</string>
+	<key>T3ConnectClerkPublishableKey</key>
+	<string>$(AOKI_CLERK_PUBLISHABLE_KEY)</string>
+	<key>T3ConnectRelayHTTPURL</key>
+	<string>$(AOKI_RELAY_URL)</string>
+	<key>AokiGitCommit</key>
+	<string>$(T3_GIT_COMMIT)</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
+</dict>
+</plist>
