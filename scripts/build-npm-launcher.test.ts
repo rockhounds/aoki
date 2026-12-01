@@ -131,7 +131,7 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
         const manifest = yield* decodeManifest(
           yield* fs.readFileString(path.join(output.packageDir, "package.json")),
         );
-        assert.equal(manifest.name, "t3");
+        assert.equal(manifest.name, "@rockhounds/aoki");
         assert.equal(manifest.version, VERSION);
         assert.deepStrictEqual(manifest.bin, { aoki: "./bin/aoki.mjs" });
         assert.isUndefined(manifest.dependencies);
@@ -164,10 +164,10 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
         });
         assert.equal(first.stdout.trim(), `stub serve a b launcher=${launcher}`, first.stderr);
         assert.equal(first.exitCode, 7);
-        assert.deepStrictEqual(
-          (yield* fs.readFileString(env.T3CODE_TEST_CALLS)).trim().split("\n"),
-          ["--version|", `serve a b|${launcher}`],
-        );
+        assert.deepStrictEqual((yield* fs.readFileString(env.AOKI_TEST_CALLS)).trim().split("\n"), [
+          "--version|",
+          `serve a b|${launcher}`,
+        ]);
         const versionDir = path.join(home, "runtime/versions", VERSION);
         assert.equal(
           (yield* fs.readFileString(path.join(versionDir, ".install-complete"))).trim(),
@@ -183,10 +183,11 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
         const second = yield* run(process.execPath, [launcher, "--version"], { cwd: root, env });
         assert.equal(second.exitCode, 0);
         assert.equal(release.requests.length, requestsAfterFirst);
-        assert.deepStrictEqual(
-          (yield* fs.readFileString(env.T3CODE_TEST_CALLS)).trim().split("\n"),
-          ["--version|", `serve a b|${launcher}`, `--version|${launcher}`],
-        );
+        assert.deepStrictEqual((yield* fs.readFileString(env.AOKI_TEST_CALLS)).trim().split("\n"), [
+          "--version|",
+          `serve a b|${launcher}`,
+          `--version|${launcher}`,
+        ]);
 
         yield* fs.writeFileString(path.join(versionDir, "aoki"), "#!/aoki-test-missing-loader\n");
         for (const _attempt of [1, 2]) {
@@ -242,7 +243,10 @@ it.layer(NodeServices.layer)("build-npm-launcher", (it) => {
         yield* fs.makeDirectory(staleDir, { recursive: true });
         yield* fs.writeFileString(path.join(staleDir, "aoki"), "");
         yield* fs.makeDirectory(peerDir);
-        yield* fs.writeFileString(path.join(peerDir, "t3"), '#!/bin/sh\necho "peer $*"\nexit 7\n');
+        yield* fs.writeFileString(
+          path.join(peerDir, "aoki"),
+          '#!/bin/sh\necho "peer $*"\nexit 7\n',
+        );
         yield* fs.chmod(path.join(peerDir, "aoki"), 0o755);
         yield* fs.writeFileString(path.join(peerDir, ".install-complete"), `${VERSION}\n`);
         yield* fs.writeFileString(path.join(peerDir, "sidecar"), "peer sidecar");
@@ -343,7 +347,7 @@ fs.readFileSync = (file, ...rest) => {
         );
 
         // A surviving marker alone cannot make a missing executable runnable.
-        yield* fs.remove(path.join(staleOnlyDir, "t3"));
+        yield* fs.remove(path.join(staleOnlyDir, "aoki"));
         const repaired = yield* run(process.execPath, [launcher, "--version"], {
           cwd: root,
           env: { ...env, AOKI_HOME: staleOnlyHome },

@@ -22069,12 +22069,12 @@
       "status",
       "select",
       {
-        "completed": "已撰写 T3 反馈",
-        "declined": "已拒绝撰写 T3 反馈",
-        "failed": "撰写 T3 反馈失败",
-        "inProgress": "正在撰写 T3 反馈",
-        "other": "正在撰写 T3 反馈",
-        "stopped": "已停止撰写 T3 反馈"
+        "completed": "已撰写 Aoki 反馈",
+        "declined": "已拒绝撰写 Aoki 反馈",
+        "failed": "撰写 Aoki 反馈失败",
+        "inProgress": "正在撰写 Aoki 反馈",
+        "other": "正在撰写 Aoki 反馈",
+        "stopped": "已停止撰写 Aoki 反馈"
       }
     ]
   ],
@@ -22101,12 +22101,12 @@
       "status",
       "select",
       {
-        "completed": "已搜索 T3 工具",
-        "declined": "已拒绝搜索 T3 工具",
-        "failed": "搜索 T3 工具失败",
-        "inProgress": "正在搜索 T3 工具",
-        "other": "正在搜索 T3 工具",
-        "stopped": "已停止搜索 T3 工具"
+        "completed": "已搜索 Aoki 工具",
+        "declined": "已拒绝搜索 Aoki 工具",
+        "failed": "搜索 Aoki 工具失败",
+        "inProgress": "正在搜索 Aoki 工具",
+        "other": "正在搜索 Aoki 工具",
+        "stopped": "已停止搜索 Aoki 工具"
       }
     ]
   ],

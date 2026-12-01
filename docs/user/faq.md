@@ -39,7 +39,7 @@ Your agents run wherever the Aoki server runs (desktop, server, or VPS). Run `ao
 
 ## How do I use Aoki on my phone?
 
-Install the [iOS](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=io.github.rockhounds.aoki) app and connect it to your computer with T3 Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
+[Build the Aoki mobile app](https://github.com/rockhounds/aoki/blob/main/apps/mobile/README.md) and connect it to your computer with T3 Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
 
 ## Why does T3 Connect keep disconnecting?
 
