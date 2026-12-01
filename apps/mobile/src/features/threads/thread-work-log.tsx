@@ -75,7 +75,7 @@ import {
 } from "@aoki/client-runtime/work-log/command-label";
 
 import { AppText as Text, type AppTextProps } from "../../components/ui/AppText";
-import { AokiWordmark } from "../../components/AokiWordmark";
+import { AokiMark } from "../../components/AokiMark";
 import { BrowserAppIcon } from "./BrowserAppIcon";
 import { useAppActive, useReduceMotionEnabled } from "../../lib/appState";
 import { cn } from "../../lib/cn";
@@ -157,10 +157,7 @@ function WorkLogIcon(props: {
   const colorClassName = props.highlighted ? "accent-foreground" : props.colorClassName;
   if (props.icon === "t3-code") {
     return (
-      <AokiWordmark
-        height={10}
-        {...(colorClassName ? { colorClassName } : { color: props.color })}
-      />
+      <AokiMark size={14} {...(colorClassName ? { colorClassName } : { color: props.color })} />
     );
   }
   if (props.icon === "computer") {

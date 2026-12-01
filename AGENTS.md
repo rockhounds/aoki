@@ -1,12 +1,14 @@
 # Aoki
 
+Aoki is a tracking fork of [T3 Code](https://github.com/pingdotgg/t3code). Use **Aoki** for this project and **T3 Code** for upstream. Read [AOKI.md](AOKI.md) for fork conventions, including using jj for history changes. Sync with upstream only through `jj sync`, which uses our omnifork tool to carry Aoki's changes; follow the [sync-upstream skill](.agents/skills/sync-upstream/SKILL.md). Aoki is the canary project for omnifork: a sync is not finished until its retro has improved omnifork, and every hand edit after the sync is a gap to close there.
+
 Aoki is a minimal GUI for coding agents. A Node WebSocket server wraps provider CLIs and agents (Codex, Claude Code, Cursor, Grok, OpenCode, Antigravity, Kiro, Pi, Muse Code, fx) and serves web, desktop, and mobile clients.
 
 You can think of Aoki as an open source "bring-your-own-subscription" alternative to apps like Claude Desktop, Codex App, Cursor Glass and Conductor.
 
 ## What makes Aoki special?
 
-We have over 500,000 users who love Aoki. It's important we maintain the things they love as we continue to iterate on the product. Here's a brief list of the things we can never compromise on.
+Upstream T3 Code serves over 500,000 users. Aoki aims to preserve the qualities those users value. Here's a brief list of the things we can never compromise on.
 
 ### 1. Open at the core
 
@@ -18,19 +20,24 @@ Lots of apps have gotten bogged down with bad tech decisions and "slop". We have
 
 ### 3. Remote ready
 
-The architecture of Aoki's websocket layer (`t3`) enables a lot of awesome remote features. These have become core to the product. Whether users are connecting directly over their local network, using Tailscale, or leaning in fully with T3 Connect (our tunnel solution, also in this repo), we need to make sure new features are properly supported.
+The architecture of Aoki's websocket layer (`aoki`) enables a lot of awesome remote features. These have become core to the product. Whether users are connecting directly over their local network, using Tailscale, or leaning in fully with T3 Connect (upstream's opt-in tunnel solution, also in this repo), we need to make sure new features are properly supported.
 
 ### 4. Multi-surface
 
 Aoki has 3 key app surfaces: **web**, **desktop**, and **mobile**.
 
-**Web** is kind of two surfaces, as we have the public facing "app.t3.codes" as well as locally hosting the web app through the `t3` command. Both need to be supported by all new features where reasonable.
+**Web** is kind of two surfaces, as upstream hosts "app.t3.codes" and Aoki hosts the web app through the `aoki` command. Both need to be supported by all new features where reasonable.
 
 **Desktop** is the main surface most users install first. It's a full Electron app that bundles the server runner as well. The desktop app can also be used as the host server, allowing remote connections from app.t3.codes or the mobile app.
 
-**Mobile** is a React Native app for both iOS and Android, available on the App Store and Google Play. The mobile app allows for connecting to any Aoki server to control work remotely.
+**Mobile** has two separate clients that connect to the same servers:
 
-## A note from Theo
+- `apps/mobile` is the React Native app for iOS and Android.
+- `apps/swift-ios` is the native SwiftUI app for iOS, with its own Xcode project and app identities.
+
+UI, persistence, and build changes in one do not automatically reach the other. Say **React Native mobile** or **SwiftUI mobile** when implementation details matter.
+
+## A note from upstream maintainer Theo
 
 I like ambitious ideas, simple systems, and software that feels obvious. Do not preserve complexity just because it already exists. Do not introduce machinery because it looks architecturally impressive. Understand the real constraint, then fight for the smallest model that makes the correct behavior unsurprising.
 
@@ -42,8 +49,8 @@ Of note: Most Aoki contributions will come from Aoki itself, often controlled re
 
 ## Terminology
 
-- **you** = the agent reading this file. **we / us / maintainers** = Theo, Julius, and the people building Aoki. **user** = person driving coding agents in Aoki. **agent** = coding agent running inside Aoki.
-- Domain terms (environment, project, thread, turn, provider, checkpoint, etc.): [00_glossary.md](docs/internals/00_glossary.md).
+- **you** = the agent reading this file and changing Aoki. **we / us / maintainers** = the people maintaining Aoki. **user** = person driving coding agents in Aoki. **agent** = coding agent running inside Aoki.
+- Domain terms (environment, project, thread, turn, provider, checkpoint, etc.) are in [the glossary](docs/internals/00_glossary.md).
 
 ## The three ways to hurt yourself
 

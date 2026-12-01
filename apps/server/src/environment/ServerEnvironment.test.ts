@@ -4,6 +4,7 @@ import { ORCHESTRATION_PROTOCOL_VERSION } from "@aoki/contracts";
 import { expect, it } from "@effect/vitest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
+import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -124,6 +125,34 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("ServerEnvironmen
           threadAutoSettlementScope: true,
         });
       }
+    }),
+  );
+  it.effect.each([
+    { env: {}, advertised: undefined },
+    {
+      env: { AOKI_TELEMETRY_KEY: "phc_test_key", AOKI_TELEMETRY_HOST: "http://localhost" },
+      advertised: true,
+    },
+  ])("offers agent feedback only where reports can be sent ($advertised)", ({ env, advertised }) =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const config = yield* makeServerConfig(yield* fs.makeTempDirectoryScoped());
+      yield* fs.makeDirectory(config.stateDir, { recursive: true });
+      const descriptor = yield* Effect.gen(function* () {
+        const environment = yield* ServerEnvironment.ServerEnvironment;
+        return yield* environment.getDescriptor;
+      }).pipe(
+        Effect.provide(
+          ServerEnvironment.layer.pipe(
+            Layer.provide(layerEmptySecretStore),
+            Layer.provide(ServerSettings.layerTest()),
+            Layer.provide(ServerConfig.layer(config)),
+          ),
+        ),
+        Effect.provideService(HostProcess.Environment, {}),
+        Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnv({ env }))),
+      );
+      expect(descriptor.capabilities.agentFeedback).toBe(advertised);
     }),
   );
   it.effect.each([
