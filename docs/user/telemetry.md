@@ -1,10 +1,10 @@
 # Product usage data and diagnostics
 
-Aoki sends lightweight product usage events and relay connection traces to keep the app reliable and fast. Prompts, responses, file contents, and credentials are never included (unless you explicitly approve an [agent feedback](#agent-feedback) card with conversation text attached).
+Aoki ships without a product analytics destination. If you configure one, product events contain usage metadata. An [agent feedback](#agent-feedback) report can include conversation text when you select it on the approval card.
 
 ## Product usage events
 
-The server sends usage events to `ingest.t3.codes` under a hashed random install ID (plus a hashed T3 Connect account ID when signed in, and random client device IDs). Events contain provider, catalog model name (non-catalog models report as custom), reasoning effort, permission mode, turn/request outcome, duration, release channel, and token counts.
+Set both `AOKI_TELEMETRY_HOST` and `AOKI_TELEMETRY_KEY` on the server to send usage events to your configured endpoint. Events can include a hashed random installation ID, a hashed T3 Connect account ID when signed in, and random client device IDs. They can also include the provider, catalog model name, reasoning effort, permission mode, outcome, duration, release channel, and token counts. Non-catalog models are reported as custom.
 
 ## Disable telemetry
 
@@ -15,11 +15,11 @@ The server sends usage events to `ingest.t3.codes` under a hashed random install
 
 ## Relay connection diagnostics
 
-T3 Connect sends connection timings, request paths, environment/thread IDs, and error types (no addresses, logs, or stack frames) to Axiom. Disabled by the server telemetry opt-outs above or by `T3CODE_OTEL_SDK_DISABLED` / `OTEL_SDK_DISABLED`.
+A build with relay tracing configured can send connection timings, request paths, environment and thread IDs, and error types to its tracing endpoint. The server and desktop honor the opt-outs above and `AOKI_OTEL_SDK_DISABLED` or `OTEL_SDK_DISABLED`. React Native mobile has its own diagnostics switches.
 
 ## Agent feedback
 
-Ask your agent to report an Aoki bug or missing capability to the Aoki team. Choose how reports are sent in **Settings → Maintenance → Agent feedback**.
+Optional tool for agents to report Aoki bugs or missing capabilities through your own analytics endpoint. Aoki hides it until you [configure one](#product-usage-events). Then ask your agent to report one, and choose how reports are sent in **Settings → Maintenance → Agent feedback**:
 
 - **When I ask** (default) shows you a report when you ask for one. Nothing is sent until you approve it.
 - **Off** disables feedback tools and `aoki feedback`.

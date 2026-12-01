@@ -72,7 +72,7 @@ export const FeedbackAwaitingApproval = Schema.Struct({
 export type FeedbackAwaitingApproval = typeof FeedbackAwaitingApproval.Type;
 
 export const FEEDBACK_OFF_MESSAGE =
-  "Agent feedback is off. Turn it on in Aoki under Settings > Maintenance, then try again.";
+  "Agent feedback is off. Set AOKI_TELEMETRY_HOST and AOKI_TELEMETRY_KEY where the server runs, turn it on in Aoki under Settings > Maintenance, then try again.";
 
 export class FeedbackOffError extends Schema.TaggedError<FeedbackOffError>()(
   "FeedbackOffError",

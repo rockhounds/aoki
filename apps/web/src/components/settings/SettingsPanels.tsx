@@ -34,10 +34,7 @@ import {
   ScreenReaderAnnouncements,
   ToolCallVisibility,
 } from "@aoki/contracts/settings";
-import {
-  managedUpdatesDenial,
-  managedUpdatesMessage,
-} from "@t3tools/client-runtime/contract-labels";
+import { managedUpdatesDenial, managedUpdatesMessage } from "@aoki/client-runtime/contract-labels";
 import { desktopDownloadPage, desktopUpdateChannelOf } from "@aoki/shared/cliRelease";
 import { createModelSelection, pickModelSelection } from "@aoki/shared/model";
 import { resolvePastedPath } from "@aoki/shared/path";
@@ -2801,7 +2798,7 @@ export function AboutSettingsPanel() {
           {...setting("privacy-policy")}
           description={
             telemetryOff === undefined
-              ? gt`How we handle your data, including the pseudonymous product usage data Aoki collects.`
+              ? gt`Upstream privacy policy for connected services.`
               : gt`How we handle your data. ${{ telemetryOff }}`
           }
           control={
