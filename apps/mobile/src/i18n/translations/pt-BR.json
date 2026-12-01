@@ -3984,7 +3984,7 @@
   "643ce90b70e3e880": "Worktrees",
   "bc8eac5a8919c85d": "Manutenção",
   "e6535d88f90039cc": "Herdar",
-  "750644884d474a34": "Usa o t3.json do repositório ou o checkout atual.",
+  "750644884d474a34": "Usa o aoki.json do repositório ou o checkout atual.",
   "5d846b3658d199c0": "Inicia novas threads no workspace existente.",
   "8026905e4e0749c4": "Dá a cada nova thread um checkout separado.",
   "112aa42155af0019": "Pergunta antes de comandos e alterações de arquivos.",
@@ -3995,7 +3995,7 @@
   "5289ecdc32c9f73d": "Mostra a resposta quando o agente termina.",
   "edb858c509e59378": "Parágrafos concluídos",
   "4049cded13bd35e9": "Mostra cada parágrafo ou bloco de código assim que é concluído.",
-  "daf7725a67ee91fe": "Usa o t3.json do repositório ou inicializa recursivamente.",
+  "daf7725a67ee91fe": "Usa o aoki.json do repositório ou inicializa recursivamente.",
   "4f2415e4e64f745b": "Recursivo",
   "ce56f2b3158d3b23": "Inicializa também os submódulos aninhados.",
   "6da640c1bb806b85": "Só o nível superior",
@@ -12296,7 +12296,7 @@
     [
       "host"
     ],
-    ", verifique Configurações > Compartilhamento e acesso ou execute `t3 connect status`."
+    ", verifique Configurações > Compartilhamento e acesso ou execute `aoki connect status`."
   ],
   "b3fb340aca1c3cf1": "Conecte este dispositivo à internet. O T3 Code se reconecta sozinho.",
   "6c121f1343c70355": "Aguarde um momento. O T3 Code tenta novamente sozinho.",
@@ -12320,7 +12320,7 @@
     ", abra Configurações > Compartilhamento e acesso e aprove este dispositivo."
   ],
   "f3e316ff9ac84c8f": [
-    "Ou execute `t3 auth connect-device approve ",
+    "Ou execute `aoki auth connect-device approve ",
     [
       "code"
     ],
@@ -13552,14 +13552,14 @@
     " não está conectado."
   ],
   "90164b8a5bf68c9f": [
-    "Não foi possível confirmar que o servidor voltou em t3@",
+    "Não foi possível confirmar que o servidor voltou em aoki@",
     [
       "version"
     ],
     ". Reconecte para verificar o resultado da atualização."
   ],
   "0c081aa150cccda2": [
-    "A atualização t3@",
+    "A atualização aoki@",
     [
       "version"
     ],
@@ -13567,21 +13567,21 @@
   ],
   "a21dc78925a16ea3": "O app para desktop voltou sem instalar a atualização preparada.",
   "a39fc2719a7760d6": [
-    "A atualização t3@",
+    "A atualização aoki@",
     [
       "version"
     ],
     " foi aplicada."
   ],
   "94a4108f41bb9fa7": [
-    "A atualização t3@",
+    "A atualização aoki@",
     [
       "version"
     ],
     " foi revertida."
   ],
   "b0e78051d0f50f7d": [
-    "A atualização t3@",
+    "A atualização aoki@",
     [
       "version"
     ],
@@ -17191,7 +17191,7 @@
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "Preview",
   "72204cfcf2944f48": "Controle móvel dos seus ambientes de programação ativos",
-  "4dff75c6cde64b6e": "T3 Code, Threads",
+  "4dff75c6cde64b6e": "Aoki, Threads",
   "fef8fba3d31d6e90": [
     "Tentar enviar ",
     [
@@ -18325,7 +18325,7 @@
     [
       "environment"
     ],
-    ", em Configurações → Compartilhamento e acesso ou com `t3 auth pairing create`, e insira-o aqui."
+    ", em Configurações → Compartilhamento e acesso ou com `aoki auth pairing create`, e insira-o aqui."
   ],
   "7faad0b047fe4aa9": "Escanear QR code",
   "b39cfcc77695cca9": "Ou digite",

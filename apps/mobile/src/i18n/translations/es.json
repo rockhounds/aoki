@@ -3978,7 +3978,7 @@
   "643ce90b70e3e880": "Worktrees",
   "bc8eac5a8919c85d": "Mantenimiento",
   "e6535d88f90039cc": "Heredar",
-  "750644884d474a34": "Usa el t3.json del repositorio o el checkout actual.",
+  "750644884d474a34": "Usa el aoki.json del repositorio o el checkout actual.",
   "5d846b3658d199c0": "Inicia los hilos nuevos en el espacio de trabajo existente.",
   "8026905e4e0749c4": "Da a cada hilo nuevo un checkout propio.",
   "112aa42155af0019": "Pregunta antes de comandos y cambios en archivos.",
@@ -3989,7 +3989,7 @@
   "5289ecdc32c9f73d": "Muestra la respuesta cuando el agente termina.",
   "edb858c509e59378": "Párrafos terminados",
   "4049cded13bd35e9": "Muestra cada párrafo o bloque de código cuando está completo.",
-  "daf7725a67ee91fe": "Usa el t3.json del repositorio o inicializa de forma recursiva.",
+  "daf7725a67ee91fe": "Usa el aoki.json del repositorio o inicializa de forma recursiva.",
   "4f2415e4e64f745b": "Recursivo",
   "ce56f2b3158d3b23": "Inicializa también los submódulos anidados.",
   "6da640c1bb806b85": "Solo el nivel superior",
@@ -12301,7 +12301,7 @@
     [
       "host"
     ],
-    ", revisa Ajustes > Compartir y acceso o ejecuta `t3 connect status`."
+    ", revisa Ajustes > Compartir y acceso o ejecuta `aoki connect status`."
   ],
   "b3fb340aca1c3cf1": "Conecta este dispositivo a internet. T3 Code se vuelve a conectar solo.",
   "6c121f1343c70355": "Espera un momento. T3 Code lo reintenta solo.",
@@ -12325,7 +12325,7 @@
     ", abre Ajustes > Compartir y acceso y aprueba este dispositivo."
   ],
   "f3e316ff9ac84c8f": [
-    "O ejecuta `t3 auth connect-device approve ",
+    "O ejecuta `aoki auth connect-device approve ",
     [
       "code"
     ],
@@ -13557,14 +13557,14 @@
     " no está conectado."
   ],
   "90164b8a5bf68c9f": [
-    "No se pudo confirmar que el servidor se reanudara en t3@",
+    "No se pudo confirmar que el servidor se reanudara en aoki@",
     [
       "version"
     ],
     ". Vuelve a conectar para comprobar el resultado de la actualización."
   ],
   "0c081aa150cccda2": [
-    "La actualización a t3@",
+    "La actualización a aoki@",
     [
       "version"
     ],
@@ -13572,21 +13572,21 @@
   ],
   "a21dc78925a16ea3": "La app de escritorio se reanudó sin instalar la actualización preparada.",
   "a39fc2719a7760d6": [
-    "La actualización a t3@",
+    "La actualización a aoki@",
     [
       "version"
     ],
     " se aplicó."
   ],
   "94a4108f41bb9fa7": [
-    "La actualización a t3@",
+    "La actualización a aoki@",
     [
       "version"
     ],
     " se revirtió."
   ],
   "b0e78051d0f50f7d": [
-    "La actualización a t3@",
+    "La actualización a aoki@",
     [
       "version"
     ],
@@ -18338,7 +18338,7 @@
     [
       "environment"
     ],
-    ", en sus Ajustes → Compartir y acceso o con `t3 auth pairing create`, e introdúcelo aquí."
+    ", en sus Ajustes → Compartir y acceso o con `aoki auth pairing create`, e introdúcelo aquí."
   ],
   "7faad0b047fe4aa9": "Escanear código QR",
   "b39cfcc77695cca9": "O introdúcelo",

@@ -2701,7 +2701,7 @@
   "bb54c41bcdcd711b": [
     "On ",
     ["host"],
-    ", check Settings > Sharing & access or run `t3 connect status`."
+    ", check Settings > Sharing & access or run `aoki connect status`."
   ],
   "b3fb340aca1c3cf1": "Connect this device to the internet. T3 Code reconnects on its own.",
   "6c121f1343c70355": "Wait a moment. T3 Code retries on its own.",
@@ -2718,7 +2718,7 @@
     ["host"],
     ", open Settings > Sharing & access and approve this device."
   ],
-  "f3e316ff9ac84c8f": ["Or run `t3 auth connect-device approve ", ["code"], "` on ", ["host"], "."],
+  "f3e316ff9ac84c8f": ["Or run `aoki auth connect-device approve ", ["code"], "` on ", ["host"], "."],
   "2cdb53a074eaf3e2": ["Update T3 Code on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Turn on automatic date and time on this device and on ",
@@ -3328,19 +3328,19 @@
   "a73d2c3ed489108b": ["Environment ", ["environmentId"], " is blocked."],
   "c1600e511e771dce": ["Environment ", ["environmentId"], " is not connected."],
   "90164b8a5bf68c9f": [
-    "Could not confirm that the server resumed on t3@",
+    "Could not confirm that the server resumed on aoki@",
     ["version"],
     ". Reconnect to check the update outcome."
   ],
   "0c081aa150cccda2": [
-    "The t3@",
+    "The aoki@",
     ["version"],
     " update ended before the server accepted the restart."
   ],
   "a21dc78925a16ea3": "The desktop app resumed without installing the prepared update.",
-  "a39fc2719a7760d6": ["The t3@", ["version"], " update committed."],
-  "94a4108f41bb9fa7": ["The t3@", ["version"], " update rolled-back."],
-  "b0e78051d0f50f7d": ["The t3@", ["version"], " update failed."],
+  "a39fc2719a7760d6": ["The aoki@", ["version"], " update committed."],
+  "94a4108f41bb9fa7": ["The aoki@", ["version"], " update rolled-back."],
+  "b0e78051d0f50f7d": ["The aoki@", ["version"], " update failed."],
   "271334d88b8554f9": "Server update failed.",
   "65a0c52354e19a48": [
     "This ",
@@ -7651,7 +7651,7 @@
   "ec8df24926ead85a": [["serverLabel"], " update failed"],
   "29a18fcd5f9d57b0": [["serverLabel"], " updated"],
   "4b827101f8a6eebf": ["Desktop app relaunched on ", ["version"], "."],
-  "a3bb3a0a88263cca": ["Reconnected on t3@", ["version"], "."],
+  "a3bb3a0a88263cca": ["Reconnected on aoki@", ["version"], "."],
   "90d7f42565532a9d": "Clipboard API is unavailable while copying update command.",
   "a44c52a5872e5f6a": "Failed to copy update command to the clipboard.",
   "d301890d58e8e79d": "Clipboard API is unavailable while copying relaunch command.",
@@ -8279,7 +8279,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3.json"
+      "c": "aoki.json"
     },
     ". They run on this environment's machine with your permissions, outside any agent sandbox. You are asked again whenever their text changes."
   ],
@@ -11627,7 +11627,7 @@
   "c246e33dafd359cc": "Add",
   "6e9c8c936d00accd": "Authorization request",
   "574d77de110f6229": "This connect link is incomplete",
-  "44a4ac4b96c80f53": "The link is missing its authorization request. Re-run `t3 connect` in your terminal and open the freshly printed URL.",
+  "44a4ac4b96c80f53": "The link is missing its authorization request. Re-run `aoki connect` in your terminal and open the freshly printed URL.",
   "07f8d431b51259fc": "Browser authorization",
   "4875506ed308b0d1": "Connecting your terminal",
   "1bde34f41322fad2": "Redirecting to authorize T3 Connect for your CLI…",
@@ -15443,7 +15443,7 @@
   "063bcb497a48e505": [
     "Create a pairing code on ",
     ["environment"],
-    ", in its Settings → Sharing & access or with `t3 auth pairing create`, and enter it here."
+    ", in its Settings → Sharing & access or with `aoki auth pairing create`, and enter it here."
   ],
   "b8202934a70c3f04": "Pair another environment to this client.",
   "6376c778fad07067": "Enter a backend host and pairing code.",
@@ -15964,7 +15964,7 @@
     ["path"],
     " runs first in a new terminal. Remove it to use T3 Code's."
   ],
-  "003d296d65c98d09": "Run T3 Code's CLI as `t3` from any terminal.",
+  "003d296d65c98d09": "Run T3 Code's CLI as `aoki` from any terminal.",
   "497204e7b2dfae2d": ["Installed at ", ["path"], ". Open a new terminal to use it."],
   "08a21c563e58a6e1": [
     "Installed at ",
@@ -15977,7 +15977,7 @@
   "06d1d1d6663b2bf2": [
     "Installed at ",
     ["path"],
-    ", which is not on your PATH yet. Add its folder to your PATH to run `t3`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `aoki`."
   ],
   "9fcba6ab75be131d": "Remove",
   "5a7141d30e272792": "Install",
@@ -17570,8 +17570,8 @@
   "1b183aaa62d2de13": "Commands that run in this project's checkout or its worktree, with optional shortcuts.",
   "ad1f1aefc728e522": "Different actions across checkouts",
   "05cca2c86b13b183": "Narrow the selection above to one checkout to edit its list. Adding an action here adds it to every selected checkout.",
-  "90e03ca401b2b7cc": "t3.json is invalid",
-  "29095c755b4a1320": "A t3.json exists in this checkout but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values.",
+  "90e03ca401b2b7cc": "aoki.json is invalid",
+  "29095c755b4a1320": "A aoki.json exists in this checkout but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values.",
   "df4cf566c6d08a4b": "Import scripts",
   "2aaeffe4fe3d29d7": "Import from t3.json",
   "84f1752d64c3152e": "Add actions declared by this checkout without editing them first.",
@@ -17590,7 +17590,7 @@
   "0f9de8001f153304": "Automatic (mixed)",
   "3ce0179b0a9e5c69": "No providers available",
   "aee9e20e0eff89be": "Where new threads in this project start.",
-  "fe36b9c792852ca1": "Where new threads start. Projects and their t3.json can override it.",
+  "fe36b9c792852ca1": "Where new threads start. Projects and their aoki.json can override it.",
   "7e8a1d4610743a59": "Reset default workspace to default",
   "8a0d63098b57730b": "Default workspace",
   "8c7ad7f810c97e18": "Unavailable",
@@ -17621,7 +17621,7 @@
   "2d16a9e7dc76fa4f": "Default pull request merge method",
   "6654edf7c3238f59": "Last selected",
   "79f4de2e5f7f5a95": "How new worktrees in this project populate git submodules.",
-  "f57d3bd76279358a": "How new worktrees populate git submodules. Projects and their t3.json can override it.",
+  "f57d3bd76279358a": "How new worktrees populate git submodules. Projects and their aoki.json can override it.",
   "cd0d6666e9f8a577": "Reset worktree submodules to default",
   "c6cf90f7bf8cd51f": "Worktree submodules",
   "2c2b437431e4cd1d": "No providers available",
@@ -17738,7 +17738,7 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3.json"
+      "c": "aoki.json"
     },
     " sets up worktree threads with its own commands. They run on this environment's machine with your permissions, and only as approved here: a command whose text changes needs approval again."
   ],
@@ -18343,8 +18343,8 @@
   "ab9e1df2e5b6ad0b": "T3 Connect is on, but other devices cannot reach this environment.",
   "62af7bbbac72b205": "T3 Connect is on. Reachability has not been checked yet.",
   "fecead165d17a845": "T3 Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn T3 Connect on to repair it.",
-  "96c9afd98d0a44c0": "This environment was removed from T3 Connect. Run `t3 connect link` on the host to link it again.",
-  "a34cfac991ecd766": "Run `t3 connect link` on the host, then restart T3 Code there.",
+  "96c9afd98d0a44c0": "This environment was removed from T3 Connect. Run `aoki connect link` on the host to link it again.",
+  "a34cfac991ecd766": "Run `aoki connect link` on the host, then restart T3 Code there.",
   "6e2e0ba1e1976ebf": "Sign in to send activity to mobile notifications and Live Activities.",
   "ca17332d83eb1bd3": "Send activity to mobile notifications and Live Activities without T3 Connect.",
   "d7034d415686736e": "Publish agent activity to mobile clients",
@@ -20719,7 +20719,7 @@
   "ef28651b439c7ef2": "Saved on this device. Select All projects to change it.",
   "4bec371d2bc40155": "Mixed across selected environments",
   "3e5dfaef8d5cc08a": "Overridden for this project",
-  "d8e7674da43f3186": "Inherited from the repository's t3.json",
+  "d8e7674da43f3186": "Inherited from the repository's aoki.json",
   "c4477849dc0359c1": "Inherited from environment",
   "84fa83b8efce4497": ["Inherited from ", ["environment"]],
   "c57cf74f4032f4ac": "Set on the environment",
@@ -20849,7 +20849,7 @@
   "97da9f198299a802": "balanced performance battery saver advanced git fetch provider health refresh host power monitor idle policy",
   "2daed4667c7dad3b": "default workspace mode draft local worktree",
   "bc2c491bd598d957": "Submodules",
-  "8eebb69fcd317398": "git submodule init recursive top-level none worktree t3.json",
+  "8eebb69fcd317398": "git submodule init recursive top-level none worktree aoki.json",
   "1e665270ce85b8a5": "Start from remote",
   "67470327cb21eb7f": "new worktrees start remote origin latest fetched branch local",
   "00c6864b8b2efc98": "Add project starts in",
@@ -20923,7 +20923,7 @@
   "6dcb9d27a381bc78": "pull request pr guided review guide tour beta experimental",
   "e8e2f9a0ecbe0493": "pull request pr guided review guide brief maintainer",
   "2188f8c4a49df39f": "pull request pr guided review guide preferences taste prompt custom",
-  "461a015c5a76d153": "commands scripts setup run dev server checkout worktree t3.json import",
+  "461a015c5a76d153": "commands scripts setup run dev server checkout worktree aoki.json import",
   "fa837fdbe5649031": "tracked folders multi repo workspace code-workspace rescan add folder",
   "56530cce23d87a06": "Environment icon",
   "1101a5eddb2993e3": "machine glyph sidebar mac mini studio laptop desktop server cloud vm",
@@ -21011,7 +21011,7 @@
   "5d79960ab601b701": "Choose shortcut",
   "2fbd421139ce3c29": "Go back",
   "c4828c33d09ed09c": "Go forward",
-  "18600b36873c0a35": "T3 Code home",
+  "18600b36873c0a35": "Aoki home",
   "aba2fe3ecdb4e1ed": [
     [
       "count",

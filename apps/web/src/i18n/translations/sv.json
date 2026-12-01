@@ -2738,7 +2738,7 @@
   "bb54c41bcdcd711b": [
     "Öppna Inställningar > Delning och åtkomst på ",
     ["host"],
-    " eller kör `t3 connect status`."
+    " eller kör `aoki connect status`."
   ],
   "b3fb340aca1c3cf1": "Anslut den här enheten till internet. T3 Code återansluter av sig själv.",
   "6c121f1343c70355": "Vänta en stund. T3 Code försöker igen av sig själv.",
@@ -2756,7 +2756,7 @@
     " och godkänn den här enheten."
   ],
   "f3e316ff9ac84c8f": [
-    "Eller kör `t3 auth connect-device approve ",
+    "Eller kör `aoki auth connect-device approve ",
     ["code"],
     "` på ",
     ["host"],
@@ -3384,19 +3384,19 @@
   "a73d2c3ed489108b": ["Miljön ", ["environmentId"], " är blockerad."],
   "c1600e511e771dce": ["Miljön ", ["environmentId"], " är inte ansluten."],
   "90164b8a5bf68c9f": [
-    "Kunde inte bekräfta att servern startade igen på t3@",
+    "Kunde inte bekräfta att servern startade igen på aoki@",
     ["version"],
     ". Anslut igen för att kontrollera resultatet av uppdateringen."
   ],
   "0c081aa150cccda2": [
-    "Uppdateringen till t3@",
+    "Uppdateringen till aoki@",
     ["version"],
     " avslutades innan servern godkände omstarten."
   ],
   "a21dc78925a16ea3": "Skrivbordsappen startade igen utan att installera den förberedda uppdateringen.",
-  "a39fc2719a7760d6": ["Uppdateringen till t3@", ["version"], " genomfördes."],
-  "94a4108f41bb9fa7": ["Uppdateringen till t3@", ["version"], " återställdes."],
-  "b0e78051d0f50f7d": ["Uppdateringen till t3@", ["version"], " misslyckades."],
+  "a39fc2719a7760d6": ["Uppdateringen till aoki@", ["version"], " genomfördes."],
+  "94a4108f41bb9fa7": ["Uppdateringen till aoki@", ["version"], " återställdes."],
+  "b0e78051d0f50f7d": ["Uppdateringen till aoki@", ["version"], " misslyckades."],
   "271334d88b8554f9": "Serveruppdateringen misslyckades.",
   "65a0c52354e19a48": [
     "Den här ",
@@ -7728,7 +7728,7 @@
   "ec8df24926ead85a": ["Uppdateringen av ", ["serverLabel"], " misslyckades"],
   "29a18fcd5f9d57b0": [["serverLabel"], " uppdaterad"],
   "4b827101f8a6eebf": ["Skrivbordsappen startades om med ", ["version"], "."],
-  "a3bb3a0a88263cca": ["Återansluten med t3@", ["version"], "."],
+  "a3bb3a0a88263cca": ["Återansluten med aoki@", ["version"], "."],
   "90d7f42565532a9d": "Urklipps-API:t är inte tillgängligt vid kopiering av uppdateringskommandot.",
   "a44c52a5872e5f6a": "Kunde inte kopiera uppdateringskommandot till urklipp.",
   "d301890d58e8e79d": "Urklipps-API:t är inte tillgängligt vid kopiering av omstartskommandot.",
@@ -8356,7 +8356,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3.json"
+      "c": "aoki.json"
     },
     ". De körs på den här miljöns dator med dina behörigheter, utanför alla agentsandlådor. Du får frågan igen varje gång deras text ändras."
   ],
@@ -11765,7 +11765,7 @@
   "c246e33dafd359cc": "Lägg till",
   "6e9c8c936d00accd": "Auktoriseringsbegäran",
   "574d77de110f6229": "Den här anslutningslänken är ofullständig",
-  "44a4ac4b96c80f53": "Länken saknar sin auktoriseringsbegäran. Kör `t3 connect` igen i terminalen och öppna den nyutskrivna URL:en.",
+  "44a4ac4b96c80f53": "Länken saknar sin auktoriseringsbegäran. Kör `aoki connect` igen i terminalen och öppna den nyutskrivna URL:en.",
   "07f8d431b51259fc": "Auktorisering i webbläsaren",
   "4875506ed308b0d1": "Ansluter din terminal",
   "1bde34f41322fad2": "Omdirigerar för att auktorisera T3 Connect för ditt CLI…",
@@ -15559,7 +15559,7 @@
   "063bcb497a48e505": [
     "Skapa en parkopplingskod på ",
     ["environment"],
-    ", i dess Inställningar → Delning och åtkomst eller med `t3 auth pairing create`, och ange den här."
+    ", i dess Inställningar → Delning och åtkomst eller med `aoki auth pairing create`, och ange den här."
   ],
   "b8202934a70c3f04": "Parkoppla en annan miljö med den här klienten.",
   "6376c778fad07067": "Ange en backend-värd och en parkopplingskod.",
@@ -16080,7 +16080,7 @@
     ["path"],
     " körs först i en ny terminal. Ta bort den för att använda T3 Codes."
   ],
-  "003d296d65c98d09": "Kör T3 Codes CLI som `t3` från valfri terminal.",
+  "003d296d65c98d09": "Kör T3 Codes CLI som `aoki` från valfri terminal.",
   "497204e7b2dfae2d": ["Installerad i ", ["path"], ". Öppna en ny terminal för att använda den."],
   "08a21c563e58a6e1": [
     "Installerad i ",
@@ -16093,7 +16093,7 @@
   "06d1d1d6663b2bf2": [
     "Installerad i ",
     ["path"],
-    ", som inte finns i din PATH än. Lägg till mappen i din PATH för att köra `t3`."
+    ", som inte finns i din PATH än. Lägg till mappen i din PATH för att köra `aoki`."
   ],
   "9fcba6ab75be131d": "Ta bort",
   "5a7141d30e272792": "Installera",
@@ -17682,8 +17682,8 @@
   "1b183aaa62d2de13": "Kommandon som körs i projektets utcheckning eller dess worktree, med valfria kortkommandon.",
   "ad1f1aefc728e522": "Olika åtgärder i olika utcheckningar",
   "05cca2c86b13b183": "Begränsa urvalet ovan till en utcheckning för att redigera dess lista. Om du lägger till en åtgärd här läggs den till i varje vald utcheckning.",
-  "90e03ca401b2b7cc": "t3.json är ogiltig",
-  "29095c755b4a1320": "Det finns en t3.json i den här utcheckningen men den kan inte tolkas, så alla åtgärder och ikoner den deklarerar ignoreras. Kontrollera JSON-syntaxen och ikonvärdena.",
+  "90e03ca401b2b7cc": "aoki.json är ogiltig",
+  "29095c755b4a1320": "Det finns en aoki.json i den här utcheckningen men den kan inte tolkas, så alla åtgärder och ikoner den deklarerar ignoreras. Kontrollera JSON-syntaxen och ikonvärdena.",
   "df4cf566c6d08a4b": "Importera skript",
   "2aaeffe4fe3d29d7": "Importera från t3.json",
   "84f1752d64c3152e": "Lägg till åtgärder som den här utcheckningen deklarerar utan att redigera dem först.",
@@ -17702,7 +17702,7 @@
   "0f9de8001f153304": "Automatisk (blandad)",
   "3ce0179b0a9e5c69": "Inga leverantörer tillgängliga",
   "aee9e20e0eff89be": "Var nya trådar i det här projektet startar.",
-  "fe36b9c792852ca1": "Var nya trådar startar. Projekt och deras t3.json kan åsidosätta det.",
+  "fe36b9c792852ca1": "Var nya trådar startar. Projekt och deras aoki.json kan åsidosätta det.",
   "7e8a1d4610743a59": "Återställ standardarbetsyta till standard",
   "8a0d63098b57730b": "Standardarbetsyta",
   "8c7ad7f810c97e18": "Inte tillgänglig",
@@ -17733,7 +17733,7 @@
   "2d16a9e7dc76fa4f": "Standardmetod för merge av pull requests",
   "6654edf7c3238f59": "Senast vald",
   "79f4de2e5f7f5a95": "Hur nya worktrees i det här projektet fyller i Git-submoduler.",
-  "f57d3bd76279358a": "Hur nya worktrees fyller i Git-submoduler. Projekt och deras t3.json kan åsidosätta det.",
+  "f57d3bd76279358a": "Hur nya worktrees fyller i Git-submoduler. Projekt och deras aoki.json kan åsidosätta det.",
   "cd0d6666e9f8a577": "Återställ submoduler i worktrees till standard",
   "c6cf90f7bf8cd51f": "Worktree-submoduler",
   "2c2b437431e4cd1d": "Inga leverantörer tillgängliga",
@@ -17855,7 +17855,7 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3.json"
+      "c": "aoki.json"
     },
     " förbereder worktree-trådar med egna kommandon. De körs på den här miljöns dator med dina behörigheter, och bara så som de godkänts här: ett kommando vars text ändras behöver godkännas igen."
   ],
@@ -18458,8 +18458,8 @@
   "ab9e1df2e5b6ad0b": "T3 Connect är på, men andra enheter kan inte nå den här miljön.",
   "62af7bbbac72b205": "T3 Connect är på. Nåbarheten har inte kontrollerats än.",
   "fecead165d17a845": "T3 Connect är inte synkroniserat. Miljön är bara länkad för att publicera agentaktivitet, så andra enheter kan inte ansluta. Slå på T3 Connect för att reparera det.",
-  "96c9afd98d0a44c0": "Miljön togs bort från T3 Connect. Kör `t3 connect link` på värden för att länka den igen.",
-  "a34cfac991ecd766": "Kör `t3 connect link` på värden och starta sedan om T3 Code där.",
+  "96c9afd98d0a44c0": "Miljön togs bort från T3 Connect. Kör `aoki connect link` på värden för att länka den igen.",
+  "a34cfac991ecd766": "Kör `aoki connect link` på värden och starta sedan om T3 Code där.",
   "6e2e0ba1e1976ebf": "Logga in för att skicka aktivitet till mobilaviseringar och liveaktiviteter.",
   "ca17332d83eb1bd3": "Skicka aktivitet till mobilaviseringar och liveaktiviteter utan T3 Connect.",
   "d7034d415686736e": "Publicera agentaktivitet till mobilklienter",
@@ -20870,7 +20870,7 @@
   "ef28651b439c7ef2": "Sparad på den här enheten. Välj Alla projekt för att ändra den.",
   "4bec371d2bc40155": "Blandat bland valda miljöer",
   "3e5dfaef8d5cc08a": "Åsidosatt för det här projektet",
-  "d8e7674da43f3186": "Ärvt från repots t3.json",
+  "d8e7674da43f3186": "Ärvt från repots aoki.json",
   "c4477849dc0359c1": "Ärvt från miljön",
   "84fa83b8efce4497": ["Ärvt från ", ["environment"]],
   "c57cf74f4032f4ac": "Angivet i miljön",
@@ -21000,7 +21000,7 @@
   "97da9f198299a802": "balanserad prestanda batterisparläge avancerat git fetch leverantör hälsa uppdatera värd ström övervakning inaktiv policy",
   "2daed4667c7dad3b": "standard arbetsyta läge utkast lokal worktree",
   "bc2c491bd598d957": "Submoduler",
-  "8eebb69fcd317398": "git undermodul init rekursiv toppnivå ingen worktree t3.json submodule",
+  "8eebb69fcd317398": "git undermodul init rekursiv toppnivå ingen worktree aoki.json submodule",
   "1e665270ce85b8a5": "Starta från fjärrgrenen",
   "67470327cb21eb7f": "nya worktrees startar fjärr origin senaste hämtade gren lokal",
   "00c6864b8b2efc98": "Lägg till projekt startar i",
@@ -21074,7 +21074,7 @@
   "6dcb9d27a381bc78": "pull request pr guidad granskning guide rundtur beta experimentell",
   "e8e2f9a0ecbe0493": "pull request pr guidad granskning guide sammanfattning underhållare",
   "2188f8c4a49df39f": "pull request pr guidad granskning guide inställningar smak prompt anpassad",
-  "461a015c5a76d153": "kommandon skript konfiguration kör dev-server utcheckning worktree t3.json importera",
+  "461a015c5a76d153": "kommandon skript konfiguration kör dev-server utcheckning worktree aoki.json importera",
   "fa837fdbe5649031": "spårade mappar multi repo arbetsyta code-workspace skanna om lägg till mapp",
   "56530cce23d87a06": "Miljöns ikon",
   "1101a5eddb2993e3": "dator symbol sidofält mac mini studio laptop skrivbord server moln vm",

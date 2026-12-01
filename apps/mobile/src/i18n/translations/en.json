@@ -3970,7 +3970,7 @@
   "643ce90b70e3e880": "Worktrees",
   "bc8eac5a8919c85d": "Maintenance",
   "e6535d88f90039cc": "Inherit",
-  "750644884d474a34": "Use the repository's t3.json, or the current checkout.",
+  "750644884d474a34": "Use the repository's aoki.json, or the current checkout.",
   "5d846b3658d199c0": "Start new threads in the existing workspace.",
   "8026905e4e0749c4": "Give each new thread a separate checkout.",
   "112aa42155af0019": "Ask before commands and file changes.",
@@ -3981,7 +3981,7 @@
   "5289ecdc32c9f73d": "Show the answer when the agent finishes.",
   "edb858c509e59378": "Finished paragraphs",
   "4049cded13bd35e9": "Show each paragraph or code block as it completes.",
-  "daf7725a67ee91fe": "Use the repository's t3.json, or initialize recursively.",
+  "daf7725a67ee91fe": "Use the repository's aoki.json, or initialize recursively.",
   "4f2415e4e64f745b": "Recursive",
   "ce56f2b3158d3b23": "Initialize nested submodules too.",
   "6da640c1bb806b85": "Top level only",
@@ -12265,7 +12265,7 @@
     [
       "host"
     ],
-    ", check Settings > Sharing & access or run `t3 connect status`."
+    ", check Settings > Sharing & access or run `aoki connect status`."
   ],
   "b3fb340aca1c3cf1": "Connect this device to the internet. T3 Code reconnects on its own.",
   "6c121f1343c70355": "Wait a moment. T3 Code retries on its own.",
@@ -12289,7 +12289,7 @@
     ", open Settings > Sharing & access and approve this device."
   ],
   "f3e316ff9ac84c8f": [
-    "Or run `t3 auth connect-device approve ",
+    "Or run `aoki auth connect-device approve ",
     [
       "code"
     ],
@@ -13520,14 +13520,14 @@
     " is not connected."
   ],
   "90164b8a5bf68c9f": [
-    "Could not confirm that the server resumed on t3@",
+    "Could not confirm that the server resumed on aoki@",
     [
       "version"
     ],
     ". Reconnect to check the update outcome."
   ],
   "0c081aa150cccda2": [
-    "The t3@",
+    "The aoki@",
     [
       "version"
     ],
@@ -13535,21 +13535,21 @@
   ],
   "a21dc78925a16ea3": "The desktop app resumed without installing the prepared update.",
   "a39fc2719a7760d6": [
-    "The t3@",
+    "The aoki@",
     [
       "version"
     ],
     " update committed."
   ],
   "94a4108f41bb9fa7": [
-    "The t3@",
+    "The aoki@",
     [
       "version"
     ],
     " update rolled-back."
   ],
   "b0e78051d0f50f7d": [
-    "The t3@",
+    "The aoki@",
     [
       "version"
     ],
@@ -17173,7 +17173,7 @@
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "Preview",
   "72204cfcf2944f48": "Mobile control surface for your live coding environments",
-  "4dff75c6cde64b6e": "T3 Code, Threads",
+  "4dff75c6cde64b6e": "Aoki, Threads",
   "fef8fba3d31d6e90": [
     "Retry uploading ",
     [
@@ -18296,7 +18296,7 @@
     [
       "environment"
     ],
-    ", in its Settings → Sharing & access or with `t3 auth pairing create`, and enter it here."
+    ", in its Settings → Sharing & access or with `aoki auth pairing create`, and enter it here."
   ],
   "7faad0b047fe4aa9": "Scan QR code",
   "b39cfcc77695cca9": "Or enter it",

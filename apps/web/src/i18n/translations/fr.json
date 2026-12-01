@@ -2746,7 +2746,7 @@
   "bb54c41bcdcd711b": [
     "Sur ",
     ["host"],
-    ", vérifiez Paramètres > Partage et accès ou exécutez `t3 connect status`."
+    ", vérifiez Paramètres > Partage et accès ou exécutez `aoki connect status`."
   ],
   "b3fb340aca1c3cf1": "Connectez cet appareil à Internet. T3 Code se reconnecte tout seul.",
   "6c121f1343c70355": "Patientez un instant. T3 Code réessaie tout seul.",
@@ -2764,7 +2764,7 @@
     ", ouvrez Paramètres > Partage et accès et approuvez cet appareil."
   ],
   "f3e316ff9ac84c8f": [
-    "Ou exécutez `t3 auth connect-device approve ",
+    "Ou exécutez `aoki auth connect-device approve ",
     ["code"],
     "` sur ",
     ["host"],
@@ -3438,19 +3438,19 @@
   "a73d2c3ed489108b": ["L’environnement ", ["environmentId"], " est bloqué."],
   "c1600e511e771dce": ["L’environnement ", ["environmentId"], " n’est pas connecté."],
   "90164b8a5bf68c9f": [
-    "Impossible de confirmer que le serveur a redémarré sur t3@",
+    "Impossible de confirmer que le serveur a redémarré sur aoki@",
     ["version"],
     ". Reconnectez-vous pour vérifier le résultat de la mise à jour."
   ],
   "0c081aa150cccda2": [
-    "La mise à jour t3@",
+    "La mise à jour aoki@",
     ["version"],
     " s’est arrêtée avant que le serveur n’accepte le redémarrage."
   ],
   "a21dc78925a16ea3": "L’app de bureau a repris sans installer la mise à jour préparée.",
-  "a39fc2719a7760d6": ["La mise à jour t3@", ["version"], " a été validée."],
-  "94a4108f41bb9fa7": ["La mise à jour t3@", ["version"], " a été annulée."],
-  "b0e78051d0f50f7d": ["La mise à jour t3@", ["version"], " a échoué."],
+  "a39fc2719a7760d6": ["La mise à jour aoki@", ["version"], " a été validée."],
+  "94a4108f41bb9fa7": ["La mise à jour aoki@", ["version"], " a été annulée."],
+  "b0e78051d0f50f7d": ["La mise à jour aoki@", ["version"], " a échoué."],
   "271334d88b8554f9": "Échec de la mise à jour du serveur.",
   "65a0c52354e19a48": [
     "Cette version ",
@@ -7837,7 +7837,7 @@
   "ec8df24926ead85a": ["Échec de la mise à jour de ", ["serverLabel"]],
   "29a18fcd5f9d57b0": [["serverLabel"], " mis à jour"],
   "4b827101f8a6eebf": ["App desktop relancée en version ", ["version"], "."],
-  "a3bb3a0a88263cca": ["Reconnecté sur t3@", ["version"], "."],
+  "a3bb3a0a88263cca": ["Reconnecté sur aoki@", ["version"], "."],
   "90d7f42565532a9d": "L’API Presse-papiers n’est pas disponible pour copier la commande de mise à jour.",
   "a44c52a5872e5f6a": "Impossible de copier la commande de mise à jour dans le presse-papiers.",
   "d301890d58e8e79d": "L’API Presse-papiers n’est pas disponible pour copier la commande de relance.",
@@ -8465,7 +8465,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3.json"
+      "c": "aoki.json"
     },
     ". Elles s’exécutent sur la machine de cet environnement avec vos autorisations, hors de tout bac à sable d’agent. La question vous sera reposée chaque fois que leur texte changera."
   ],
@@ -11893,7 +11893,7 @@
   "c246e33dafd359cc": "Ajouter",
   "6e9c8c936d00accd": "Demande d’autorisation",
   "574d77de110f6229": "Ce lien de connexion est incomplet",
-  "44a4ac4b96c80f53": "Il manque la demande d’autorisation dans le lien. Relancez `t3 connect` dans votre terminal et ouvrez l’URL qui vient d’être affichée.",
+  "44a4ac4b96c80f53": "Il manque la demande d’autorisation dans le lien. Relancez `aoki connect` dans votre terminal et ouvrez l’URL qui vient d’être affichée.",
   "07f8d431b51259fc": "Autorisation dans le navigateur",
   "4875506ed308b0d1": "Connexion de votre terminal",
   "1bde34f41322fad2": "Redirection pour autoriser T3 Connect pour votre CLI…",
@@ -15710,7 +15710,7 @@
   "063bcb497a48e505": [
     "Créez un code d’appairage sur ",
     ["environment"],
-    ", dans ses Paramètres → Partage et accès ou avec `t3 auth pairing create`, puis saisissez-le ici."
+    ", dans ses Paramètres → Partage et accès ou avec `aoki auth pairing create`, puis saisissez-le ici."
   ],
   "b8202934a70c3f04": "Appairez un autre environnement à ce client.",
   "6376c778fad07067": "Saisissez un hôte de backend et un code d’appairage.",
@@ -16239,7 +16239,7 @@
     ["path"],
     " passe en premier dans un nouveau terminal. Supprimez-le pour utiliser celui de T3 Code."
   ],
-  "003d296d65c98d09": "Exécutez la CLI de T3 Code sous le nom `t3` depuis n’importe quel terminal.",
+  "003d296d65c98d09": "Exécutez la CLI de T3 Code sous le nom `aoki` depuis n’importe quel terminal.",
   "497204e7b2dfae2d": ["Installé dans ", ["path"], ". Ouvrez un nouveau terminal pour l’utiliser."],
   "08a21c563e58a6e1": [
     "Installé dans ",
@@ -16252,7 +16252,7 @@
   "06d1d1d6663b2bf2": [
     "Installé dans ",
     ["path"],
-    ", qui n’est pas encore dans votre PATH. Ajoutez son dossier à votre PATH pour exécuter `t3`."
+    ", qui n’est pas encore dans votre PATH. Ajoutez son dossier à votre PATH pour exécuter `aoki`."
   ],
   "9fcba6ab75be131d": "Supprimer",
   "5a7141d30e272792": "Installer",
@@ -17872,8 +17872,8 @@
   "1b183aaa62d2de13": "Commandes exécutées dans le checkout de ce projet ou dans son worktree, avec des raccourcis facultatifs.",
   "ad1f1aefc728e522": "Actions différentes selon les checkouts",
   "05cca2c86b13b183": "Réduisez la sélection ci-dessus à un seul checkout pour modifier sa liste. Ajouter une action ici l’ajoute à chaque checkout sélectionné.",
-  "90e03ca401b2b7cc": "t3.json n’est pas valide",
-  "29095c755b4a1320": "Un fichier t3.json existe dans ce checkout mais son analyse échoue, donc toutes les actions et icônes qu’il déclare sont ignorées. Vérifiez la syntaxe JSON et les valeurs des icônes.",
+  "90e03ca401b2b7cc": "aoki.json n’est pas valide",
+  "29095c755b4a1320": "Un fichier aoki.json existe dans ce checkout mais son analyse échoue, donc toutes les actions et icônes qu’il déclare sont ignorées. Vérifiez la syntaxe JSON et les valeurs des icônes.",
   "df4cf566c6d08a4b": "Importer des scripts",
   "2aaeffe4fe3d29d7": "Importer depuis t3.json",
   "84f1752d64c3152e": "Ajoute les actions déclarées par ce checkout sans les modifier d’abord.",
@@ -17892,7 +17892,7 @@
   "0f9de8001f153304": "Automatique (mixte)",
   "3ce0179b0a9e5c69": "Aucun fournisseur disponible",
   "aee9e20e0eff89be": "Où démarrent les nouveaux fils de ce projet.",
-  "fe36b9c792852ca1": "Où démarrent les nouveaux fils. Les projets et leur t3.json peuvent le remplacer.",
+  "fe36b9c792852ca1": "Où démarrent les nouveaux fils. Les projets et leur aoki.json peuvent le remplacer.",
   "7e8a1d4610743a59": "Réinitialiser l’espace de travail par défaut à la valeur par défaut",
   "8a0d63098b57730b": "Espace de travail par défaut",
   "8c7ad7f810c97e18": "Indisponible",
@@ -17923,7 +17923,7 @@
   "2d16a9e7dc76fa4f": "Méthode de fusion par défaut des pull requests",
   "6654edf7c3238f59": "Dernière sélection",
   "79f4de2e5f7f5a95": "Comment les nouveaux worktrees de ce projet remplissent les sous-modules git.",
-  "f57d3bd76279358a": "Comment les nouveaux worktrees remplissent les sous-modules git. Les projets et leur t3.json peuvent le remplacer.",
+  "f57d3bd76279358a": "Comment les nouveaux worktrees remplissent les sous-modules git. Les projets et leur aoki.json peuvent le remplacer.",
   "cd0d6666e9f8a577": "Réinitialiser les sous-modules des worktrees à la valeur par défaut",
   "c6cf90f7bf8cd51f": "Sous-modules des worktrees",
   "2c2b437431e4cd1d": "Aucun fournisseur disponible",
@@ -18041,7 +18041,7 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3.json"
+      "c": "aoki.json"
     },
     " de ce projet prépare les fils en worktree avec ses propres commandes. Elles s’exécutent sur la machine de cet environnement avec vos autorisations, et uniquement telles qu’approuvées ici : une commande dont le texte change doit être approuvée de nouveau."
   ],
@@ -18663,8 +18663,8 @@
   "ab9e1df2e5b6ad0b": "T3 Connect est activé, mais les autres appareils ne peuvent pas joindre cet environnement.",
   "62af7bbbac72b205": "T3 Connect est activé. L’accessibilité n’a pas encore été vérifiée.",
   "fecead165d17a845": "T3 Connect est désynchronisé. Cet environnement est associé uniquement pour publier l’activité des agents, les autres appareils ne peuvent donc pas se connecter. Activez T3 Connect pour le réparer.",
-  "96c9afd98d0a44c0": "Cet environnement a été retiré de T3 Connect. Lancez `t3 connect link` sur l’hôte pour l’associer à nouveau.",
-  "a34cfac991ecd766": "Lancez `t3 connect link` sur l’hôte, puis redémarrez T3 Code sur cette machine.",
+  "96c9afd98d0a44c0": "Cet environnement a été retiré de T3 Connect. Lancez `aoki connect link` sur l’hôte pour l’associer à nouveau.",
+  "a34cfac991ecd766": "Lancez `aoki connect link` sur l’hôte, puis redémarrez T3 Code sur cette machine.",
   "6e2e0ba1e1976ebf": "Connectez-vous pour envoyer l’activité vers les notifications mobiles et les Live Activities.",
   "ca17332d83eb1bd3": "Envoie l’activité vers les notifications mobiles et les Live Activities sans T3 Connect.",
   "d7034d415686736e": "Publier l’activité des agents sur les clients mobiles",
@@ -21095,7 +21095,7 @@
   "ef28651b439c7ef2": "Enregistré sur cet appareil. Sélectionnez Tous les projets pour le modifier.",
   "4bec371d2bc40155": "Varie selon les environnements sélectionnés",
   "3e5dfaef8d5cc08a": "Remplacé pour ce projet",
-  "d8e7674da43f3186": "Hérité du t3.json du dépôt",
+  "d8e7674da43f3186": "Hérité du aoki.json du dépôt",
   "c4477849dc0359c1": "Hérité de l’environnement",
   "84fa83b8efce4497": ["Hérité de ", ["environment"]],
   "c57cf74f4032f4ac": "Défini sur l’environnement",
@@ -21225,7 +21225,7 @@
   "97da9f198299a802": "équilibré performances économie batterie avancé git fetch fournisseur état actualisation hôte énergie surveillance inactif politique",
   "2daed4667c7dad3b": "espace de travail par défaut mode brouillon local worktree",
   "bc2c491bd598d957": "Sous-modules",
-  "8eebb69fcd317398": "git sous-module init récursif premier niveau aucun worktree t3.json",
+  "8eebb69fcd317398": "git sous-module init récursif premier niveau aucun worktree aoki.json",
   "1e665270ce85b8a5": "Partir du remote",
   "67470327cb21eb7f": "nouveaux worktrees démarrer remote origin dernière branche récupérée locale",
   "00c6864b8b2efc98": "Dossier de départ d’Ajouter un projet",
@@ -21299,7 +21299,7 @@
   "6dcb9d27a381bc78": "pull request pr revue guidée guide visite bêta expérimental",
   "e8e2f9a0ecbe0493": "pull request pr revue guidée guide résumé mainteneur",
   "2188f8c4a49df39f": "pull request pr revue guidée guide préférences goût prompt personnalisé",
-  "461a015c5a76d153": "commandes scripts configuration exécuter serveur de dev extraction worktree t3.json importer",
+  "461a015c5a76d153": "commandes scripts configuration exécuter serveur de dev extraction worktree aoki.json importer",
   "fa837fdbe5649031": "dossiers suivis multi dépôt espace de travail code-workspace réanalyser ajouter dossier",
   "56530cce23d87a06": "Icône de l’environnement",
   "1101a5eddb2993e3": "machine glyphe barre latérale mac mini studio portable bureau serveur cloud vm",

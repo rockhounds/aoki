@@ -2556,7 +2556,7 @@ function renderFeedEntry(
         >
           {presentation.attribution === "aoki" ? (
             <Text className="mb-1 pr-1 font-aoki-medium text-2xs text-foreground-muted opacity-60">
-              {m(msg("Sent by T3 Code"))}
+              {m(msg("Sent by Aoki"))}
             </Text>
           ) : null}
           {presentation.guestName !== undefined ? (
