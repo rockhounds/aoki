@@ -286,13 +286,8 @@
     ["reason"],
     " Tu peux toujours utiliser le navigateur diffusé pour cet onglet."
   ],
-  "dfeb121b3d5b58c6": ["Mettez à jour T3 Code sur ", ["environment"]],
   "75468727bc97f171": ["Non connecté à ", ["environment"]],
   "ef0966762e0bc8a2": ["Impossible d’atteindre ", ["host"]],
-  "af5b12bdf2165f3d": [
-    ["environment"],
-    " exécute une version de T3 Code qui ne peut pas ouvrir ses pages localhost sur cet appareil. Mettez-la à jour là-bas, puis réessayez."
-  ],
   "e0024a2eaf9b5531": [
     "Les pages du localhost de ",
     ["environment"],
@@ -347,44 +342,6 @@
         "other": [["count"], " environnements"]
       }
     ]
-  ],
-  "dc169b011b0738a6": [
-    ["device"],
-    " s’est connecté via ",
-    ["product"],
-    ". Si ce n’était pas vous, supprimez-le dans Paramètres → Accès de T3 Code sur cet ordinateur."
-  ],
-  "c8b9648b261cadc6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " appareil s’est connecté"],
-        "other": [["count"], " appareils se sont connectés"]
-      }
-    ],
-    " via ",
-    ["product"],
-    ". Si ce n’était pas vous, supprimez-les dans Paramètres → Accès de T3 Code sur cet ordinateur."
-  ],
-  "264a434905bff2fe": [
-    ["device"],
-    " s’est connecté via ",
-    ["product"],
-    ". Si ce n’était pas vous, supprimez-le dans Paramètres → Accès de T3 Code sur chaque ordinateur."
-  ],
-  "6d9f3fb9c7f97392": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " appareil s’est connecté"],
-        "other": [["count"], " appareils se sont connectés"]
-      }
-    ],
-    " via ",
-    ["product"],
-    ". Si ce n’était pas vous, supprimez-les dans Paramètres → Accès de T3 Code sur chaque ordinateur."
   ],
   "1b724aa461039271": "Refuser",
   "24cb27df6ff1c9fc": "Approuver",
@@ -645,11 +602,6 @@
   "20de429f218cecde": [["name"], " est surchargé"],
   "cc68f10e6c5a1150": "Les agents attendent sans cesse que le système libère de la mémoire, ils peuvent donc cesser de répondre. Arrêter le plus gros agent aide les autres.",
   "86bfd4007360f1b2": "Les agents échouent une fois le disque plein. Supprimez les worktrees dont vous n’avez plus besoin.",
-  "54088d2b7b56b87b": [
-    "Il reste ",
-    ["free"],
-    " là où T3 Code conserve ses données et ses worktrees. Les agents échouent une fois l’espace plein. Supprimez les worktrees dont vous n’avez plus besoin."
-  ],
   "a2ef71d438eccb33": "Certaines tâches attendent qu’un processeur se libère.",
   "17fa2f20e4ca5c3f": "Certaines tâches attendent la fin des lectures ou écritures sur le disque.",
   "8331636ba4228be0": [["agent"], " (partagé)"],
@@ -907,7 +859,6 @@
   "06f372b474ad4cc7": "Environnement hors ligne",
   "d499607681259951": "Reconnectez-vous pour charger les tickets.",
   "9d4dd7d1d3c2c1bf": "Tickets indisponibles",
-  "129754340233135d": "Mettez à jour le serveur T3 Code de l’environnement pour parcourir les tickets.",
   "a20baba0c6f9c47f": "Connecter un environnement",
   "6302509a41c43566": "Ajoutez un environnement dans Paramètres pour parcourir ses tickets.",
   "ee07a37a7d4fa36f": "Le chargement de la page suivante a échoué.",
@@ -944,8 +895,8 @@
   "4e5476e3ca5fb3ab": ["Nouveau fil · ", ["environment"]],
   "02158996aa76f7f1": "Recherche…",
   "df1e5baf4cfc5d73": "Impossible de rechercher dans les messages",
-  "12f9d264060c664a": "In messages",
-  "97d101d919c70e1e": "Searching messages…",
+  "12f9d264060c664a": "Dans les messages",
+  "97d101d919c70e1e": "Recherche dans les messages…",
   "6e8122bde65de7f1": "Rechercher des commandes, des projets et des fils…",
   "80cd3498537b75c5": "Command palette",
   "a480b18658a30b68": "Ouvrir le lien",
@@ -2214,9 +2165,9 @@
   "811c1bfb99017709": "Touchez à nouveau pour vider le cache de tous les environnements",
   "e6a12b29a5c2e085": "Rechercher des paquets",
   "d284f7d1d22fd454": "This app's direct dependencies, bundled native libraries, and fonts. Select any package to read its license notice.",
-  "79c64e09a4ca4087": "No licenses match that search.",
-  "d9eefb80ec6ca9b2": "This license notice is unavailable.",
-  "4fa0e35cea153c02": "Project source",
+  "79c64e09a4ca4087": "Aucune licence ne correspond à cette recherche.",
+  "d9eefb80ec6ca9b2": "Cette mention de licence n’est pas disponible.",
+  "4fa0e35cea153c02": "Source du projet",
   "e2b627ac127b8f23": ["Le serveur a renvoyé le statut ", ["status"], "."],
   "f1717c61ed32a017": "La page n’a pas pu être chargée.",
   "c6b699978e3dfc11": "Impossible de charger les documents juridiques",
@@ -2229,7 +2180,7 @@
   ],
   "ae81653f020635c8": "Envoyer les traces de connexion",
   "16f7045d6e848fd9": "Plantages au démarrage",
-  "f10fcce752292110": "Reading crash log…",
+  "f10fcce752292110": "Lecture du journal des plantages…",
   "02a6498aa557646c": "Aucun plantage au démarrage",
   "551565c1486bab13": "Rien n’a fait planter l’app au lancement ces 7 derniers jours.",
   "21909c9df33e218b": "Actions",
@@ -2290,7 +2241,7 @@
   "f9881573052f2f43": "Navigation flottante avec un bouton de rédaction séparé.",
   "ca84d713416648b5": "Barre de navigation et rail latéral Android standard.",
   "9ef3a733ac26bb62": "Appels d’outils dans la discussion",
-  "f81a46ae2bdf1781": "Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show.",
+  "f81a46ae2bdf1781": "Masque les commandes, modifications et recherches lancées par les agents. Masquer les réussis garde les échecs. Zen n’affiche que les réponses finales. Les approbations, questions et erreurs s’affichent toujours.",
   "55aec29d7cfee3b8": "Texte",
   "f4ae9e9654a0e0dc": "Taille du texte",
   "0fd6203341cdd1b0": [["size"], " pt"],
@@ -2450,16 +2401,12 @@
   "27c4ea0622dd8d08": "Aucun environnement connecté pour l’instant.",
   "20fb17df3ae85930": "Touchez + pour en ajouter une.",
   "30744965b7824336": "Désactivé",
-  "a0027242afc82925": "Les agents n'envoient aucun retour à l'équipe T3.",
   "67b629d0f2dcabdb": "À ma demande",
   "0c642bfe7530bfda": "À votre demande, un court rapport vous est présenté et vous l'envoyez si vous l'approuvez.",
   "7649181bd2173f19": "Automatique",
-  "1c3550ca6f3e631a": "Les agents signalent aussi spontanément les problèmes qu'ils rencontrent dans T3 Code.",
   "7f4410b72f4ab572": ["Bêta : ", ["feature"]],
   "eaa192350a5a77de": "Checkout rapide des worktrees",
-  "852caba091be79ab": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier T3 home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
   "bfe8496c33b2169d": "Compactage en arrière-plan",
-  "6bcab932555ed08c": "Les rapports sont envoyés à l'équipe T3. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
   "e16a9dad2a2b646f": "Connectez un environnement pour essayer ses bêtas.",
   "115808deb6cce3ae": "Bêta : Retours des agents",
   "0679c5c182b11ff5": ["Bêta : Retours des agents · ", ["label"]],
@@ -2573,7 +2520,7 @@
   "dc07aa37cbf0c321": "Regroupement des projets",
   "8350874538c8d96b": "Utilisé par Paramètres → Projets.",
   "6274c9c302ffafc6": "Barre latérale",
-  "b7b0662e634f2b0f": "Fold working and monitoring threads into a Working section. They return to the top of the list when they need you. While this is on, active threads are ordered by time and cannot be moved.",
+  "b7b0662e634f2b0f": "Regroupe les fils en cours et en surveillance dans une section En cours. Ils reviennent en haut de la liste quand ils ont besoin de vous. Tant que l’option est activée, les fils actifs sont triés par date et ne peuvent pas être déplacés.",
   "557a6e22489fb58d": "Section En cours",
   "bd96d1be6b0a3e4e": "Nouveaux fils",
   "9b342b6e545956b2": "Utiliser le dernier projet",
@@ -2659,7 +2606,7 @@
   "d2c60c72dce56502": "Se connecter",
   "e0aa6fd386bfdbbc": "Nouveau fil à chaque exécution",
   "8ff45796457632f4": ["Fil ", ["id"]],
-  "5d6900d755d9f5f0": "Open a scheduled task form first.",
+  "5d6900d755d9f5f0": "Ouvrez d’abord un formulaire de tâche planifiée.",
   "d29e9f753448b92b": "Récupère la branche de base et démarre le worktree depuis son remote.",
   "1d682d16a7fd7437": "Ce projet n’est plus disponible.",
   "715e17fded39a77a": "No branches found",
@@ -2716,7 +2663,7 @@
   "73c678900f43eb97": "Les exécutions partagent un même fil, chacune dans une nouvelle session sans le contexte des exécutions précédentes. La première exécution démarre le fil. Supprimer le fil supprime aussi cette tâche.",
   "5e40373706a2f8cd": "Les exécutions partagent un même fil, chacune dans une nouvelle session sans le contexte des exécutions précédentes. Supprimer le fil supprime aussi cette tâche.",
   "fddf6f29e93f6aaa": "Cette connexion peut afficher les tâches planifiées mais pas les modifier.",
-  "dd1bbc8d91f28cf0": "This environment is disconnected. Reconnect before saving.",
+  "dd1bbc8d91f28cf0": "Cet environnement est déconnecté. Reconnectez-le avant d’enregistrer.",
   "54a91ff60df73f67": "S’exécute sur",
   "d4edf5fdae30568c": "Tâche",
   "1381f649a54865d2": "Nom",
@@ -2790,7 +2737,6 @@
   "643ce90b70e3e880": "Worktrees",
   "bc8eac5a8919c85d": "Maintenance",
   "e6535d88f90039cc": "Hériter",
-  "750644884d474a34": "Utilise le t3.json du dépôt, ou le checkout actuel.",
   "5d846b3658d199c0": "Démarre les nouveaux fils dans l’espace de travail existant.",
   "8026905e4e0749c4": "Donne à chaque nouveau fil un checkout distinct.",
   "112aa42155af0019": "Demander avant les commandes et les modifications de fichiers.",
@@ -2801,7 +2747,6 @@
   "5289ecdc32c9f73d": "Affiche la réponse quand l’agent a terminé.",
   "edb858c509e59378": "Paragraphes terminés",
   "4049cded13bd35e9": "Affiche chaque paragraphe ou bloc de code dès qu’il est complet.",
-  "daf7725a67ee91fe": "Utilise le t3.json du dépôt, ou initialise de façon récursive.",
   "4f2415e4e64f745b": "Récursif",
   "ce56f2b3158d3b23": "Initialise aussi les sous-modules imbriqués.",
   "6da640c1bb806b85": "Niveau supérieur uniquement",
@@ -2838,7 +2783,7 @@
   ],
   "b61b6fd318d4cd4c": "Aucun préfixe",
   "ac0bb99e78eb6a77": "Save prefix",
-  "6694fc0d5c150db5": "Append instructions to the naming prompt.",
+  "6694fc0d5c150db5": "Ajoute des instructions au prompt de nommage.",
   "b8a24f3edd6bceda": "Mixte. Saisissez des instructions pour toutes les cibles sélectionnées.",
   "44ee1be42114cad0": [
     "Utiliser ",
@@ -2876,9 +2821,9 @@
   "c3f360650bc87130": "Clôture automatique",
   "b30df6c651944a20": "Clore automatiquement les fils fusionnés",
   "2cbe9321e5d8acd4": "Clore automatiquement les fils inactifs",
-  "0aa9a814847ee5cd": "Inactive days",
+  "0aa9a814847ee5cd": "Jours d’inactivité",
   "330452831840724c": "Entre environnements",
-  "3a974b8cdd5bd597": "Auto-settle defaults differ",
+  "3a974b8cdd5bd597": "Les valeurs par défaut de clôture automatique diffèrent",
   "5c596848e31e0797": "Appliquer les valeurs par défaut de clôture automatique",
   "c3634a39f8c033a6": "Révoquer",
   "fffe0c4762768026": "Tout réinitialiser",
@@ -2920,7 +2865,7 @@
   "e1bd85c4f298dc02": "ajouter un environnement",
   "b7fb5519c4fee282": "distant",
   "09c824c2dfe2fb8c": "Notifications",
-  "5de16c52eebfced6": "push",
+  "5de16c52eebfced6": "Pousser",
   "5cd5f0f321150acb": "alertes",
   "c72e241accfe5c70": "live activity",
   "804a644038174687": "activité des agents",
@@ -2931,7 +2876,7 @@
   "4d9995da2f4bc2dc": "regrouper les projets",
   "691d33ebe4725a4e": "organisation",
   "fd51645cde0e6cce": "section en cours",
-  "92d59673ade785d3": "use last project",
+  "92d59673ade785d3": "Utiliser le dernier projet",
   "f5de81fe9637381f": "nouveaux fils",
   "188778c40233720d": "thème",
   "43d902dbe42420e5": "mode sombre",
@@ -2939,7 +2884,7 @@
   "0103d4f8f8979b54": "couleurs",
   "7b45dbcf50a8207a": "tool calls",
   "721def379cf8e9e4": "zen",
-  "c4ee23c8024d9ba1": "font",
+  "c4ee23c8024d9ba1": "Police",
   "97fee875c99d8eaf": "taille du texte",
   "11cb5459b77fda28": "code size",
   "561e086ad1cd4960": "coupure des mots",
@@ -2960,7 +2905,7 @@
   "951f03c1893551ea": "fournisseur",
   "b11b50911cfd025d": "agents",
   "517bce632fda3004": "sous-agents",
-  "362e364a5e90281f": "spacer",
+  "362e364a5e90281f": "Espacement",
   "543dbea675886ae9": "masquer",
   "4b115c9985529af1": "hauteur de ligne",
   "a767e7723bf50c59": "density",
@@ -3151,8 +3096,8 @@
   "531e92cd18322177": "Désinscription…",
   "ccea560ea29dcb76": "Serveurs inscrits",
   "42ab8bd084473b95": "Les connexions de cet appareil sont gérées dans les Paramètres.",
-  "a7a73f7a39f6790a": "One line",
-  "68a4c492229c25be": "Wrap to two lines",
+  "a7a73f7a39f6790a": "Une ligne",
+  "68a4c492229c25be": "Sur deux lignes",
   "410063bc7b926619": "Icône et nom",
   "195f45e34fcbb18e": "Icône seule",
   "b647f53a6b1b9128": "Icon",
@@ -3167,18 +3112,18 @@
   "fd3cae74f96bbb15": "Move right",
   "5494c0c76b288c83": ["Move to ", ["line"]],
   "a5c5e9a93731c110": "Remove spacer",
-  "6f46d1e4a4a928c3": "Hide",
+  "6f46d1e4a4a928c3": "masquer",
   "a13bc493a12e15a3": "Aperçu",
   "5ad5aa4104cfe16f": "Plusieurs environnements",
   "0d53796ea75b937d": "Un environnement",
-  "c68cec0232ee1b47": "Layout",
+  "c68cec0232ee1b47": "disposition",
   "3148c58704cd8838": "Tap any item to move it between lines, reorder it, or change its style.",
   "847b42ce4976b73a": "No hidden items",
   "041fe556d6c3aed9": "Empty",
   "fd31bcfde2acb452": "Ajouter un espace",
   "3d34e58fcc4397f3": "Hauteur des lignes",
   "51b6768e2444e508": "Adapter à chaque fil",
-  "52d8225fa570dd7e": "Same height",
+  "52d8225fa570dd7e": "Même hauteur",
   "1ae0f59f32d82ff4": "Rétablir les valeurs par défaut",
   "808b3a9d2407bcf3": "Filaire",
   "d9c969ed5c516772": "Autre filaire",
@@ -3256,7 +3201,7 @@
     ". La dictée reste désactivée jusqu’à ce que vous choisissiez un autre modèle."
   ],
   "3dd684fce2f7fd48": "Rechercher des modèles de transcription",
-  "03d9a1d805e28e75": "No transcription model matches.",
+  "03d9a1d805e28e75": "Aucun modèle de transcription ne correspond.",
   "7a656abfe379ae42": [
     [
       "count",
@@ -3525,8 +3470,6 @@
   "334d39ccc4da3883": "Saisir les valeurs de façon sécurisée",
   "60bdf5a1798475b3": "Saisir de façon sécurisée",
   "11635de46626cc0f": "Refuser",
-  "40a7e6fe2f6fce24": "Retour pour l'équipe T3",
-  "04c01f2b2fd9f85e": "Envoyer ce rapport à l'équipe T3 ?",
   "b8cf226928423636": "Voici tout ce qui quitte votre machine. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.",
   "840a2c62208b6191": "Inclure la conversation",
   "3edaf4f782a485b3": "Seule une personne autorisée à exécuter des agents sur cette machine peut l'envoyer ou le refuser.",
@@ -3691,7 +3634,6 @@
   "08ace06c89b1257e": "Terminer la connexion",
   "702686f194689cec": "Ne plus demander",
   "688280f8a1e75025": "Désactiver",
-  "6a8ce5846e51d3bd": ["Désactiver ", ["server"], " pour les agents dans Aoki"],
   "2f534072153fe558": "Désactivé",
   "a10f79215faceff5": [["preview"], ", désactivé"],
   "9fe86c1eda93d28b": ["Image indisponible. ", ["detail"]],
@@ -3712,7 +3654,6 @@
   "6d49600afc9dede2": "Aucun message en attente dans cette file.",
   "509a461bc24d0107": "Pièces jointes",
   "7ac271fd763812bc": "Message en file d’attente",
-  "202218c66cf95127": "Envoyé par T3 Code",
   "79dc8f0e03d92a29": "En cours de modification",
   "a4a5a4c55a65e00d": ["Actions pour le message en file d’attente ", ["number"]],
   "30acc752519ca54c": "Envoyer maintenant",
@@ -4545,11 +4486,6 @@
   "ece7c59acc26a52f": "Résolution des deltas",
   "72ff7998c0bc5796": "Extraction des fichiers",
   "f999afca00c8768e": "Bloqué",
-  "1c0b60942485e277": [["organization"], " gère les mises à jour de T3 Code."],
-  "3790963245580be2": [
-    ["organization"],
-    " gère les mises à jour de T3 Code. Seules les versions stables peuvent être installées."
-  ],
   "78f24f0bffc911e5": [["organization"], " limite les fils au mode Supervisé."],
   "3d01047596ba4f86": [
     ["organization"],
@@ -4583,13 +4519,6 @@
     ["organization"],
     " n’autorise pas les commandes de disposition des worktrees des projets."
   ],
-  "b13dfb8a465528df": [
-    "Prépare le contexte pendant que l’agent travaille avec ",
-    ["providers"],
-    ". Pour ",
-    ["openCode"],
-    ", les changements prennent effet au prochain démarrage du serveur par Aoki. Lors des tests avec Codex, les pauses sont passées de 7 à 8 secondes à environ 20 ms. Codex nécessite la compaction à distance v2 et applique les changements au tour suivant."
-  ],
   "5d32a2f2dc3fa825": "Utiliser la valeur par défaut",
   "9166fb07e13f1ba7": "À votre retour",
   "6df173423afc9e8e": "Avant l’expiration du cache (bêta)",
@@ -4597,7 +4526,6 @@
   "173fdc5b4643db9d": "Non installé sur cette machine.",
   "844111bf06abda7b": "Nécessite l’accès au Trousseau pour lire ses cookies.",
   "5200d1e06ba2b6af": "Aucune clé de chiffrement dans votre Trousseau. Connectez-vous une fois à ce navigateur, puis réessayez.",
-  "5ca851d41763ed6e": "Accordez à T3 Code l’accès complet au disque dans Réglages Système → Confidentialité et sécurité, puis réessayez.",
   "0014fd338f658c7e": "Quittez d’abord le navigateur pour que sa base de cookies puisse être lue.",
   "a9c9b92f663fa340": "L’import depuis ce navigateur n’est pas possible sur cette plateforme.",
   "d8429a8868b599d8": "Impossible d’accéder au trousseau du système. Vérifiez que le trousseau de votre bureau est lancé et déverrouillé, puis réessayez.",
@@ -4749,12 +4677,6 @@
   "883d489d2c10e9c0": ["Accepté pour ", ["machine"]],
   "9438f05ee269d191": "Refusé",
   "d507ee6caf81d7fd": "Fermé",
-  "127f416f5b8ac336": "macOS peut inclure la mémoire des agents locaux et de leurs outils dans le total de Aoki.",
-  "0720c6a62e83b5b4": [
-    "Les agents locaux et leurs outils utilisent environ ",
-    ["usage"],
-    ". macOS peut inclure cette mémoire dans le total de Aoki."
-  ],
   "cd1f04ec5213bc69": ["a fermé ce ticket comme ", ["reason"]],
   "37e7b53aa3d58048": "a fermé ce ticket",
   "1dde5015333c008e": "a rouvert ce ticket",
@@ -7269,23 +7191,15 @@
     ["host"],
     "."
   ],
-  "c74f5d4944999841": [
-    "Ce client nécessite un serveur plus récent. Mettez à jour T3 Code sur ",
-    ["host"],
-    " pour vous connecter."
-  ],
   "061db4286660c980": "Cet appareil est hors ligne",
   "7ada273df5553bca": "Cet appareil charge encore sa connexion T3 Connect",
   "bc1e9f13486ec3a5": [["host"], " attend que quelqu’un approuve cet appareil"],
-  "48914c27b7c236c1": [["host"], " utilise une ancienne version de T3 Code"],
   "1264a8595d7f54c0": "L’horloge de cet appareil est décalée",
   "7f1fbbeca06af652": [["host"], " n’est pas associé à votre compte T3 Connect"],
   "a74cb03733de05dd": "T3 Connect a renvoyé une erreur",
   "9cb566bb725d2984": ["Le tunnel de ", ["host"], " est encore en cours de configuration"],
   "57dea97fc7fb406f": ["T3 Connect n’est pas activé sur ", ["host"]],
   "ec84381209552a7a": ["Le tunnel de ", ["host"], " est hors ligne"],
-  "ff7dd3aab2eb7853": ["Le tunnel fonctionne, mais T3 Code sur ", ["host"], " n’a pas répondu"],
-  "d5e292bd317ce0f5": ["T3 Code sur ", ["host"], " a envoyé une réponse inattendue"],
   "1eaee247ae41504e": ["L’adresse du tunnel de ", ["host"], " n’a pas pu être résolue"],
   "e10f24b8aaffb6cc": ["La connexion sécurisée au tunnel de ", ["host"], " a échoué"],
   "89afd6fd3f7e1da0": ["Le tunnel de ", ["host"], " a refusé la connexion"],
@@ -7295,16 +7209,6 @@
   "c987a6d0235cc6c4": "Cet appareil ne parvient pas à joindre T3 Connect",
   "8f820ec6dbabefd2": ["Cet appareil ne parvient pas à joindre le tunnel de ", ["host"]],
   "5ec39810fe974f5c": ["T3 Connect n’a pas pu joindre le tunnel de ", ["host"]],
-  "51ae508ed80acee6": ["T3 Code sur ", ["host"], " n’a pas accepté cet appareil"],
-  "0bdc021cb93821d7": ["T3 Code sur ", ["host"], " n’a pas répondu"],
-  "bb54c41bcdcd711b": [
-    "Sur ",
-    ["host"],
-    ", vérifiez Paramètres > Partage et accès ou exécutez `t3 connect status`."
-  ],
-  "b3fb340aca1c3cf1": "Connectez cet appareil à Internet. T3 Code se reconnecte tout seul.",
-  "6c121f1343c70355": "Patientez un instant. T3 Code réessaie tout seul.",
-  "50aa3d832d08ed63": "Si l’attente se prolonge, rechargez ou redémarrez T3 Code sur cet appareil.",
   "d8acbd125d2486c5": [
     "Sur un appareil déjà connecté à ",
     ["host"],
@@ -7317,14 +7221,6 @@
     ["host"],
     ", ouvrez Paramètres > Partage et accès et approuvez cet appareil."
   ],
-  "f3e316ff9ac84c8f": [
-    "Ou exécutez `t3 auth connect-device approve ",
-    ["code"],
-    "` sur ",
-    ["host"],
-    "."
-  ],
-  "2cdb53a074eaf3e2": ["Mettez à jour T3 Code sur ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Activez la date et l’heure automatiques sur cet appareil et sur ",
     ["host"],
@@ -7336,18 +7232,13 @@
     ["host"],
     ", ouvrez Paramètres > Partage et accès et activez T3 Connect."
   ],
-  "5aa542d96a0586e4": "Patientez une minute. T3 Code réessaie tout seul.",
-  "da20a85d67fc4a71": "Patientez quelques minutes. T3 Code réessaie tout seul.",
   "e3f82d69d5f4af68": "Si l’échec persiste, copiez les diagnostics et signalez-le.",
-  "22c061bbf746d551": ["Vérifiez que ", ["host"], " est allumé et que T3 Code y est lancé."],
   "39eb7a38b5f05efa": [
     "Un VPN ou un nœud de sortie Tailscale sur ",
     ["host"],
     " peut bloquer le tunnel (port 7844). Désactivez-le ou autorisez le tunnel."
   ],
-  "3819e28f9f4791d8": ["Ouvrez ou redémarrez T3 Code sur ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Vérifiez que ", ["host"], " est allumé et en ligne."],
-  "66be29976146fa46": "Redémarrez T3 Code sur cet appareil.",
   "a06bdd94d9a766d7": [
     "Si l’échec persiste, retirez ",
     ["host"],
@@ -7365,10 +7256,8 @@
     ["host"],
     "."
   ],
-  "af6e26f55b8534f4": ["Vérifiez que T3 Code est lancé sur ", ["host"], "."],
   "908211dc25baaa25": "Réessayez. Si l’échec persiste, copiez les diagnostics.",
   "febd60fc49e52e52": ["Tunnel de ", ["host"]],
-  "77cf0dd437e97fc8": ["T3 Code sur ", ["host"]],
   "19525502f7f9d83d": "Cause",
   "142615b813f083e3": "Statut HTTP",
   "5097e97ca9105f0b": "Tentatives",
@@ -7385,13 +7274,6 @@
     "Les identifiants de connexion ",
     ["connectionId"],
     " ne sont pas disponibles."
-  ],
-  "14c3786a3f156c23": [
-    "Cette adresse exécute désormais une autre installation de T3 Code (",
-    ["actual"],
-    ", et non ",
-    ["expected"],
-    "). Supprimez cette connexion et ajoutez-la à nouveau."
   ],
   "6a7eefcdebd51956": "Les identifiants de l’environnement ne sont pas valides.",
   "0a923bdf389555ac": "Les identifiants de l’environnement n’accordent pas l’accès requis.",
@@ -7414,7 +7296,6 @@
     ],
     ")."
   ],
-  "c8b5aa11f271a13f": ["T3 Code sur ", ["host"], " était trop occupé pour répondre."],
   "8abbb805af80b2a5": "Les informations d’appairage ne sont pas valides.",
   "f0d1a3ad1f6a872f": [
     "Cette adresse mène à ",
@@ -7424,12 +7305,6 @@
   "9e0bfb0117e752dd": "L’URL de l’environnement n’est pas valide.",
   "78b74c9039fcde9a": "Seuls les environnements bearer enregistrés peuvent être modifiés.",
   "3aebd53b885b54da": "Les identifiants bearer enregistrés ne sont pas disponibles.",
-  "b621c5f18bf15dbe": [
-    "Mettez à jour T3 Code sur ",
-    ["host"],
-    " manuellement ; il ne peut pas se mettre à jour seul."
-  ],
-  "eb5348123c451d7e": [["host"], " n’est pas revenu sur une version compatible de T3 Code."],
   "967e098b5f1cd486": "Disponible",
   "e5178e2feb17b236": "Connexion...",
   "fc6c336587b4276a": "En attente d’approbation sur l’hôte",
@@ -7587,7 +7462,6 @@
   "95690dfe04bff138": ["Le relais a rencontré une erreur interne (", ["reason"], ")."],
   "451052f59781a678": "Le relais a expiré avant de terminer la requête (HTTP 504). Réessayez dans quelques minutes. Si l’échec persiste, copiez l’ID de trace lorsque vous le signalez.",
   "cd1b7f7fe4209f60": ["Le relais a renvoyé un HTTP ", ["status"], " inattendu."],
-  "9aaa21da01497d8d": "Hors ligne depuis un moment, son tunnel T3 Connect a donc été supprimé. Lancez T3 Code sur cet ordinateur et mettez-le à jour vers la dernière version pour vous reconnecter.",
   "2047a3b7ca77f365": "Impossible de charger la clé de preuve DPoP du relais.",
   "9516251633488486": "Délai dépassé pour l’échange du jeton d’accès DPoP du relais.",
   "1860144bdea16f13": "Délai dépassé pour la liste des environnements du relais.",
@@ -7720,7 +7594,6 @@
   "805d4132c9755233": "Les versions n’ont pas été vérifiées. Reconnectez l’hôte et vérifiez les versions.",
   "ee8f10f9673d9aa2": "Mise à jour en attente. Les outils requis s’installeront automatiquement à leur prochaine utilisation. L’hôte doit avoir accès au réseau ; une installation plus ancienne n’est pas utilisée en secours.",
   "97ecf466ac79272d": "Les outils requis s’installent automatiquement quand ils sont nécessaires. Vérifier les versions n’installe ni ne lance rien.",
-  "6f99299bcc321604": "Le serveur T3 de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
   "eb6ece736b73c30b": "Aucun signataire DPoP n’est disponible pour autoriser la requête vers l’environnement.",
   "1cc3606699b32265": "Impossible de créer la preuve d’autorisation de la requête vers l’environnement.",
   "b99d23b1147d1483": "Aucun service d’autorisation du relais n’est disponible pour la requête vers l’environnement.",
@@ -7974,32 +7847,16 @@
   "94e485621988ab44": ["Chemin : ", ["path"]],
   "ff56417bdb195448": ["Environnement : ", ["environment"]],
   "d4c2ae84e841347e": ["Cela retire ", ["count"], " entrées de projet regroupées."],
-  "883dcb0264d65bf1": "Ces fils et tous les fils archivés sont supprimés de T3 Code. Les sessions du fournisseur sont conservées.",
-  "f8991a490732b907": "Tous les fils archivés sont supprimés de T3 Code. Les sessions du fournisseur sont conservées.",
   "bebcd316dae945d9": "Cela retire uniquement les entrées de projet, pas les fichiers sur le disque.",
   "35dbd4fa0d95b57e": "Les autres entrées de ce projet regroupé ne sont pas affectées.",
   "0e54bead1984a4c7": "Cette action est irréversible.",
-  "fc2ffe5f298d89fa": "Cette session d’environnement n’est plus valide (invalid_credential). Actualisez la page ou quittez et rouvrez T3 Code.",
   "f35ed412353e4761": "L’environnement n’a pas répondu à la requête de PR.",
   "fbd8f6c6e68baa18": "L’environnement a été supprimé.",
   "d08ccb18ce9f350f": "La connexion HTTP de l’environnement n’est pas prête.",
   "bc5b3e98befaf0e5": ["L’environnement ", ["environmentId"], " est hors ligne."],
   "a73d2c3ed489108b": ["L’environnement ", ["environmentId"], " est bloqué."],
   "c1600e511e771dce": ["L’environnement ", ["environmentId"], " n’est pas connecté."],
-  "90164b8a5bf68c9f": [
-    "Impossible de confirmer que le serveur a redémarré sur t3@",
-    ["version"],
-    ". Reconnectez-vous pour vérifier le résultat de la mise à jour."
-  ],
-  "0c081aa150cccda2": [
-    "La mise à jour t3@",
-    ["version"],
-    " s’est arrêtée avant que le serveur n’accepte le redémarrage."
-  ],
   "a21dc78925a16ea3": "L’app de bureau a repris sans installer la mise à jour préparée.",
-  "a39fc2719a7760d6": ["La mise à jour t3@", ["version"], " a été validée."],
-  "94a4108f41bb9fa7": ["La mise à jour t3@", ["version"], " a été annulée."],
-  "b0e78051d0f50f7d": ["La mise à jour t3@", ["version"], " a échoué."],
   "271334d88b8554f9": "Échec de la mise à jour du serveur.",
   "65a0c52354e19a48": [
     "Cette version ",
@@ -8041,7 +7898,6 @@
     "."
   ],
   "bea831d808c58a30": "Échec de la mise à jour du serveur :",
-  "806f44c2bf6a1aa6": "Outils Aoki",
   "4794fd5ae2302a97": ["Toujours autorisés : ", ["count"]],
   "7d58eea9b7b3617b": "Impossible de synchroniser les données de l’environnement.",
   "1f18ce565b54190e": [
@@ -8223,7 +8079,6 @@
   "86fd5e56fce46f08": "Hook configuré",
   "983f531acc51c3c2": "Pourquoi cette question ?",
   "2f74dfe54d8347e3": "L’accès complet ignore les approbations, mais une règle « ask » dans les paramètres de l’agent correspond à cette action ; il demande donc quand même. Supprimez ou restreignez cette règle pour ne plus voir ces demandes.",
-  "ec72bcb7a2beb08b": "L’accès complet ignore les approbations, mais l’agent s’arrête quand même pour quelques contrôles de sécurité qui lui sont propres et qu’aucun paramètre ne peut ignorer, comme une suppression dont il ne peut pas vérifier le chemin. T3 Code ne peut pas les désactiver ; vérifiez donc la demande et approuvez-la si elle correspond à ce que vous attendez.",
   "1c7d050a23500052": [
     [
       "count",
@@ -9014,90 +8869,6 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Fils T3 créés",
-        "declined": "Refus de créer des fils T3",
-        "failed": "Impossible de créer des fils T3",
-        "inProgress": "Création de fils T3",
-        "other": "Création de fils T3",
-        "stopped": "Arrêt de la création de fils T3"
-      }
-    ]
-  ],
-  "8cba2374c6af2325": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Fil T3 démarré",
-        "declined": "Refus de démarrer un fil T3",
-        "failed": "Impossible de démarrer un fil T3",
-        "inProgress": "Démarrage d’un fil T3",
-        "other": "Démarrage d’un fil T3",
-        "stopped": "Arrêt du démarrage d’un fil T3"
-      }
-    ]
-  ],
-  "7143e444132a8d5a": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Fils T3 listés",
-        "declined": "Refus de lister les fils T3",
-        "failed": "Impossible de lister les fils T3",
-        "inProgress": "Liste des fils T3",
-        "other": "Liste des fils T3",
-        "stopped": "Arrêt de la liste des fils T3"
-      }
-    ]
-  ],
-  "9361a5a94ab1a281": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Fil T3 lu",
-        "declined": "Refus de lire un fil T3",
-        "failed": "Impossible de lire un fil T3",
-        "inProgress": "Lecture d’un fil T3",
-        "other": "Lecture d’un fil T3",
-        "stopped": "Arrêt de la lecture d’un fil T3"
-      }
-    ]
-  ],
-  "6a0a61799496d235": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Envoyé vers un fil T3",
-        "declined": "Refus d’envoyer vers un fil T3",
-        "failed": "Impossible d’envoyer vers un fil T3",
-        "inProgress": "Envoi vers un fil T3",
-        "other": "Envoi vers un fil T3",
-        "stopped": "Arrêt de l’envoi vers un fil T3"
-      }
-    ]
-  ],
-  "3632732db1ce1416": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Fil T3 attendu",
-        "declined": "Refus d’attendre un fil T3",
-        "failed": "Impossible d’attendre un fil T3",
-        "inProgress": "Attente d’un fil T3",
-        "other": "Attente d’un fil T3",
-        "stopped": "Arrêt de l’attente d’un fil T3"
-      }
-    ]
-  ],
   "f4dc2a76137673b2": [
     [
       "status",
@@ -9123,20 +8894,6 @@
         "inProgress": "Mise à jour des attentes en arrière-plan",
         "other": "Mise à jour des attentes en arrière-plan",
         "stopped": "Arrêt de la mise à jour des attentes en arrière-plan"
-      }
-    ]
-  ],
-  "0f51af35ebc9e0b0": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Interruption d’un fil T3 demandée",
-        "declined": "Refus d’interrompre un fil T3",
-        "failed": "Impossible d’interrompre un fil T3",
-        "inProgress": "Interruption d’un fil T3",
-        "other": "Interruption d’un fil T3",
-        "stopped": "Arrêt de l’interruption d’un fil T3"
       }
     ]
   ],
@@ -9784,20 +9541,6 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Métadonnées du fil T3 mises à jour",
-        "declined": "Refus de mettre à jour les métadonnées d’un fil T3",
-        "failed": "Impossible de mettre à jour les métadonnées d’un fil T3",
-        "inProgress": "Mise à jour des métadonnées d’un fil T3",
-        "other": "Mise à jour des métadonnées d’un fil T3",
-        "stopped": "Arrêt de la mise à jour des métadonnées d’un fil T3"
-      }
-    ]
-  ],
   "4324218013bcca9f": [
     [
       "status",
@@ -10310,20 +10053,7 @@
   "b6696b946a92478c": [["name"], " (configuration, à la clôture)"],
   "28876a1af0f91aaf": [["name"], " (configuration)"],
   "88cabe9d3d76aa3c": [["name"], " (à la clôture)"],
-  "1d532ae8b2574e59": [
-    "Ce prompt dépasse ",
-    ["maxLength"],
-    " caractères, T3 Code ne l’a donc pas ouvert."
-  ],
-  "6c259b0d84925fb1": "Ce prompt ne contenait que des caractères masqués, il est peut-être malveillant. T3 Code ne l’a pas ouvert.",
-  "5ce2e1997e265e92": "Ce lien désigne une pull request que T3 Code ne peut pas lire.",
   "7e2a2a42f64ae9aa": "Ce lien ne contient aucun prompt.",
-  "a1c2c8fb58478ef7": "Ce lien désigne un dépôt que T3 Code ne peut pas lire.",
-  "f6dd82054d2c8b75": [
-    "Une fois l’enregistrement arrêté, ",
-    ["environment"],
-    " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. T3 demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
-  ],
   "3dddfb8a85fbfab9": [
     "Une fois l’enregistrement arrêté, ",
     ["environment"],
@@ -10367,15 +10097,8 @@
   "40c8e225eed10ca7": "Mettre à jour une tâche planifiée",
   "0e50139ae52e8574": "Supprimer une tâche planifiée",
   "426e688beafeafb5": "Demander un secret",
-  "65c6ae1b8c479bd9": "Créer des fils T3",
-  "0bf893cf81f4d690": "Démarrer un fil T3",
-  "991645bf3b64de7e": "Lister les fils T3",
-  "fd3ad10da61be23e": "Lire un fil T3",
-  "a4ec28193a956093": "Envoyer vers un fil T3",
-  "aff5dac41c1f2c66": "Attendre un fil T3",
   "6c0f36e93d8e8707": "Arrêter un workflow",
   "ad9eee7524568002": "Mettre à jour les attentes en arrière-plan",
-  "19b48fcc52328f1a": "Interrompre un fil T3",
   "c2df5bdda884d8bc": "Transférer le fil vers un worktree git",
   "d27ed5407327d529": "Récupérer le statut du worktree du fil",
   "fc504215ae399b8d": "Récupérer le statut du navigateur d’aperçu",
@@ -10422,7 +10145,6 @@
   "b8f026420851a65e": "Rechercher dans le contenu des fils",
   "5f92fd5ae0997594": "Lire les transferts de fil",
   "51dba0dc3fafe4af": "Organiser un fil",
-  "aabc7679b1936396": "Mettre à jour les métadonnées d’un fil T3",
   "bfe15d7f26aa7012": "Lister les branches de l’espace de travail",
   "509b376752a0aaac": "Lister les onglets d’aperçu",
   "289a225a6b746ff3": "Fermer un onglet d’aperçu",
@@ -10606,9 +10328,8 @@
   "398d542a78877bd4": "Commenter la citation",
   "cf063d4a1ffd5c6e": "Avec ce commentaire, le message est trop long pour être envoyé. Raccourcissez-le pour enregistrer et fermer.",
   "359a378d204fef31": "Dev",
-  "5d4dcc8a1fbee6bf": "Preview",
+  "5d4dcc8a1fbee6bf": "Aperçu",
   "72204cfcf2944f48": "Surface de contrôle mobile pour vos environnements de développement actifs",
-  "4dff75c6cde64b6e": "T3 Code, Conversations",
   "fef8fba3d31d6e90": ["Relancer l’envoi de ", ["name"]],
   "c487d01b5d9e8bf4": ["Envoi de ", ["name"], ", ", ["percent"], " %"],
   "b7fc3c8b11777d62": ["Ouvrir ", ["name"]],
@@ -11308,7 +11029,6 @@
       "t": "s"
     }
   },
-  "bb42e5259b4a0da4": "Aide l’équipe T3 Code à résoudre les problèmes de connexion. Les traces contiennent des durées, des types d’erreur, un identifiant de cette session de l’app et la version de l’app, jamais vos fils, prompts ni votre code. Modifiable dans Réglages > À propos de T3 Code > Diagnostic.",
   "303f9e0e53a6ce33": ["Actions pour ", ["environment"]],
   "380ac33a4ff9f22e": "Chargement des environnements",
   "5db99c0d6e154509": "Les connexions de cet appareil sont gérées dans les Paramètres.",
@@ -11359,11 +11079,6 @@
   "ce40c21be0818962": "Copie l’ID de trace",
   "c084c4ddc415080e": ["Copier l’ID de trace ", ["traceId"]],
   "5cfe84c84ebab779": ["Se connecter à ", ["environment"]],
-  "063bcb497a48e505": [
-    "Créez un code d’appairage sur ",
-    ["environment"],
-    ", dans ses Paramètres → Partage et accès ou avec `t3 auth pairing create`, puis saisissez-le ici."
-  ],
   "7faad0b047fe4aa9": "Scanner un code QR",
   "5aecefdf7630f733": "Touchez pour scanner",
   "230a7de3117292db": "Ou utilisez le relais géré",
@@ -11723,7 +11438,7 @@
   "25aabb11cf5057a7": "Tests",
   "5adf6b20efd9050f": "Mocks",
   "a797a614624e676b": "Générés",
-  "287c3a4af473530e": "Docs",
+  "287c3a4af473530e": "Documentation",
   "9813ea2974604fdf": [
     [
       "count",
@@ -12429,7 +12144,6 @@
   "c8c52fccfab3ed12": "Jours d’inactivité",
   "bd1801b4c1402c9f": "Les valeurs par défaut de clôture automatique diffèrent",
   "a39859173ceced06": "Regroupe les fils en cours et en surveillance dans une section En cours. Ils reviennent en haut de la liste quand ils ont besoin de vous. Tant que l’option est activée, les fils actifs sont triés par date et ne peuvent pas être déplacés.",
-  "3a260203f2c67208": "Les rapports sont envoyés à l'équipe T3. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
   "dd96626316161779": ["Télécharger ", ["model"], " ?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -12595,7 +12309,6 @@
   ],
   "cd33167e7c49cac0": "Cette action nécessite un fil enregistré.",
   "bd011a70a5d3a000": "Pull impossible",
-  "4e0710d19dfc2e7e": "Envoyer ce rapport à l'équipe T3 ?",
   "bddfc683c21e1362": "Voici tout ce qui quitte votre machine. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.",
   "bf19826f81484328": "Inclure la conversation",
   "ddb7e6f8ce99e657": "Seule une personne autorisée à exécuter des agents sur cette machine peut l'envoyer ou le refuser.",
@@ -13330,7 +13043,6 @@
   ],
   "1f8486f9b5a75976": "Impossible d'enregistrer l'accès à l'utilisation",
   "411d9136c9e0dae3": "Afficher l’utilisation des agents ?",
-  "b8621dc367f22530": "T3 Code lit ces données pour chaque agent, sur tout le système. Choisissez les agents à autoriser.",
   "16d1331d666983ae": "Vous pouvez modifier ce choix pour chaque agent dans Réglages → Fournisseurs, sur le web ou l'ordinateur.",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
   "a4620bf76d66be52": "Autoriser",
@@ -13482,7 +13194,6 @@
   "7b24d6356be51736": "Démarrer la dictée",
   "6cd19936ba9f9f89": "Relancer la dictée",
   "136e886dfbe5951a": "L’enregistreur vocal n’est pas prêt. Réessayez.",
-  "8aa3e3ac3bbc5255": "Mettez à jour T3 Code pour transcrire dans un environnement.",
   "60fbd9ca94b40a70": ["Raison pour ", ["title"]],
   "5609160185fd6322": [
     "question posée",
@@ -13836,13 +13547,7 @@
   "d026e4c5624bd14c": ["Épingler ", ["title"]],
   "4b3c32488aeb6888": ["La session de cet appareil sur ", ["host"], " a expiré"],
   "4f999b756625e3c9": ["L’accès de cet appareil à ", ["host"], " a été révoqué"],
-  "2c0262f6931c8c4d": ["T3 Code sur ", ["host"], " n’a pas reçu la connexion de cet appareil"],
   "96b19540d3b0d48b": "T3 Connect a rejeté la preuve de connexion de cet appareil",
-  "133b5b6c6db541b9": [
-    "T3 Code sur ",
-    ["host"],
-    " a rejeté la preuve de connexion de cet appareil"
-  ],
   "99764ff16fb386f2": ["Cet appareil n’a pas la permission d’accéder à ", ["host"]],
   "f121312ffb55e385": [
     "La session de cet appareil sur ",
@@ -13894,11 +13599,6 @@
     " n’accorde pas l’accès requis. Appairez-le à nouveau avec un lien d’appairage depuis ",
     ["host"],
     " qui accorde les permissions nécessaires."
-  ],
-  "a424fe10a4cfed9d": [
-    "T3 Code sur ",
-    ["host"],
-    " n’a pas accepté la connexion de cet appareil. Réessayez, ou déconnectez-vous de T3 Connect puis reconnectez-vous."
   ],
   "57b997ea239b01eb": "L’environnement n’a reçu aucun identifiant pour cette requête.",
   "4e35f20768655e8d": "La session de l’environnement a expiré.",
@@ -13974,7 +13674,6 @@
   "06159fe223ae0433": "Ignorer les blocs de code",
   "95be9183d2878d55": "Arrêter l’aperçu",
   "92d17671e6a4dff8": "Lire l’aperçu",
-  "184c28e16922152d": "Voici T3 Code. La réponse de votre agent est prête à être lue à voix haute.",
   "8ed56457c94b3078": "S’exécute sur l’environnement sélectionné : les réponses sont lues sans le quitter.",
   "635dac88b4f0e978": ["Annuler le téléchargement de ", ["name"]],
   "f3df412f1662e110": [["percent"], " % téléchargé"],
@@ -14212,12 +13911,10 @@
   "3191668c53a48a74": "Arrêter l’enregistrement vidéo",
   "b3e9819921187846": "Impossible d’ouvrir l’appareil photo.",
   "ee904ce2d9eb12e8": "Impossible de charger cette image.",
-  "3b4425712658dc07": "Autorisez T3 Code à ajouter des photos dans Réglages.",
   "9cbfb8fc9be6b579": ["Suivi des demandes de fusion ", ["references"]],
   "8aa9ad39cfb09049": "Le relais limite les mises à jour d'activité de l'agent provenant de cet environnement.",
   "a00650204a67f954": "Seule une adresse trouvée par T3 Connect peut être associée directement.",
   "3706b4712aa54731": "Connectez-vous à cet environnement avant de l’associer directement.",
-  "19ec7f443ee94399": "Mettez à jour T3 Code sur cet environnement pour l’associer directement.",
   "2f27f3ecb9bf8c15": ["L’environnement n’a pas pu émettre de code d’association : ", ["cause"]],
   "fdf05ae83a79abfe": "Cet environnement n’est plus enregistré.",
   "515cd49a93147b17": "Cet appareil n’a pas pu signer la demande d’association.",
@@ -14354,8 +14051,6 @@
   "36f90da0385c22bf": ["Connexion à ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " n’a pas encore approuvé cet appareil."],
   "9a0dec0467a9d35e": ["Impossible de se connecter à ", ["target"], "."],
-  "308d0f4d21435be5": [["target"], " n’est pas en ligne dans Aoki."],
-  "8b02d3cdb4d6ac64": "Lancez Aoki dessus, puis reconnectez-vous pour associer sans code d’appairage.",
   "652e3e4292197762": "Seulement quand un fil a besoin de vous",
   "c484a6192b725afd": "Approbations, questions et échecs. Les tours terminés restent silencieux.",
   "733b1f24386eec96": "Impossible de mettre à jour les notifications",
@@ -14414,79 +14109,9 @@
   "3b2d9ef9d4799c03": "Ouverture des fils",
   "a4b4399b75cd2179": "Affiche votre dernier message en haut avec la réponse en dessous, au lieu d’aller directement à la fin.",
   "b7a6a8d6c37949f6": ["Déplacer ", ["name"], " vers une autre machine"],
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " rapport de retour T3 rédigé"],
-        "other": [["count"], " rapports de retour T3 rédigés"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentative de rédaction de ", ["count"], " rapport de retour T3"],
-        "other": ["Tentative de rédaction de ", ["count"], " rapports de retour T3"]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Retour Aoki rédigé",
-        "declined": "Refus de rédiger un retour T3",
-        "failed": "Impossible de rédiger un retour T3",
-        "inProgress": "Rédaction d’un retour T3",
-        "other": "Rédaction d’un retour T3",
-        "stopped": "Arrêt de la rédaction d’un retour T3"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Outils T3 recherchés ", ["count"], " fois"],
-        "other": ["Outils T3 recherchés ", ["count"], " fois"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentative de recherche d’outils T3 ", ["count"], " fois"],
-        "other": ["Tentative de recherche d’outils T3 ", ["count"], " fois"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Outils Aoki recherchés",
-        "declined": "Refus de rechercher des outils T3",
-        "failed": "Impossible de rechercher des outils T3",
-        "inProgress": "Recherche d’outils T3",
-        "other": "Recherche d’outils T3",
-        "stopped": "Arrêt de la recherche d’outils T3"
-      }
-    ]
-  ],
-  "5743338afcf5b9ca": "Demandez à un agent dans Aoki de créer un widget",
   "16c8e9fab922a117": "Ce widget a été supprimé",
   "78ec8705c8d14b46": "Mis à jour {time}",
   "90edb9eecfedfd91": "Widgets de l’écran d’accueil",
-  "ae51556a21bc11d2": "Demandez un widget à un agent, par exemple « un widget avec mes PR ouvertes ». Ajoutez ensuite le widget Aoki à votre écran d’accueil et sélectionnez-le.",
   "c543325e531ea56f": "La connexion a été interrompue avant le chargement des widgets.",
   "4d7489f5c0d58939": "Le serveur de cet environnement ne prend pas encore en charge les widgets de l’écran d’accueil.",
   "1a6d5148c6afc7b2": "Chargement des widgets…",
@@ -14565,31 +14190,442 @@
   ],
   "6310de4b0aa9e385": ["Discussion démarrée dans ", ["project"], "."],
   "af14d98ea14638ce": [["title"], ": démarré."],
-  "96443cf98fb8d972": "Aoki n'a pas pu le faire.",
-  "d1ff4e050cceab22": "Cela a pris trop de temps, donc Aoki ne l’a pas fait. Réessayez.",
-  "62fbb03140bb2a52": "Aoki n’a pas pu lire les branches du projet. Réessayez.",
   "f4b11cba3f95acdb": "Widget de l’écran d’accueil",
   "3de27c47288a73e8": "Chargement du widget…",
   "79660b93d914e497": "Ce widget a été supprimé.",
   "c9dfe145a351c5d0": "Widget de l’écran d’accueil",
   "2c8c9a369371dbc7": "Les widgets de l’écran d’accueil ne sont pas pris en charge dans cette app.",
   "6759f4c70136add9": "Ajouter à l’écran d’accueil",
-  "24efeff49e81ac53": [
-    "Maintenez le doigt sur un espace vide de l’écran d’accueil, touchez Modifier, puis Ajouter un widget. Recherchez Aoki et ajoutez Custom Widget. Maintenez ensuite le doigt dessus, touchez Modifier le widget et choisissez « ",
-    ["title"],
-    " »."
-  ],
   "4db0f99622091c2c": "Impossible de charger ce widget. Vérifiez que son environnement est connecté.",
-  "443675ffe9650859": [
-    "Maintenez le doigt sur un espace vide de l’écran d’accueil, touchez Widgets et ajoutez Custom Widget de Aoki. Choisissez ensuite « ",
-    ["title"],
-    " »."
-  ],
   "1d39176684bf17b3": "Impossible d'insérer les instructions de la compétence. Choisissez un fichier de compétence local complet et lisible.",
   "184a922d82984a2b": "Ces instructions de la compétence rendraient le message trop long pour être envoyé. Raccourcissez le brouillon ou choisissez une compétence plus courte.",
   "0a0aefcbfebac904": [["hop"], " · Échec"],
   "1200e62a6d540c14": [["hop"], " · Non vérifié"],
   "35191466396e93e0": ["+", ["percent"], " % maintenant"],
   "eb1790e015a8b351": ["+", ["percent"], " % Réinitialisation imminente"],
-  "8e371011c030c973": ["+", ["percent"], " % dans ", ["duration"]]
+  "8e371011c030c973": ["+", ["percent"], " % dans ", ["duration"]],
+  "e17db1e06b46be33": "Approbation requise",
+  "0126046459f176c2": "Needs input",
+  "41f9b2a2ce163b2f": "Waiting on you",
+  "e781f30d60b5743b": "Préparation",
+  "b269cf0239fe3839": "En cours",
+  "b80d25e38e899a56": "En attente",
+  "3a9404d48c1a480f": "Connexion",
+  "24c8b587b7262eef": "Reconnexion",
+  "1933c389b2320c64": "Hors ligne",
+  "d7607acc9309f2e9": "En échec",
+  "4476b804c8e4293c": "Usage limit",
+  "7e58cfc83d598b03": "Needs reply",
+  "3fe021f9f9d47dab": "Terminé",
+  "fbe80fe1e66d7164": ["Sent · ", ["title"]],
+  "d8018e0580937dde": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Sent to ", ["count"], " thread"],
+        "other": ["Sent to ", ["count"], " threads"]
+      }
+    ]
+  ],
+  "bb3e8e5eb9ff11f3": ["on ", ["label"], " · ", ["status"]],
+  "8df675b6d1620c3c": "Opens this thread",
+  "e5a2c30f2ec3fc56": "Ouvert",
+  "58342f60500e0700": ["Open approval for ", ["title"]],
+  "c083d55ceb1f0047": ["Open question for ", ["title"]],
+  "103f900027b2bc6c": "Sent to",
+  "e45ae227726c10fc": ["Ouvrir le travail en arrière-plan, ", ["work"]],
+  "a918ad44090a50cd": "Ouvre le travail en arrière-plan de ce fil",
+  "78336bc9af8e4636": "Demandez à un agent dans Aoki de créer un widget",
+  "791f368d647da4a6": [["free"], " disponibles"],
+  "a43869cbfe6d41c5": "Cela a pris trop de temps, donc Aoki ne l’a pas fait. Réessayez.",
+  "087a39f100f2ec3d": "Demandez un widget à un agent, par exemple « un widget avec mes PR ouvertes ». Ajoutez ensuite le widget Aoki à votre écran d’accueil et sélectionnez-le.",
+  "100183e87c4804c4": "Échec de la préparation de l’espace de travail",
+  "bf4476949185116c": "Outils Aoki",
+  "4bc9cf976dfef1d5": "Réessayer la récupération",
+  "74edfe11edcdd880": ["Utiliser la branche locale ", ["branch"]],
+  "3b2657bb46022a53": "Utiliser le dossier du projet",
+  "4345e8607f42faad": "L’agent travaillera directement dans le dossier du projet et pourra y modifier des fichiers. Continuer sans arbre de travail distinct ?",
+  "bef67bdf45cd21d6": "Autorisez Aoki à ajouter des photos dans Réglages.",
+  "94d8e9344b772f50": ["Mettez à jour Aoki sur ", ["environment"]],
+  "a8d025e9f8e5b526": [
+    ["environment"],
+    " exécute une version de Aoki qui ne peut pas ouvrir ses pages localhost sur cet appareil. Mettez-la à jour là-bas, puis réessayez."
+  ],
+  "f914a98adf8ec30e": [
+    ["device"],
+    " s’est connecté via ",
+    ["product"],
+    ". Si ce n’était pas vous, supprimez-le dans Paramètres → Accès de Aoki sur cet ordinateur."
+  ],
+  "17f5f08ec0aa3048": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " appareil s’est connecté"],
+        "other": [["count"], " appareils se sont connectés"]
+      }
+    ],
+    " via ",
+    ["product"],
+    ". Si ce n’était pas vous, supprimez-les dans Paramètres → Accès de Aoki sur cet ordinateur."
+  ],
+  "c63604825c96865b": [
+    ["device"],
+    " s’est connecté via ",
+    ["product"],
+    ". Si ce n’était pas vous, supprimez-le dans Paramètres → Accès de Aoki sur chaque ordinateur."
+  ],
+  "d397b475cef25763": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " appareil s’est connecté"],
+        "other": [["count"], " appareils se sont connectés"]
+      }
+    ],
+    " via ",
+    ["product"],
+    ". Si ce n’était pas vous, supprimez-les dans Paramètres → Accès de Aoki sur chaque ordinateur."
+  ],
+  "e8d2079c2908d056": [
+    "Il reste ",
+    ["free"],
+    " là où Aoki conserve ses données et ses worktrees. Les agents échouent une fois l’espace plein. Supprimez les worktrees dont vous n’avez plus besoin."
+  ],
+  "c7d8649393e60c95": "Mettez à jour le serveur Aoki de l’environnement pour parcourir les tickets.",
+  "796434f3b2ce413d": "Les agents n'envoient aucun retour à l'équipe Aoki.",
+  "49046b471df57880": "Les agents signalent aussi spontanément les problèmes qu'ils rencontrent dans Aoki.",
+  "67d8007361f7f1a3": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier Aoki home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
+  "b6786ab23d7b97d6": "Les rapports sont envoyés à l'équipe Aoki. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
+  "57bbee1d3fb00985": "Retour pour l'équipe Aoki",
+  "70a23f18374b8c18": "Envoyer ce rapport à l'équipe Aoki ?",
+  "c2ba16b6f25b21f1": "Envoyé par Aoki",
+  "dd55400d9e8a56f1": [["organization"], " gère les mises à jour de Aoki."],
+  "f8b51e224e726a3d": [
+    ["organization"],
+    " gère les mises à jour de Aoki. Seules les versions stables peuvent être installées."
+  ],
+  "1e3c27c1ae00a0c1": "Accordez à Aoki l’accès complet au disque dans Réglages Système → Confidentialité et sécurité, puis réessayez.",
+  "7756203bfe5e7717": [
+    "Ce client nécessite un serveur plus récent. Mettez à jour Aoki sur ",
+    ["host"],
+    " pour vous connecter."
+  ],
+  "47175a94842b3ceb": [["host"], " utilise une ancienne version de Aoki"],
+  "3f83e7151000eda6": ["Aoki sur ", ["host"], " n’a pas reçu la connexion de cet appareil"],
+  "87a24a5bf72a1381": ["Aoki sur ", ["host"], " a rejeté la preuve de connexion de cet appareil"],
+  "656bc4ccf7cae89a": ["Le tunnel fonctionne, mais Aoki sur ", ["host"], " n’a pas répondu"],
+  "d89945773b9c454e": ["Aoki sur ", ["host"], " a envoyé une réponse inattendue"],
+  "58630f5124474cc0": ["Aoki sur ", ["host"], " n’a pas accepté cet appareil"],
+  "e24452b723b0ff66": ["Aoki sur ", ["host"], " n’a pas répondu"],
+  "5474bc90698f8033": [
+    "Sur ",
+    ["host"],
+    ", vérifiez Paramètres > Partage et accès ou exécutez `aoki connect status`."
+  ],
+  "b348f35946fa859e": "Connectez cet appareil à Internet. Aoki se reconnecte tout seul.",
+  "2b680d0a65bd7d78": "Patientez un instant. Aoki réessaie tout seul.",
+  "2ca830ace1a1c5c5": "Si l’attente se prolonge, rechargez ou redémarrez Aoki sur cet appareil.",
+  "b71de639568c74dc": [
+    "Ou exécutez `aoki auth connect-device approve ",
+    ["code"],
+    "` sur ",
+    ["host"],
+    "."
+  ],
+  "7c92c6e0820cc08f": ["Mettez à jour Aoki sur ", ["host"], "."],
+  "6af425a07266168b": "Patientez une minute. Aoki réessaie tout seul.",
+  "bd0136d6c437d6b0": "Patientez quelques minutes. Aoki réessaie tout seul.",
+  "5a047b9c53414ad0": ["Vérifiez que ", ["host"], " est allumé et que Aoki y est lancé."],
+  "6f46cab9bf5898d2": ["Ouvrez ou redémarrez Aoki sur ", ["host"], "."],
+  "8c6364054ce9dc71": "Redémarrez Aoki sur cet appareil.",
+  "06b467e620c005b3": [
+    "Aoki sur ",
+    ["host"],
+    " n’a pas accepté la connexion de cet appareil. Réessayez, ou déconnectez-vous de T3 Connect puis reconnectez-vous."
+  ],
+  "39c7af76bdf6962b": ["Vérifiez que Aoki est lancé sur ", ["host"], "."],
+  "dc123c1d08e2bc69": ["Aoki sur ", ["host"]],
+  "31b1b40e8a38f2cc": [
+    "Cette adresse exécute désormais une autre installation de Aoki (",
+    ["actual"],
+    ", et non ",
+    ["expected"],
+    "). Supprimez cette connexion et ajoutez-la à nouveau."
+  ],
+  "27348b324fd8f7d5": ["Aoki sur ", ["host"], " était trop occupé pour répondre."],
+  "9a2ed63c6e2d3684": "Mettez à jour Aoki sur cet environnement pour l’associer directement.",
+  "1809afed8a4e9004": [
+    "Mettez à jour Aoki sur ",
+    ["host"],
+    " manuellement ; il ne peut pas se mettre à jour seul."
+  ],
+  "8ae644d74edf2b3c": [["host"], " n’est pas revenu sur une version compatible de Aoki."],
+  "7a2a2000f827b950": "Hors ligne depuis un moment, son tunnel T3 Connect a donc été supprimé. Lancez Aoki sur cet ordinateur et mettez-le à jour vers la dernière version pour vous reconnecter.",
+  "f1a661ba6a5ab281": "Le serveur Aoki de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
+  "8c5789d565c15a1c": "Ces fils et tous les fils archivés sont supprimés de Aoki. Les sessions du fournisseur sont conservées.",
+  "475ba59df41718f2": "Tous les fils archivés sont supprimés de Aoki. Les sessions du fournisseur sont conservées.",
+  "eddaafa8119e76bf": "Cette session d’environnement n’est plus valide (invalid_credential). Actualisez la page ou quittez et rouvrez Aoki.",
+  "a3556337ac4b3ca3": [
+    "Impossible de confirmer que le serveur a redémarré sur aoki@",
+    ["version"],
+    ". Reconnectez-vous pour vérifier le résultat de la mise à jour."
+  ],
+  "a849bf843aafb9fe": [
+    "La mise à jour aoki@",
+    ["version"],
+    " s’est arrêtée avant que le serveur n’accepte le redémarrage."
+  ],
+  "31a7b793ee7622a5": ["La mise à jour aoki@", ["version"], " a été validée."],
+  "48024b835bf2beca": ["La mise à jour aoki@", ["version"], " a été annulée."],
+  "91c7b77b99df18bf": ["La mise à jour aoki@", ["version"], " a échoué."],
+  "37558bb14e72f88c": "L’accès complet ignore les approbations, mais l’agent s’arrête quand même pour quelques contrôles de sécurité qui lui sont propres et qu’aucun paramètre ne peut ignorer, comme une suppression dont il ne peut pas vérifier le chemin. Aoki ne peut pas les désactiver ; vérifiez donc la demande et approuvez-la si elle correspond à ce que vous attendez.",
+  "e3f344b6366a3d27": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Fils Aoki créés",
+        "declined": "Refus de créer des fils Aoki",
+        "failed": "Impossible de créer des fils Aoki",
+        "inProgress": "Création de fils Aoki",
+        "other": "Création de fils Aoki",
+        "stopped": "Arrêt de la création de fils Aoki"
+      }
+    ]
+  ],
+  "4a7df66eef6ae57d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Fil Aoki démarré",
+        "declined": "Refus de démarrer un fil Aoki",
+        "failed": "Impossible de démarrer un fil Aoki",
+        "inProgress": "Démarrage d’un fil Aoki",
+        "other": "Démarrage d’un fil Aoki",
+        "stopped": "Arrêt du démarrage d’un fil Aoki"
+      }
+    ]
+  ],
+  "95e42ea85a2d8b4c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Fils Aoki listés",
+        "declined": "Refus de lister les fils Aoki",
+        "failed": "Impossible de lister les fils Aoki",
+        "inProgress": "Liste des fils Aoki",
+        "other": "Liste des fils Aoki",
+        "stopped": "Arrêt de la liste des fils Aoki"
+      }
+    ]
+  ],
+  "88a1b61e1205c599": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Fil Aoki lu",
+        "declined": "Refus de lire un fil Aoki",
+        "failed": "Impossible de lire un fil Aoki",
+        "inProgress": "Lecture d’un fil Aoki",
+        "other": "Lecture d’un fil Aoki",
+        "stopped": "Arrêt de la lecture d’un fil Aoki"
+      }
+    ]
+  ],
+  "a5c47fd258244396": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Envoyé vers un fil Aoki",
+        "declined": "Refus d’envoyer vers un fil Aoki",
+        "failed": "Impossible d’envoyer vers un fil Aoki",
+        "inProgress": "Envoi vers un fil Aoki",
+        "other": "Envoi vers un fil Aoki",
+        "stopped": "Arrêt de l’envoi vers un fil Aoki"
+      }
+    ]
+  ],
+  "bbf4e5875aa16163": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Fil Aoki attendu",
+        "declined": "Refus d’attendre un fil Aoki",
+        "failed": "Impossible d’attendre un fil Aoki",
+        "inProgress": "Attente d’un fil Aoki",
+        "other": "Attente d’un fil Aoki",
+        "stopped": "Arrêt de l’attente d’un fil Aoki"
+      }
+    ]
+  ],
+  "2c192ea920fc4f85": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Interruption d’un fil Aoki demandée",
+        "declined": "Refus d’interrompre un fil Aoki",
+        "failed": "Impossible d’interrompre un fil Aoki",
+        "inProgress": "Interruption d’un fil Aoki",
+        "other": "Interruption d’un fil Aoki",
+        "stopped": "Arrêt de l’interruption d’un fil Aoki"
+      }
+    ]
+  ],
+  "81c62b2ef27b0f4d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Métadonnées du fil Aoki mises à jour",
+        "declined": "Refus de mettre à jour les métadonnées d’un fil Aoki",
+        "failed": "Impossible de mettre à jour les métadonnées d’un fil Aoki",
+        "inProgress": "Mise à jour des métadonnées d’un fil Aoki",
+        "other": "Mise à jour des métadonnées d’un fil Aoki",
+        "stopped": "Arrêt de la mise à jour des métadonnées d’un fil Aoki"
+      }
+    ]
+  ],
+  "9a9062a0c2b7f25e": "Créer des fils Aoki",
+  "1bf3a0bcd2939903": "Démarrer un fil Aoki",
+  "05fa3b2397cef4fe": "Lister les fils Aoki",
+  "f765337d412e380f": "Lire un fil Aoki",
+  "860fdd44863aa581": "Envoyer vers un fil Aoki",
+  "fdd5382ccea9d138": "Attendre un fil Aoki",
+  "6243bf5d076ae9d3": "Interrompre un fil Aoki",
+  "fee1b1d0fd8ca5e8": "Mettre à jour les métadonnées d’un fil Aoki",
+  "43e8a17c52c244bf": [
+    "Ce prompt dépasse ",
+    ["maxLength"],
+    " caractères, Aoki ne l’a donc pas ouvert."
+  ],
+  "03892536d493ebd5": "Ce prompt ne contenait que des caractères masqués, il est peut-être malveillant. Aoki ne l’a pas ouvert.",
+  "74249338c1a97369": "Ce lien désigne une pull request que Aoki ne peut pas lire.",
+  "14f4d602d77802ea": "Ce lien désigne un dépôt que Aoki ne peut pas lire.",
+  "c487f91ffa9d5cf7": [
+    "Une fois l’enregistrement arrêté, ",
+    ["environment"],
+    " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. Aoki demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
+  ],
+  "ac49abb41c687db5": "Aoki",
+  "006c7da8aa4225d2": "Aoki, Conversations",
+  "3928703683db8c2a": "Aoki",
+  "e06baa149a498ceb": "Aide l’équipe T3 Code à résoudre les problèmes de connexion. Les traces contiennent des durées, des types d’erreur, un identifiant de cette session de l’app et la version de l’app, jamais vos fils, prompts ni votre code. Modifiable dans Réglages > À propos de Aoki > Diagnostic.",
+  "6733a72860a9a93e": [
+    "Créez un code d’appairage sur ",
+    ["environment"],
+    ", dans ses Paramètres → Partage et accès ou avec `aoki auth pairing create`, puis saisissez-le ici."
+  ],
+  "38d6bebee9e45bcb": "Voici Aoki. La réponse de votre agent est prête à être lue à voix haute.",
+  "030de1ff2e5520b7": "Utilise le aoki.json du dépôt, ou initialise de façon récursive.",
+  "727355929975818d": "Utilise le aoki.json du dépôt, ou le checkout actuel.",
+  "30d8517d1eedd47b": "Les rapports sont envoyés à l'équipe Aoki. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
+  "b2e884f0bb4b6ab3": "Envoyer ce rapport à l'équipe Aoki ?",
+  "9cdefa60df6e6804": "Aoki lit ces données pour chaque agent, sur tout le système. Choisissez les agents à autoriser.",
+  "a9d4e0fe7c25848e": "Mettez à jour Aoki pour transcrire dans un environnement.",
+  "67028202c573a654": [["target"], " n’est pas en ligne dans Aoki."],
+  "28f19f1903486793": "Lancez Aoki dessus, puis reconnectez-vous pour associer sans code d’appairage.",
+  "87774956b0a12f75": ["Désactiver ", ["server"], " pour les agents dans Aoki"],
+  "0d86e0cd9d61e9e0": "macOS peut inclure la mémoire des agents locaux et de leurs outils dans le total de Aoki.",
+  "a312588867434fff": [
+    "Les agents locaux et leurs outils utilisent environ ",
+    ["usage"],
+    ". macOS peut inclure cette mémoire dans le total de Aoki."
+  ],
+  "072ce72002756814": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " rapport de retour Aoki rédigé"],
+        "other": [["count"], " rapports de retour Aoki rédigés"]
+      }
+    ]
+  ],
+  "56ed57588beda5ea": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de rédaction de ", ["count"], " rapport de retour Aoki"],
+        "other": ["Tentative de rédaction de ", ["count"], " rapports de retour Aoki"]
+      }
+    ]
+  ],
+  "2785cc252cedc2f5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Outils Aoki recherchés ", ["count"], " fois"],
+        "other": ["Outils Aoki recherchés ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "2d18d88784e61834": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de recherche d’outils Aoki ", ["count"], " fois"],
+        "other": ["Tentative de recherche d’outils Aoki ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "47a2d41142104972": [
+    "Prépare le contexte pendant que l’agent travaille avec ",
+    ["providers"],
+    ". Pour ",
+    ["openCode"],
+    ", les changements prennent effet au prochain démarrage du serveur par Aoki. Lors des tests avec Codex, les pauses sont passées de 7 à 8 secondes à environ 20 ms. Codex nécessite la compaction à distance v2 et applique les changements au tour suivant."
+  ],
+  "3b7f237af5c97a8d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Retour Aoki rédigé",
+        "declined": "Refus de rédiger un retour Aoki",
+        "failed": "Impossible de rédiger un retour Aoki",
+        "inProgress": "Rédaction d’un retour Aoki",
+        "other": "Rédaction d’un retour Aoki",
+        "stopped": "Arrêt de la rédaction d’un retour Aoki"
+      }
+    ]
+  ],
+  "3a86e1964f2d3b87": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Outils Aoki recherchés",
+        "declined": "Refus de rechercher des outils Aoki",
+        "failed": "Impossible de rechercher des outils Aoki",
+        "inProgress": "Recherche d’outils Aoki",
+        "other": "Recherche d’outils Aoki",
+        "stopped": "Arrêt de la recherche d’outils Aoki"
+      }
+    ]
+  ],
+  "3062f2443ef624f9": "Aoki n’a pas pu lire les branches du projet. Réessayez.",
+  "200fcf43f85ae2df": "Aoki n'a pas pu le faire.",
+  "9d042e764aac59dd": [
+    "Maintenez le doigt sur un espace vide de l’écran d’accueil, touchez Widgets et ajoutez Custom Widget de Aoki. Choisissez ensuite « ",
+    ["title"],
+    " »."
+  ],
+  "41719817eef24c35": [
+    "Maintenez le doigt sur un espace vide de l’écran d’accueil, touchez Modifier, puis Ajouter un widget. Recherchez Aoki et ajoutez Custom Widget. Maintenez ensuite le doigt dessus, touchez Modifier le widget et choisissez « ",
+    ["title"],
+    " »."
+  ]
 }
