@@ -17,6 +17,7 @@ import {
   isCopilotLostSessionError,
   makeCopilotSubagentRouting,
 } from "./copilotAcp.ts";
+import { acpUsageAgent } from "./usageLimits.ts";
 import { prefersHttpMcpTransport } from "./mcpTransport.ts";
 import { defaultInstanceIdForDriver, ProviderDriverKind } from "@aoki/contracts";
 import { readCustomModelEntries } from "@aoki/shared/model";
@@ -119,6 +120,25 @@ export function registerMistralVibeAcpExtensions(context: AcpAdapterExtensionCon
 }
 
 export function acpRegistryPromptFailure(agentId: string, cause: unknown) {
+  if (
+    agentId === "command-code" &&
+    isAcpRequestError(cause) &&
+    /\b429 error:\s*You['’]ve reached your (?:weekly|5[- ]hour|five[- ]hour) usage limit for your plan\b/i.test(
+      cause.errorMessage,
+    )
+  ) {
+    const reset =
+      /\bYour limit resets at (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d))(?=[.\s]|$)/i.exec(
+        cause.errorMessage,
+      );
+    return makeProviderFailure({
+      cause,
+      message: cause.errorMessage,
+      code: String(cause.code),
+      class: "usage_limit",
+      resetAt: reset?.[1] ?? null,
+    });
+  }
   return makeProviderFailure({
     cause,
     ...(isAcpRequestError(cause)
@@ -255,8 +275,13 @@ export const makeAcpRegistryAdapter = Effect.fn("makeAcpRegistryAdapter")(functi
   // Copilot CLI 1.0.105 rejects stdio MCP servers from the client, and Command Code cannot
   // start the stdio bridge on Windows (it spawns MCP commands through cmd.exe, which splits
   // the unquoted "Aoki (Beta).exe" path). Both take T3's MCP endpoint over ACP HTTP.
-  const useHttpMcpServers =
-    copilotRouting !== undefined || prefersHttpMcpTransport(options.settings);
+  const commandCodeLauncher = prefersHttpMcpTransport(options.settings);
+  const useHttpMcpServers = copilotRouting !== undefined || commandCodeLauncher;
+  const promptAgentId = isVibe
+    ? "mistral-vibe"
+    : commandCodeLauncher || acpUsageAgent(options.settings) === "commandCode"
+      ? "command-code"
+      : registryAgentId;
   const flavor: AcpAdapterFlavor = {
     driver: ACP_REGISTRY_PROVIDER,
     // Cancelling a Copilot prompt also kills the background agents it started.
@@ -271,8 +296,7 @@ export const makeAcpRegistryAdapter = Effect.fn("makeAcpRegistryAdapter")(functi
     // Claude Code has native ToolSearch; Copilot uses dynamic tools/list_changed; other ACP agents defer via tool_search/tool_call.
     ...(isClaude ? {} : { deferMcpTools: "proxy" as const }),
     ...(isAntigravityCli ? { wakeOnDetachedRequest: true, replyEndsWithUsageUpdate: true } : {}),
-    promptFailure: (cause) =>
-      acpRegistryPromptFailure(isVibe ? "mistral-vibe" : registryAgentId, cause),
+    promptFailure: (cause) => acpRegistryPromptFailure(promptAgentId, cause),
     ...(isDroid
       ? { extractElicitationForm: extractDroidElicitationForm }
       : isOmp

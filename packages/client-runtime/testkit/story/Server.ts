@@ -1141,6 +1141,7 @@ export const Server = {
       readonly interruptFirst?: boolean;
       readonly gateFirst?: boolean;
       readonly failAwaitRefresh?: boolean;
+      readonly failFirstRefresh?: boolean;
       readonly refreshingSource?: boolean | "always";
     } = {},
   ): StoryStep {
@@ -1172,7 +1173,10 @@ export const Server = {
               yield* Deferred.succeed(started, undefined);
               yield* Deferred.await(release);
             }
-            if (options.failAwaitRefresh === true && req.awaitRefresh === true) {
+            if (
+              (options.failAwaitRefresh === true && req.awaitRefresh === true) ||
+              (options.failFirstRefresh === true && req.provisional !== true)
+            ) {
               return socket.sendExitFail(
                 request.id,
                 encodeReadError(

@@ -193,6 +193,31 @@ describe("Spec: Server Usage Summary", () => {
     );
   });
 
+  it.effect("keeps provisional usage when the first refresh fails", () => {
+    const host = Server.host("env-usage-fail-first", {
+      label: "Usage Fail First Host",
+      httpBaseUrl: "https://usage-fail-first.example.test",
+    });
+
+    return Story.make({ name: "usage-failed-first-refresh-fallback", hosts: [host] })(
+      Server.connect(host),
+      Server.mountUsageSummary(host, Server.usageInput(), {
+        failFirstRefresh: true,
+        refreshingSource: true,
+      }),
+      Server.expectUsageSummary(
+        host,
+        "keeps the provisional summary",
+        (summary, { requests, isSuccess }) => {
+          expect(summary.sources).toEqual([{ ...Server.cursorSource(true), scannedFiles: 0 }]);
+          expect(isSuccess).toBe(true);
+          expect(requests.map(({ provisional }) => provisional)).toEqual([true, undefined]);
+        },
+        { awaitMinRequests: 2 },
+      ),
+    );
+  });
+
   it.effect(
     "preserves the prior usage summary after an awaitRefresh UsageReadError and skips provisional on price refresh",
     () => {
