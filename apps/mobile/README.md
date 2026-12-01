@@ -96,8 +96,9 @@ project. pnpm gives each patch hash a new package path; Pods can otherwise keep 
 previous directory.
 
 If your Xcode account only has a Personal Team, use a bundle identifier you control and opt into the
-reduced-capability local build. Personal Team builds omit the widget and share extensions, push
-entitlement, and native Sign in with Apple entitlement; builds without this opt-in are unchanged.
+reduced-capability local build. Personal Team builds include the widget extension, but omit the
+share extension, push entitlement, and native Sign in with Apple entitlement. React Native Live
+Activities currently depend on relay push updates, which require a team that supports APNs.
 
 ```bash
 AOKI_IOS_PERSONAL_TEAM=1 \
