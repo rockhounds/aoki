@@ -1,17 +1,17 @@
-import { SourceControlProviderKind } from "@t3tools/contracts";
+import { SourceControlProviderKind } from "@aoki/contracts";
 import {
   comparePullRequestsByRecency,
   mergePullRequestLists,
   type EnvironmentPullRequestEntry,
-} from "@t3tools/client-runtime/pull-request-list-merge";
-import { toSortableTimestamp } from "@t3tools/client-runtime/state/thread-sort";
-import { pullRequestMergeReadinessTier } from "@t3tools/client-runtime/thread-pull-requests";
+} from "@aoki/client-runtime/pull-request-list-merge";
+import { toSortableTimestamp } from "@aoki/client-runtime/state/thread-sort";
+import { pullRequestMergeReadinessTier } from "@aoki/client-runtime/thread-pull-requests";
 import type {
   EnvironmentId,
   ProjectId,
   PullRequestAction,
   PullRequestListEntry,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {
@@ -49,7 +49,7 @@ function entry(
     provider: SourceControlProviderKind.make("github"),
     host: "github.com",
     projectId: "project-1",
-    projectTitle: "t3code",
+    projectTitle: "aoki",
     repository: "pingdotgg/t3code",
     title: "Add the pull requests page",
     url: `https://github.com/pingdotgg/t3code/pull/${overrides.number}`,

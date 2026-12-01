@@ -1,16 +1,16 @@
-import { writeFakeCli } from "@t3tools/provider-testing/fakeCli";
+import { writeFakeCli } from "@aoki/provider-testing/fakeCli";
 import { expect } from "e2e";
 
 import { T3_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
-import { runPromise, test, WEB } from "./t3.ts";
+import { runPromise, test, WEB } from "./aoki.ts";
 
 test(
   "A fork merge request checks out its head even when another worktree holds the bare branch name",
   WEB,
   async ({ t3, app, browser, screen }) => {
     const project = await t3.project("demo", {
-      "t3.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+      "aoki.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
     const upstream = `${project}-upstream.git`;

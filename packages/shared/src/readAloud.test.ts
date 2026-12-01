@@ -619,7 +619,8 @@ it("keeps words separate across raw HTML line breaks", () => {
 });
 
 it("reads a bare file path in prose as the chip it shows as, cued where the path holds it", () => {
-  const markdown = "See /home/me/.t3/app.ts:42, then **/home/me/b.ts#L4-L9** and /api/users.json.";
+  const markdown =
+    "See /home/me/.aoki/app.ts:42, then **/home/me/b.ts#L4-L9** and /api/users.json.";
   const speech = readAloudSpeech(markdown, false);
   expect(speech.text).toBe("See app.ts line 42, then b.ts lines 4 to 9 and /api/users.json.");
   const word = (text: string) => {
@@ -662,10 +663,10 @@ it("reads a path that is a link's label as written, since the label shows as the
 });
 
 it("reads a drive path in prose as a file only where the host shows it as one", () => {
-  const markdown = "Open C:\\Users\\me\\.t3\\shot.png and C:/work/a.ts:3 too";
+  const markdown = "Open C:\\Users\\me\\.aoki\\shot.png and C:/work/a.ts:3 too";
   expect(readAloudText(markdown, false)).toBe("Open shot.png and a.ts line 3 too.");
   expect(readAloudText(markdown, false, { windowsDrivePaths: false })).toBe(
-    "Open C:\\Users\\me\\.t3\\shot.png and C:/work/a.ts:3 too.",
+    "Open C:\\Users\\me\\.aoki\\shot.png and C:/work/a.ts:3 too.",
   );
 });
 

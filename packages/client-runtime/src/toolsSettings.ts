@@ -9,9 +9,9 @@ import {
   type McpServerTransport,
   type ProjectId,
   type ServerSettings,
-} from "@t3tools/contracts";
-import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
-import { fileDisplayName } from "@t3tools/shared/path";
+} from "@aoki/contracts";
+import { isAgentMcpServerOff } from "@aoki/shared/agentTools";
+import { fileDisplayName } from "@aoki/shared/path";
 import { msg, type Msg } from "gt-i18n";
 
 const MCP_SERVER_GROUPS = ["signed-in", "needs-sign-in", "other"] as const;
@@ -349,18 +349,18 @@ export function mcpServerNoteCopy(
     case "signed-in-turned-off":
       return {
         label: msg({ context: "MCP server status" })`Turned off`,
-        detail: msg("Turned off in settings. T3 Code still holds its sign-in."),
+        detail: msg("Turned off in settings. Aoki still holds its sign-in."),
       };
     case "signed-in-local":
       return {
         label: msg({ context: "MCP server runs locally as a command" })`Local`,
-        detail: msg("Runs on this machine. T3 Code still holds its sign-in."),
+        detail: msg("Runs on this machine. Aoki still holds its sign-in."),
       };
     case "signed-in-insecure":
       return {
         label: msg({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
         detail: msg(
-          "Plain HTTP to another machine; T3 Code won't send it a sign-in. T3 Code still holds its sign-in.",
+          "Plain HTTP to another machine; Aoki won't send it a sign-in. Aoki still holds its sign-in.",
         ),
       };
     case "unreachable":
@@ -368,7 +368,7 @@ export function mcpServerNoteCopy(
         return {
           label: msg({ context: "MCP server status" })`Untrusted certificate`,
           detail: msg(
-            "T3 Code couldn't verify the MCP server's TLS certificate when checking for sign-in. If you use a private CA, set NODE_EXTRA_CA_CERTS to its PEM file and restart the T3 Code server.",
+            "Aoki couldn't verify the MCP server's TLS certificate when checking for sign-in. If you use a private CA, set NODE_EXTRA_CA_CERTS to its PEM file and restart the Aoki server.",
           ),
         };
       }
@@ -398,7 +398,7 @@ export function mcpServerNoteCopy(
     case "insecure":
       return {
         label: msg({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
-        detail: msg("Plain HTTP to another machine; T3 Code won't send it a sign-in."),
+        detail: msg("Plain HTTP to another machine; Aoki won't send it a sign-in."),
       };
     case "turned-off":
       return {

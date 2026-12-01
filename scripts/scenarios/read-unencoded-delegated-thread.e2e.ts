@@ -1,11 +1,11 @@
-import { CommandId, ProviderInstanceId, ThreadId } from "@t3tools/contracts";
+import { CommandId, ProviderInstanceId, ThreadId } from "@aoki/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
 
 import { T3_HOME } from "../e2e.config.ts";
 import { ScenarioError } from "./shell.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 const readOverMcp = Effect.fn("scenario.readOverMcp")(function* (
   baseUrl: string,

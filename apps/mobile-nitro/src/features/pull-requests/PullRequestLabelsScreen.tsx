@@ -6,10 +6,10 @@ import {
   matchingPullRequestLabels,
   selectionChanges,
   toggleSelection,
-} from "@t3tools/client-runtime/pull-request-selection";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { PullRequestLabelCandidate } from "@t3tools/contracts";
-import { withTextDirectionMark } from "@t3tools/shared/textDirection";
+} from "@aoki/client-runtime/pull-request-selection";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import type { PullRequestLabelCandidate } from "@aoki/contracts";
+import { withTextDirectionMark } from "@aoki/shared/textDirection";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";

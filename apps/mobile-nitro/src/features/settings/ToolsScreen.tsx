@@ -4,9 +4,9 @@ import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
+} from "@aoki/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { writeAgentMcpServerOff } from "@aoki/client-runtime/state/server";
 import {
   classifyMcpServerGroup,
   configOf,
@@ -20,7 +20,7 @@ import {
   mcpServerNoteCopy,
   mcpServerStartup,
   sortAgentMcpServers,
-} from "@t3tools/client-runtime/tools-settings";
+} from "@aoki/client-runtime/tools-settings";
 import {
   type AgentMcpServer,
   AuthSettingsWriteScope,
@@ -30,8 +30,8 @@ import {
   type McpServerConfig,
   mcpServerTransportSummary,
   type ServerSettingsPatch,
-} from "@t3tools/contracts";
-import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
+} from "@aoki/contracts";
+import { isAgentMcpServerOff } from "@aoki/shared/agentTools";
 import { AsyncResult, type Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import { type ReactNode, useState } from "react";
@@ -352,8 +352,8 @@ function McpServerRow(props: {
     const confirmed = await confirmAlert({
       title: m(msg`Remove ${{ server: server.name }}?`),
       message: http
-        ? m(msg("T3 Code signs out unless another configuration uses this sign-in."))
-        : m(msg("Agents stop getting it from T3 Code.")),
+        ? m(msg("Aoki signs out unless another configuration uses this sign-in."))
+        : m(msg("Agents stop getting it from Aoki.")),
       confirmTitle: m(msg("Remove")),
       destructive: true,
     });
@@ -484,7 +484,7 @@ function AgentMcpServerSection(props: {
     />,
   ];
   const footer = [
-    m(msg("Servers from your agents' own configs. Add one to T3 Code from web or desktop.")),
+    m(msg("Servers from your agents' own configs. Add one to Aoki from web or desktop.")),
     props.lockedReason,
   ]
     .filter((line) => line !== undefined)
@@ -557,7 +557,7 @@ function AgentMcpServerSection(props: {
                 off
                   ? undefined
                   : added
-                    ? m(msg({ context: "agent MCP server already added to T3 Code" })`Added`)
+                    ? m(msg({ context: "agent MCP server already added to Aoki" })`Added`)
                     : server.transport === undefined
                       ? m(
                           msg({

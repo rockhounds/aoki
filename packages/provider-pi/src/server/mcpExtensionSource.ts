@@ -4,10 +4,10 @@ import {
   T3_CODE_BROWSER_TOOL_INSTRUCTIONS,
   T3_CODE_ORCHESTRATION_INSTRUCTIONS,
   t3CodeOrchestrationSections,
-} from "@t3tools/provider-core/server/orchestrationInstructions";
-import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@t3tools/provider-core/server/runtimeInstructions";
-import { SKILL_TRAILING_PUNCTUATION } from "@t3tools/shared/composerInlineTokens";
-import { SCRIPT_PUNCTUATION } from "@t3tools/shared/markdownLinks";
+} from "@aoki/provider-core/server/orchestrationInstructions";
+import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@aoki/provider-core/server/runtimeInstructions";
+import { SKILL_TRAILING_PUNCTUATION } from "@aoki/shared/composerInlineTokens";
+import { SCRIPT_PUNCTUATION } from "@aoki/shared/markdownLinks";
 
 export const PI_T3_MCP_EXTENSION_FILENAME = "pi-t3-mcp-extension.ts";
 
@@ -120,11 +120,11 @@ export const piMcpConfig = {
   FILE_CHANGE_TOOLS: PI_FILE_CHANGE_TOOLS,
 };
 
-declare const __T3CODE_PI_MCP_EXTENSION__: string;
+declare const __AOKI_PI_MCP_EXTENSION__: string;
 
 const extension =
-  typeof __T3CODE_PI_MCP_EXTENSION__ === "string"
-    ? __T3CODE_PI_MCP_EXTENSION__
+  typeof __AOKI_PI_MCP_EXTENSION__ === "string"
+    ? __AOKI_PI_MCP_EXTENSION__
     : NodeFS.readFileSync(new URL("./mcpExtension.ts", import.meta.url), "utf8");
 
 // Pi loads this file from its cache and resolves its own dependencies.

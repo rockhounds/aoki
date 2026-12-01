@@ -1,9 +1,5 @@
-import {
-  GitCommandError,
-  type OrchestrationV2ThreadShell,
-  type ProjectId,
-} from "@t3tools/contracts";
-import { isNetworkPath, workspaceRelativeFilePath } from "@t3tools/shared/path";
+import { GitCommandError, type OrchestrationV2ThreadShell, type ProjectId } from "@aoki/contracts";
+import { isNetworkPath, workspaceRelativeFilePath } from "@aoki/shared/path";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Semaphore from "effect/Semaphore";

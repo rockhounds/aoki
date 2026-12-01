@@ -1,15 +1,11 @@
 import {
   clampFileAttachmentUploadBytes,
   fileAttachmentTooLargeMessage,
-} from "@t3tools/client-runtime/state/attachments";
-import { VoiceTranscriptionError } from "@t3tools/client-runtime/voice-input";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@t3tools/contracts";
-import {
-  encodeSpeechWav,
-  m4aRecordingName,
-  type SelectableAudioModel,
-} from "@t3tools/shared/speech";
-import { translatableMessage } from "@t3tools/client-runtime/errors";
+} from "@aoki/client-runtime/state/attachments";
+import { VoiceTranscriptionError } from "@aoki/client-runtime/voice-input";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@aoki/contracts";
+import { encodeSpeechWav, m4aRecordingName, type SelectableAudioModel } from "@aoki/shared/speech";
+import { translatableMessage } from "@aoki/client-runtime/errors";
 import { getMessages, msg } from "gt-react-native";
 
 import {

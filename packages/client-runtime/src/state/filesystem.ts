@@ -4,11 +4,11 @@ import {
   WS_METHODS,
   sessionGrantsScope,
   type SessionGrantInput,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { request } from "../rpc/client.ts";
-import { foldSearchText } from "@t3tools/shared/path";
-import { scoreQueryMatch } from "@t3tools/shared/searchRanking";
-import { graphemeCutIndex } from "@t3tools/shared/String";
+import { foldSearchText } from "@aoki/shared/path";
+import { scoreQueryMatch } from "@aoki/shared/searchRanking";
+import { graphemeCutIndex } from "@aoki/shared/String";
 import { Atom } from "effect/reactivity";
 
 import { mSource, msg } from "gt-i18n";

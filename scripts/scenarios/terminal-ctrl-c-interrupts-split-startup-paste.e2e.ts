@@ -1,11 +1,11 @@
 /// <reference lib="dom" />
-import { DEFAULT_TERMINAL_ID, TERMINAL_WRITE_MAX_LENGTH, ThreadId } from "@t3tools/contracts";
+import { DEFAULT_TERMINAL_ID, TERMINAL_WRITE_MAX_LENGTH, ThreadId } from "@aoki/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 const PROBE = String.raw`import { writeFileSync } from "node:fs";
 process.stdin.on("data", (chunk) => {
@@ -49,7 +49,7 @@ test(
             threadId: ThreadId.make(thread.threadId),
             terminalId: DEFAULT_TERMINAL_ID,
             cwd,
-            env: { T3CODE_TERMINAL_SHELL: shell },
+            env: { AOKI_TERMINAL_SHELL: shell },
           }),
         ),
         Effect.scoped,

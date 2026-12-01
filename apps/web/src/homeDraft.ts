@@ -1,13 +1,10 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId } from "@t3tools/contracts";
+} from "@aoki/client-runtime/state/project-grouping";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
+import type { EnvironmentId } from "@aoki/contracts";
 import type { AnyRouter } from "@tanstack/react-router";
 
 import { hasPendingKeys } from "./components/chat/pendingKeys";

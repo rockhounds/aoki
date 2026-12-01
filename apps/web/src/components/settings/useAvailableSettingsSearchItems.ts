@@ -1,8 +1,8 @@
-import { hasToolsSettings } from "@t3tools/client-runtime/tools-settings";
+import { hasToolsSettings } from "@aoki/client-runtime/tools-settings";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages } from "gt-react";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
-import { AuthEnvironmentMaintainScope } from "@t3tools/contracts";
+import { hasFeatureFlag } from "@aoki/client-runtime/state/server";
+import { AuthEnvironmentMaintainScope } from "@aoki/contracts";
 
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";

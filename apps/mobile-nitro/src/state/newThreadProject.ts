@@ -1,13 +1,10 @@
 import {
   projectHasReadyProvider,
   resolveNewThreadProject,
-} from "@t3tools/client-runtime/state/new-thread-project";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId } from "@t3tools/contracts";
+} from "@aoki/client-runtime/state/new-thread-project";
+import { isScratchProject } from "@aoki/client-runtime/state/projects";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
+import type { EnvironmentId } from "@aoki/contracts";
 
 import { environmentCatalog } from "./environments.ts";
 import { readPreferences } from "./preferences.ts";

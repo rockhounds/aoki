@@ -10,15 +10,15 @@ import {
   type RelayHostRequestObserved,
   RelayHostRequestStatus,
   RelayEnvironmentLinkProofPayload,
-} from "@t3tools/contracts/relay";
-import { hostKeyThumbprint, hostRequestAddressDigest } from "@t3tools/shared/hostRequest";
+} from "@aoki/contracts/relay";
+import { hostKeyThumbprint, hostRequestAddressDigest } from "@aoki/shared/hostRequest";
 import {
   decodeRelayJwt,
   normalizeRelayIssuer,
   RELAY_HOST_REQUEST_TYP,
   RELAY_LINK_PROOF_TYP,
   verifyRelayJwt,
-} from "@t3tools/shared/relayJwt";
+} from "@aoki/shared/relayJwt";
 import { and, eq, gt, inArray, lt, lte, notInArray, or, sql } from "drizzle-orm";
 import * as Arr from "effect/Array";
 import * as Context from "effect/Context";
@@ -133,7 +133,7 @@ export class HostRequestDirectoryError extends Schema.TaggedError<HostRequestDir
 export class HostRequestRateLimiter extends Context.Service<
   HostRequestRateLimiter,
   { readonly allowCreate: (key: string) => Effect.Effect<boolean> }
->()("t3code-relay/environments/HostRequests/HostRequestRateLimiter") {}
+>()("aoki-relay/environments/HostRequests/HostRequestRateLimiter") {}
 
 export const layerAllowAllRateLimiter = Layer.succeed(HostRequestRateLimiter, {
   allowCreate: Effect.fn("HostRequestRateLimiter.allowCreate")(() => Effect.succeed(true)),
@@ -188,7 +188,7 @@ export class HostRequestStore extends Context.Service<
       cutoff: string,
     ) => Effect.Effect<number, HostRequestPersistenceError>;
   }
->()("t3code-relay/environments/HostRequests/HostRequestStore") {}
+>()("aoki-relay/environments/HostRequests/HostRequestStore") {}
 
 const persistence =
   (operation: string) =>
@@ -383,7 +383,7 @@ export class AccountAddresses extends Context.Service<
       userId: string,
     ) => Effect.Effect<ReadonlyArray<string>, HostRequestDirectoryError>;
   }
->()("t3code-relay/environments/HostRequests/AccountAddresses") {}
+>()("aoki-relay/environments/HostRequests/AccountAddresses") {}
 
 export const layerAccountAddresses = Layer.effect(
   AccountAddresses,
@@ -501,7 +501,7 @@ export class HostRequests extends Context.Service<
     }) => Effect.Effect<RelayHostRequest, HostRequestError | HostRequestDirectoryError>;
     readonly pruneExpired: Effect.Effect<number, HostRequestPersistenceError>;
   }
->()("t3code-relay/environments/HostRequests") {}
+>()("aoki-relay/environments/HostRequests") {}
 
 const decodeCreatePayload = Schema.decodeUnknownEffect(RelayHostRequestCreateProofPayload);
 const decodeLinkPayload = Schema.decodeUnknownEffect(RelayEnvironmentLinkProofPayload);

@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import type { EnvironmentId, ThreadId } from "@aoki/contracts";
 import {
   htmlRenderFileName,
   htmlRenderFrameHeight,
@@ -6,8 +6,8 @@ import {
   htmlRenderThemeMessage,
   type HtmlRenderReference,
   type HtmlRenderTheme,
-} from "@t3tools/shared/htmlRender";
-import { themeColorWithAlpha } from "@t3tools/shared/mobileTheme";
+} from "@aoki/shared/htmlRender";
+import { themeColorWithAlpha } from "@aoki/shared/mobileTheme";
 import { msg } from "gt-i18n";
 import { useEffect, useRef, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

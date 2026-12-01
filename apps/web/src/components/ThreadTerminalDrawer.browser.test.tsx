@@ -1,7 +1,7 @@
 import {
   applyTerminalAttachStreamEvent,
   EMPTY_TERMINAL_SESSION_STATE,
-} from "@t3tools/client-runtime/state/terminal";
+} from "@aoki/client-runtime/state/terminal";
 import {
   EnvironmentId,
   ThreadId,
@@ -10,15 +10,15 @@ import {
   type FilesystemEntryMetadata,
   type ResolvedKeybindingsConfig,
   type TerminalSummary,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { Cause } from "effect";
-import { compileResolvedKeybindingsConfig, DEFAULT_KEYBINDINGS } from "@t3tools/shared/keybindings";
+import { compileResolvedKeybindingsConfig, DEFAULT_KEYBINDINGS } from "@aoki/shared/keybindings";
 import { Atom, AsyncResult } from "effect/reactivity";
-import type { GhosttyTerminalSurfaceOptions } from "@t3tools/terminal-ghostty/surface";
+import type { GhosttyTerminalSurfaceOptions } from "@aoki/terminal-ghostty/surface";
 import { AppAtomRegistryProvider, appAtomRegistry } from "../rpc/atomRegistry";
 import { useRightPanelStore } from "../rightPanelStore";
 import { useTerminalUiStateStore } from "../terminalUiStateStore";
-import { extractTerminalLinks } from "@t3tools/terminal-ghostty/links";
+import { extractTerminalLinks } from "@aoki/terminal-ghostty/links";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 import { act, fakeTimers, render } from "../../test/render";
@@ -111,7 +111,7 @@ const createFakeSurface = (options: GhosttyTerminalSurfaceOptions): object =>
         key === "then" ? undefined : key in target ? Reflect.get(target, key) : () => undefined,
     },
   );
-vi.mock("@t3tools/terminal-ghostty/surface", () => ({
+vi.mock("@aoki/terminal-ghostty/surface", () => ({
   GhosttyTerminalSurface: {
     create: (mount: HTMLElement, options: GhosttyTerminalSurfaceOptions) =>
       new Promise((resolve) => {
@@ -331,7 +331,7 @@ vi.mock("../editorPreferences", () => ({ useOpenInPreferredEditor: () => () => {
 vi.mock("./preview/openTerminalLinkInPreview", () => ({ openTerminalLinkInPreview: () => {} }));
 vi.mock("~/localApi", () => ({ readLocalApi: () => null }));
 vi.mock("../hooks/useSettings", async () => {
-  const { DEFAULT_CLIENT_SETTINGS } = await import("@t3tools/contracts/settings");
+  const { DEFAULT_CLIENT_SETTINGS } = await import("@aoki/contracts/settings");
   return {
     useClientSettings: <T,>(select: (settings: typeof DEFAULT_CLIENT_SETTINGS) => T) =>
       select(DEFAULT_CLIENT_SETTINGS),

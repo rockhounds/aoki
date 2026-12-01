@@ -1,9 +1,9 @@
-import { graphemePrefix } from "@t3tools/shared/graphemes";
+import { graphemePrefix } from "@aoki/shared/graphemes";
 import {
   ProviderSetupError,
   type ProviderAuthMethod,
   type ProviderInstanceId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import type { AcpRegistrySettings } from "../settings.ts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as NodeUtil from "node:util";
@@ -21,11 +21,11 @@ import * as Schema from "effect/Schema";
 import type * as AcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as PtyAdapter from "@t3tools/shared/PtyAdapter";
-import * as ProviderAuthFlow from "@t3tools/provider-core/server/providerAuthFlow";
+import * as PtyAdapter from "@aoki/shared/PtyAdapter";
+import * as ProviderAuthFlow from "@aoki/provider-core/server/providerAuthFlow";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@aoki/provider-acp/server/AcpSessionRuntime";
 
 const isAcpRequestError = Schema.is(EffectAcpErrors.AcpRequestError);
 
@@ -136,7 +136,7 @@ export const makeAcpRegistryAuth = Effect.fn("makeAcpRegistryAuth")(function* (o
       Effect.gen(function* () {
         const AcpRuntime = yield* load(
           "start",
-          () => import("@t3tools/provider-acp/server/AcpSessionRuntime"),
+          () => import("@aoki/provider-acp/server/AcpSessionRuntime"),
         );
         const context = yield* Layer.build(
           AcpRuntime.layer({

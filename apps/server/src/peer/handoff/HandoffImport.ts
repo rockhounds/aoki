@@ -3,9 +3,9 @@ import {
   type OrchestratorMcpThreadImportInput,
   type ProjectId,
   type ThreadId,
-} from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
+} from "@aoki/contracts";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { resolveProjectSettings } from "@aoki/shared/projectSettings";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -56,7 +56,7 @@ export class HandoffImport extends Context.Service<
       readonly subagentBranches?: OrchestratorMcpThreadImportInput["subagentBranches"];
     }) => Effect.Effect<ThreadImportService.ImportedWorkspace, OrchestratorMcpFailure>;
   }
->()("t3/peer/handoff/HandoffImport") {}
+>()("aoki/peer/handoff/HandoffImport") {}
 
 const make = Effect.gen(function* () {
   const config = yield* ServerConfig.ServerConfig;
@@ -167,7 +167,7 @@ const make = Effect.gen(function* () {
       const currentSettings = yield* settings.getSettings.pipe(
         Effect.mapError(
           () =>
-            // oxlint-disable-next-line t3code/require-error-cause -- MCP wire failure with no cause field; the settings read error is not shown to the agent
+            // oxlint-disable-next-line aoki/require-error-cause -- MCP wire failure with no cause field; the settings read error is not shown to the agent
             new OrchestratorMcpFailure({
               // Known pre-import failure: let the source thread fail cleanly instead of retrying forever.
               code: "invalid_request",

@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@t3tools/contracts";
+import type { PreviewAnnotationPayload } from "@aoki/contracts";
 
 import { dataUrlToFile } from "./imageCompression";
 

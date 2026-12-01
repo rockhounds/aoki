@@ -4,7 +4,7 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { expect, it } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 

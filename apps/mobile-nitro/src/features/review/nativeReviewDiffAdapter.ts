@@ -1,8 +1,8 @@
-import { wordDiffCannotStayWithinCoverage } from "@t3tools/client-runtime/word-diff-coverage";
-import { cutLineNoteStart } from "@t3tools/shared/diffCutLines";
-import { diffChangeMarker, findDiffExcerptInRows } from "@t3tools/shared/diffExcerpt";
-import { quoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
-import { isFileReviewSectionId } from "@t3tools/shared/reviewCommentFormat";
+import { wordDiffCannotStayWithinCoverage } from "@aoki/client-runtime/word-diff-coverage";
+import { cutLineNoteStart } from "@aoki/shared/diffCutLines";
+import { diffChangeMarker, findDiffExcerptInRows } from "@aoki/shared/diffExcerpt";
+import { quoteGitPatchPath } from "@aoki/shared/gitPatchPath";
+import { isFileReviewSectionId } from "@aoki/shared/reviewCommentFormat";
 import type {
   NativeReviewDiffFile,
   NativeReviewDiffRow,

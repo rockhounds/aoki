@@ -7,12 +7,12 @@ import {
   type ProjectId,
   type ServerProvider,
   type ServerSettings,
-} from "@t3tools/contracts";
-import { normalizeSelectionOptions } from "@t3tools/shared/model";
+} from "@aoki/contracts";
+import { normalizeSelectionOptions } from "@aoki/shared/model";
 import {
   resolveProjectSettings,
   type LegacyProjectSettingsFields,
-} from "@t3tools/shared/projectSettings";
+} from "@aoki/shared/projectSettings";
 
 export type ScheduledTaskModelSource = {
   readonly settings: ServerSettings;

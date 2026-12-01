@@ -1,4 +1,4 @@
-import type { EnvironmentTheme } from "@t3tools/contracts";
+import type { EnvironmentTheme } from "@aoki/contracts";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -24,7 +24,7 @@ import {
   THEME_BLACK_FOREGROUND,
   THEME_WHITE_FOREGROUND,
   type ThemeRgbColor,
-} from "@t3tools/shared/themeColors";
+} from "@aoki/shared/themeColors";
 import {
   getThemeColorsForMode,
   getThemeModes,
@@ -40,7 +40,7 @@ import {
   renameTheme as renameSharedTheme,
   THEME_FILE_VERSION,
   type ThemeFile,
-} from "@t3tools/shared/themeFile";
+} from "@aoki/shared/themeFile";
 import {
   BUILT_IN_THEMES,
   EMBER_THEME,
@@ -57,18 +57,14 @@ import {
   type ThemeDefinition,
   type ThemeSyntax,
   type ThemeVariants,
-} from "@t3tools/shared/themePalettes";
+} from "@aoki/shared/themePalettes";
 import {
   CONTEXT_CHIP_ACCENTS,
   contextChipColorVariable,
   type ContextChipAccentKind,
 } from "./lib/contextChipAccents";
 
-import {
-  markedTextEnglish,
-  translatableError,
-  type MarkedText,
-} from "@t3tools/client-runtime/errors";
+import { markedTextEnglish, translatableError, type MarkedText } from "@aoki/client-runtime/errors";
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { applyThemeBackground } from "./themeBackground";
 import { applyThemeCss } from "./themeCss";
@@ -83,30 +79,30 @@ export {
   themeColorToHex,
   toCanonicalThemeColor,
   updateThemeColorFamily,
-} from "@t3tools/shared/themeColors";
+} from "@aoki/shared/themeColors";
 export {
   getThemeColorsForMode,
   getThemeModes,
   themeIdFromName,
   THEME_FILE_VERSION,
   withInstalledThemeId,
-} from "@t3tools/shared/themeFile";
+} from "@aoki/shared/themeFile";
 export type {
   ThemeCollection,
   ThemeColorOverrides,
   ThemeFile,
   ThemeVariantOverrides,
-} from "@t3tools/shared/themeFile";
+} from "@aoki/shared/themeFile";
 
 const T3_CHAT_THEME_ID = "t3-chat" as const;
 const GROVE_THEME_ID = "grove" as const;
 const OCEAN_THEME_ID = "ocean" as const;
 const EMBER_THEME_ID = "ember" as const;
 const IRIS_THEME_ID = "iris" as const;
-export const CUSTOM_THEMES_STORAGE_KEY = "t3code:themes:v1";
-export const THEME_FOLLOW_SYSTEM_STORAGE_KEY = "t3code:theme-follow-system";
-export const THEME_APPEARANCE_MODE_STORAGE_KEY = "t3code:theme-appearance-mode";
-export const THEME_HALVES_STORAGE_KEY = "t3code:theme-halves:v1";
+export const CUSTOM_THEMES_STORAGE_KEY = "aoki:themes:v1";
+export const THEME_FOLLOW_SYSTEM_STORAGE_KEY = "aoki:theme-follow-system";
+export const THEME_APPEARANCE_MODE_STORAGE_KEY = "aoki:theme-appearance-mode";
+export const THEME_HALVES_STORAGE_KEY = "aoki:theme-halves:v1";
 const ENVIRONMENT_THEMES_STORAGE_KEY = "t3code:environment-themes:v1";
 
 const LEGACY_T3_CHAT_DARK_THEME_ID = "t3-chat-dark";

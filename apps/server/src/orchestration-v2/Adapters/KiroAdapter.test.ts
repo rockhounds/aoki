@@ -12,12 +12,12 @@ import {
   type RuntimeMode,
   type RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts";
-import { AcpScript, makeAcpContractDriver } from "@t3tools/provider-acp/testing";
-import * as AdapterContract from "@t3tools/provider-testing/adapterContract";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@t3tools/shared/nodeRuntime";
-import { htmlRenderFromToolItem } from "@t3tools/shared/toolOutput";
+} from "@aoki/contracts";
+import { AcpScript, makeAcpContractDriver } from "@aoki/provider-acp/testing";
+import * as AdapterContract from "@aoki/provider-testing/adapterContract";
+import * as AdapterHarness from "@aoki/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@aoki/shared/nodeRuntime";
+import { htmlRenderFromToolItem } from "@aoki/shared/toolOutput";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -33,8 +33,8 @@ import * as TestClock from "effect/testing/TestClock";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+import type * as AcpSessionRuntime from "@aoki/provider-acp/server/AcpSessionRuntime";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
 import {
   ProviderAdapterTurnStartError,
   type ProviderAdapterError,
@@ -42,25 +42,22 @@ import {
   type ProviderAdapterTurnInput,
   ProviderCompactionUnsupportedError,
   ProviderAdapterRuntimePolicy,
-} from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@aoki/provider-core/server/ProviderAdapter";
 import {
   decodeAcpReplayTranscript,
   makeAcpReplayCompletenessAssertion,
   makeAcpReplayRuntime,
 } from "./AcpAdapter.testkit.ts";
-import {
-  makeProviderReplayGate,
-  type ProviderReplayGate,
-} from "@t3tools/provider-testing/replayGate";
-import { readProviderReplayTranscript } from "@t3tools/provider-testing/replayTranscript";
-import { KiroSettings } from "@t3tools/provider-kiro/settings";
+import { makeProviderReplayGate, type ProviderReplayGate } from "@aoki/provider-testing/replayGate";
+import { readProviderReplayTranscript } from "@aoki/provider-testing/replayTranscript";
+import { KiroSettings } from "@aoki/provider-kiro/settings";
 import {
   KIRO_PROVIDER,
   kiroApprovalOptions,
   kiroAutopilotValue,
   kiroPermissionDisposition,
   makeKiroAdapter,
-} from "@t3tools/provider-kiro/testing";
+} from "@aoki/provider-kiro/testing";
 
 const testLayer = AdapterHarness.testLayer();
 
@@ -1005,7 +1002,7 @@ describe("KiroAdapter MCP tools", () => {
   // Probed live on Kiro 2.33.1 against a stdio MCP server named t3-code, without
   // the permission round trip. Kiro titles the call "@t3-code/html_render", names
   // it in `tool_id`, and keeps only the result's text.
-  it.effect("shows T3's html_render as T3's tool with the page T3 published", () =>
+  it.effect("shows Aoki's html_render as Aoki's tool with the page Aoki published", () =>
     Effect.gen(function* () {
       const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
       const toolCallId = "tooluse_4N3LnlI9PRlphUtzdBQGDD";

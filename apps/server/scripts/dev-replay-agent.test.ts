@@ -1,11 +1,11 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderInstanceId, ProviderSessionId, ThreadId } from "@t3tools/contracts";
-import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/AcpRegistrySupport";
-import { AcpRegistryDriver } from "@t3tools/provider-acp-registry/server/driver";
-import { makeAcpRegistryAdapter } from "@t3tools/provider-acp-registry/testing";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@t3tools/shared/nodeRuntime";
+import { ProviderInstanceId, ProviderSessionId, ThreadId } from "@aoki/contracts";
+import * as AcpRegistryRuntimeCoordinator from "@aoki/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as AcpRegistrySupport from "@aoki/provider-acp-registry/server/AcpRegistrySupport";
+import { AcpRegistryDriver } from "@aoki/provider-acp-registry/server/driver";
+import { makeAcpRegistryAdapter } from "@aoki/provider-acp-registry/testing";
+import * as AdapterHarness from "@aoki/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@aoki/shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -28,7 +28,7 @@ const decodeSettings = Schema.decodeEffect(AcpRegistryDriver.configSchema);
 const openReplayV2 = Effect.fn("openReplayV2")(function* (scenario: string) {
   const path = yield* Path.Path;
   const cwd = yield* (yield* FileSystem.FileSystem).makeTempDirectoryScoped({
-    prefix: "t3-dev-replay-",
+    prefix: "aoki-dev-replay-",
   });
   const instanceId = ProviderInstanceId.make("devReplayV2");
   const settings = yield* decodeSettings({

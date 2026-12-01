@@ -16,14 +16,14 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import { spawnAndCollect } from "@t3tools/provider-core/server/snapshotProbe";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
-import { toolOutputImages } from "@t3tools/shared/toolOutput";
+} from "@aoki/contracts";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import { spawnAndCollect } from "@aoki/provider-core/server/snapshotProbe";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { symlinksSupported } from "@aoki/shared/testing/symlinks";
+import { toolOutputImages } from "@aoki/shared/toolOutput";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -556,7 +556,7 @@ describe("CursorAdapter", () => {
     }).pipe(Effect.scoped, Effect.provide(CURSOR_TEST_LAYER)),
   );
 
-  it.effect("sends T3 instructions to each Cursor conversation that lacks them", () =>
+  it.effect("sends Aoki instructions to each Cursor conversation that lacks them", () =>
     Effect.gen(function* () {
       const threadId = ThreadId.make("cursor-device-thread");
       const sentMessages: Array<string> = [];
@@ -684,9 +684,9 @@ describe("CursorAdapter", () => {
         notices = harness.turnItems(turn).filter((item) => item.type === "system_notice").length;
         const sent = sentMessages.at(-1)!;
         return [
-          sent.includes("## T3 Code orchestration"),
-          sent.includes("## T3 Code devices"),
-          sent.includes("## T3 Code browser"),
+          sent.includes("## Aoki orchestration"),
+          sent.includes("## Aoki devices"),
+          sent.includes("## Aoki browser"),
           sent.includes("<runtime_info>"),
         ] as const;
       });

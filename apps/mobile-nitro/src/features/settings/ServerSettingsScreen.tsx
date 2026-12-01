@@ -4,8 +4,8 @@ import {
   projectToolApprovals,
   revokeToolApprovalWrites,
   supportsSharedSettingsSync,
-} from "@t3tools/client-runtime/state/shared-settings";
-import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/shared-settings";
+import { runAtomCommand, squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
 import {
   type AgentFeedbackMode,
   AuthSettingsWriteScope,
@@ -24,7 +24,7 @@ import {
   type ServerSettingsPatch,
   type ThreadEnvMode,
   type WorktreeSubmodules,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { msg, part, plural, type Msg } from "gt-i18n";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
@@ -101,7 +101,7 @@ const WORKSPACE_CHOICES: ReadonlyArray<Choice<ThreadEnvMode | null>> = [
   {
     value: null,
     title: msg({ context: "use the inherited value" })`Inherit`,
-    description: msg("Use the repository's t3.json, or the current checkout."),
+    description: msg("Use the repository's aoki.json, or the current checkout."),
   },
   {
     value: "local",
@@ -155,7 +155,7 @@ const SUBMODULE_CHOICES: ReadonlyArray<Choice<WorktreeSubmodules | null>> = [
   {
     value: null,
     title: msg({ context: "use the inherited value" })`Inherit`,
-    description: msg("Use the repository's t3.json, or initialize recursively."),
+    description: msg("Use the repository's aoki.json, or initialize recursively."),
   },
   {
     value: "recursive",
@@ -369,7 +369,7 @@ function BranchNamingSettings(props: {
         >
           <Text fontSize={14} color={theme.secondary} numberOfLines={0}>
             {m(
-              msg`Use ${{ short: "t3" }} or ${{ slash: "t3/" }} for ${{ example: "t3/add-search" }}. Leave empty for no prefix.`,
+              msg`Use ${{ short: "aoki" }} or ${{ slash: "aoki/" }} for ${{ example: "aoki/add-search" }}. Leave empty for no prefix.`,
             )}
           </Text>
           <View
@@ -1041,7 +1041,7 @@ function MaintenanceSections(props: {
         <Note key="feedback-note">
           {m(
             msg(
-              "Reports go to the T3 team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
+              "Reports go to the Aoki team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
             ),
           )}
         </Note>
@@ -1055,7 +1055,7 @@ const AGENT_FEEDBACK_CHOICES: ReadonlyArray<{
   readonly title: string;
   readonly description: string;
 }> = [
-  { mode: "off", title: msg("Off"), description: msg("Agents send no feedback to the T3 team.") },
+  { mode: "off", title: msg("Off"), description: msg("Agents send no feedback to the Aoki team.") },
   {
     mode: "on-request",
     title: msg("When I ask"),
@@ -1064,7 +1064,7 @@ const AGENT_FEEDBACK_CHOICES: ReadonlyArray<{
   {
     mode: "auto",
     title: msg("Automatic"),
-    description: msg("Agents also report T3 Code problems they hit on their own."),
+    description: msg("Agents also report Aoki problems they hit on their own."),
   },
 ];
 

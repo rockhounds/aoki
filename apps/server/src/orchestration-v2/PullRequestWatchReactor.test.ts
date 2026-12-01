@@ -15,9 +15,9 @@ import {
   PullRequestOperationError,
   SourceControlProviderKind,
   ThreadId,
-} from "@t3tools/contracts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import { fakePullRequestProvider } from "@t3tools/source-control-testing/fakeSourceControlDriver";
+} from "@aoki/contracts";
+import type * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import { fakePullRequestProvider } from "@aoki/source-control-testing/fakeSourceControlDriver";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

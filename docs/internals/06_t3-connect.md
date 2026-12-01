@@ -46,7 +46,7 @@ Deployment and Clerk configuration live in the [Connect setup runbook](../operat
 
   Older builds never fetch manifests: from step 3 they reject every relay token, so T3 Connect
   stops working for them. Updating fixes that on its own, because the updated server follows the
-  manifests from the key it pinned. Otherwise the user must relink (`t3 connect link`), which pins
+  manifests from the key it pinned. Otherwise the user must relink (`aoki connect link`), which pins
   the relay's current key. Relinking does not help once the relay signs only with a post-quantum
   key, since links still pin an Ed25519 key, so those builds must update.
 
@@ -84,7 +84,7 @@ Deployment and Clerk configuration live in the [Connect setup runbook](../operat
   [`PrivateNetworkListener`](../../apps/server/src/environment/PrivateNetworkListener.ts) serves the
   same port on this machine's LAN and tailnet addresses and nowhere else. The server's own host
   stays loopback: session cookies, pairing URLs, and the auth policy follow that value, so widening
-  it instead would sign browsers out. An explicit `T3CODE_HOST` turns this off; `T3CODE_LAN=false`
+  it instead would sign browsers out. An explicit `AOKI_HOST` turns this off; `AOKI_LAN=false`
   does not, because every new service is installed with it.
 - **Anti-hijack and anti-SSRF rules.** Managed tunnels expose only the server's own loopback HTTP
   origin (ignoring caller-supplied origins). The relay refuses to relink an active environment ID
@@ -109,7 +109,7 @@ Deployment and Clerk configuration live in the [Connect setup runbook](../operat
 
 ## Host requests
 
-`t3 connect --for <email>` lets a host wait for approval after the CLI exits. The usual device
+`aoki connect --for <email>` lets a host wait for approval after the CLI exits. The usual device
 grant expires too soon for unattended setup and would sign the host into the account.
 
 The relay matches a verified account address and binds approval to the host key the user saw.

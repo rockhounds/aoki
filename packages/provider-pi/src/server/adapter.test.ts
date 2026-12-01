@@ -18,17 +18,17 @@ import {
   type OrchestrationV2Subagent,
   type OrchestrationV2TurnItem,
   OrchestrationV2UserInputQuestion,
-} from "@t3tools/contracts";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { PROMPT_SUGGESTION_INSTRUCTION } from "@t3tools/provider-core/server/promptSuggestion";
-import { handoffBudget } from "@t3tools/provider-core/server/handoffBudget";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { AgentScope } from "@t3tools/shared/AgentScope";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { compactDynamicToolOutput, toolOutputImages } from "@t3tools/shared/toolOutput";
+} from "@aoki/contracts";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@aoki/provider-core/server/ProviderHost";
+import { PROMPT_SUGGESTION_INSTRUCTION } from "@aoki/provider-core/server/promptSuggestion";
+import { handoffBudget } from "@aoki/provider-core/server/handoffBudget";
+import * as AdapterHarness from "@aoki/provider-testing/adapterHarness";
+import { AgentScope } from "@aoki/shared/AgentScope";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { compactDynamicToolOutput, toolOutputImages } from "@aoki/shared/toolOutput";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -666,7 +666,7 @@ describe("PiAdapter", () => {
   );
 
   piTest(
-    "stops provider-initiated work that has no T3 turn owner",
+    "stops provider-initiated work that has no Aoki turn owner",
     Effect.gen(function* () {
       const { fake, harness } = yield* openPi();
       yield* fake.emit(pi.agentStart);
@@ -712,7 +712,7 @@ describe("PiAdapter", () => {
         Effect.provideService(AgentScope, {
           ...AgentScope.defaultValue(),
           wrap: ({ command, args }) =>
-            Effect.succeed({ command, args, unit: "t3code-pi-test.scope" }),
+            Effect.succeed({ command, args, unit: "aoki-pi-test.scope" }),
           stop: (unit) =>
             Effect.sync(() => void stopped.push({ unit, processReleased })).pipe(
               Effect.andThen(Deferred.succeed(scopeStopped, undefined)),
@@ -721,7 +721,7 @@ describe("PiAdapter", () => {
         }),
       );
       assert.deepStrictEqual(stopped, [
-        { unit: "t3code-pi-test.scope", processReleased: exit === "session" },
+        { unit: "aoki-pi-test.scope", processReleased: exit === "session" },
       ]);
     }).pipe(Effect.provide(layerTest)),
   );
@@ -741,7 +741,7 @@ describe("PiAdapter", () => {
   );
 
   piTest(
-    "injects the T3 MCP extension and bearer when a session exists",
+    "injects the Aoki MCP extension and bearer when a session exists",
     Effect.gen(function* () {
       yield* (yield* McpProviderSessions.McpProviderSessions).set({
         environmentId: EnvironmentId.make("environment-pi-mcp"),
@@ -764,7 +764,7 @@ describe("PiAdapter", () => {
         T3_MCP_URL: "http://127.0.0.1:43123/mcp",
         T3_MCP_BEARER_TOKEN: "secret-pi-token",
         T3_PI_RUNTIME_MODE: "full-access",
-        T3CODE_THREAD_ID: THREAD_ID,
+        AOKI_THREAD_ID: THREAD_ID,
       });
     }),
   );

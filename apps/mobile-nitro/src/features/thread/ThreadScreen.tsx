@@ -1,29 +1,26 @@
-import { resolveThreadRequest } from "@t3tools/client-runtime/state/thread-status";
+import { resolveThreadRequest } from "@aoki/client-runtime/state/thread-status";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import {
   resolveThreadWorkingStartedAt,
   type ThreadStructure,
   threadRuntimeCanArchive,
-} from "@t3tools/client-runtime/state/models";
+} from "@aoki/client-runtime/state/models";
 import {
   threadCanChangeProject,
   threadHandoffClosesComposer,
-} from "@t3tools/client-runtime/state/peerLinks";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { iosThreadMenuTitle } from "@t3tools/client-runtime/mobile-thread-title";
-import { resolveProjectDisplayTitle } from "@t3tools/client-runtime/state/project-grouping";
-import { scratchProjectDefaultLabel } from "@t3tools/client-runtime/state/scratch-project-title";
+} from "@aoki/client-runtime/state/peerLinks";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { scopedThreadKey } from "@aoki/client-runtime/environment";
+import { iosThreadMenuTitle } from "@aoki/client-runtime/mobile-thread-title";
+import { resolveProjectDisplayTitle } from "@aoki/client-runtime/state/project-grouping";
+import { scratchProjectDefaultLabel } from "@aoki/client-runtime/state/scratch-project-title";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import {
-  type EnvironmentProject,
-  SYNCING_SHOW_DELAY_MS,
-} from "@t3tools/client-runtime/state/shell";
+} from "@aoki/client-runtime/state/runtime";
+import { type EnvironmentProject, SYNCING_SHOW_DELAY_MS } from "@aoki/client-runtime/state/shell";
 import {
   deriveProviderSubagentStatus,
   deriveRunlessWorkStartedAt,
@@ -32,12 +29,12 @@ import {
   deriveThreadStructureRuntime,
   formatModelSelectionEffort,
   threadRuntimeHasInterruptibleRun,
-} from "@t3tools/client-runtime/state/thread-execution";
+} from "@aoki/client-runtime/state/thread-execution";
 import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   threadErrorText,
-} from "@t3tools/client-runtime/state/threads";
-import { workspacePreparationRetryRunIds } from "@t3tools/client-runtime/state/turn-item-presentation";
+} from "@aoki/client-runtime/state/threads";
+import { workspacePreparationRetryRunIds } from "@aoki/client-runtime/state/turn-item-presentation";
 import {
   buildThreadFeed,
   createThreadFeedCache,
@@ -50,18 +47,18 @@ import {
   type ThreadFeedLatestRun,
   type WorkRowCopyCoordinator,
   threadFeedRunIsUnsettled,
-} from "@t3tools/client-runtime/work-log/thread-feed";
+} from "@aoki/client-runtime/work-log/thread-feed";
 import {
   AuthOrchestrationOperateScope,
   isProviderNativeSubagentThread,
   type RunId,
   type ScopedThreadRef,
   type ThreadGuestMessage,
-} from "@t3tools/contracts";
-import { imageMimeType } from "@t3tools/shared/image";
-import { formatModelSlugName } from "@t3tools/shared/model";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { videoMimeType } from "@t3tools/shared/video";
+} from "@aoki/contracts";
+import { imageMimeType } from "@aoki/shared/image";
+import { formatModelSlugName } from "@aoki/shared/model";
+import { voiceMessageDuration } from "@aoki/shared/speech";
+import { videoMimeType } from "@aoki/shared/video";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
@@ -93,7 +90,7 @@ import { usePromptSuggestion } from "./usePromptSuggestion.ts";
 import { useCanMoveThreads } from "../../state/peerLinks.ts";
 import { useServerBrowserEnabled, useThreadServerBrowserTabCount } from "../../state/preview.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
+import { isScratchProject } from "@aoki/client-runtime/state/projects";
 import { preferencesAtom, readPreferences, savePreferences } from "../../state/preferences.ts";
 import {
   readEnvironmentScope,

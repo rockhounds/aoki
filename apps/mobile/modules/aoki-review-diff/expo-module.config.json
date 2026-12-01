@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["AokiReviewDiffModule"],
+    "podspecPath": "AokiReviewDiffNative.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.aokireviewdiff.AokiReviewDiffModule"]
+  }
+}

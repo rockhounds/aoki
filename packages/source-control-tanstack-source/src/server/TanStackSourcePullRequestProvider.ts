@@ -3,8 +3,8 @@ import {
   type PullRequestCapabilities,
   type PullRequestListState,
   type PullRequestViewerPermissions,
-} from "@t3tools/contracts";
-import { normalizeHost } from "@t3tools/source-control-core/server/pullRequestUtils";
+} from "@aoki/contracts";
+import { normalizeHost } from "@aoki/source-control-core/server/pullRequestUtils";
 import {
   PullRequestProviderError,
   tailLogLines,
@@ -13,7 +13,7 @@ import {
   type ProviderCheckRerun,
   type ProviderRepositoryRef,
   type PullRequestProviderApi,
-} from "@t3tools/source-control-core/server/PullRequestProvider";
+} from "@aoki/source-control-core/server/PullRequestProvider";
 import * as Cache from "effect/Cache";
 import * as Digest from "effect/crypto/Digest";
 import * as Duration from "effect/Duration";
@@ -857,10 +857,7 @@ export const make = Effect.gen(function* () {
           yield* send(input.action, input, { method: "DELETE", path: `${path}/auto-merge` });
           return;
         default:
-          return yield* failure(
-            input.action,
-            `TanStack Source cannot ${input.action} from T3 Code.`,
-          );
+          return yield* failure(input.action, `TanStack Source cannot ${input.action} from Aoki.`);
       }
     }),
 

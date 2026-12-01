@@ -17,8 +17,8 @@ import {
   UsageTokenTotals,
   ServerConfig,
   type UsageSummary,
-} from "@t3tools/contracts";
-import * as NetService from "@t3tools/shared/Net";
+} from "@aoki/contracts";
+import * as NetService from "@aoki/shared/Net";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -348,7 +348,7 @@ const decodeCost = Schema.decodeUnknownEffect(
 
 const testLayer = Layer.mergeAll(NodeServices.layer, TestConsole.layer);
 
-describe("t3 usage", () => {
+describe("aoki usage", () => {
   it.effect("preserves domain errors and immediate RPC failure causes", () =>
     Effect.gen(function* () {
       for (const mode of ["empty", "failure"] as const) {
@@ -468,8 +468,7 @@ describe("t3 usage", () => {
       const baseDir = yield* fs.makeTempDirectoryScoped();
       const result = yield* Effect.result(runCli(["usage", "limits", "--base-dir", baseDir]));
       assert.equal(result._tag, "Failure");
-      if (result._tag === "Failure")
-        assert.include(String(result.failure), "running T3 Code server");
+      if (result._tag === "Failure") assert.include(String(result.failure), "running Aoki server");
       assert.isFalse(yield* fs.exists(path.join(baseDir, "userdata", "statev2.sqlite")));
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );

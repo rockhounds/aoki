@@ -1,4 +1,4 @@
-import { resolveRemotePairingTarget } from "@t3tools/shared/remote";
+import { resolveRemotePairingTarget } from "@aoki/shared/remote";
 import { describe, expect, it } from "vite-plus/test";
 
 import { buildPairingUrl, extractPairingUrlFromQrPayload, parsePairingUrl } from "./pairing";
@@ -32,7 +32,7 @@ describe("buildPairingUrl", () => {
 });
 
 describe("extractPairingUrlFromQrPayload", () => {
-  it.each(["t3code", "t3code-dev", "t3code-preview", "t3nitro", "t3nitro-dev"])(
+  it.each(["aoki", "aoki-dev", "aoki-preview", "t3nitro", "t3nitro-dev"])(
     "unwraps %s:// deep links that carry an encoded pairing url",
     (scheme) => {
       expect(

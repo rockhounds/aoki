@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
 import { randomUUID } from "../lib/utils";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { threadGroupName } from "@t3tools/client-runtime/state/thread-groups";
-import { filterVisibleThreadListThreads } from "@t3tools/client-runtime/state/thread-list";
-import type { ThreadGroup } from "@t3tools/contracts";
+import { thrownErrorMessage } from "@aoki/client-runtime/errors";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/models";
+import { squashAtomCommandFailure } from "@aoki/client-runtime/state/runtime";
+import { threadGroupName } from "@aoki/client-runtime/state/thread-groups";
+import { filterVisibleThreadListThreads } from "@aoki/client-runtime/state/thread-list";
+import type { ThreadGroup } from "@aoki/contracts";
 import { Atom } from "effect/reactivity";
 import { T, useGT, useMessages } from "gt-react";
 import { ListTreeIcon } from "lucide-react";

@@ -4,15 +4,15 @@ import {
   type EnvironmentId,
   type ProviderThreadId,
   type ThreadId,
-} from "@t3tools/contracts";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
-import { isT3McpServer } from "@t3tools/shared/agentTools";
+} from "@aoki/contracts";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
+import { writeAgentMcpServerOff } from "@aoki/client-runtime/state/server";
+import { isAokiMcpServer } from "@aoki/shared/agentTools";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import * as Haptics from "expo-haptics";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
@@ -79,7 +79,7 @@ export function McpSignInSheet(props: {
   // A server T3 gives agents is switched in Settings; the agent's own one is turned off.
   // Codex config overrides split keys on every dot, so a dotted name cannot be turned off there.
   const ownServer =
-    !gateway && settings != null && !isT3McpServer(settings, server) && !server.includes(".");
+    !gateway && settings != null && !isAokiMcpServer(settings, server) && !server.includes(".");
   const updateSettings = useAtomCommand(serverEnvironment.updateSettings, {
     label: "stop MCP sign-in notices",
     reportFailure: false,
@@ -215,7 +215,7 @@ export function McpSignInSheet(props: {
         {canDismiss && settings != null && ownServer ? (
           <Button
             label={gt`Turn off`}
-            accessibilityLabel={gt`Turn off ${{ server }} for agents in T3 Code`}
+            accessibilityLabel={gt`Turn off ${{ server }} for agents in Aoki`}
             tone="secondary"
             disabled={busy}
             onPress={async () => {

@@ -1,15 +1,15 @@
-import type { EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
+import type { EnvironmentId, ScopedThreadRef } from "@aoki/contracts";
 import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
-} from "@t3tools/shared/markdownLinks";
+} from "@aoki/shared/markdownLinks";
 import {
   guessThreadLinkRef,
   parseThreadLinkHref,
   type ThreadLink,
   threadLinkCandidates,
-} from "@t3tools/shared/threadLinks";
-import { parseWorkflowRunHref, type WorkflowRunLink } from "@t3tools/shared/workflowRunLinks";
+} from "@aoki/shared/threadLinks";
+import { parseWorkflowRunHref, type WorkflowRunLink } from "@aoki/shared/workflowRunLinks";
 
 import { loopbackUrlForDevice } from "../browser/browserTabs.ts";
 

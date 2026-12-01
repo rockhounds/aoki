@@ -1,10 +1,10 @@
 // oxlint-disable effecttsgo/node-builtin-import -- plain local servers stand in for LAN services.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentId, ProviderInstanceId, ThreadId } from "@t3tools/contracts";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
+import { EnvironmentId, ProviderInstanceId, ThreadId } from "@aoki/contracts";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { symlinksSupported } from "@aoki/shared/testing/symlinks";
 import * as Effect from "effect/Effect";
 import * as Base64 from "effect/encoding/Base64";
 import * as FileSystem from "effect/FileSystem";
@@ -21,7 +21,7 @@ import * as HtmlRender from "./HtmlRender.ts";
 import * as ThreadViewers from "../orchestration-v2/ThreadViewers.ts";
 import * as PreviewBrowser from "../preview/PreviewBrowser.ts";
 
-const TEST_BROWSER_ENV = "T3CODE_TEST_HEADLESS_SHELL";
+const TEST_BROWSER_ENV = "AOKI_TEST_HEADLESS_SHELL";
 
 const layerHtmlRender = (
   executable?: string,
@@ -57,7 +57,7 @@ describe("HtmlRender", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const htmlRender = yield* HtmlRender.HtmlRender;
-      const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-html-images-" });
+      const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-html-images-" });
       const png = path.join(directory, "private.png");
       yield* fileSystem.writeFile(png, PNG_BYTES);
 
@@ -473,7 +473,7 @@ describe("HtmlRender", () => {
       const path = yield* Path.Path;
       const htmlRender = yield* HtmlRender.HtmlRender;
       const threadId = ThreadId.make("thread-html-path-missing");
-      const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-html-page-" });
+      const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-html-page-" });
       const missing = path.join(directory, "missing.html");
       const fragment = path.join(directory, "fragment.html");
       yield* fileSystem.writeFileString(fragment, "<p>hi</p>");
@@ -604,7 +604,7 @@ describe("HtmlRender", () => {
       const config = yield* ServerConfig.ServerConfig;
       const htmlRender = yield* HtmlRender.HtmlRender;
       const threadId = ThreadId.make("thread-html-spaces");
-      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-html-spaces-" });
+      const root = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-html-spaces-" });
       const spacedDir = path.join(root, "John Doe");
       yield* fileSystem.makeDirectory(spacedDir, { recursive: true });
       const png = path.join(spacedDir, "my chart.png");
@@ -646,7 +646,7 @@ describe("HtmlRender", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const htmlRender = yield* HtmlRender.HtmlRender;
-      const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-html-images-" });
+      const directory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-html-images-" });
       const spaced = path.join(directory, "a b.png");
       const GIF_BYTES = new TextEncoder().encode("GIF89a");
       yield* fileSystem.writeFile(spaced, PNG_BYTES);

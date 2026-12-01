@@ -12,14 +12,14 @@ import {
   mcpServerNoteCopy,
   mcpServerStartup,
   sortAgentMcpServers,
-} from "@t3tools/client-runtime/tools-settings";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+} from "@aoki/client-runtime/tools-settings";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
+} from "@aoki/client-runtime/state/runtime";
+import { writeAgentMcpServerOff } from "@aoki/client-runtime/state/server";
 import {
   type AgentMcpServer,
   AuthSettingsWriteScope,
@@ -27,8 +27,8 @@ import {
   mcpServerTransportSummary,
   type McpGatewayServer,
   type McpServerConfig,
-} from "@t3tools/contracts";
-import { isAgentMcpServerOff } from "@t3tools/shared/agentTools";
+} from "@aoki/contracts";
+import { isAgentMcpServerOff } from "@aoki/shared/agentTools";
 import { useGT, useMessages } from "gt-react-native";
 import { useState, type ReactNode } from "react";
 import { Pressable, View } from "react-native";
@@ -305,8 +305,8 @@ function McpServerRow(props: {
       title: gt`Remove ${{ server: server.name }}?`,
       message:
         config?.transport.type === "http"
-          ? gt`T3 Code signs out unless another configuration uses this sign-in.`
-          : gt`Agents stop getting it from T3 Code.`,
+          ? gt`Aoki signs out unless another configuration uses this sign-in.`
+          : gt`Agents stop getting it from Aoki.`,
       confirmText: gt`Remove`,
       destructive: true,
       onConfirm: () =>
@@ -367,7 +367,7 @@ function McpServerRow(props: {
         <RowAction
           key="turn-on"
           label={gt({ context: "lets agents load an MCP server again" })`Turn on`}
-          accessibilityLabel={gt`Turn ${{ server: server.name }} back on for agents in T3 Code`}
+          accessibilityLabel={gt`Turn ${{ server: server.name }} back on for agents in Aoki`}
           disabled={busy || !props.canEdit}
           onPress={() =>
             void run(() =>
@@ -385,7 +385,7 @@ function McpServerRow(props: {
         <RowAction
           key="remove"
           label={gt`Remove`}
-          accessibilityLabel={gt`Remove ${{ server: server.name }} from T3 Code`}
+          accessibilityLabel={gt`Remove ${{ server: server.name }} from Aoki`}
           tone="danger"
           disabled={busy || !props.canEdit}
           onPress={remove}
@@ -455,13 +455,13 @@ function AgentMcpServerSection(props: {
   const turnOnAction = (name: string) => (
     <RowAction
       label={gt({ context: "lets agents load an MCP server again" })`Turn on`}
-      accessibilityLabel={gt`Turn ${{ server: name }} back on for agents in T3 Code`}
+      accessibilityLabel={gt`Turn ${{ server: name }} back on for agents in Aoki`}
       disabled={!props.canSwitch}
       onPress={() => void turnOn(name)}
     />
   );
   const footer = [
-    gt`Servers from your agents' own configs. Add one to T3 Code from web or desktop.`,
+    gt`Servers from your agents' own configs. Add one to Aoki from web or desktop.`,
     props.lockedReason,
   ]
     .filter((line) => line !== undefined)
@@ -527,7 +527,7 @@ function AgentMcpServerSection(props: {
               off
                 ? undefined
                 : added
-                  ? gt({ context: "agent MCP server already added to T3 Code" })`Added`
+                  ? gt({ context: "agent MCP server already added to Aoki" })`Added`
                   : server.transport === undefined
                     ? gt({ context: "agent MCP server uses unsupported transport" })`Unsupported`
                     : undefined
@@ -649,7 +649,7 @@ function RowAction(props: {
       onPress={props.onPress}
     >
       <Text
-        className={`text-sm font-t3-medium ${props.tone === "danger" ? "text-danger-foreground" : "text-primary-text"}`}
+        className={`text-sm font-aoki-medium ${props.tone === "danger" ? "text-danger-foreground" : "text-primary-text"}`}
       >
         {props.label}
       </Text>

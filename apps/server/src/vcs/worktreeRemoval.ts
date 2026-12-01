@@ -1,5 +1,5 @@
-import { GitCommandError } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { GitCommandError } from "@aoki/contracts";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -256,7 +256,7 @@ export const removeLinkedWorktree = Effect.fn("WorktreeRemoval.removeLinkedWorkt
     // Storage cleanup reports only the first line. The reason alone cannot prove the lock is stale.
     if (CREATION_LOCK_REASON.test(reason)) {
       return yield* refuse(
-        `cannot remove a locked working tree (${reason}). If T3 worktree creation was interrupted, confirm this is still your lock and that Git and all hooks have stopped. Save any local work, run 'git worktree unlock -- .' from the worktree root, then retry cleanup.`,
+        `cannot remove a locked working tree (${reason}). If Aoki worktree creation was interrupted, confirm this is still your lock and that Git and all hooks have stopped. Save any local work, run 'git worktree unlock -- .' from the worktree root, then retry cleanup.`,
       );
     }
     return yield* refuse(

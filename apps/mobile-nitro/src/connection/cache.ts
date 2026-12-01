@@ -8,11 +8,11 @@ import {
   makeThreadCacheWriteOrder,
   storedThreadIsOlderThan,
   yieldToHostTimer,
-} from "@t3tools/client-runtime/platform";
-import { EnvironmentQueryStore } from "@t3tools/client-runtime/state/query-persistence";
-import { decodeStoredShellSnapshot } from "@t3tools/client-runtime/state/shell";
-import { EnvironmentId, ServerConfig, ServerProviders } from "@t3tools/contracts";
-import { ServerSettingsFullWire } from "@t3tools/contracts/settings";
+} from "@aoki/client-runtime/platform";
+import { EnvironmentQueryStore } from "@aoki/client-runtime/state/query-persistence";
+import { decodeStoredShellSnapshot } from "@aoki/client-runtime/state/shell";
+import { EnvironmentId, ServerConfig, ServerProviders } from "@aoki/contracts";
+import { ServerSettingsFullWire } from "@aoki/contracts/settings";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";

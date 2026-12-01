@@ -1,18 +1,18 @@
-import { foldSearchText } from "@t3tools/shared/path";
-import type { ArchivedSnapshotEntry } from "@t3tools/client-runtime/state/threads";
+import { foldSearchText } from "@aoki/shared/path";
+import type { ArchivedSnapshotEntry } from "@aoki/client-runtime/state/threads";
 import {
   scopeProject,
   scopeThreadShell,
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentId } from "@t3tools/contracts";
+} from "@aoki/client-runtime/state/shell";
+import type { EnvironmentId } from "@aoki/contracts";
 import {
   foldSearchQuery,
   projectSearchPathTerm,
   rankSearchItems,
   scoreThreadSearch,
-} from "@t3tools/shared/paletteSearch";
+} from "@aoki/shared/paletteSearch";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 

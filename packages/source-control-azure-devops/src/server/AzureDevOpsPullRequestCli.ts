@@ -12,9 +12,9 @@ import type {
   PullRequestLabel,
   PullRequestListState,
   PullRequestMergeMethod,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 
-import { sortChecks } from "@t3tools/source-control-core/server/pullRequestChecks";
+import { sortChecks } from "@aoki/source-control-core/server/pullRequestChecks";
 
 import * as AzureDevOpsCli from "./AzureDevOpsCli.ts";
 import { blobContent, readBlobZip } from "./azureDevOpsBlobZip.ts";
@@ -36,7 +36,7 @@ import {
   type AzureDevOpsPullRequest,
   type AzureDevOpsRepositoryLocation,
 } from "./azureDevOpsPullRequestJson.ts";
-import type { ProviderListCursor } from "@t3tools/source-control-core/server/PullRequestProvider";
+import type { ProviderListCursor } from "@aoki/source-control-core/server/PullRequestProvider";
 
 export class AzureDevOpsPullRequestReadError extends Schema.TaggedError<AzureDevOpsPullRequestReadError>()(
   "AzureDevOpsPullRequestReadError",
@@ -260,7 +260,7 @@ export class AzureDevOpsPullRequestCli extends Context.Service<
       readonly requested: boolean;
     }) => Effect.Effect<void, AzureDevOpsPullRequestCliError>;
   }
->()("@t3tools/source-control-azure-devops/server/AzureDevOpsPullRequestCli") {}
+>()("@aoki/source-control-azure-devops/server/AzureDevOpsPullRequestCli") {}
 
 function statusArgs(state: PullRequestListState): ReadonlyArray<string> {
   switch (state) {
@@ -636,7 +636,7 @@ export const make = Effect.gen(function* () {
       const mergeStrategy: AzureDevOpsMergeStrategy =
         forbidden.has("rebase") && !forbidden.has("rebaseMerge") ? "rebaseMerge" : "rebase";
       const directory = yield* fileSystem
-        .makeTempDirectoryScoped({ prefix: "t3-azure-merge-" })
+        .makeTempDirectoryScoped({ prefix: "aoki-azure-merge-" })
         .pipe(Effect.mapError(readFailure));
       const request = `${directory}/${mergeStrategy}.json`;
       yield* fileSystem

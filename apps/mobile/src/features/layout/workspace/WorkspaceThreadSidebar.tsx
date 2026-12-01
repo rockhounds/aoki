@@ -1,8 +1,5 @@
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
+import { EnvironmentId, ThreadId } from "@aoki/contracts";
 import { useNavigation, useNavigationState } from "@react-navigation/native";
 import { use } from "react";
 

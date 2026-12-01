@@ -5,15 +5,15 @@ import * as NodePath from "node:path";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it, vi } from "@effect/vitest";
-import { AgentScope } from "@t3tools/shared/AgentScope";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { AgentScope } from "@aoki/shared/AgentScope";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Scope from "effect/Scope";
 
-import * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
+import * as AcpSessionRuntime from "@aoki/provider-acp/server/AcpSessionRuntime";
 
 const identity = (
   pid: number,
@@ -230,7 +230,7 @@ describe("terminatePosixOwnedProcessTree", () => {
     }),
   );
 
-  it.live("re-admits a still-owned child after PID reuse and never signals the T3 session", () =>
+  it.live("re-admits a still-owned child after PID reuse and never signals the Aoki session", () =>
     Effect.gen(function* () {
       const reused = identity(110, 100, 110, 110, "reused");
       const fixture = makeController({
@@ -324,7 +324,7 @@ describe("terminatePosixOwnedProcessTree", () => {
             Effect.provideService(AgentScope, {
               ...AgentScope.defaultValue(),
               wrap: ({ command, args }) =>
-                Effect.succeed({ command, args, unit: "t3code-acp.scope" }),
+                Effect.succeed({ command, args, unit: "aoki-acp.scope" }),
               stop: (_unit, options) =>
                 Deferred.succeed(stopped, options?.sigkill).pipe(Effect.asVoid),
             }),

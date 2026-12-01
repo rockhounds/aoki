@@ -1,20 +1,20 @@
 import { useAtomValue } from "@effect/atom-react";
-import { FORK_UNAVAILABLE } from "@t3tools/client-runtime/state/composer-dispatch";
-import { threadRuntimeIsActive } from "@t3tools/client-runtime/state/models";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { FORK_UNAVAILABLE } from "@aoki/client-runtime/state/composer-dispatch";
+import { threadRuntimeIsActive } from "@aoki/client-runtime/state/models";
+import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   isAtomCommandOutcomeUnknown,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { deriveThreadTitleSeed } from "@t3tools/client-runtime/operations";
+} from "@aoki/client-runtime/state/runtime";
+import { deriveThreadTitleSeed } from "@aoki/client-runtime/operations";
 import {
   type CodexFeedbackSubmission,
   resolveLatestForkTarget,
   submitCodexFeedback,
-} from "@t3tools/client-runtime/state/threads";
+} from "@aoki/client-runtime/state/threads";
 import {
   FORGET_SIDE_CHAT_ATTEMPT,
   FORGET_SIDE_CHAT_WARNING,
@@ -22,7 +22,7 @@ import {
   makeUnconfirmedSideChatForks,
   sideChatHasStarted,
   sideChatTurnKey,
-} from "@t3tools/client-runtime/unconfirmed-side-chat-fork";
+} from "@aoki/client-runtime/unconfirmed-side-chat-fork";
 import {
   AuthOrchestrationOperateScope,
   type ChatAttachment,
@@ -33,10 +33,10 @@ import {
   type RuntimeMode,
   type ScopedThreadRef,
   ThreadId,
-} from "@t3tools/contracts";
-import { stripAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
-import { orchestrationV2WorktreePending } from "@t3tools/shared/orchestrationV2ThreadError";
-import { hasProviderUsageLimits } from "@t3tools/shared/usageLimits";
+} from "@aoki/contracts";
+import { stripAttachmentOnlyBootstrapPrompt } from "@aoki/shared/composerContextReferences";
+import { orchestrationV2WorktreePending } from "@aoki/shared/orchestrationV2ThreadError";
+import { hasProviderUsageLimits } from "@aoki/shared/usageLimits";
 import { Atom } from "effect/reactivity";
 import { useNavigation } from "nitro-ui-navigation";
 import { msg } from "gt-i18n";
@@ -129,7 +129,7 @@ export function useComposerLocalCommands(
         : shell === null || config === null
           ? m(msg("Side chats are not ready yet. Try again in a moment."))
           : config.environment.capabilities.sideChats !== true
-            ? m(msg`Update this environment's ${{ product: "T3 Code" }} server to use side chats.`)
+            ? m(msg`Update this environment's ${{ product: "Aoki" }} server to use side chats.`)
             : worktreePending
               ? m(msg("Available once the thread's worktree is set up."))
               : null;

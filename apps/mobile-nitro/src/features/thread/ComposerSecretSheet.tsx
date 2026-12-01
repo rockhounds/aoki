@@ -8,20 +8,20 @@ import {
   secretRequestPrivacyNote,
   secretRequestReference,
   type SecretRequestSource,
-} from "@t3tools/client-runtime/secret-request";
+} from "@aoki/client-runtime/secret-request";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+} from "@aoki/client-runtime/state/runtime";
+import { hasFeatureFlag } from "@aoki/client-runtime/state/server";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
   type SecretProviderId,
   type ServerSettings,
   type ThreadId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { type SecureTextFieldView, T3UIKit } from "app-t3uikit";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";

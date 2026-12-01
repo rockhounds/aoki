@@ -6,7 +6,7 @@ import {
   type IssueCommentsPage,
   type IssueListEntry,
   type IssueListResult,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";

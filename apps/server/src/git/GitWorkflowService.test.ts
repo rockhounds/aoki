@@ -7,7 +7,7 @@ import * as Path from "effect/Path";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as FileSystem from "effect/FileSystem";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import * as TestClock from "effect/testing/TestClock";
@@ -24,7 +24,7 @@ const layerGitWorkflow = (platformLayer: Layer.Layer<never> = Layer.empty) =>
     Layer.provideMerge(GitVcsDriver.layer),
     Layer.provideMerge(VcsProcess.layer),
     Layer.provideMerge(
-      ServerConfig.layerTest(process.cwd(), { prefix: "t3-git-workflow-" }).pipe(
+      ServerConfig.layerTest(process.cwd(), { prefix: "aoki-git-workflow-" }).pipe(
         Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
       ),
     ),
@@ -62,9 +62,9 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
     () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
-        const remote = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-wsl-remote-" });
+        const remote = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-wsl-remote-" });
         const mountPoint = yield* fileSystem.realPath(
-          yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-wsl-drive-" }),
+          yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-wsl-drive-" }),
         );
         // The first refresh is held until released; any later one counts as slow and never ends.
         const refreshHeld = yield* Deferred.make<void>();

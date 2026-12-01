@@ -1,6 +1,6 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { isAtomCommandInterrupted } from "@t3tools/client-runtime/state/runtime";
-import { type EnvironmentId, type RunId, ThreadId } from "@t3tools/contracts";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { isAtomCommandInterrupted } from "@aoki/client-runtime/state/runtime";
+import { type EnvironmentId, type RunId, ThreadId } from "@aoki/contracts";
 import * as Haptics from "expo-haptics";
 import { useGT } from "gt-react-native";
 import { useState } from "react";

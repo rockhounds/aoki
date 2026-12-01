@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderInstanceId, ProviderSessionId, type ThreadId } from "@t3tools/contracts";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import { ProviderInstanceId, ProviderSessionId, type ThreadId } from "@aoki/contracts";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -42,7 +42,7 @@ describe("Spec: Provider turn startup", () => {
   it.effect("resends a message that failed on a missing workspace once the thread moves", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "t3-turn-start-moved-" });
+      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-turn-start-moved-" });
       const thread = Thread.ref("missing-workspace");
       yield* story(
         Story.when(Thread.create(thread, { worktreePath: `${cwd}/removed` })),
@@ -234,7 +234,7 @@ describe("Spec: Provider turn startup", () => {
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "t3-turn-start-shared-" });
+        const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-turn-start-shared-" });
         const concurrent = Story.make({
           name: "shared-checkout-start",
           providers: { codex: { driver: "codex" }, claude: { driver: "claudeAgent" } },

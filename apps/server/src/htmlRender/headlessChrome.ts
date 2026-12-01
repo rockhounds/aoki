@@ -1,5 +1,5 @@
-import { graphemePrefix } from "@t3tools/shared/graphemes";
-import type { ThemeAppearance } from "@t3tools/shared/themePalettes";
+import { graphemePrefix } from "@aoki/shared/graphemes";
+import type { ThemeAppearance } from "@aoki/shared/themePalettes";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

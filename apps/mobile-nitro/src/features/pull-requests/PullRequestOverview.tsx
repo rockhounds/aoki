@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
 import type {
   PullRequestAction,
   PullRequestActivity,
@@ -8,8 +8,8 @@ import type {
   PullRequestListEntry,
   PullRequestMergeMethod,
   PullRequestSummary,
-} from "@t3tools/contracts";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
+} from "@aoki/contracts";
+import { resolveProjectSettings } from "@aoki/shared/projectSettings";
 import { createContext, memo, useContext, useRef, useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { Text, View } from "nitro-ui-renderer";
@@ -29,9 +29,9 @@ import { Pressable } from "../../ui/Pressable.tsx";
 import { SegmentedControl } from "../../ui/SegmentedControl.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { confirmAction, copyText, showAlert } from "../../ui/uikit.ts";
-import { singlePullRequestMergeAllowed } from "@t3tools/client-runtime/pull-request-stack";
+import { singlePullRequestMergeAllowed } from "@aoki/client-runtime/pull-request-stack";
 import { labelColor, TextButton } from "../forge/ForgeUI.tsx";
-import { formatRelativeTimeSentence, updatedAgo } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeSentence, updatedAgo } from "@aoki/client-runtime/relative-time";
 import { PullRequestBody, PullRequestBodyToggle } from "./PullRequestBody.tsx";
 import {
   changeRequestTermKind,
@@ -46,7 +46,7 @@ import {
   allowedPullRequestMergeMethods,
   allowedPullRequestUpdateMethods,
   canPerformPullRequestAction,
-} from "@t3tools/client-runtime/pull-request-actions";
+} from "@aoki/client-runtime/pull-request-actions";
 import {
   CHECK_PRIORITY,
   checkStatus,

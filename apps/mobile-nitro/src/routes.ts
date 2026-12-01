@@ -1,6 +1,6 @@
-import type { ScheduledTaskTemplate } from "@t3tools/client-runtime/scheduled-task-templates";
-import type { IssueCandidatesTarget } from "@t3tools/client-runtime/state/issues";
-import type { DefaultBranchConfirmableAction } from "@t3tools/client-runtime/state/vcs";
+import type { ScheduledTaskTemplate } from "@aoki/client-runtime/scheduled-task-templates";
+import type { IssueCandidatesTarget } from "@aoki/client-runtime/state/issues";
+import type { DefaultBranchConfirmableAction } from "@aoki/client-runtime/state/vcs";
 import type {
   AssetResource,
   EnvironmentId,
@@ -14,7 +14,7 @@ import type {
   ThreadId,
   ThreadGroup,
   TurnItemId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 
 /** The root stack: just the tabs. `Tabs` params open a screen in a tab's stack. */
 export type RootRoutes = {

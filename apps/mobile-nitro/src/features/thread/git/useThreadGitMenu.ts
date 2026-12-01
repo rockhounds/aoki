@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { resolveCheckoutBranch } from "@t3tools/client-runtime/checkout-branch";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import type { ThreadStructure } from "@t3tools/client-runtime/state/models";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { resolveMergeBackTargetThreadId } from "@t3tools/client-runtime/state/thread-relationships";
-import { resolveLatestMergeBackRun } from "@t3tools/client-runtime/state/thread-workflows";
-import { resolveQuickAction } from "@t3tools/client-runtime/state/vcs";
+import { resolveCheckoutBranch } from "@aoki/client-runtime/checkout-branch";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
+import type { ThreadStructure } from "@aoki/client-runtime/state/models";
+import { runAtomCommand } from "@aoki/client-runtime/state/runtime";
+import { resolveMergeBackTargetThreadId } from "@aoki/client-runtime/state/thread-relationships";
+import { resolveLatestMergeBackRun } from "@aoki/client-runtime/state/thread-workflows";
+import { resolveQuickAction } from "@aoki/client-runtime/state/vcs";
 import {
   linkedPullRequestMenuIcon,
   linkedPullRequestMenuTitle,
@@ -13,9 +13,9 @@ import {
   selectInlineLinkedPullRequests,
   threadPullRequestKeyOf,
   truncateEnd,
-} from "@t3tools/client-runtime/thread-pull-requests";
-import type { ScopedThreadRef, VcsStatusResult } from "@t3tools/contracts";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
+} from "@aoki/client-runtime/thread-pull-requests";
+import type { ScopedThreadRef, VcsStatusResult } from "@aoki/contracts";
+import { splitsSurrogatePair } from "@aoki/shared/assistantCitations";
 import { msg, plural, part, select } from "gt-i18n";
 import { useRef } from "react";
 import type { StackNavigationProp } from "nitro-ui-navigation";

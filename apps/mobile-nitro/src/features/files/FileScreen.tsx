@@ -1,20 +1,20 @@
-import { projectEntryPath } from "@t3tools/client-runtime/project-entry-path";
+import { projectEntryPath } from "@aoki/client-runtime/project-entry-path";
 import { useAtomValue } from "@effect/atom-react";
-import { ProjectReadFileError, type AssetResource, type ScopedThreadRef } from "@t3tools/contracts";
-import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
-import { filePreviewKind, isWorkspaceImagePreviewPath } from "@t3tools/shared/filePreview";
+import { ProjectReadFileError, type AssetResource, type ScopedThreadRef } from "@aoki/contracts";
+import { filePreviewDelimiter, parseDelimitedPreview } from "@aoki/shared/delimitedPreview";
+import { filePreviewKind, isWorkspaceImagePreviewPath } from "@aoki/shared/filePreview";
 import {
   fileBasename,
   isAbsolutePath,
   isWindowsAbsolutePath,
   resolveWorkspaceFilePath,
-} from "@t3tools/shared/path";
+} from "@aoki/shared/path";
 import {
   buildReviewCommentTarget,
   FILE_COMMENT_SECTION_TITLE,
   formatReviewSelectedRangeLabel,
   getSelectedReviewCommentLines,
-} from "@t3tools/shared/reviewCommentFormat";
+} from "@aoki/shared/reviewCommentFormat";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";

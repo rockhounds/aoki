@@ -10,9 +10,9 @@ import {
   type ScheduledTaskThreadMode,
   type ServerProviderModel,
   type ThreadId,
-} from "@t3tools/contracts";
-import { webhookFilterDraftsChanged } from "@t3tools/client-runtime/scheduled-task-webhook";
-import { withImplicitFastModeDefault } from "@t3tools/shared/model";
+} from "@aoki/contracts";
+import { webhookFilterDraftsChanged } from "@aoki/client-runtime/scheduled-task-webhook";
+import { withImplicitFastModeDefault } from "@aoki/shared/model";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 

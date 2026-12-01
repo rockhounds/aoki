@@ -1,4 +1,4 @@
-import { graphemePrefix } from "@t3tools/shared/graphemes";
+import { graphemePrefix } from "@aoki/shared/graphemes";
 import * as Schema from "effect/Schema";
 
 import {
@@ -7,7 +7,7 @@ import {
   IssueInvolvement,
   IssueListState,
   ProjectId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 
 /**
  * What the issues page remembers between visits; the selection in the URL is not part of it.

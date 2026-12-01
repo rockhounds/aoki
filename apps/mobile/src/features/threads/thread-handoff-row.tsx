@@ -1,25 +1,25 @@
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
 import {
   resolveHandoffEndpoints,
   resolveModelSwitchLabel,
   type HandoffEndpoints,
-} from "@t3tools/client-runtime/handoff";
-import { resolveModelShortName } from "@t3tools/client-runtime/provider-clients";
+} from "@aoki/client-runtime/handoff";
+import { resolveModelShortName } from "@aoki/client-runtime/provider-clients";
 import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@t3tools/client-runtime/state/provider-instance-display";
-import { resolveEnvironmentMachineKind } from "@t3tools/contracts";
+} from "@aoki/client-runtime/state/provider-instance-display";
+import { resolveEnvironmentMachineKind } from "@aoki/contracts";
 import type {
   EnvironmentId,
   OrchestrationV2ModelSwitch,
   OrchestrationV2ProjectedTurnItem,
   ProviderInstanceId,
   ServerProvider,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { Atom } from "effect/reactivity";
 import { useGT } from "gt-react-native";
 import { useMemo } from "react";
@@ -76,7 +76,7 @@ export function ThreadMovedDivider(props: {
         size={12}
         tintColorClassName="accent-foreground-muted"
       />
-      <Text numberOfLines={1} className="shrink font-t3-medium text-xs text-foreground-muted">
+      <Text numberOfLines={1} className="shrink font-aoki-medium text-xs text-foreground-muted">
         {environment.label}
       </Text>
     </View>

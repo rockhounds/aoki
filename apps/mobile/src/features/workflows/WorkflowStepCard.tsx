@@ -8,25 +8,21 @@ import {
   workflowWithdrawal,
   type WorkflowBeat,
   type WorkflowRunNode,
-} from "@t3tools/client-runtime/workflows";
-import {
-  answeredAgo,
-  answeredByAgo,
-  answeredByYouAgo,
-} from "@t3tools/client-runtime/relative-time";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { resolveLinkedThreadOpen } from "@t3tools/client-runtime/linked-thread";
+} from "@aoki/client-runtime/workflows";
+import { answeredAgo, answeredByAgo, answeredByYouAgo } from "@aoki/client-runtime/relative-time";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { resolveLinkedThreadOpen } from "@aoki/client-runtime/linked-thread";
 import {
   EnvironmentId,
   ThreadId,
   type ScopedThreadRef,
   type WorkflowRunDetail,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@aoki/client-runtime/state/runtime";
 import { getMessages, useGT } from "gt-react-native";
 import type { ReactNode } from "react";
 import { View } from "react-native";
@@ -76,7 +72,7 @@ export function Facts(props: {
       {props.facts.map((fact) => (
         <View key={fact.label} className="max-w-full flex-row gap-1 rounded-md bg-subtle px-2 py-1">
           <Text className="text-xs text-foreground-muted">{fact.label}</Text>
-          <Text className="shrink font-t3-medium text-xs text-foreground">{fact.value}</Text>
+          <Text className="shrink font-aoki-medium text-xs text-foreground">{fact.value}</Text>
         </View>
       ))}
     </View>

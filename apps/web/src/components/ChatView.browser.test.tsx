@@ -1,9 +1,5 @@
 import { createMemoryHistory } from "@tanstack/react-router";
-import {
-  scopeProjectRef,
-  scopeThreadRef,
-  scopedThreadKey,
-} from "@t3tools/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef, scopedThreadKey } from "@aoki/client-runtime/environment";
 import {
   MessageId,
   ORCHESTRATION_V2_WS_METHODS,
@@ -11,13 +7,13 @@ import {
   RunId,
   ThreadId,
   WS_METHODS,
-} from "@t3tools/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
+} from "@aoki/contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@aoki/contracts/settings";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextFragment,
-} from "@t3tools/shared/composerContextClipboard";
-import { formatComposerContextReference } from "@t3tools/shared/composerContextReferences";
+} from "@aoki/shared/composerContextClipboard";
+import { formatComposerContextReference } from "@aoki/shared/composerContextReferences";
 import type * as Context from "effect/Context";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
@@ -1288,7 +1284,7 @@ it("a delegated thread names its source by the environment's current name in bot
   // The source was renamed after it delegated, and this client is connected to it.
   const delegated = {
     ...threadWithHistory("thread-delegated", 1),
-    linkOrigin: { sessionId: "session-source", label: "T3 Code · old-name", access: "full-access" },
+    linkOrigin: { sessionId: "session-source", label: "Aoki · old-name", access: "full-access" },
     delegatedFrom: {
       environmentId: ENVIRONMENT_ID,
       threadId: ThreadId.make("parent"),

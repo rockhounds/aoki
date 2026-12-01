@@ -16,15 +16,15 @@ import {
   type OrchestrationV2ProviderCapabilities,
   type OrchestrationV2ProviderSession,
   type ThreadId,
-} from "@t3tools/contracts";
-import type * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import type * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import type { McpProviderSessionConfig } from "@t3tools/provider-core/server/mcpSession";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import { parseCliArgs } from "@t3tools/shared/cliArgs";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { fromLenientJson } from "@t3tools/shared/schemaJson";
+} from "@aoki/contracts";
+import type * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import type * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import type { McpProviderSessionConfig } from "@aoki/provider-core/server/mcpSession";
+import { expandHomePath } from "@aoki/provider-core/server/pathExpansion";
+import * as ProviderEventLoggers from "@aoki/provider-core/server/ProviderEventLoggers";
+import { parseCliArgs } from "@aoki/shared/cliArgs";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { fromLenientJson } from "@aoki/shared/schemaJson";
 import * as Cache from "effect/Cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -328,7 +328,7 @@ export interface ClaudeAgentSdkQueryRunnerShape {
 export class ClaudeAgentSdkQueryRunner extends Context.Service<
   ClaudeAgentSdkQueryRunner,
   ClaudeAgentSdkQueryRunnerShape
->()("t3/orchestration-v2/Adapters/ClaudeAdapterSupport/ClaudeAgentSdkQueryRunner") {}
+>()("aoki/orchestration-v2/Adapters/ClaudeAdapterSupport/ClaudeAgentSdkQueryRunner") {}
 
 export type ClaudeQueryRunnerLayerEnv =
   | ChildProcessSpawner.ChildProcessSpawner

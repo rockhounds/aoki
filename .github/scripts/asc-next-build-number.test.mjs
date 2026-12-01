@@ -140,11 +140,11 @@ NodeTest.test(
   async () => {
     await NodeAssert.rejects(
       fetchAscBuildNumbers({
-        bundleId: "com.t3tools.missing",
+        bundleId: "io.github.rockhounds.missing",
         token: "test-jwt",
         fetchImpl: async () => new Response(JSON.stringify({ data: [] }), { status: 200 }),
       }),
-      /No App Store Connect app found for bundleId "com\.t3tools\.missing"/,
+      /No App Store Connect app found for bundleId "io\.github\.rockhounds\.missing"/,
     );
     await NodeAssert.rejects(
       fetchAscBuildNumbers({

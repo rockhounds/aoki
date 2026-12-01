@@ -1,4 +1,4 @@
-import { officePreviewKind } from "@t3tools/shared/filePreview";
+import { officePreviewKind } from "@aoki/shared/filePreview";
 
 import type { RightPanelSurface } from "../../rightPanelStore";
 
