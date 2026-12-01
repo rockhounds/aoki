@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@t3tools/contracts";
-import type { RelayAgentActivityAggregateState } from "@t3tools/contracts/relay";
+import { EnvironmentId, ThreadId } from "@aoki/contracts";
+import type { RelayAgentActivityAggregateState } from "@aoki/contracts/relay";
 import { describe, expect, it } from "vite-plus/test";
 import {
   AGENT_ACTIVITY_WIDGET_STALE_AFTER_MS,
@@ -10,7 +10,7 @@ function makeAggregate(
   activities: RelayAgentActivityAggregateState["activities"],
 ): RelayAgentActivityAggregateState {
   return {
-    title: "T3 Code",
+    title: "Aoki",
     subtitle: "Agent activity",
     activeCount: activities.filter((r) => r.phase === "running" || r.phase === "starting").length,
     updatedAt: "2026-12-01T10:00:00.000Z",

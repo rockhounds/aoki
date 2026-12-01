@@ -1,10 +1,10 @@
 /// <reference lib="dom" />
-import type { RuntimeMode } from "@t3tools/contracts";
+import type { RuntimeMode } from "@aoki/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
 import { T3_HOME } from "../e2e.config.ts";
-import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
+import { makeState, rpcClient, runPromise, test, WEB } from "./aoki.ts";
 
 declare global {
   interface Window {

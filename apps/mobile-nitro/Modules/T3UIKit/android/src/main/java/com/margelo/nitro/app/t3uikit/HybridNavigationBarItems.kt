@@ -139,7 +139,7 @@ private constructor(
   private var onStatusTitlePressed: Callback<() -> Unit>? = null
   private var configuredToolbar: Toolbar? = null
   private var lastSignature: String? = null
-  private var buttonMenu: T3Menu? = null
+  private var buttonMenu: AokiMenu? = null
   private var lastTitleSignature: String? = null
   private var wasShown = false
   // A plain Toolbar has no action bar to collapse an open search on back, so this does.
@@ -267,7 +267,7 @@ private constructor(
     val rows = menuItems.filter { it.id.startsWith(action.id + ":") }
     if (rows.isEmpty()) return
     val items = rows.map { row ->
-      T3MenuItem(
+      AokiMenuItem(
         id = row.id.removePrefix(action.id + ":"),
         title = row.title,
         subtitle = row.subtitle,
@@ -277,7 +277,7 @@ private constructor(
         checked = row.on,
       )
     }
-    buttonMenu = T3Menu.show(anchor, listOf(T3MenuSection(items = items)), title = action.title, gravity = Gravity.END) { id ->
+    buttonMenu = AokiMenu.show(anchor, listOf(AokiMenuSection(items = items)), title = action.title, gravity = Gravity.END) { id ->
       onActionSelected?.callAndForget(id)
     }
   }
@@ -301,7 +301,7 @@ private constructor(
       tag = CUSTOM_TITLE_TAG
       orientation = LinearLayout.HORIZONTAL
       gravity = Gravity.CENTER_VERTICAL
-      contentDescription = "T3 Code"
+      contentDescription = "Aoki"
     }
     val wordmarkId = context.resources.getIdentifier("ic_t3_wordmark", "drawable", context.packageName)
     if (wordmarkId != 0) {
@@ -405,7 +405,7 @@ private constructor(
       }
       setPadding(0, dp(context, 6f), dp(context, 8f), dp(context, 6f))
       setOnClickListener { anchor ->
-        T3Menu.show(anchor, filterMenuSections(titleMenu.toList())) { id ->
+        AokiMenu.show(anchor, filterMenuSections(titleMenu.toList())) { id ->
           onTitleMenuSelected?.callAndForget(id)
         }
       }
@@ -675,7 +675,7 @@ private constructor(
       val filterIconName = if (filterCustomized) "ic_t3_filter_filled" else "ic_t3_filter"
       tintedIcon(context, filterIconName, iconTint)?.let { icon ->
         group.addIcon(icon, "Filter") { segment ->
-          T3Menu.show(segment, filterMenuSections(filters.toList()), gravity = Gravity.END) { id ->
+          AokiMenu.show(segment, filterMenuSections(filters.toList()), gravity = Gravity.END) { id ->
             onFilterSelected?.callAndForget(id)
           }
         }
@@ -688,7 +688,7 @@ private constructor(
       tintedIcon(context, "ic_t3_more", iconTint)?.let { icon ->
         group.addIcon(icon, "More options") { segment ->
           val items = overflow.map { entry ->
-            T3MenuItem(
+            AokiMenuItem(
               id = entry.id,
               title = entry.title,
               subtitle = entry.subtitle,
@@ -698,7 +698,7 @@ private constructor(
               checked = entry.on,
             )
           }
-          T3Menu.show(segment, listOf(T3MenuSection(title = menuTitle, items = items)), gravity = Gravity.END) { id ->
+          AokiMenu.show(segment, listOf(AokiMenuSection(title = menuTitle, items = items)), gravity = Gravity.END) { id ->
             onActionSelected?.callAndForget(id)
           }
         }

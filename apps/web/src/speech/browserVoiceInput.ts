@@ -2,7 +2,7 @@ import {
   cloudSpeechLanguages,
   effectiveSpeechLanguage,
   encodeSpeechPcm16,
-} from "@t3tools/shared/speech";
+} from "@aoki/shared/speech";
 import {
   requireCloudSpeechKey,
   transcribeCloudPcm,
@@ -14,21 +14,21 @@ import {
   type VoiceInputFailure,
   VoiceTranscriptionError,
   type VoiceTranscriptionOptions,
-} from "@t3tools/client-runtime/voice-input";
-import type { PreparedConnection } from "@t3tools/client-runtime/connection";
+} from "@aoki/client-runtime/voice-input";
+import type { PreparedConnection } from "@aoki/client-runtime/connection";
 import type {
   SpeechTranscriptionOptions,
   SpeechStreamText,
   EnvironmentSpeechStatus,
-} from "@t3tools/contracts";
-import type { CloudSpeechModelId, CloudSpeechProvider } from "@t3tools/contracts";
+} from "@aoki/contracts";
+import type { CloudSpeechModelId, CloudSpeechProvider } from "@aoki/contracts";
 import * as Schema from "effect/Schema";
 
 import { readAppleSpeechLocales, resolveAppleSpeechLocale } from "./appleSpeech";
 import { createBrowserPcmCapture } from "./browserPcmCapture";
 import { runEnvironmentSpeech } from "./runEnvironmentSpeech";
 import { msg } from "gt-react";
-import { messageFromError, translatableMessage } from "@t3tools/client-runtime/errors";
+import { messageFromError, translatableMessage } from "@aoki/client-runtime/errors";
 
 const isVoiceTranscriptionError = Schema.is(VoiceTranscriptionError);
 

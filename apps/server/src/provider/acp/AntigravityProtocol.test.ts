@@ -27,10 +27,10 @@ import {
   parsePermissionRequest,
   parseSessionUpdateEvent,
   withTrackedPermissionToolCall,
-} from "@t3tools/provider-acp/server/runtimeModel";
-import { acpToolCallDiffPatch } from "@t3tools/provider-acp/server/adapter";
-import { acpChangedPathsOfToolCall } from "@t3tools/provider-acp/server/clientPolicy";
-import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@t3tools/shared/toolOutput";
+} from "@aoki/provider-acp/server/runtimeModel";
+import { acpToolCallDiffPatch } from "@aoki/provider-acp/server/adapter";
+import { acpChangedPathsOfToolCall } from "@aoki/provider-acp/server/clientPolicy";
+import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@aoki/shared/toolOutput";
 
 const isSessionNotification = Schema.is(AcpWireSchema.SessionNotification);
 
@@ -884,7 +884,7 @@ describe("Antigravity tool results", () => {
     );
   });
 
-  it("keeps bounded screenshot bytes from T3 MCP tool results", () => {
+  it("keeps bounded screenshot bytes from Aoki MCP tool results", () => {
     const png =
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=";
     const tooLarge = "A".repeat(MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH + 4);
@@ -1023,7 +1023,7 @@ describe("Antigravity served reads", () => {
       },
     }).update;
 
-  it("credits a read T3 served before the agent announced it", () => {
+  it("credits a read Aoki served before the agent announced it", () => {
     const reads = makeAntigravityReadRepair();
     reads.attempted("/repo/a.ts", true);
     const announced = reads.repair({
@@ -1045,7 +1045,7 @@ describe("Antigravity served reads", () => {
     });
   });
 
-  it("drops agy's toolSummary from T3 MCP call arguments only", () => {
+  it("drops agy's toolSummary from Aoki MCP call arguments only", () => {
     const t3Call = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({

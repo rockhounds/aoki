@@ -3649,7 +3649,7 @@
   "08ace06c89b1257e": "Anmeldung abschließen",
   "702686f194689cec": "Nicht mehr fragen",
   "688280f8a1e75025": "Deaktivieren",
-  "6a8ce5846e51d3bd": [["server"], " für Agenten in T3 Code deaktivieren"],
+  "6a8ce5846e51d3bd": [["server"], " für Agenten in Aoki deaktivieren"],
   "2f534072153fe558": "Deaktiviert",
   "a10f79215faceff5": [["preview"], ", deaktiviert"],
   "9fe86c1eda93d28b": ["Bild nicht verfügbar. ", ["detail"]],
@@ -4547,7 +4547,7 @@
     ["providers"],
     " arbeitet. Für ",
     ["openCode"],
-    " werden Änderungen beim nächsten Start des Servers durch T3 Code wirksam. In Codex-Tests sanken Pausen von 7–8 Sekunden auf etwa 20 ms. Codex benötigt Remote-Kompaktierung v2 und übernimmt Änderungen im nächsten Zug."
+    " werden Änderungen beim nächsten Start des Servers durch Aoki wirksam. In Codex-Tests sanken Pausen von 7–8 Sekunden auf etwa 20 ms. Codex benötigt Remote-Kompaktierung v2 und übernimmt Änderungen im nächsten Zug."
   ],
   "5d32a2f2dc3fa825": "Standard verwenden",
   "9166fb07e13f1ba7": "Wenn du zurückkommst",
@@ -4708,11 +4708,11 @@
   "883d489d2c10e9c0": ["Für ", ["machine"], " angenommen"],
   "9438f05ee269d191": "Abgelehnt",
   "d507ee6caf81d7fd": "Geschlossen",
-  "127f416f5b8ac336": "macOS kann lokale Agenten und ihre Tools zum Speicherverbrauch von T3 Code zählen.",
+  "127f416f5b8ac336": "macOS kann lokale Agenten und ihre Tools zum Speicherverbrauch von Aoki zählen.",
   "0720c6a62e83b5b4": [
     "Lokale Agenten und ihre Tools nutzen etwa ",
     ["usage"],
-    ". macOS kann diesen Speicher zu T3 Code zählen."
+    ". macOS kann diesen Speicher zu Aoki zählen."
   ],
   "cd1f04ec5213bc69": ["hat dies als ", ["reason"], " geschlossen"],
   "37e7b53aa3d58048": "hat dies geschlossen",
@@ -8012,7 +8012,7 @@
     " erneut zu versuchen."
   ],
   "bea831d808c58a30": "Server-Update fehlgeschlagen:",
-  "806f44c2bf6a1aa6": "T3 Code-Tools",
+  "806f44c2bf6a1aa6": "Aoki-Tools",
   "4794fd5ae2302a97": [["count"], " immer erlaubt"],
   "7d58eea9b7b3617b": "Die Umgebungsdaten konnten nicht synchronisiert werden.",
   "1f18ce565b54190e": [
@@ -14350,8 +14350,8 @@
   "36f90da0385c22bf": ["Verbindung zu ", ["target"], " wird hergestellt…"],
   "a225a064cdcfc41a": [["target"], " hat dieses Gerät noch nicht genehmigt."],
   "9a0dec0467a9d35e": ["Verbindung zu ", ["target"], " konnte nicht hergestellt werden."],
-  "308d0f4d21435be5": [["target"], " ist in T3 Code nicht online."],
-  "8b02d3cdb4d6ac64": "Starte T3 Code dort und verbinde dich neu, um ohne Kopplungscode zu verknüpfen.",
+  "308d0f4d21435be5": [["target"], " ist in Aoki nicht online."],
+  "8b02d3cdb4d6ac64": "Starte Aoki dort und verbinde dich neu, um ohne Kopplungscode zu verknüpfen.",
   "652e3e4292197762": "Nur wenn ein Thread dich braucht",
   "c484a6192b725afd": "Genehmigungen, Fragen und Fehler. Fertige Durchläufe bleiben still.",
   "733b1f24386eec96": "Benachrichtigungen konnten nicht aktualisiert werden",
@@ -14474,11 +14474,11 @@
       }
     ]
   ],
-  "5743338afcf5b9ca": "Bitte einen Agenten in T3 Code, ein Widget zu erstellen",
+  "5743338afcf5b9ca": "Bitte einen Agenten in Aoki, ein Widget zu erstellen",
   "16c8e9fab922a117": "Dieses Widget wurde gelöscht",
   "78ec8705c8d14b46": "Aktualisiert {time}",
   "90edb9eecfedfd91": "Home-Bildschirm-Widgets",
-  "ae51556a21bc11d2": "Bitte einen Agenten um ein Widget, etwa „ein Widget mit meinen offenen PRs“. Füge dann das T3 Code-Widget zu deinem Home-Bildschirm hinzu und wähle es aus.",
+  "ae51556a21bc11d2": "Bitte einen Agenten um ein Widget, etwa „ein Widget mit meinen offenen PRs“. Füge dann das Aoki-Widget zu deinem Home-Bildschirm hinzu und wähle es aus.",
   "c543325e531ea56f": "Die Verbindung wurde getrennt, bevor die Widgets geladen wurden.",
   "4d7489f5c0d58939": "Der Server dieser Umgebung unterstützt noch keine Home-Bildschirm-Widgets.",
   "1a6d5148c6afc7b2": "Widgets werden geladen…",
@@ -14557,9 +14557,9 @@
   ],
   "6310de4b0aa9e385": ["Chat in ", ["project"], " gestartet."],
   "af14d98ea14638ce": [["title"], " gestartet."],
-  "96443cf98fb8d972": "T3 Code konnte das nicht ausführen.",
-  "d1ff4e050cceab22": "Das hat zu lange gedauert, daher hat T3 Code es nicht ausgeführt. Versuch es noch einmal.",
-  "62fbb03140bb2a52": "T3 Code konnte die Branches des Projekts nicht lesen. Versuch es noch einmal.",
+  "96443cf98fb8d972": "Aoki konnte das nicht ausführen.",
+  "d1ff4e050cceab22": "Das hat zu lange gedauert, daher hat Aoki es nicht ausgeführt. Versuch es noch einmal.",
+  "62fbb03140bb2a52": "Aoki konnte die Branches des Projekts nicht lesen. Versuch es noch einmal.",
   "f4b11cba3f95acdb": "Home-Bildschirm-Widget",
   "3de27c47288a73e8": "Widget wird geladen…",
   "79660b93d914e497": "Dieses Widget wurde gelöscht.",
@@ -14567,13 +14567,13 @@
   "2c8c9a369371dbc7": "Home-Bildschirm-Widgets werden in dieser App nicht unterstützt.",
   "6759f4c70136add9": "Zum Home-Bildschirm",
   "24efeff49e81ac53": [
-    "Halte eine freie Stelle auf deinem Home-Bildschirm gedrückt, tippe auf „Bearbeiten“ und dann auf „Widget hinzufügen“. Suche nach T3 Code und füge „Custom Widget“ hinzu. Halte es dann gedrückt, tippe auf „Widget bearbeiten“ und wähle „",
+    "Halte eine freie Stelle auf deinem Home-Bildschirm gedrückt, tippe auf „Bearbeiten“ und dann auf „Widget hinzufügen“. Suche nach Aoki und füge „Custom Widget“ hinzu. Halte es dann gedrückt, tippe auf „Widget bearbeiten“ und wähle „",
     ["title"],
     "“."
   ],
   "4db0f99622091c2c": "Dieses Widget konnte nicht geladen werden. Prüfe, ob seine Umgebung verbunden ist.",
   "443675ffe9650859": [
-    "Halte eine freie Stelle auf deinem Startbildschirm gedrückt, tippe auf „Widgets“ und füge „Custom Widget“ von T3 Code hinzu. Wähle dann „",
+    "Halte eine freie Stelle auf deinem Startbildschirm gedrückt, tippe auf „Widgets“ und füge „Custom Widget“ von Aoki hinzu. Wähle dann „",
     ["title"],
     "“."
   ],

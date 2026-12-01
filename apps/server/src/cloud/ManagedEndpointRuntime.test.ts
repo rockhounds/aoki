@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -24,8 +24,8 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import { HttpClient, HttpClientResponse } from "effect/http";
-import type { RelayManagedEndpointRuntimeConfig } from "@t3tools/contracts/relay";
-import * as RelayClient from "@t3tools/shared/relayClient";
+import type { RelayManagedEndpointRuntimeConfig } from "@aoki/contracts/relay";
+import * as RelayClient from "@aoki/shared/relayClient";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ServerConfig from "../config.ts";
@@ -39,7 +39,7 @@ const layerRelayClientAvailable = Layer.unwrap(
     const path = yield* Path.Path;
     const platform = yield* HostProcess.Platform;
     const arch = yield* HostProcess.Architecture;
-    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-relay-client-available-" });
+    const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-relay-client-available-" });
     const executablePath = path.join(
       baseDir,
       "tools",
@@ -85,7 +85,9 @@ const decodeLogEntry = Schema.decodeUnknownSync(
 );
 
 const emptySecretStoreLayer = ServerSecretStore.layer.pipe(
-  Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-managed-endpoint-secrets-" })),
+  Layer.provide(
+    ServerConfig.layerTest(process.cwd(), { prefix: "aoki-managed-endpoint-secrets-" }),
+  ),
   Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
   Layer.orDie,
 );

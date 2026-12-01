@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { EnvironmentId, ThreadId, type ThreadPullRequestLink } from "@t3tools/contracts";
-import { COMPOSER_CONTEXT_CLIPBOARD_MIME } from "@t3tools/shared/composerContextClipboard";
+import { EnvironmentId, ThreadId, type ThreadPullRequestLink } from "@aoki/contracts";
+import { COMPOSER_CONTEXT_CLIPBOARD_MIME } from "@aoki/shared/composerContextClipboard";
 
 import { toastManager } from "../components/ui/toast";
 import { copyActiveReference, resolveActiveReferenceCopyTarget } from "../lib/copyThreadReference";
@@ -77,9 +77,9 @@ describe("resolveActiveReferenceCopyTarget", () => {
   };
   const linkedPr: ThreadPullRequestLink = {
     host: "github.com",
-    repository: "pingdotgg/t3code",
+    repository: "pingdotgg/aoki",
     number: 99,
-    url: "https://github.com/pingdotgg/t3code/pull/99",
+    url: "https://github.com/pingdotgg/aoki/pull/99",
     source: "manual",
     linkedAt: "2026-01-01T00:00:00.000Z",
     snapshot: null,
@@ -140,10 +140,10 @@ describe("resolveActiveReferenceCopyTarget", () => {
     expect(
       resolveActiveReferenceCopyTarget({
         activeSurface: {
-          id: "pull-request:github.com:pingdotgg/t3code#14",
+          id: "pull-request:github.com:pingdotgg/aoki#14",
           kind: "pull-request",
           projectId: "proj-1",
-          repository: "pingdotgg/t3code",
+          repository: "pingdotgg/aoki",
           number: 14,
         },
         pullRequestUrl: null,

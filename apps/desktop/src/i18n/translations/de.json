@@ -33,7 +33,7 @@
   "542df728e6d87def": "Auf der Releases-Seite findest du Updates.",
   "c53bda742e62e95f": "Releases öffnen",
   "d9798df2bfdb7606": "Die verwaltete Richtlinie deiner Organisation hat den Start von T3 Code verhindert. Sende die folgenden Details an deinen IT-Administrator.",
-  "1b72f23fba113a64": "Diese Version von T3 Code unterstützt den Migrationsverlauf der Datenbank nicht. Verwende den Build, der zuletzt in die Datenbank geschrieben hat, oder installiere ein kompatibles Update.",
+  "1b72f23fba113a64": "Diese Version von Aoki unterstützt den Migrationsverlauf der Datenbank nicht. Verwende den Build, der zuletzt in die Datenbank geschrieben hat, oder installiere ein kompatibles Update.",
   "c92718b6fe31d19d": "T3 Code konnte nicht starten",
   "2a1bb6d6e945a5e9": "Details kopieren",
   "36376190a4b2e0fa": "Beenden",
@@ -51,9 +51,9 @@
   "c3833e8fb4e7d79b": "Es wird auf das Windows-Backend ausgewichen, damit T3 Code sich öffnen kann. Aktiviere das WSL-Backend unter Einstellungen > Freigabe & Zugriff wieder, sobald die WSL-Distribution repariert ist.",
   "f2fcf18e12c0e62e": "Ein anderer T3-Code-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `t3 update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `t3 service uninstall` aus und installiere ihn optional mit `t3 service install` aus einer aktuellen CLI neu. Verwende `npx t3@latest`, wenn `t3` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem T3-Home des Dienstes. Öffne T3 Code dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln.",
   "f0c0472d40ded9c8": [
-    "Ein anderer T3-Code-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `t3 update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `t3 service uninstall` aus und installiere ihn optional mit `t3 service install` aus einer aktuellen CLI neu. Verwende `npx t3@latest`, wenn `t3` fehlt oder veraltet ist, und übergib jedem Befehl `",
+    "Ein anderer T3-Code-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `aoki update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `aoki service uninstall` aus und installiere ihn optional mit `aoki service install` aus einer aktuellen CLI neu. Verwende `npx @rockhounds/aoki@latest`, wenn `aoki` fehlt oder veraltet ist, und übergib jedem Befehl `",
     ["flag"],
-    "`. Öffne T3 Code dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "`. Öffne Aoki dann erneut. Du kannst auch ein separates AOKI_HOME setzen und mit dem laufenden Server koppeln."
   ],
   "da633553704329ef": [
     "Der T3-Code-Hintergrunddienst verwendet dieses T3-Home (PID ",
@@ -64,7 +64,7 @@
     ["version"],
     "). Stoppe ihn mit `",
     ["command"],
-    "` und öffne T3 Code dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "` und öffne Aoki dann erneut. Du kannst auch ein separates AOKI_HOME setzen und mit dem laufenden Server koppeln."
   ],
   "8d2a42527fff502b": [
     "Der T3-Code-Hintergrunddienst verwendet dieses T3-Home (PID ",
@@ -73,7 +73,7 @@
     ["port"],
     "). Stoppe ihn mit `",
     ["command"],
-    "` und öffne T3 Code dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "` und öffne Aoki dann erneut. Du kannst auch ein separates AOKI_HOME setzen und mit dem laufenden Server koppeln."
   ],
   "57a607f86f2e172e": [
     "Ein anderer T3-Code-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",

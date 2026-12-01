@@ -15,7 +15,7 @@ import {
   type ProviderInteractionMode,
   type RuntimeMode,
   type WorktreeMcpHandoffResult,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -112,7 +112,7 @@ const handoffFrom = <A, E>(
         };
 
   const layerSupport = McpToolkitSupport.makeMcpTestBaseLayer({
-    prefix: "t3-handoff-",
+    prefix: "aoki-handoff-",
     name: "worktree-handoff",
     environmentDescriptor: {
       environmentId,
@@ -299,7 +299,7 @@ const handoffFrom = <A, E>(
         ),
       writeLayout: fileSystem
         .writeFileString(
-          path.join(project, "t3.json"),
+          path.join(project, "aoki.json"),
           JSON.stringify({
             worktreeLayout: {
               create: `touch "${marker}" && git worktree add -q -b "$T3_WORKTREE_BRANCH" "$T3_WORKTREE_PROJECT_PATH"`,

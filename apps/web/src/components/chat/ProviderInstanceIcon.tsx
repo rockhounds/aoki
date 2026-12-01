@@ -6,9 +6,9 @@ import {
   providerInstanceGlyphs,
   providerInstanceInitials,
   providerInstanceTabMetrics,
-} from "@t3tools/client-runtime/state/provider-instance-display";
+} from "@aoki/client-runtime/state/provider-instance-display";
 
-import { ProviderDriverKind } from "@t3tools/contracts";
+import { ProviderDriverKind } from "@aoki/contracts";
 import {
   AnthropicIcon,
   AntigravityIcon,

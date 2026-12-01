@@ -1,9 +1,9 @@
-import { errorDisplayMessage, gitCommandErrorDetail } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage, gitCommandErrorDetail } from "@aoki/client-runtime/errors";
 import {
   createIssueEnvironmentAtoms,
   createMergedIssueCandidatesAtoms,
   createMergedIssueListAtoms,
-} from "@t3tools/client-runtime/state/issues";
+} from "@aoki/client-runtime/state/issues";
 import {
   createPullRequestEnvironmentAtoms,
   createPullRequestStackAtomFamily,
@@ -11,13 +11,13 @@ import {
   patchPullRequestListEntries,
   pullRequestPendingEditsAtom,
   withObservedPullRequestMergeability,
-} from "@t3tools/client-runtime/state/pull-requests";
+} from "@aoki/client-runtime/state/pull-requests";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+} from "@aoki/client-runtime/state/runtime";
+import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
 import type {
   EnvironmentId,
   ProjectId,
@@ -25,8 +25,8 @@ import type {
   PullRequestListInput,
   PullRequestRef,
   PullRequestSummary,
-} from "@t3tools/contracts";
-import { SourceControlProviderKind } from "@t3tools/contracts";
+} from "@aoki/contracts";
+import { SourceControlProviderKind } from "@aoki/contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

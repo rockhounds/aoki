@@ -1,21 +1,21 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { PendingThreadRequests } from "@t3tools/client-runtime/state/thread-requests";
+import type { PendingThreadRequests } from "@aoki/client-runtime/state/thread-requests";
 import type {
   EnvironmentThreadStructure,
   ThreadStructureVisibleTurnItem,
-} from "@t3tools/client-runtime/state/models";
-import type { EnvironmentThread } from "@t3tools/client-runtime/state/shell";
+} from "@aoki/client-runtime/state/models";
+import type { EnvironmentThread } from "@aoki/client-runtime/state/shell";
 import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   type EnvironmentThreadState,
   type ThreadSyncError,
-} from "@t3tools/client-runtime/state/threads";
+} from "@aoki/client-runtime/state/threads";
 import type {
   EnvironmentId,
   OrchestrationV2ThreadProjection,
   ScopedThreadRef,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 

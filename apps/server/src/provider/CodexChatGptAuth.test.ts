@@ -9,7 +9,7 @@ import * as NodeCrypto from "node:crypto";
 import * as NodePlatformCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { EnvironmentId, ProviderInstanceId } from "@t3tools/contracts";
+import { EnvironmentId, ProviderInstanceId } from "@aoki/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -40,7 +40,7 @@ const makeTestSecretStore = Effect.fnUntraced(function* () {
   const path = yield* Path.Path;
   const ctx = yield* Layer.build(
     ServerSecretStore.layer.pipe(
-      Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-codex-chatgpt-auth-" })),
+      Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "aoki-codex-chatgpt-auth-" })),
     ),
   );
   const base = Context.get(ctx, ServerSecretStore.ServerSecretStore);

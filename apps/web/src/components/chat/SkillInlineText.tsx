@@ -1,10 +1,10 @@
-import { collectComposerModelMentions } from "@t3tools/client-runtime/composer-model-mentions";
-import type { ProviderMentionSkill } from "@t3tools/client-runtime/providerSkills";
-import type { EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
-import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
+import { collectComposerModelMentions } from "@aoki/client-runtime/composer-model-mentions";
+import type { ProviderMentionSkill } from "@aoki/client-runtime/providerSkills";
+import type { EnvironmentId, ScopedThreadRef } from "@aoki/contracts";
+import { formatProviderSkillDisplayName } from "@aoki/shared/inlineSkills";
 import { T, useGT } from "gt-react";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
-import { matchInlineSkills } from "@t3tools/shared/inlineSkills";
+import { matchInlineSkills } from "@aoki/shared/inlineSkills";
 
 import { useRightPanelStore } from "~/rightPanelStore";
 import { SKILL_CHIP_ICON_SVG } from "../composerInlineChip";

@@ -1,8 +1,8 @@
-import type { ProjectIconColor } from "@t3tools/contracts";
+import type { ProjectIconColor } from "@aoki/contracts";
 import {
   resolveSvgColorScheme,
   type FaviconColorScheme,
-} from "@t3tools/shared/projectFaviconColorScheme";
+} from "@aoki/shared/projectFaviconColorScheme";
 import * as Base64 from "effect/encoding/Base64";
 import * as Result from "effect/Result";
 import * as Effect from "effect/Effect";

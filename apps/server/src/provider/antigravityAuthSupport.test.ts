@@ -1,5 +1,5 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@aoki/shared/HostProcess";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,7 +9,7 @@ import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as AcpErrors from "effect-acp/errors";
-import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
+import { symlinksSupported } from "@aoki/shared/testing/symlinks";
 
 import {
   ANTIGRAVITY_AUTH_BROWSER_MARKER,
@@ -389,11 +389,11 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         profileDirectory: path.join(directory, "profile"),
         baseEnv: { PATH: path.dirname(process.execPath) },
       });
-      expect(profile.browserCommand).not.toContain("/packaged/t3");
+      expect(profile.browserCommand).not.toContain("/packaged/aoki");
       expect(yield* fs.exists(profile.acpDirectory)).toBe(true);
     }).pipe(
       Effect.provideService(HostProcess.IsExecutable, true),
-      Effect.provideService(HostProcess.ExecutablePath, "/packaged/t3"),
+      Effect.provideService(HostProcess.ExecutablePath, "/packaged/aoki"),
     ),
   );
 
@@ -686,7 +686,7 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         yield* fs.writeFileString(path.join(userGemini, "config", "mcp_config.json"), "{}");
         yield* fs.writeFileString(profileSkillsJson, '{"entries":[]}');
         yield* fs.writeFileString(
-          path.join(profileDirectory, ".t3-rule-copies.json"),
+          path.join(profileDirectory, ".aoki-rule-copies.json"),
           JSON.stringify({ "config/skills.json": '{"entries":[]}' }),
         );
 
@@ -701,7 +701,9 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
           inherits: [{ path: userSkillsJson }],
         });
         expect(
-          decodeJson(yield* fs.readFileString(path.join(profileDirectory, ".t3-rule-copies.json"))),
+          decodeJson(
+            yield* fs.readFileString(path.join(profileDirectory, ".aoki-rule-copies.json")),
+          ),
         ).not.toHaveProperty("config/skills.json");
 
         yield* fs.writeFileString(path.join(userGemini, "AGENTS.md"), "edited agents rule");
@@ -717,7 +719,7 @@ it.layer(NodeServices.layer)("Antigravity profile preparation", (it) => {
         expect(yield* fs.readFileString(profileGemini)).toBe("profile's own rule");
         expect(yield* fs.exists(profileSkillsJson)).toBe(false);
 
-        const ruleCopiesPath = path.join(profileDirectory, ".t3-rule-copies.json");
+        const ruleCopiesPath = path.join(profileDirectory, ".aoki-rule-copies.json");
         yield* fs.writeFileString(userSkillsJson, '{"entries":[]}');
         yield* fs.writeFileString(profileSkillsJson, '{"entries":[{"path":"/own"}]}');
         yield* fs.writeFileString(

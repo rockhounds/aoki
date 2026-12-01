@@ -3,8 +3,8 @@ import {
   getBuiltInSpriteSheet,
   type FileTreeIcons,
 } from "@pierre/trees";
-import { T3_FILE_ICON_SPRITE, T3_PIERRE_ICONS } from "@t3tools/shared/fileTreeIcons";
-import { fileIconPathForMimeType } from "@t3tools/shared/mediaPreview";
+import { T3_FILE_ICON_SPRITE, T3_PIERRE_ICONS } from "@aoki/shared/fileTreeIcons";
+import { fileIconPathForMimeType } from "@aoki/shared/mediaPreview";
 
 import type { ContextChipAccentKind } from "~/lib/contextChipAccents";
 
@@ -13,7 +13,7 @@ export interface PierreIconResolution {
   token?: string;
 }
 
-const PIERRE_ICON_SPRITE_ID = "t3code-pierre-file-icon-sprite";
+const PIERRE_ICON_SPRITE_ID = "aoki-pierre-file-icon-sprite";
 
 export { T3_PIERRE_ICONS };
 

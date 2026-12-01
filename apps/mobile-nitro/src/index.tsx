@@ -28,8 +28,8 @@ function FailureScreen(props: { readonly error: unknown }) {
     <ScrollView layout={{ flex: 1 }} style={{ background: 0xffffffff }}>
       <ScrollViewContent layout={{ padding: 20, paddingTop: 80, gap: 12 }}>
         <Text fontWeight="bold" color={0xd70015ff}>
-          {/* oxlint-disable-next-line t3code/no-untranslated-copy -- renders before the app and its catalogs load */}
-          T3 Nitro failed to start
+          {/* oxlint-disable-next-line aoki/no-untranslated-copy -- renders before the app and its catalogs load */}
+          Aoki Nitro failed to start
         </Text>
         <Text fontSize={12} color={0x1c1c1eff}>
           {text}
@@ -69,7 +69,7 @@ const appLoad = import("./platform/intlPolyfills.ts")
   .then(({ ensureGTInitialized }) => ensureGTInitialized())
   .then(() =>
     Promise.all([
-      import("@t3tools/client-runtime/connection"),
+      import("@aoki/client-runtime/connection"),
       import("./state/environments.ts"),
       import("./state/registry.ts"),
       import("./state/relaySessionRestore.ts"),

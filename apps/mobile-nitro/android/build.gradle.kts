@@ -2,7 +2,7 @@ plugins {
   id("com.android.application") version "8.13.2" apply false
   id("com.android.library") version "8.13.2" apply false
   id("org.jetbrains.kotlin.android") version "2.2.0" apply false
-  // For T3Clerk's clerk-android UI; Compose's compiler plugin must match the Kotlin version.
+  // For AokiClerk's clerk-android UI; Compose's compiler plugin must match the Kotlin version.
   id("org.jetbrains.kotlin.plugin.compose") version "2.2.0" apply false
   id("com.google.gms.google-services") version "4.4.2" apply false
 }
