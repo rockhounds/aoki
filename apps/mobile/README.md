@@ -1,7 +1,8 @@
 # Aoki Mobile
 
 > [!NOTE]
-> To install the released app from the App Store or Google Play, see [Mobile app](../../docs/user/install.md#mobile-app). This guide covers building it from source.
+> This guide covers building Aoki’s React Native app for iOS and Android. If you’re moving from
+> Aoki SwiftUI, install this app and pair your computer again. Your threads stay on your computer.
 
 ## Quickstart
 
