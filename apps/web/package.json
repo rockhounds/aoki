@@ -1,6 +1,6 @@
 {
   "name": "@aoki/web",
-  "version": "0.1.18",
+  "version": "0.4.6",
   "private": true,
   "type": "module",
   "scripts": {
