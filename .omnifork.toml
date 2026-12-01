@@ -1,0 +1,453 @@
+# SPDX-FileCopyrightText: 2026 Aoki contributors
+# SPDX-License-Identifier: MIT
+
+untouched = [
+  ".repos/**",
+  "TRADEMARK.md",
+  "LICENSE",
+  "LICENSE.aoki",
+  "NOTICE",
+  "scripts/aoki/sync-log.jsonl",
+  "scripts/aoki/upstream.json",
+]
+
+generated = [
+  "apps/*/src/i18n/translations/*.json",
+  "packages/shared/src/htmlRender/assets.generated.ts",
+  "pnpm-lock.yaml",
+]
+
+additive_json = ["apps/server/src/provider/agentContextBudget.json"]
+
+keep = [
+  # Test fixtures that use T3 Tools' repositories as ordinary third-party ones; upstream's code never
+  # names them.
+  "t3tools/t3code",
+  "github.com/t3tools/",
+  "gitlab.com/t3tools/",
+  ":T3Tools/",
+  "T3Tools/T3Code",
+  "/home/alice/T3",
+  '"t3tools/',
+  'name: "T3Code"',
+  'title: "t3code"',
+  "T3 Connect",
+  "T3 CONNECT",
+  "T3 Tools",
+  "app.t3.codes",
+  "t3.codes",
+  't3\.codes',
+  "github.com/pingdotgg/t3code",
+  "pingdotgg/t3code",
+  "based on T3 Code",
+  "fork of T3 Code",
+  "Based on T3 Code",
+  # Upstream's GitHub app, team, relay and marks.
+  "T3 Code for GitHub",
+  "T3 Code team",
+  "T3 Code Relay API",
+  "T3 Code's trademarks",
+  "upstream T3 Code",
+  "Upstream T3 Code",
+  "[T3 Code](",
+  "**T3 Code** for upstream",
+  "T3 Code is truly open",
+  "original T3 Code artwork",
+  "carry T3 Code's prefix",
+  # Client names OpenAI, Google and Meta receive.
+  'CODEX_CLIENT_NAME = "T3 Code"',
+  'agent_name_hint: "T3 Code"',
+  '"agent_name_hint"), "T3 Code"',
+  'title: "T3 Code", version',
+  'name: "T3 Code", title',
+  "T3 Code/0.",
+  "(T3 Code; 0.",
+  # Stub of a t3.codes page.
+  "T3 Code page",
+  "t3-thread://",
+  # Accounts and services T3 Tools runs, and its stock theme.
+  "T3 Chat",
+  'label: "T3 Code"',
+  "the stock T3 Code theme",
+  "T3 account",
+  "T3 Account",
+  "T3 relay client",
+  "T3 servers?",
+  "T3's relay",
+  # Upstream's own forks of libraries.
+  "T3 fork",
+  "T3 Screens",
+  "T3-Mode-Limit",
+  # A PowerShell type's namespace.
+  "-Namespace T3",
+  "T3_ACP_",
+  "t3_thread_",
+  "_t3/",
+  "t3nitro",
+  "com.t3tools.nitrotrial",
+  "com.t3tools.preview",
+]
+
+# The product name. `exclude_paths` is where it means upstream: credits, legal pages, quotes, the
+# T3 Connect relay, recorded provider transcripts, and names an older
+# T3 Code or Aoki install left on disk.
+[[rules]]
+from = "T3 Code"
+to = "Aoki"
+article = true
+exclude_paths = [
+  "AOKI.md",
+  "CONTRIBUTING.md",
+  "README.md",
+  "SECURITY.md",
+  ".omnifork.toml",
+  ".agents/skills/contribution-triage/**",
+  ".agents/skills/launch-video/**",
+  ".agents/skills/sync-upstream/**",
+  ".github/SECURITY.md",
+  "apps/desktop/resources/installer.nsh",
+  "apps/desktop/src/app/DesktopAppIdentity.test.ts",
+  "apps/desktop/src/app/DesktopCliShim.ts",
+  "apps/desktop/src/app/DesktopLegacyLocalStorage*",
+  "apps/desktop/src/app/DesktopUserData*",
+  "apps/marketing/src/lib/tweets.ts",
+  "apps/marketing/src/pages/95.astro",
+  "apps/marketing/src/pages/legal.astro",
+  "apps/marketing/src/pages/llms.txt.ts",
+  "apps/marketing/src/pages/privacy-policy.astro",
+  "apps/marketing/src/pages/security-policy.astro",
+  "apps/marketing/src/pages/terms-of-service.astro",
+  "apps/mobile-nitro/src/features/settings/licenses.ts",
+  "apps/mobile/modules/aoki-source-text/UPSTREAM.md",
+  "apps/server/src/orchestration-v2/testkit/fixtures/**",
+  "apps/server/src/speech/*.test.ts",
+  "apps/web/src/components/GitHubStarPrompt*",
+  "apps/web/src/components/T3AppIcon.tsx",
+  "infra/relay/**",
+  "oxlint-plugin-aoki/rules/no-untranslated-copy.ts",
+  "packages/shared/src/aokiMcpToolPresentation.test.ts",
+  # Cases about matching a name written as two words.
+  "packages/shared/src/paletteSearch.test.ts",
+  "packages/shared/src/speech.test.ts",
+  "patches/**",
+  "scripts/aoki/**",
+  "scripts/npm-launcher/README.md",
+]
+
+# The short name, in text people and agents read. Comments and identifiers keep it. The space leaves
+# out `T3.workflow`, `T3-Mode-Limit` and a `T3 Connect` that wraps onto the next line.
+[[rules]]
+from = "T3 "
+to = "Aoki "
+article = true
+zones = ["string", "jsx_text", "json_val", "md_prose"]
+exclude_paths = [
+  "AOKI.md",
+  ".omnifork.toml",
+  ".agents/skills/contribution-triage/**",
+  ".agents/skills/launch-video/**",
+  ".agents/skills/sync-upstream/**",
+  "apps/marketing/src/lib/tweets.ts",
+  "apps/marketing/src/pages/**",
+  "apps/server/scripts/record-*",
+  "apps/server/src/orchestration-v2/testkit/fixtures/**",
+  "apps/server/src/speech/*.test.ts",
+  "apps/web/deps/README.md",
+  "infra/relay/**",
+  "packages/contracts/src/relay.ts",
+  "packages/shared/src/paletteSearch.test.ts",
+  "packages/shared/src/speech.test.ts",
+  "patches/**",
+  "scripts/aoki/**",
+]
+
+[[rules]]
+from = "T3's "
+to = "Aoki's "
+article = true
+zones = ["string", "jsx_text", "json_val", "md_prose"]
+exclude_paths = [
+  "AOKI.md",
+  ".omnifork.toml",
+  ".agents/skills/contribution-triage/**",
+  ".agents/skills/launch-video/**",
+  ".agents/skills/sync-upstream/**",
+  "apps/marketing/src/lib/tweets.ts",
+  "apps/marketing/src/pages/**",
+  "apps/server/scripts/record-*",
+  "apps/server/src/orchestration-v2/testkit/fixtures/**",
+  "apps/server/src/speech/*.test.ts",
+  "apps/web/deps/README.md",
+  "infra/relay/**",
+  "packages/contracts/src/relay.ts",
+  "packages/shared/src/paletteSearch.test.ts",
+  "packages/shared/src/speech.test.ts",
+  "patches/**",
+  "scripts/aoki/**",
+]
+
+# `aoki triage` reads Aoki's source and files issues in Aoki's repository.
+[[rules]]
+from = "pingdotgg/t3code"
+to = "rockhounds/aoki"
+paths = [".github/triage/**", "apps/server/src/triage/**", "apps/server/src/cli/triage*"]
+
+# Form-encoded.
+[[rules]]
+from = "T3+Code"
+to = "Aoki"
+
+[[rules]]
+from = "@t3tools/"
+to = "@aoki/"
+prefix = true
+
+# Reverse-DNS IDs rename as a whole; word by word, `com -> io` would also hit prose.
+[[rules]]
+from = "com.t3tools."
+to = "io.github.rockhounds."
+prefix = true
+
+[[rules]]
+from = "oxlint-plugin-t3code"
+to = "oxlint-plugin-aoki"
+
+[[rules]]
+from = "T3CODE_"
+to = "AOKI_"
+prefix = true
+
+[[rules]]
+from = "t3code://"
+to = "aoki://"
+
+[[rules]]
+from = "\"t3code:\""
+to = "\"aoki:\""
+exclude_paths = ["packages/shared/src/aokiMcpToolPresentation.test.ts"]
+
+[[rules]]
+from = "t3.json"
+to = "aoki.json"
+
+[[rules]]
+from = ".t3-"
+to = ".aoki-"
+prefix = true
+
+[[rules]]
+from = "~/.t3"
+to = "~/.aoki"
+prefix = true
+
+[[rules]]
+from = "`t3 "
+to = "`aoki "
+prefix = true
+
+[[rules]]
+from = "`t3`"
+to = "`aoki`"
+
+[[rules]]
+from = "\"t3code-"
+to = "\"aoki-"
+prefix = true
+
+[[rules]]
+from = "font-t3-"
+to = "font-aoki-"
+prefix = true
+
+[[rules]]
+from = "t3code.service"
+to = "aoki.service"
+
+# Aoki publishes the npm package `@rockhounds/aoki`. Before `t3@`, which would take the command first.
+# The README still shows upstream's one-off command.
+[[rules]]
+from = "npx t3@latest"
+to = "npx @rockhounds/aoki@latest"
+exclude_paths = ["README.md"]
+
+[[rules]]
+from = "t3@"
+to = "aoki@"
+prefix = true
+
+# Simulated source-checkout paths must follow the renamed repository and worktree.
+[[rules]]
+from = '/.t3/worktrees/t3code/t3-'
+to = '/.aoki/worktrees/aoki/aoki-'
+prefix = true
+paths = ["evals/mcp-tool-use/cases/themes.ndjson"]
+
+[[rules]]
+from = "/.t3"
+to = "/.aoki"
+
+# The same home directory in Windows paths and URL-encoded ones.
+[[rules]]
+from = '\.t3\'
+to = '\.aoki\'
+
+[[rules]]
+from = "%5C.t3%5C"
+to = "%5C.aoki%5C"
+
+[[rules]]
+from = "%2F.t3%2F"
+to = "%2F.aoki%2F"
+
+[[rules]]
+from = "\".t3\""
+to = "\".aoki\""
+
+[[rules]]
+from = "prefix: \"t3-"
+to = "prefix: \"aoki-"
+prefix = true
+
+[[rules]]
+from = "t3/"
+to = "aoki/"
+prefix = true
+zones = ["service_tag"]
+
+# Installer prose next to the renamed AOKI_HOME variable.
+[[rules]]
+from = "T3 home directory"
+to = "Aoki home directory"
+
+# Example checkout paths in user docs.
+[[rules]]
+from = "projects/t3code/"
+to = "projects/aoki/"
+
+# Custom lint rule directives follow the renamed oxlint-plugin-aoki plugin.
+[[rules]]
+from = "oxlint-disable-next-line t3code/"
+to = "oxlint-disable-next-line aoki/"
+prefix = true
+
+[[rules]]
+from = "oxlint-disable-line t3code/"
+to = "oxlint-disable-line aoki/"
+prefix = true
+
+[[rules]]
+from = "oxlint-disable t3code/"
+to = "oxlint-disable aoki/"
+prefix = true
+
+[[rules]]
+from = ".t3/ssh-launch"
+to = ".aoki/ssh-launch"
+prefix = true
+
+[[rules]]
+from = ".t3/runtime"
+to = ".aoki/runtime"
+prefix = true
+
+# Simulated Aoki source checkouts in MCP evaluation cases.
+[[rules]]
+from = '"remote": "github.com/pingdotgg/t3code"'
+to = '"remote": "github.com/rockhounds/aoki"'
+paths = ["evals/mcp-tool-use/cases/themes.ndjson"]
+
+[[rules]]
+from = '/.aoki/worktrees/t3code/t3-'
+to = '/.aoki/worktrees/aoki/aoki-'
+prefix = true
+paths = ["evals/mcp-tool-use/cases/themes.ndjson"]
+
+# Telemetry attributes follow the renamed `aoki.client.surface` and `aoki.server.*` ones.
+[[rules]]
+from = "\"t3.client."
+to = "\"aoki.client."
+prefix = true
+
+# Temporary directory prefixes written as a default parameter, as `prefix: "t3-` is above.
+[[rules]]
+from = "prefix = \"t3-"
+to = "prefix = \"aoki-"
+prefix = true
+
+[[rules]]
+from = "#t3-video-"
+to = "#aoki-video-"
+prefix = true
+
+# Test helpers that take a temporary directory prefix as their first argument.
+[[rules]]
+from = "makeAgyProfile(\"t3-"
+to = "makeAgyProfile(\"aoki-"
+prefix = true
+
+[[rules]]
+from = "\"t3-keep-awake-"
+to = "\"aoki-keep-awake-"
+prefix = true
+
+# The launch agent's fixed launcher copy is named after the CLI, as the `[\\/]aoki` patterns around it.
+[[rules]]
+from = 'launcher[\\/]t3<'
+to = 'launcher[\\/]aoki<'
+
+[[rules]]
+from = "t3 pair"
+to = "aoki pair"
+
+[[rules]]
+from = "t3 home"
+to = "aoki home"
+
+[[rules]]
+from = "\"t3c\""
+to = "\"aok\""
+paths = ["packages/shared/src/paletteSearch.ts"]
+
+[[rules]]
+from = "\"t3code\""
+to = "\"aoki\""
+paths = ["packages/shared/src/paletteSearch.ts"]
+
+[[rules]]
+from = "T3Menu"
+to = "AokiMenu"
+prefix = true
+
+# Aoki's program and branch names, where the changes themselves give no clear answer.
+[[rules]]
+from = "t3.exe"
+to = "aoki.exe"
+
+[[rules]]
+from = "^t3(?:"
+to = "^aoki(?:"
+
+[[rules]]
+from = 'succeed("t3")'
+to = 'succeed("aoki")'
+
+[[rules]]
+from = "t3-backup"
+to = "aoki-backup"
+
+[[rules]]
+from = "/path/to/t3-home"
+to = "/path/to/aoki-home"
+
+[[rules]]
+from = "`t3 update "
+to = "`aoki update "
+exclude_paths = ["scripts/aoki/**"]
+
+[[rules]]
+from = 'PATH=$PATH" t3 '
+to = 'PATH=$PATH" aoki '
+
+[[rules]]
+from = '"t3 $T3_ARCHIVE_VERSION"'
+to = '"aoki $T3_ARCHIVE_VERSION"'
