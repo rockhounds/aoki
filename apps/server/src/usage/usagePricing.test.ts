@@ -27,6 +27,7 @@ describe("usage pricing", () => {
     reportedCostUsd: number | null = null,
     speed: UsageSpeed = "standard",
   ) => ({
+    timestampMs: 0,
     model,
     totals,
     reportedCostUsd,
@@ -187,6 +188,7 @@ describe("usage pricing", () => {
       speed: UsageSpeed,
       totals: { uncached: number; cacheRead: number; cacheWrite: number; output: number },
     ) => ({
+      timestampMs: 0,
       model,
       speed,
       reportedCostUsd: null,

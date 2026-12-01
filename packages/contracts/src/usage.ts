@@ -23,6 +23,9 @@ export const UsageProviderKind = Schema.Literals([
   "pi",
   "muse",
   "githubCopilot",
+  "commandCode",
+  "devin",
+  "factoryDroid",
 ]);
 export type UsageProviderKind = typeof UsageProviderKind.Type;
 

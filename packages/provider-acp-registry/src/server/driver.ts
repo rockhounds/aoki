@@ -24,6 +24,7 @@ import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
+import * as HttpClient from "effect/http/HttpClient";
 
 import * as ProviderHost from "@aoki/provider-core/server/ProviderHost";
 import {
@@ -61,6 +62,14 @@ import { makeAcpRegistrySessionPages } from "./sessionPages.ts";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
 import * as AcpRegistryAuthenticationState from "./authenticationState.ts";
+import { commandCodeUsageReader } from "./commandCodeUsage.ts";
+import { devinUsageReader } from "./devinUsage.ts";
+import { factoryDroidUsageReader } from "./factoryDroidUsage.ts";
+import {
+  acpUsageAgent,
+  readAcpRegistryUsageLimits,
+  type AcpRegistryUsageEnv,
+} from "./usageLimits.ts";
 import {
   acpRegistryCurrentModelOptions,
   acpRegistryModelsToDiscover,
@@ -659,9 +668,14 @@ const checkAcpRegistryProviderReadiness = Effect.fn("AcpRegistryDriver.checkProv
 export type AcpRegistryDriverEnv =
   | AcpRegistryAdapterDriverEnv
   | Digest.Digest
+  | HttpClient.HttpClient
   | ProviderHost.ProviderHost;
 
-export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryDriverEnv> = {
+export const AcpRegistryDriver: ProviderDriver<
+  AcpRegistrySettings,
+  AcpRegistryDriverEnv,
+  AcpRegistryUsageEnv
+> = {
   driverKind: DRIVER_KIND,
   metadata: {
     displayName: "ACP Registry",
@@ -671,6 +685,7 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
   },
   configSchema: AcpRegistrySettings,
   defaultConfig: () => decodeSettings({}),
+  usage: [commandCodeUsageReader, devinUsageReader, factoryDroidUsageReader],
   create: Effect.fn("AcpRegistryDriver.create")(function* ({
     instanceId,
     displayName,
@@ -855,7 +870,17 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
     });
     // A local executable's version comes only from probing it, so readiness checks reuse the last report.
     const reportedLocalVersion = yield* Ref.make<string | null>(null);
-    const checkProvider = checkAcpRegistryProviderReadiness(readinessInput).pipe(
+    const usageAgent = acpUsageAgent(effectiveConfig);
+    const checkUsageLimits =
+      usageAgent === undefined
+        ? undefined
+        : readAcpRegistryUsageLimits(usageAgent, processEnvironment).pipe(
+            Effect.provideService(FileSystem.FileSystem, yield* FileSystem.FileSystem),
+            Effect.provideService(Path.Path, yield* Path.Path),
+            Effect.provideService(HttpClient.HttpClient, yield* HttpClient.HttpClient),
+            Effect.provideService(Digest.Digest, yield* Digest.Digest),
+          );
+    const checkReadiness = checkAcpRegistryProviderReadiness(readinessInput).pipe(
       Effect.provideService(AcpRegistrySupport.AcpRegistryCatalog, catalog),
       Effect.zipWith(Ref.get(reportedLocalVersion), (provider, version) =>
         provider.installed && provider.version === null && version !== null
@@ -864,6 +889,12 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
       ),
       Effect.flatMap(withLiveRuntimeState),
     );
+    const checkProvider = Effect.gen(function* () {
+      const provider = yield* checkReadiness;
+      if (!checkUsageLimits || !provider.enabled || !provider.installed) return provider;
+      const usageLimits = yield* checkUsageLimits;
+      return usageLimits ? { ...provider, usageLimits } : provider;
+    });
     const modelsToDiscover = Effect.fn("AcpRegistryDriver.modelsToDiscover")(function* (
       provider: ServerProvider,
     ) {
@@ -1092,6 +1123,7 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
         provider.auth.status !== "unauthenticated" ||
         clock.currentTimeMillisUnsafe() >=
           (Ref.getUnsafe(enrichmentCache).signedOut?.recheckAt ?? 0),
+      ...(checkUsageLimits ? { checkUsageLimits } : {}),
       enrichSnapshot: Effect.fn("enrichSnapshot")(function* ({
         snapshot,
         getSnapshot,

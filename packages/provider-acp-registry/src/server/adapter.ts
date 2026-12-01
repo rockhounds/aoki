@@ -1,4 +1,5 @@
 import { extractClaudeSubagentUpdate, isClaudeProvisionalSubagentTool } from "./claudeAcp.ts";
+import { commandCodeLimitFailure } from "./commandCodeUsage.ts";
 import {
   normalizeDevinSessionUpdate,
   normalizeDevinToolCall,
@@ -17,6 +18,7 @@ import {
   isCopilotLostSessionError,
   makeCopilotSubagentRouting,
 } from "./copilotAcp.ts";
+import { acpUsageAgent } from "./usageLimits.ts";
 import { prefersHttpMcpTransport } from "./mcpTransport.ts";
 import { defaultInstanceIdForDriver, ProviderDriverKind } from "@aoki/contracts/providerInstance";
 import { readCustomModelEntries } from "@aoki/shared/model";
@@ -270,8 +272,13 @@ export const makeAcpRegistryAdapter = Effect.fn("makeAcpRegistryAdapter")(functi
   // Copilot CLI 1.0.105 rejects stdio MCP servers from the client, and Command Code cannot
   // start the stdio bridge on Windows (it spawns MCP commands through cmd.exe, which splits
   // the unquoted "Aoki (Beta).exe" path). Both take T3's MCP endpoint over ACP HTTP.
-  const useHttpMcpServers =
-    copilotRouting !== undefined || prefersHttpMcpTransport(options.settings);
+  const commandCodeLauncher = prefersHttpMcpTransport(options.settings);
+  const useHttpMcpServers = copilotRouting !== undefined || commandCodeLauncher;
+  const promptAgentId = isVibe
+    ? "mistral-vibe"
+    : commandCodeLauncher || acpUsageAgent(options.settings) === "commandCode"
+      ? "command-code"
+      : registryAgentId;
   const flavor: AcpAdapterFlavor = {
     driver: ACP_REGISTRY_PROVIDER,
     // Cancelling a Copilot prompt also kills the background agents it started.
@@ -287,7 +294,8 @@ export const makeAcpRegistryAdapter = Effect.fn("makeAcpRegistryAdapter")(functi
     ...(isClaude ? {} : { deferMcpTools: "proxy" as const }),
     ...(isAntigravityCli ? { wakeOnDetachedRequest: true, replyEndsWithUsageUpdate: true } : {}),
     promptFailure: (cause) =>
-      acpRegistryPromptFailure(isVibe ? "mistral-vibe" : registryAgentId, cause),
+      commandCodeLimitFailure(promptAgentId, cause) ??
+      acpRegistryPromptFailure(promptAgentId, cause),
     ...(isDroid
       ? { extractElicitationForm: extractDroidElicitationForm }
       : isOmp

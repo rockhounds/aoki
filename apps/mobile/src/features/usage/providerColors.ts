@@ -1,4 +1,5 @@
 import type { UsageProviderKind } from "@aoki/contracts/usage";
+import { AOKI_USAGE_PROVIDER_COLORS } from "./aokiUsageProviders";
 
 export function providerColors(scheme: "light" | "dark"): Record<UsageProviderKind, string> {
   return {
@@ -11,5 +12,6 @@ export function providerColors(scheme: "light" | "dark"): Record<UsageProviderKi
     pi: "#4d9f8a",
     githubCopilot: "#be62bb",
     muse: "#0866ff",
+    ...AOKI_USAGE_PROVIDER_COLORS,
   };
 }

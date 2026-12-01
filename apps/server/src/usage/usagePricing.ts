@@ -3,6 +3,8 @@ import type { UsageCategoryCost, UsageCostSource, UsageTokenTotals } from "@aoki
 
 import type { UsageRecord, UsageSpeed } from "@aoki/provider-core/server/usage";
 
+import { rateAtTime, VENDOR_LIST_RATES } from "./aokiVendorRates.ts";
+
 export interface TokenRates {
   readonly inputCostPerToken: number;
   readonly outputCostPerToken: number;
@@ -487,11 +489,12 @@ function resolveRate(table: RateTable, model: string): ModelRate | null {
   const key = stripVariantSuffix(normalizeRateKey(model));
   const bareName = bareModelName(key);
   if (bareName.length === 0 || UNPRICEABLE_MODELS.has(bareName)) return null;
-  return table.get(key) ?? null;
+  return table.get(key) ?? VENDOR_LIST_RATES.get(key) ?? null;
 }
 
 export type PricedRecord = Pick<
   UsageRecord,
+  | "timestampMs"
   | "model"
   | "rateModel"
   | "totals"
@@ -504,7 +507,8 @@ export type PricedRecord = Pick<
 
 function recordRate(table: RateTable, record: PricedRecord): ModelRate | null {
   const rate = record.rateModel === undefined ? null : lookupRate(table, record.rateModel);
-  return rate ?? lookupRate(table, record.model);
+  const listed = rate ?? lookupRate(table, record.model);
+  return listed && rateAtTime(listed, record.timestampMs);
 }
 
 export interface PricedUsageWithSavings {

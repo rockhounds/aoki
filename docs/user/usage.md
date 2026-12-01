@@ -4,6 +4,9 @@ Open **Usage** (`mod+u`) and enable **Show in Usage** for each provider you want
 
 Scanned history defaults to 92 days. Change `usageHistoryRetentionDays` in `userdata/settings.json`. Views cover up to 90 days.
 
+- **Devin**: Sign in to Devin on the machine running your ACP Registry provider. Usage includes the token history saved by Devin CLI on that machine, and **Usage → Limits** shows the shared daily and weekly quotas that Devin reports for your plan.
+- **Command Code and Factory Droid**: **Usage → Tokens** includes Command Code account activity and Factory Droid session totals. Factory Droid saves one total per session, charted at the time it was last saved.
+
 ## Read usage from the CLI
 
 Run these commands on the machine hosting your Aoki server. Each prints one JSON object for the running local environment. Use `--base-dir /path/to/aoki-home` or `AOKI_HOME` to select another local server.
