@@ -1,4 +1,4 @@
-import { isJavaScriptReplTool } from "@t3tools/shared/toolActivity";
+import { isJavaScriptReplTool } from "@aoki/shared/toolActivity";
 
 import {
   resolveWorkEntryToolPresentation,

@@ -9,7 +9,7 @@ import {
   OrchestrationV2RunStatus,
   OrchestratorMcpClientRequestId,
   OrchestratorMcpFailure,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as FileSystem from "effect/FileSystem";
@@ -53,7 +53,7 @@ const AttachmentSendTool = Tool.make("t3_thread_send_attachments", {
   ...shared,
   dependencies: [...shared.dependencies, DocumentText.DocumentText, Digest.Digest],
   description:
-    "Send attachments to a thread within your mode limits. Retry with the same `clientRequestId`. Success confirms T3 accepted it.",
+    "Send attachments to a thread within your mode limits. Retry with the same `clientRequestId`. Success confirms Aoki accepted it.",
   parameters: Schema.Struct({
     threadId: Schema.optional(ThreadId),
     clientRequestId: Schema.optional(OrchestratorMcpClientRequestId),

@@ -3672,7 +3672,7 @@
   "08ace06c89b1257e": "Concluir login",
   "702686f194689cec": "Não perguntar novamente",
   "688280f8a1e75025": "Desativar",
-  "6a8ce5846e51d3bd": ["Desativar ", ["server"], " para os agentes no T3 Code"],
+  "6a8ce5846e51d3bd": ["Desativar ", ["server"], " para os agentes no Aoki"],
   "2f534072153fe558": "Desativado",
   "a10f79215faceff5": [["preview"], ", desativado"],
   "9fe86c1eda93d28b": ["Imagem indisponível. ", ["detail"]],
@@ -4561,7 +4561,7 @@
     ["providers"],
     ". No ",
     ["openCode"],
-    ", as alterações entram em vigor na próxima vez que o T3 Code iniciar o servidor. Nos testes com o Codex, as pausas caíram de 7–8 segundos para cerca de 20 ms. O Codex requer compactação remota v2 e aplica as alterações no próximo turno."
+    ", as alterações entram em vigor na próxima vez que o Aoki iniciar o servidor. Nos testes com o Codex, as pausas caíram de 7–8 segundos para cerca de 20 ms. O Codex requer compactação remota v2 e aplica as alterações no próximo turno."
   ],
   "5d32a2f2dc3fa825": "Usar padrão",
   "9166fb07e13f1ba7": "Quando você voltar",
@@ -4716,11 +4716,11 @@
   "883d489d2c10e9c0": ["Aceito para ", ["machine"]],
   "9438f05ee269d191": "Recusado",
   "d507ee6caf81d7fd": "Fechado",
-  "127f416f5b8ac336": "O macOS pode incluir os agentes locais e suas ferramentas no uso de memória do T3 Code.",
+  "127f416f5b8ac336": "O macOS pode incluir os agentes locais e suas ferramentas no uso de memória do Aoki.",
   "0720c6a62e83b5b4": [
     "Os agentes locais e suas ferramentas usam cerca de ",
     ["usage"],
-    ". O macOS pode incluir essa memória no total do T3 Code."
+    ". O macOS pode incluir essa memória no total do Aoki."
   ],
   "cd1f04ec5213bc69": ["fechou esta issue como ", ["reason"]],
   "37e7b53aa3d58048": "fechou esta issue",
@@ -7994,7 +7994,7 @@
     "."
   ],
   "bea831d808c58a30": "Falha ao atualizar o servidor:",
-  "806f44c2bf6a1aa6": "Ferramentas do T3 Code",
+  "806f44c2bf6a1aa6": "Ferramentas do Aoki",
   "4794fd5ae2302a97": ["Sempre permitidas: ", ["count"]],
   "7d58eea9b7b3617b": "Não foi possível sincronizar os dados do ambiente.",
   "1f18ce565b54190e": [
@@ -14293,8 +14293,8 @@
   "36f90da0385c22bf": ["Conectando a ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " ainda não aprovou este dispositivo."],
   "9a0dec0467a9d35e": ["Não foi possível conectar a ", ["target"], "."],
-  "308d0f4d21435be5": [["target"], " não está online no T3 Code."],
-  "8b02d3cdb4d6ac64": "Inicie o T3 Code lá e reconecte para vincular sem um código de pareamento.",
+  "308d0f4d21435be5": [["target"], " não está online no Aoki."],
+  "8b02d3cdb4d6ac64": "Inicie o Aoki lá e reconecte para vincular sem um código de pareamento.",
   "652e3e4292197762": "Só quando uma thread precisar de você",
   "c484a6192b725afd": "Aprovações, perguntas e falhas. Turnos concluídos ficam em silêncio.",
   "733b1f24386eec96": "Não foi possível atualizar as notificações",
@@ -14421,11 +14421,11 @@
       }
     ]
   ],
-  "5743338afcf5b9ca": "Peça a um agente no T3 Code para criar um widget",
+  "5743338afcf5b9ca": "Peça a um agente no Aoki para criar um widget",
   "16c8e9fab922a117": "Este widget foi excluído",
   "78ec8705c8d14b46": "Atualizado {time}",
   "90edb9eecfedfd91": "Widgets da Tela de Início",
-  "ae51556a21bc11d2": "Peça um widget a um agente, como “um widget com meus PRs abertos”. Depois, adicione o widget do T3 Code à sua Tela de Início e selecione-o.",
+  "ae51556a21bc11d2": "Peça um widget a um agente, como “um widget com meus PRs abertos”. Depois, adicione o widget do Aoki à sua Tela de Início e selecione-o.",
   "c543325e531ea56f": "A conexão caiu antes de os widgets carregarem.",
   "4d7489f5c0d58939": "O servidor deste ambiente ainda não oferece suporte a widgets da Tela de Início.",
   "1a6d5148c6afc7b2": "Carregando widgets…",
@@ -14504,9 +14504,9 @@
   ],
   "6310de4b0aa9e385": ["Chat iniciado em ", ["project"], "."],
   "af14d98ea14638ce": [["title"], " iniciado."],
-  "96443cf98fb8d972": "O T3 Code não conseguiu fazer isso.",
-  "d1ff4e050cceab22": "Demorou demais, então o T3 Code não fez isso. Tente de novo.",
-  "62fbb03140bb2a52": "O T3 Code não conseguiu ler as branches do projeto. Tente de novo.",
+  "96443cf98fb8d972": "O Aoki não conseguiu fazer isso.",
+  "d1ff4e050cceab22": "Demorou demais, então o Aoki não fez isso. Tente de novo.",
+  "62fbb03140bb2a52": "O Aoki não conseguiu ler as branches do projeto. Tente de novo.",
   "f4b11cba3f95acdb": "Widget da Tela de Início",
   "3de27c47288a73e8": "Carregando widget…",
   "79660b93d914e497": "Este widget foi excluído.",
@@ -14514,13 +14514,13 @@
   "2c8c9a369371dbc7": "Widgets da Tela de Início não são compatíveis com este app.",
   "6759f4c70136add9": "Adicionar à Tela de Início",
   "24efeff49e81ac53": [
-    "Toque e segure um espaço vazio da Tela de Início, toque em Editar e depois em Adicionar Widget. Busque T3 Code e adicione Custom Widget. Depois, toque e segure o widget, toque em Editar Widget e escolha “",
+    "Toque e segure um espaço vazio da Tela de Início, toque em Editar e depois em Adicionar Widget. Busque Aoki e adicione Custom Widget. Depois, toque e segure o widget, toque em Editar Widget e escolha “",
     ["title"],
     "”."
   ],
   "4db0f99622091c2c": "Não foi possível carregar este widget. Verifique se o ambiente dele está conectado.",
   "443675ffe9650859": [
-    "Toque e segure um espaço vazio da tela inicial, toque em Widgets e adicione o Custom Widget do T3 Code. Depois, escolha “",
+    "Toque e segure um espaço vazio da tela inicial, toque em Widgets e adicione o Custom Widget do Aoki. Depois, escolha “",
     ["title"],
     "”."
   ],

@@ -2,7 +2,7 @@ import {
   hasRelayRoute,
   RelayConnectionRegistration,
   RelayConnectionTarget,
-} from "@t3tools/client-runtime/connection";
+} from "@aoki/client-runtime/connection";
 import {
   createManagedRelayQueryManager,
   deregisterManagedRelayEnvironment,
@@ -10,15 +10,15 @@ import {
   managedRelaySessionAtom,
   readManagedRelaySnapshotState,
   setManagedRelaySession,
-} from "@t3tools/client-runtime/relay";
-import { createRelayEnvironmentDiscoveryAtoms } from "@t3tools/client-runtime/state/relay";
+} from "@aoki/client-runtime/relay";
+import { createRelayEnvironmentDiscoveryAtoms } from "@aoki/client-runtime/state/relay";
 import {
   createRuntimeCommand,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts";
-import type { RelayHostRequest } from "@t3tools/contracts/relay";
+} from "@aoki/client-runtime/state/runtime";
+import type { EnvironmentId } from "@aoki/contracts";
+import type { RelayHostRequest } from "@aoki/contracts/relay";
 import { useAtomValue } from "@effect/atom-react";
 import { T3Clerk } from "app-t3clerk";
 import * as Effect from "effect/Effect";

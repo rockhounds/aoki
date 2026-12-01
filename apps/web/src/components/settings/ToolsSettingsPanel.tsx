@@ -11,13 +11,13 @@ import {
   type McpServerConfig,
   type ProjectId,
   type ServerSettings,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { T3_TOOLS_TITLE, alwaysAllowedCount } from "@t3tools/client-runtime/state/shared-settings";
+import { T3_TOOLS_TITLE, alwaysAllowedCount } from "@aoki/client-runtime/state/shared-settings";
 import { FoldedSettingsSection } from "./FoldedSettingsSection";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { writeAgentMcpServerOff } from "@t3tools/client-runtime/state/server";
-import { isAgentMcpServerOff, isT3McpServer } from "@t3tools/shared/agentTools";
+import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { writeAgentMcpServerOff } from "@aoki/client-runtime/state/server";
+import { isAgentMcpServerOff, isAokiMcpServer } from "@aoki/shared/agentTools";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import { BuildingIcon, CheckIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
@@ -199,7 +199,7 @@ function ToolsSections({ environmentId }: { readonly environmentId: EnvironmentI
                       projectLabel: checkout?.workspaceRoot ?? projectId,
                       transport: projectTransport,
                     }
-                  : definedBy === "agent" && canDisable && !isT3McpServer(settings, name)
+                  : definedBy === "agent" && canDisable && !isAokiMcpServer(settings, name)
                     ? ("agent" as const)
                     : null;
               const path =
@@ -689,7 +689,7 @@ function RemoveMcpServer({
         variant={compact ? "ghost" : "outline"}
         size={compact ? "icon-sm" : "sm"}
         disabled={disabled}
-        aria-label={gt`Remove ${{ server: name }} from T3 Code`}
+        aria-label={gt`Remove ${{ server: name }} from Aoki`}
         onClick={() => setRemoving("confirm")}
       >
         <Trash2Icon aria-hidden />
@@ -710,13 +710,13 @@ function RemoveMcpServer({
               ) : null}
               {source === "agent" ? (
                 <T>
-                  Agents in T3 Code will stop loading this server. The original config stays in
-                  place. You can turn it back on under Found in your agents.
+                  Agents in Aoki will stop loading this server. The original config stays in place.
+                  You can turn it back on under Found in your agents.
                 </T>
               ) : source.transport.type === "http" ? (
-                <T>T3 Code signs out unless another configuration uses this sign-in.</T>
+                <T>Aoki signs out unless another configuration uses this sign-in.</T>
               ) : (
-                <T>Agents stop getting it from T3 Code.</T>
+                <T>Agents stop getting it from Aoki.</T>
               )}
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -820,7 +820,7 @@ function McpGatewayServerRow({
   };
   const group = classifyMcpServerGroup(server);
   const offersSignIn = server.signIn === "signed-out" && server.unavailable === undefined;
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the sign-in a save asked for starts once the environment reports the new server's status
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- the sign-in a save asked for starts once the environment reports the new server's status
   useEffect(() => {
     if (!signInNext) return;
     onSignInNextHandled?.();
@@ -879,7 +879,7 @@ function McpGatewayServerRow({
               size="sm"
               variant="outline"
               disabled={!canEdit}
-              aria-label={gt`Turn ${{ server: server.name }} back on for agents in T3 Code`}
+              aria-label={gt`Turn ${{ server: server.name }} back on for agents in Aoki`}
               onClick={() =>
                 void save({
                   environmentId,
@@ -1030,17 +1030,17 @@ function mcpServerNoteCopy(
     case "signed-in-turned-off":
       return {
         label: gt({ context: "MCP server status" })`Turned off`,
-        detail: gt`Turned off in settings. T3 Code still holds its sign-in.`,
+        detail: gt`Turned off in settings. Aoki still holds its sign-in.`,
       };
     case "signed-in-local":
       return {
         label: gt({ context: "MCP server runs locally as a command" })`Local`,
-        detail: gt`Runs on this machine. T3 Code still holds its sign-in.`,
+        detail: gt`Runs on this machine. Aoki still holds its sign-in.`,
       };
     case "signed-in-insecure":
       return {
         label: gt({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
-        detail: gt`Plain HTTP to another machine; T3 Code won't send it a sign-in. T3 Code still holds its sign-in.`,
+        detail: gt`Plain HTTP to another machine; Aoki won't send it a sign-in. Aoki still holds its sign-in.`,
       };
     case "unreachable":
       return {
@@ -1069,7 +1069,7 @@ function mcpServerNoteCopy(
     case "insecure":
       return {
         label: gt({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
-        detail: gt`Plain HTTP to another machine; T3 Code won't send it a sign-in.`,
+        detail: gt`Plain HTTP to another machine; Aoki won't send it a sign-in.`,
       };
     case "turned-off":
       return {
@@ -1174,7 +1174,7 @@ function AgentMcpServerRows({
       <Button
         size="sm"
         variant="outline"
-        aria-label={gt`Turn ${{ server: name }} back on for agents in T3 Code`}
+        aria-label={gt`Turn ${{ server: name }} back on for agents in Aoki`}
         disabled={!canSwitch}
         onClick={() => {
           if (perServerUpdates) {
@@ -1203,8 +1203,8 @@ function AgentMcpServerRows({
       title={gt`Found in your agents`}
       description={
         <T>
-          Servers from your agents' own configs. Adding one copies it to T3 Code without changing
-          their files.
+          Servers from your agents' own configs. Adding one copies it to Aoki without changing their
+          files.
         </T>
       }
       headerAction={filter}
@@ -1383,10 +1383,10 @@ function AgentMcpServerRows({
                     render={
                       <span className="inline-flex cursor-default items-center gap-1 text-xs leading-5 text-muted-foreground" />
                     }
-                    label={gt`Already in T3 Code.`}
+                    label={gt`Already in Aoki.`}
                   >
                     <CheckIcon aria-hidden className="size-3.5 shrink-0" />
-                    <T context="agent MCP server already added to T3 Code">Added</T>
+                    <T context="agent MCP server already added to Aoki">Added</T>
                   </SharedTooltipTrigger>
                 ) : unsupported ? (
                   <SharedTooltipTrigger
@@ -1396,7 +1396,7 @@ function AgentMcpServerRows({
                         className="inline-flex cursor-default items-center gap-1.5 rounded-xs text-xs leading-5 text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                       />
                     }
-                    label={gt`Uses SSE, which T3 Code doesn't support.`}
+                    label={gt`Uses SSE, which Aoki doesn't support.`}
                   >
                     <span aria-hidden className="size-2 shrink-0 rounded-full bg-warning" />
                     <T context="agent MCP server uses unsupported transport">Unsupported</T>
@@ -1406,11 +1406,11 @@ function AgentMcpServerRows({
                     <Button
                       size="sm"
                       variant="outline"
-                      aria-label={gt`Add ${{ server: server.name }} to T3 Code`}
+                      aria-label={gt`Add ${{ server: server.name }} to Aoki`}
                       disabled={!canAdd}
                       onClick={() => onImport(server, suggestMcpServerName(server.name, names))}
                     >
-                      <T context="verb, adds an agent's MCP server to T3 Code">Add</T>
+                      <T context="verb, adds an agent's MCP server to Aoki">Add</T>
                     </Button>
                   </EditControl>
                 )}

@@ -44,23 +44,23 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import type * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
+} from "@aoki/contracts";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import * as ProviderEventLoggers from "@aoki/provider-core/server/ProviderEventLoggers";
+import { makeProviderFailure } from "@aoki/provider-core/server/failure";
+import type * as McpProviderSession from "@aoki/provider-core/server/mcpSession";
 import {
   T3_CODE_BROWSER_TOOL_INSTRUCTIONS,
   T3_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
-} from "@t3tools/provider-core/server/orchestrationInstructions";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { formatClaudeResumeCompactionQuestion } from "@t3tools/shared/claudeCompaction";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import { mcpAppFromToolItem, toolOutputImages } from "@t3tools/shared/toolOutput";
+} from "@aoki/provider-core/server/orchestrationInstructions";
+import * as AdapterHarness from "@aoki/provider-testing/adapterHarness";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { formatClaudeResumeCompactionQuestion } from "@aoki/shared/claudeCompaction";
+import { backgroundWorkHoldsCompletion } from "@aoki/shared/orchestrationV2PendingBackgroundWork";
+import { mcpAppFromToolItem, toolOutputImages } from "@aoki/shared/toolOutput";
 import { Tool } from "effect/ai";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -219,7 +219,7 @@ const savedClaudeHome = Effect.fn("ClaudeAdapter.test.savedClaudeHome")(function
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-saved-" });
+  const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-saved-" });
   const projectDir = path.join(configDir, "projects", "-workspace");
   yield* fileSystem.makeDirectory(projectDir, { recursive: true });
   for (const nativeId of nativeIds) {
@@ -238,7 +238,7 @@ const makeClaudeHarness = Effect.fn("ClaudeAdapter.test.makeHarness")(function* 
   const path = yield* Path.Path;
   const random = yield* SecureRandom.SecureRandom;
   const idAllocator = yield* IdAllocator.IdAllocatorV2;
-  const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-v2-" });
+  const attachmentsDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-v2-" });
   const fake = yield* makeFakeClaudeQueryRunner({
     sessionId: NATIVE_SESSION,
     manual: true,
@@ -930,7 +930,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
     assert.equal(systemPrompt.preset, "claude_code");
     assert.include(systemPrompt.append ?? "", "Use `delegate_task`");
     assert.include(systemPrompt.append ?? "", "call `t3_background_wait`");
-    assert.notInclude(systemPrompt.append ?? "", "## T3 Code devices");
+    assert.notInclude(systemPrompt.append ?? "", "## Aoki devices");
 
     const logged = ClaudeAdapter.loggedClaudeQueryOptions(options);
     assert.equal(logged.hasMcpServers, true);
@@ -1027,12 +1027,14 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
   });
 
   it.effect(
-    "sends append launch arguments after T3 instructions and merges --settings with user tools",
+    "sends append launch arguments after Aoki instructions and merges --settings with user tools",
     () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
-        const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-append-cwd-" });
-        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-home-" });
+        const cwd = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "aoki-claude-append-cwd-",
+        });
+        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-home-" });
         yield* fileSystem.writeFileString(NodePath.join(cwd, "rules.md"), "File sentinel\n");
         yield* fileSystem.makeDirectory(NodePath.join(home, ".claude"));
         yield* fileSystem.writeFileString(
@@ -1119,7 +1121,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
   ] as const)("fails before opening Claude for %s", ([launchArgs, expectedMessage]) =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-bad-arg-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-bad-arg-" });
       const h = yield* makeClaudeHarness({
         settings: { ...DEFAULT_CLAUDE_SETTINGS, launchArgs },
         runtimePolicy: { cwd },
@@ -1140,7 +1142,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
     () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
-        const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-gate-cwd-" });
+        const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-gate-cwd-" });
         const log: Array<string> = [];
         const h = yield* makeClaudeHarness({
           runtimePolicy: { cwd },
@@ -1248,7 +1250,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
           ...ClaudeAdapter.makeClaudeQueryOptions({
             modelSelection: CLAUDE_TEST_MODEL_SELECTION,
             nativeThreadId: "native-thread-claude-mcp-channel",
-            title: "Existing T3 title",
+            title: "Existing Aoki title",
             resume: false,
             cwd: null,
             environment: { PATH: "/usr/bin" },
@@ -1265,7 +1267,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       });
       assert.deepInclude(
         controlRequests.find((r) => Reflect.get(r, "subtype") === "initialize"),
-        { title: "Existing T3 title" },
+        { title: "Existing Aoki title" },
       );
       const spawned = encodeJsonString(spawns);
       assert.notInclude(spawned, "--title");
@@ -1299,7 +1301,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       expectedSessionId: "native-session-identity",
     },
     {
-      name: "resumes an imported native session on its first T3 turn",
+      name: "resumes an imported native session on its first Aoki turn",
       ordinal: 1,
       nativeThreadHasTurns: false,
       imported: "imported-native-session",
@@ -1313,7 +1315,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const idAllocator = yield* IdAllocator.IdAllocatorV2;
-        const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-id-" });
+        const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-id-" });
         if (imported !== undefined) {
           // An unreadable copy in another project must not hide the readable one.
           yield* fileSystem.makeDirectory(
@@ -1374,7 +1376,9 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-empty-" });
+        const configDir = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "aoki-claude-empty-",
+        });
         const projectDir = path.join(configDir, "projects", "-workspace");
         yield* fileSystem.makeDirectory(projectDir, { recursive: true });
         yield* fileSystem.writeFileString(
@@ -1423,7 +1427,7 @@ describe("ClaudeAdapter query policy, launch args, MCP config & redaction", () =
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const configDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "t3-claude-other-home-",
+          prefix: "aoki-claude-other-home-",
         });
         const h = yield* makeClaudeHarness({
           environment: { CLAUDE_CONFIG_DIR: configDir },
@@ -1874,8 +1878,8 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-remote-" });
-      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-remote-cwd-" });
+      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-remote-" });
+      const cwd = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-remote-cwd-" });
       const remoteFile = path.join(home, "remote-settings.json");
       const openWith = (launchArgs = "") =>
         Effect.scoped(
@@ -2088,7 +2092,7 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const home = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "t3-claude-policy-home-",
+          prefix: "aoki-claude-policy-home-",
         });
         yield* fileSystem.makeDirectory(path.join(home, "profile"));
         yield* fileSystem.writeFileString(
@@ -2113,7 +2117,9 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
         assert.deepEqual(calls[0]?.settingSources, ["project", "local"]);
 
         // Missing custom settings is benign; unreadable dir, malformed JSON, or transient resolver failure downgrades only that turn.
-        const failHome = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-pfail-" });
+        const failHome = yield* fileSystem.makeTempDirectoryScoped({
+          prefix: "aoki-claude-pfail-",
+        });
         const settingsFile = path.join(failHome, "settings.json");
         const openFailHome = Effect.scoped(
           Effect.gen(function* () {
@@ -2162,7 +2168,7 @@ describe("ClaudeAdapter approvals, permissions, settings restrictions & plan mod
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-chrome-" });
+        const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-chrome-" });
         const cwd = path.join(home, "project");
         yield* fileSystem.makeDirectory(path.join(cwd, ".claude"), { recursive: true });
         yield* fileSystem.writeFileString(
@@ -2518,7 +2524,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const claudeHome = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "t3-claude-skills-",
+          prefix: "aoki-claude-skills-",
         });
         yield* fileSystem.makeDirectory(path.join(claudeHome, "skills", "implement"), {
           recursive: true,
@@ -2872,7 +2878,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
   it.effect("forks a session from its original directory after the workspace root changes", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-root-" });
+      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-root-" });
       const sourceCursor = "aaaaaaaa-0000-4000-8000-000000000002";
       const projectDir = NodePath.join(configDir, "projects", "-old-workspace");
       yield* fileSystem.makeDirectory(projectDir, { recursive: true });
@@ -3173,7 +3179,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const configDir = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "t3-claude-bg-cmp-",
+          prefix: "aoki-claude-bg-cmp-",
         });
         const sourceSessionId = "22222222-2222-4222-8222-222222222222";
         const projectDir = NodePath.join(configDir, "projects", "-workspace");
@@ -3565,7 +3571,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const configDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "t3-claude-bg-cmp-task-",
+        prefix: "aoki-claude-bg-cmp-task-",
       });
       const sourceSessionId = "33333333-3333-4333-8333-333333333333";
       const projectDir = NodePath.join(configDir, "projects", "-workspace");
@@ -3687,7 +3693,7 @@ describe("ClaudeAdapter attachments, native fork & background compaction", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const configDir = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "t3-claude-bg-cmp-notified-",
+        prefix: "aoki-claude-bg-cmp-notified-",
       });
       const sourceSessionId = "44444444-4444-4444-8444-444444444444";
       const projectDir = NodePath.join(configDir, "projects", "-workspace");
@@ -3828,7 +3834,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const homePath = yield* fs.makeTempDirectoryScoped({ prefix: "t3-claude-skill-dispatch-" });
+      const homePath = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-claude-skill-dispatch-" });
       for (const [name, userOnly] of [
         ["interrogate", true],
         ["implement", true],
@@ -3873,7 +3879,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const homePath = yield* fs.makeTempDirectoryScoped({ prefix: "t3-claude-skill-steer-" });
+        const homePath = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-claude-skill-steer-" });
         for (const name of ["full-send", "review"]) {
           const dir = path.join(homePath, "skills", name);
           yield* fs.makeDirectory(dir, { recursive: true });
@@ -4435,7 +4441,7 @@ describe("ClaudeAdapter skills, steering & model/selection updates", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-stale-" });
+      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-stale-" });
       const projectDir = path.join(configDir, "projects", "-workspace");
       yield* fileSystem.makeDirectory(projectDir, { recursive: true });
       const h = yield* makeClaudeHarness({ environment: { CLAUDE_CONFIG_DIR: configDir } });
@@ -5180,7 +5186,7 @@ describe("ClaudeAdapter MCP apps, startup status & elicitations", () => {
         }).pipe(Effect.provide(layerAdapterTest)),
     );
 
-    it.effect("shows T3 Code's own recorded approval without server name and asks every time", () =>
+    it.effect("shows Aoki's own recorded approval without server name and asks every time", () =>
       Effect.gen(function* () {
         const h = yield* makeClaudeHarness();
         yield* h.startTurn("Push branch.");
@@ -5216,7 +5222,7 @@ describe("ClaudeAdapter MCP apps, startup status & elicitations", () => {
         });
         assert.notProperty(card1.turnItem, "appName");
 
-        // Even if a client answers acceptForSession, T3 Code asks again next time.
+        // Even if a client answers acceptForSession, Aoki asks again next time.
         yield* h.runtime.respondToRuntimeRequest({
           requestId: req1.id,
           decision: "acceptForSession",
@@ -5241,14 +5247,14 @@ describe("ClaudeAdapter MCP apps, startup status & elicitations", () => {
 
         // Unregistered server or unrecorded t3-code prompt shows server name without pushHooks.
         const foreign = yield* h.claude
-          .requestElicitation({ ...own, serverName: "deploys", displayName: "T3 Code" })
+          .requestElicitation({ ...own, serverName: "deploys", displayName: "Aoki" })
           .pipe(Effect.forkScoped);
         const req3 = yield* h.harness.awaitRequest((r) => r.id !== req1.id && r.id !== req2.id);
         const card3 = yield* h.harness.awaitEventOf(
           "turn_item.updated",
-          (e) => e.turnItem.type === "approval_request" && e.turnItem.appName === "T3 Code",
+          (e) => e.turnItem.type === "approval_request" && e.turnItem.appName === "Aoki",
         );
-        assert.deepInclude(card3.turnItem, { prompt: message, appName: "T3 Code" });
+        assert.deepInclude(card3.turnItem, { prompt: message, appName: "Aoki" });
         assert.notProperty(card3.turnItem, "pushHooks");
         yield* h.runtime.respondToRuntimeRequest({ requestId: req3.id, decision: "decline" });
         yield* Fiber.join(foreign);
@@ -6232,8 +6238,8 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-compact-" });
-      const project = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-compact-" });
+      const home = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-compact-" });
+      const project = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-compact-" });
       if ("userSettings" in row && row.userSettings !== undefined) {
         yield* fileSystem.writeFileString(path.join(home, "settings.json"), row.userSettings);
       }
@@ -6706,7 +6712,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const configDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-claude-tasks-" });
+        const configDir = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-claude-tasks-" });
         const h = yield* makeClaudeHarness({
           environment: {
             CLAUDE_CONFIG_DIR: path.relative(CLAUDE_TEST_RUNTIME_POLICY.cwd ?? ".", configDir),
@@ -6911,7 +6917,7 @@ describe("ClaudeAdapter rollback", () => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-rb-" });
+        const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-rb-" });
         let allocations = 0;
         const h = yield* makeClaudeHarness({
           environment: { CLAUDE_CONFIG_DIR: configDir },
@@ -8517,7 +8523,7 @@ describe("ClaudeAdapter background tasks, wakes, ScheduleWakeup, Monitor, Stop &
 
   // regression: #17531 a mod holding a tool behind a focused pane fails the turn; passive pane keeps running
   it.effect.each([
-    { label: "fails a turn whose mod requests focus for a pane T3 cannot show", focus: true },
+    { label: "fails a turn whose mod requests focus for a pane Aoki cannot show", focus: true },
     { label: "keeps a turn running beside a passive mod pane", focus: false },
   ] as const)("$label", ({ focus }) =>
     Effect.gen(function* () {
@@ -9895,7 +9901,7 @@ describe("ClaudeAdapter subagents, workflows & native goals", () => {
   const makeWorkflowHarness = (options: ClaudeHarnessOptions = {}) =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
-      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-claude-wf-" });
+      const configDir = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-claude-wf-" });
       const transcriptDir = NodePath.join(configDir, "projects", "workflow");
       yield* fileSystem.makeDirectory(transcriptDir, { recursive: true });
       yield* fileSystem.writeFileString(

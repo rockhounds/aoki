@@ -1,7 +1,4 @@
-import {
-  detectPastedSecret,
-  secretRequestPrivacyNote,
-} from "@t3tools/client-runtime/secret-request";
+import { detectPastedSecret, secretRequestPrivacyNote } from "@aoki/client-runtime/secret-request";
 import { T, useGT, useMessages } from "gt-react";
 import {
   ChevronDownIcon,

@@ -22,9 +22,9 @@ import {
   type PullRequestThreadComment,
   type RuntimeMode,
   type ThreadPullRequestLink,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { describe, expect, it } from "@effect/vitest";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
 import * as Effect from "effect/Effect";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as FileSystem from "effect/FileSystem";
@@ -169,7 +169,7 @@ const NO_GUIDE: PullRequestReviewGuideResult = { guide: null, run: null, current
 const layerBaseSupport = WorkspaceFolders.layer.pipe(
   Layer.provideMerge(
     McpToolkitSupport.makeMcpTestBaseLayer({
-      prefix: "t3-mcp-prs-",
+      prefix: "aoki-mcp-prs-",
       name: "mcp-pull-requests",
       environmentDescriptor: {
         environmentId: EnvironmentId.make("environment-1"),
@@ -1405,7 +1405,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
     it.effect("opens a PR from a project folder that is a repository without a remote", () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-pr-root-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-pr-root-" });
         yield* fs.makeDirectory(`${root}/.git`);
         const opened: Array<string> = [];
         const harness = yield* makeHarness({
@@ -1696,7 +1696,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
 
       describe("in a thread whose adapter shows the request to the person", () => {
         const UNCONFIRMED =
-          "T3 Code has no approval from the person for this repository's push hooks. Nothing was pushed and no PR was opened. Call again to ask.";
+          "Aoki has no approval from the person for this repository's push hooks. Nothing was pushed and no PR was opened. Call again to ask.";
         const QUESTION =
           "Push tools and run this repository's hook file .husky/pre-push (contents digest-1)?";
         /** The thread's requests, kept for an adapter that passes on what the person answered. */

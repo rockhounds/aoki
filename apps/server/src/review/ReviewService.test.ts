@@ -5,8 +5,8 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as SqlClient from "effect/sql/SqlClient";
-import { EventId, ProjectId } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { EventId, ProjectId } from "@aoki/contracts";
+import * as HostProcess from "@aoki/shared/HostProcess";
 
 import * as ServerConfig from "../config.ts";
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
@@ -171,10 +171,14 @@ describe("ReviewService", () => {
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "t3-review-workspace-" });
-        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-review-base-" });
-        const previous = yield* fs.makeTempDirectoryScoped({ prefix: "t3-review-old-worktrees-" });
-        const outsideRoot = yield* fs.makeTempDirectoryScoped({ prefix: "t3-review-outside-" });
+        const workspaceRoot = yield* fs.makeTempDirectoryScoped({
+          prefix: "aoki-review-workspace-",
+        });
+        const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-review-base-" });
+        const previous = yield* fs.makeTempDirectoryScoped({
+          prefix: "aoki-review-old-worktrees-",
+        });
+        const outsideRoot = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-review-outside-" });
 
         const result = yield* Effect.gen(function* () {
           const review = yield* ReviewService.ReviewService;
@@ -289,7 +293,9 @@ describe("ReviewService", () => {
       const workspaceRoot = yield* fs.makeTempDirectoryScoped({ prefix: "t3-review-workspace-" });
       const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-review-base-" });
       const project = yield* fs.makeTempDirectoryScoped({ prefix: "t3-review-project-" });
-      const worktreesParent = yield* fs.makeTempDirectoryScoped({ prefix: "t3-review-worktrees-" });
+      const worktreesParent = yield* fs.makeTempDirectoryScoped({
+        prefix: "aoki-review-worktrees-",
+      });
       const bound = `${worktreesParent}/bound`;
       const deleted = `${worktreesParent}/deleted`;
       const unbound = yield* fs.makeTempDirectoryScoped({ prefix: "t3-review-unbound-" });

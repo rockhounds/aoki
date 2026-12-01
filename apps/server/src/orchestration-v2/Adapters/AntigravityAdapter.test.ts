@@ -18,9 +18,9 @@ import {
   RunId,
   type RuntimeMode,
   ThreadId,
-} from "@t3tools/contracts";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
-import { makeAcpAdapter, type AcpAdapterFlavor } from "@t3tools/provider-acp/server/adapter";
+} from "@aoki/contracts";
+import type * as AcpSessionRuntime from "@aoki/provider-acp/server/AcpSessionRuntime";
+import { makeAcpAdapter, type AcpAdapterFlavor } from "@aoki/provider-acp/server/adapter";
 import {
   acpRequestError,
   acpTransportError,
@@ -28,21 +28,21 @@ import {
   makeFakeAcpRuntime,
   type FakeAcpRuntimeController,
   type FakeAcpRuntimeOptions,
-} from "@t3tools/provider-acp/testing";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@t3tools/shared/nodeRuntime";
+} from "@aoki/provider-acp/testing";
+import * as IdAllocator from "@aoki/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@aoki/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@aoki/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@aoki/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@aoki/provider-core/server/ProviderHost";
+import * as AdapterHarness from "@aoki/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@aoki/shared/nodeRuntime";
 import {
   compactDynamicToolOutput,
   htmlRenderFromToolItem,
   previewRecordingIdFromToolItem,
   sentMessageFromToolItem,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
+} from "@aoki/shared/toolOutput";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -197,7 +197,7 @@ const tStep = (
   ...extra,
 });
 
-const makeAgyProfile = Effect.fn("makeAgyProfile")(function* (prefix = "t3-agy-") {
+const makeAgyProfile = Effect.fn("makeAgyProfile")(function* (prefix = "aoki-agy-") {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const dir = yield* fileSystem.makeTempDirectoryScoped({ prefix });
@@ -1128,8 +1128,8 @@ describe("AntigravityAdapter client file system", () => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const host = yield* ProviderHost.ProviderHost;
-      const workspace = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-ag-ws-" });
-      const outside = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-ag-out-" });
+      const workspace = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-ag-ws-" });
+      const outside = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-ag-out-" });
       const outsideFile = path.join(outside, "secret.txt");
       yield* fileSystem.writeFileString(outsideFile, "secret");
       const attachment = path.join(host.paths.attachmentsDir, "pasted.txt");
@@ -1200,8 +1200,8 @@ describe("AntigravityAdapter workspace changes", () => {
       });
       const documentPath = host.resolveAttachmentPath(document)!;
       yield* fileSystem.writeFileString(documentPath, "%PDF-1.7");
-      const workspaceA = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-ag-a-" });
-      const workspaceB = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-ag-b-" });
+      const workspaceA = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-ag-a-" });
+      const workspaceB = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-ag-b-" });
       yield* fileSystem.writeFileString(path.join(workspaceA, "a.txt"), "from a");
       yield* fileSystem.writeFileString(path.join(workspaceB, "b.txt"), "from b");
 
@@ -1274,7 +1274,7 @@ describe("AntigravityAdapter workspace changes", () => {
         folderWith("unrelated"),
       ]);
       const linkedFolder = path.join(
-        yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-ag-links-" }),
+        yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-ag-links-" }),
         "linked",
       );
       yield* fileSystem.symlink(linkTarget.folder, linkedFolder);
@@ -1341,10 +1341,10 @@ describe("AntigravityAdapter silent prompts", () => {
             yield* ctrl.emitSessionUpdate(
               normalizeAntigravitySessionUpdate({
                 sessionId: SESSION_ID,
-                update: u.msg("The README describes T3 Code."),
+                update: u.msg("The README describes Aoki."),
               }).update,
             );
-            yield* profile.appendStep(15, 3, "The README describes T3 Code.");
+            yield* profile.appendStep(15, 3, "The README describes Aoki.");
             yield* Deferred.succeed(replied, undefined);
             return yield* Effect.never;
           }),
@@ -1540,7 +1540,7 @@ describe("AntigravityAdapter html_render pages", () => {
   );
 
   it.effect(
-    "recovers T3 MCP tool results across omitted outputs, replays, errors, and turn boundaries",
+    "recovers Aoki MCP tool results across omitted outputs, replays, errors, and turn boundaries",
     () =>
       Effect.gen(function* () {
         const mcpSessions = yield* McpProviderSessions.McpProviderSessions;
@@ -2499,7 +2499,7 @@ describe("AntigravityAdapter work after the prompt ends", () => {
     // regression: #51206 agy left the steer's session/prompt open after its final reply
     it.effect("completes a steered turn whose steer prompt stays open", () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("t3-ag-open-steer-");
+        const profile = yield* makeAgyProfile("aoki-ag-open-steer-");
         yield* profile.appendStep(14, 3, "prompt 1");
         const agy = yield* openRunningCommand(
           { WaitMsBeforeAsync: 500 },
@@ -3082,7 +3082,7 @@ describe("AntigravityAdapter executed model", () => {
       const profile = yield* makeAgyProfile("t3-agy-model-");
       yield* profile.writeTranscript(SESSION_ID, [
         tStep(0, "USER_INPUT", undefined, { source: "USER_EXPLICIT" }),
-        tStep(1, "PLANNER_RESPONSE", "T3 READY", { source: "MODEL", model: "gemini-test-high" }),
+        tStep(1, "PLANNER_RESPONSE", "Aoki READY", { source: "MODEL", model: "gemini-test-high" }),
       ]);
       const agy = yield* openRunningCommand(
         {},
@@ -3207,9 +3207,9 @@ describe("AntigravityAdapter workspace change", () => {
   const openAfterMove = Effect.fn("openAfterMove")(function* (recordedCwd: "old" | "new") {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const profile = yield* makeAgyProfile("t3-agy-move-");
-    const checkout = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-agy-checkout-" });
-    const worktree = yield* fileSystem.makeTempDirectoryScoped({ prefix: "t3-agy-worktree-" });
+    const profile = yield* makeAgyProfile("aoki-agy-move-");
+    const checkout = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-agy-checkout-" });
+    const worktree = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aoki-agy-worktree-" });
     yield* fileSystem.writeFileString(
       path.join(profile.dir, "antigravity-acp", "conversations", `${NATIVE_SESSION_ID}.meta`),
       JSON.stringify({ cwd: recordedCwd === "old" ? checkout : worktree }),
@@ -3311,7 +3311,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     "completes a silent prompt after usage_update once the native log finishes and recycles the runtime",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("t3-agy-silent-");
+        const profile = yield* makeAgyProfile("aoki-agy-silent-");
         let pendingReply = true;
         const resumedSessions: Array<string> = [];
         const usageSent = yield* Deferred.make<void>();
@@ -3373,7 +3373,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     "detaches a running background command after reply end so queued turns run and its completion wakes",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("t3-agy-detach-");
+        const profile = yield* makeAgyProfile("aoki-agy-detach-");
         const turn2UsageSent = yield* Deferred.make<void>();
         const turn3UsageSent = yield* Deferred.make<void>();
         const agy = yield* openRunningCommand(
@@ -3499,7 +3499,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     "drops a finished detached command from pendingBackgroundTasks when its wake turn starts",
     () =>
       Effect.gen(function* () {
-        const profile = yield* makeAgyProfile("t3-agy-wake-roster-");
+        const profile = yield* makeAgyProfile("aoki-agy-wake-roster-");
         const agy = yield* openRunningCommand(
           { WaitMsBeforeAsync: 10000 },
           {
@@ -3545,7 +3545,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
   // regression: #56585 a detached command blocked on stdin must not hold a finished thread forever
   it.effect("stops awaiting a detached command that never reports again", () =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("t3-agy-silent-");
+      const profile = yield* makeAgyProfile("aoki-agy-silent-");
       const agy = yield* openRunningCommand(
         { WaitMsBeforeAsync: 10000 },
         {
@@ -3582,7 +3582,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
 
   it.effect("keeps an open prompt running when PLANNER_RESPONSE still has pending tool calls", () =>
     Effect.gen(function* () {
-      const profile = yield* makeAgyProfile("t3-agy-toolcall-");
+      const profile = yield* makeAgyProfile("aoki-agy-toolcall-");
       const agy = yield* openRunningCommand(
         { WaitMsBeforeAsync: 10000 },
         {
@@ -3661,7 +3661,7 @@ describe("AntigravityAdapter mid-turn restart recovery", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const profile = yield* makeAgyProfile("t3-agy-resume-");
+      const profile = yield* makeAgyProfile("aoki-agy-resume-");
       if (withDetachedSubagent)
         yield* profile.seedSubagent("child-1", { toolCallId: "call_child" });
       const ops: Array<"cancel" | "prompt"> = [];

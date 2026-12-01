@@ -69,7 +69,7 @@ export class ManagedEndpointReaper extends Context.Service<
       | Cloudflare.Queues.SendError
     >;
   }
->()("t3code-relay/environments/ManagedEndpointReaper") {}
+>()("aoki-relay/environments/ManagedEndpointReaper") {}
 
 function isExpiredManagedTunnel(input: {
   readonly tunnel: ManagedEndpointProvider.ManagedEndpointTunnel;

@@ -2,7 +2,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { ChildProcessSpawner } from "effect/process";
 import { describe, expect, it } from "@effect/vitest";
-import { ANTIGRAVITY_DEFAULT_MODEL, type ChatAttachment } from "@t3tools/contracts";
+import { ANTIGRAVITY_DEFAULT_MODEL, type ChatAttachment } from "@aoki/contracts";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -183,7 +183,7 @@ describe("Antigravity Auto", () => {
   );
 
   it.each(["auto", "auto-accept-edits"] as const)(
-    "runs only server-qualified T3 MCP calls unasked in %s",
+    "runs only server-qualified Aoki MCP calls unasked in %s",
     (runtimeMode) => {
       const policy = { runtimeMode, cwd: "/workspace" };
       const request = (
@@ -565,7 +565,7 @@ it.layer(NodeServices.layer)("buildAntigravityPrompt", (it) => {
   );
 
   // agy 1.6.0 rejects session/prompt with -32602 "total inline media exceeds 30MB limit" above
-  // 31,457,280 decoded bytes, and T3 Code then shows only "Provider turn failed."
+  // 31,457,280 decoded bytes, and Aoki then shows only "Provider turn failed."
   it.effect("never sends agy more than its 30 MiB of inline media in one prompt", () =>
     Effect.gen(function* () {
       const fixture = yield* makeAttachmentFixture();
@@ -656,7 +656,7 @@ describe("readAntigravityProfileMcpNames", () => {
         const mockAgentPath = yield* path.fromFileUrl(
           new URL("../../../scripts/acp-mock-agent.ts", import.meta.url),
         );
-        const logs = yield* fs.makeTempDirectoryScoped({ prefix: "t3-ag-profile-mcp-" });
+        const logs = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-ag-profile-mcp-" });
         const requestLog = path.join(logs, "requests.ndjson");
         const t3 = { name: "t3-code", command: "t3", args: [], env: [] };
         const echoes = { name: "echoes", command: "node", args: ["echoes.mjs"], env: [] };

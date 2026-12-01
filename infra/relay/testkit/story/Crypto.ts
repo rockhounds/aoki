@@ -1,18 +1,18 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Test key generation (Ed25519/P-256/RSA) needs Node crypto.
 import * as NodeCrypto from "node:crypto";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import { EnvironmentId, ThreadId } from "@aoki/contracts";
 import type {
   RelayAgentActivityState,
   RelayEnvironmentLinkScope,
   RelayManagedEndpointOrigin,
-} from "@t3tools/contracts/relay";
+} from "@aoki/contracts/relay";
 import {
   RELAY_ACTIVITY_PUBLISH_TYP,
   RELAY_HOST_REQUEST_TYP,
   RELAY_LINK_PROOF_TYP,
   RELAY_MANAGED_TUNNEL_RECOVERY_TYP,
   signRelayJwt,
-} from "@t3tools/shared/relayJwt";
+} from "@aoki/shared/relayJwt";
 import * as Effect from "effect/Effect";
 import * as Base64Url from "effect/encoding/Base64Url";
 
@@ -49,8 +49,8 @@ export const getTestKeys = (): CachedTestKeys => {
   const fcm = NodeCrypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
   const fcmPrivateKey = fcm.privateKey.export({ type: "pkcs8", format: "pem" }).toString();
   const fcmServiceAccountJson = JSON.stringify({
-    project_id: "t3code-test-project",
-    client_email: "fcm@t3code-test-project.iam.gserviceaccount.com",
+    project_id: "aoki-test-project",
+    client_email: "fcm@aoki-test-project.iam.gserviceaccount.com",
     private_key: fcmPrivateKey,
     token_uri: "https://oauth2.googleapis.com/token",
   });
