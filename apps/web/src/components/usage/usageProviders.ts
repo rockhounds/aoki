@@ -1,7 +1,8 @@
-import type { UsageProviderKind } from "@t3tools/contracts";
+import type { UsageProviderKind } from "@aoki/contracts";
 
-import { PROVIDER_DISPLAY_NAMES, ProviderDriverKind } from "@t3tools/contracts";
+import { PROVIDER_DISPLAY_NAMES, ProviderDriverKind } from "@aoki/contracts";
 
+import { AOKI_USAGE_PROVIDERS } from "./aokiUsageProviders";
 import type { UsageMetric } from "./usageShortcuts";
 
 type UsageProviderPresentation = {
@@ -51,6 +52,7 @@ export const PROVIDER_PRESENTATION = {
     color: "#0866ff",
     driverKind: ProviderDriverKind.make("muse"),
   },
+  ...AOKI_USAGE_PROVIDERS,
 } satisfies Record<UsageProviderKind, UsageProviderPresentation>;
 
 export const PROVIDER_ORDER = Object.keys(PROVIDER_PRESENTATION) as UsageProviderKind[];

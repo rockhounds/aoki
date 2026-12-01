@@ -10,9 +10,9 @@ import { assert, describe, it } from "@effect/vitest";
 import { vi } from "vite-plus/test";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
-import { mergeUsage } from "@t3tools/shared/usageMerge";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { SpawnExecutableResolution } from "@aoki/shared/shell";
+import { mergeUsage } from "@aoki/shared/usageMerge";
 import {
   EnvironmentId,
   ProviderDriverKind,
@@ -23,7 +23,7 @@ import {
   type UsageSource,
   type UsageSummary,
   type UsageSummaryInput,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import * as Duration from "effect/Duration";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -45,16 +45,16 @@ import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as Sqlite from "../persistence/Sqlite.ts";
 import * as CodexUsageHistory from "./CodexUsageHistory.ts";
-import * as CursorAccountReader from "@t3tools/provider-cursor/server/CursorAccountReader";
-import * as CursorUsageAccounts from "@t3tools/provider-cursor/server/CursorUsageAccounts";
+import * as CursorAccountReader from "@aoki/provider-cursor/server/CursorAccountReader";
+import * as CursorUsageAccounts from "@aoki/provider-cursor/server/CursorUsageAccounts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as AntigravityUsage from "../provider/Drivers/AntigravityUsage.ts";
 import * as ProviderHostLive from "../provider/ProviderHostLive.ts";
-import { totalTokens, type UsageRecord } from "@t3tools/provider-core/server/usage";
+import { totalTokens, type UsageRecord } from "@aoki/provider-core/server/usage";
 import * as UsageService from "./UsageService.ts";
 import * as MuseSdk from "../../../../packages/provider-muse/src/server/sdk.ts";
-import { MuseUsageHome } from "@t3tools/provider-muse/server";
+import { MuseUsageHome } from "@aoki/provider-muse/server";
 import { SCAN_CACHE_FILE_NAME } from "./usageScanCache.ts";
 
 vi.mock("node:fs/promises", { spy: true });
@@ -478,6 +478,76 @@ describe("Codex usage history", () => {
 });
 
 describe("UsageService", () => {
+  it.effect("reports Factory Droid's saved session tokens once across provider instances", () =>
+    Effect.gen(function* () {
+      const { settings, home } = yield* setup;
+      const factoryHome = NodePath.join(home, "factory");
+      const workspace = NodePath.join(factoryHome, "sessions", "workspace");
+      const file = NodePath.join(workspace, "session.settings.json");
+      const savedAt = DateTime.toEpochMillis(DateTime.makeUnsafe("2026-08-01T10:00:00Z")) / 1000;
+      yield* Effect.promise(async () => {
+        await NodeFSP.mkdir(workspace, { recursive: true });
+        await NodeFSP.writeFile(
+          file,
+          JSON.stringify({
+            model: "last-selected-model",
+            tokenUsage: {
+              inputTokens: 81,
+              outputTokens: 29,
+              cacheCreationTokens: 40,
+              cacheReadTokens: 50,
+              thinkingTokens: 7,
+              factoryCredits: 101,
+            },
+            lastCallTokenUsage: { inputTokens: 999 },
+            inclusiveTokenUsage: { inputTokens: 999 },
+          }),
+        );
+        await NodeFSP.utimes(file, savedAt, savedAt);
+      });
+      const instance = {
+        driver: ProviderDriverKind.make("acpRegistry"),
+        config: { agentId: "factory-droid" },
+        environment: [{ name: "FACTORY_DIR", value: factoryHome, sensitive: false }],
+      };
+      const service = yield* UsageService.make.pipe(
+        Effect.provide(
+          layerService({
+            prefix: "factory-droid-usage",
+            home,
+            settings: {
+              providerInstances: {
+                ...settings.providerInstances,
+                [ProviderInstanceId.make("droid")]: instance,
+                [ProviderInstanceId.make("other-droid")]: instance,
+              },
+            },
+          }),
+        ),
+      );
+      const summary = yield* service.readSummary(WINDOW);
+      assert.deepEqual(
+        summary.buckets
+          .filter((bucket) => bucket.provider === "factoryDroid")
+          .map(({ day, totals, sessions, costSource }) => ({ day, totals, sessions, costSource })),
+        [
+          {
+            day: "2026-08-01",
+            totals: {
+              uncachedInputTokens: 81,
+              outputTokens: 29,
+              cacheCreationTokens: 40,
+              cachedInputTokens: 50,
+              reasoningTokens: 7,
+            },
+            sessions: 1,
+            costSource: "unpriced",
+          },
+        ],
+      );
+    }),
+  );
+
   it.effect("counts compressed Codex rollouts across refresh, rewrites, and cache restarts", () =>
     Effect.gen(function* () {
       const { home, settings } = yield* setup;
@@ -2554,7 +2624,7 @@ describe("UsageService", () => {
       );
 
       let orphanedAt: number | undefined;
-      // oxlint-disable-next-line t3code/no-polling-loop-in-tests -- Fixed-count scheduler interruption matrix; each iteration exercises a different interruption point.
+      // oxlint-disable-next-line aoki/no-polling-loop-in-tests -- Fixed-count scheduler interruption matrix; each iteration exercises a different interruption point.
       for (let interruptAt = 1; interruptAt <= 31; interruptAt += 1) {
         const tasks: Array<() => void> = [];
         const dispatcher: Scheduler.SchedulerDispatcher = {
