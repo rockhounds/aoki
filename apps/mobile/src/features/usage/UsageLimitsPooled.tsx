@@ -239,7 +239,9 @@ function PoolWindowRow({
               {label ?? pool.label}
             </Text>
           ) : null)}
-        <Text className="text-base font-aoki-medium tabular-nums text-foreground">{quotaLabel}</Text>
+        <Text className="text-base font-aoki-medium tabular-nums text-foreground">
+          {quotaLabel}
+        </Text>
         {single ? (
           <SymbolView
             name="chevron.right"
@@ -604,7 +606,7 @@ export function UsageLimitsSection({
       {pools.map((pool) => {
         const windows = displayLimitWindows(pool);
         const single = pool.accounts.length === 1 ? pool.accounts[0] : undefined;
-        const provider = providerClients.get(pool.driver)?.label ?? pool.driver;
+        const provider = pool.agent?.name ?? providerClients.get(pool.driver)?.label ?? pool.driver;
         const account = single && accountName(single, m);
         const count = single?.limits.resetCredits?.availableCount ?? 0;
         const credits =
@@ -616,7 +618,7 @@ export function UsageLimitsSection({
           .join(", ");
         const heading = (
           <View className="min-w-0 grow shrink flex-row items-center gap-2">
-            <ProviderIcon provider={pool.driver} size={20} />
+            <ProviderIcon provider={pool.driver} iconUrl={pool.agent?.iconUrl} size={20} />
             <View className="min-w-0 flex-1">
               <Text className="text-base font-aoki-medium text-foreground">{provider}</Text>
               {account && account !== provider ? (
@@ -628,7 +630,9 @@ export function UsageLimitsSection({
             {count > 0 ? (
               <View className="flex-row items-center gap-1" accessible accessibilityLabel={credits}>
                 <SymbolView name="ticket" size={13} tintColorClassName="accent-icon" />
-                <Text className="text-sm font-aoki-medium tabular-nums text-foreground">{count}</Text>
+                <Text className="text-sm font-aoki-medium tabular-nums text-foreground">
+                  {count}
+                </Text>
               </View>
             ) : null}
           </View>
@@ -641,7 +645,7 @@ export function UsageLimitsSection({
         const inlineHeading = rows.length === 1 && rows[0]?.details?.label === null;
         return (
           <View
-            key={pool.driver}
+            key={pool.key}
             className="gap-4 rounded-[24px] border-continuous bg-grouped-card p-4"
           >
             {inlineHeading ? null : heading}
@@ -666,7 +670,7 @@ export function UsageLimitsSection({
       })}
       {externalLinks.map((link) => (
         <View
-          key={`${link.driver}:${link.url}`}
+          key={`${link.driver}:${link.agent ?? ""}:${link.url}`}
           className="gap-3 rounded-xl border border-border-subtle p-4"
         >
           <Text className="text-base font-aoki-medium text-foreground">{link.label}</Text>
@@ -740,7 +744,7 @@ export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
   const accounts = collectLimitAccounts(selected);
   const account = accounts.find((candidate) => candidate.key === accountKey);
   const pool = collectLimitPools(accounts, now)
-    .find((candidate) => candidate.driver === account?.driver)
+    .find((candidate) => candidate.accounts.some(({ key }) => key === accountKey))
     ?.windows.find((candidate) => candidate.id === windowId && candidate.kind === windowKind);
   const window = pool?.members.find((member) => member.account.key === accountKey)?.window;
   const evenPace = window ? paceRemainingPercent(window, now) : null;

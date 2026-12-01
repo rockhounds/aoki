@@ -1,7 +1,4 @@
-import {
-  AcpRegistryDriver,
-  type AcpRegistryDriverEnv,
-} from "@t3tools/provider-acp-registry/server";
+import { AcpRegistryDriver, type AcpRegistryDriverEnv } from "@aoki/provider-acp-registry/server";
 import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
 import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
 import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
@@ -10,10 +7,7 @@ import { FxDriver, type FxDriverEnv } from "@aoki/provider-fx/server";
 import { OpenCodeDriver, type OpenCodeDriverEnv } from "@aoki/provider-opencode/server";
 import { MuseDriver, type MuseDriverEnv } from "@aoki/provider-muse/server";
 import { PiDriver, type PiDriverEnv } from "@aoki/provider-pi/server";
-import type {
-  AnyProviderDriver,
-  ProviderUsageReaderEnv,
-} from "@t3tools/provider-core/server/driver";
+import type { AnyProviderDriver, ProviderUsageReaderEnv } from "@aoki/provider-core/server/driver";
 import { KiroDriver, type KiroDriverEnv } from "@aoki/provider-kiro/server";
 
 export type BuiltInDriversEnv =
@@ -48,7 +42,8 @@ export type BuiltInUsageReadersEnv =
   | ProviderUsageReaderEnv<typeof AntigravityDriver>
   | ProviderUsageReaderEnv<typeof CursorDriver>
   | ProviderUsageReaderEnv<typeof PiDriver>
-  | ProviderUsageReaderEnv<typeof MuseDriver>;
+  | ProviderUsageReaderEnv<typeof MuseDriver>
+  | ProviderUsageReaderEnv<typeof AcpRegistryDriver>;
 
 /** Order matters: aggregation keeps the first duplicate record. */
 export const BUILT_IN_USAGE_DRIVERS: ReadonlyArray<
@@ -61,4 +56,5 @@ export const BUILT_IN_USAGE_DRIVERS: ReadonlyArray<
   MuseDriver,
   AntigravityDriver,
   CursorDriver,
+  AcpRegistryDriver,
 ];
