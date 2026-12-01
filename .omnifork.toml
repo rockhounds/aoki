@@ -1,0 +1,128 @@
+# SPDX-FileCopyrightText: 2026 Aoki contributors
+# SPDX-License-Identifier: MIT
+
+untouched = [
+  ".repos/**",
+  "TRADEMARK.md",
+  "LICENSE",
+  "LICENSE.aoki",
+  "NOTICE",
+  "scripts/aoki/sync-log.jsonl",
+  "scripts/aoki/upstream.json",
+]
+
+generated = ["apps/*/src/i18n/translations/*.json", "pnpm-lock.yaml"]
+
+additive_json = ["apps/server/src/provider/agentContextBudget.json"]
+
+keep = [
+  "T3 Connect",
+  "T3 Tools",
+  "app.t3.codes",
+  "t3.codes",
+  "github.com/pingdotgg/t3code",
+  "pingdotgg/t3code",
+  "based on T3 Code",
+  "Based on T3 Code",
+  "t3-thread://",
+  "T3-Mode-Limit",
+  "T3_ACP_",
+  "_t3/",
+  "com.t3tools.nitrotrial",
+  "com.t3tools.preview",
+]
+
+[[rules]]
+from = "@t3tools/"
+to = "@aoki/"
+prefix = true
+
+# Reverse-DNS IDs rename as a whole; word by word, `com -> io` would also hit prose.
+[[rules]]
+from = "com.t3tools."
+to = "io.github.rockhounds."
+prefix = true
+
+[[rules]]
+from = "oxlint-plugin-t3code"
+to = "oxlint-plugin-aoki"
+
+[[rules]]
+from = "T3CODE_"
+to = "AOKI_"
+prefix = true
+
+[[rules]]
+from = "t3code://"
+to = "aoki://"
+
+[[rules]]
+from = "t3.json"
+to = "aoki.json"
+
+[[rules]]
+from = ".t3-"
+to = ".aoki-"
+prefix = true
+
+[[rules]]
+from = "~/.t3"
+to = "~/.aoki"
+prefix = true
+
+[[rules]]
+from = "`t3 "
+to = "`aoki "
+prefix = true
+
+[[rules]]
+from = "`t3`"
+to = "`aoki`"
+
+[[rules]]
+from = "\"t3code-"
+to = "\"aoki-"
+prefix = true
+
+[[rules]]
+from = "font-t3-"
+to = "font-aoki-"
+prefix = true
+
+[[rules]]
+from = "t3code.service"
+to = "aoki.service"
+
+[[rules]]
+from = "t3@"
+to = "aoki@"
+prefix = true
+
+[[rules]]
+from = "/.t3"
+to = "/.aoki"
+
+[[rules]]
+from = "\".t3\""
+to = "\".aoki\""
+
+[[rules]]
+from = "prefix: \"t3-"
+to = "prefix: \"aoki-"
+prefix = true
+
+[[rules]]
+from = "t3/"
+to = "aoki/"
+prefix = true
+zones = ["service_tag"]
+
+# Installer prose next to the renamed AOKI_HOME variable.
+[[rules]]
+from = "T3 home directory"
+to = "Aoki home directory"
+
+# Example checkout paths in user docs.
+[[rules]]
+from = "projects/t3code/"
+to = "projects/aoki/"
