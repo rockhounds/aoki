@@ -35,15 +35,19 @@ it.effect("a policy with telemetry off stops relay tracing to T3 Connect", () =>
 );
 
 it("reports the server's relay tracing policy to clients", () => {
-  assert.isTrue(allowedFor({}, undefined));
-  assert.isFalse(allowedFor({ AOKI_TELEMETRY_ENABLED: "false" }, undefined));
-  assert.isFalse(allowedFor({ CI: "true" }, undefined));
-  assert.isTrue(allowedFor({ CI: "true", AOKI_TELEMETRY_ENABLED: "true" }, undefined));
-  assert.isFalse(allowedFor({}, undefined, "off"));
-  assert.isFalse(allowedFor({ AOKI_DESKTOP_SHELL_DISCOVERY_PENDING: "1" }, undefined, "full"));
+  const host = { AOKI_TELEMETRY_HOST: "http://localhost" };
+  assert.isFalse(allowedFor({}, undefined));
+  assert.isTrue(allowedFor(host, undefined));
+  assert.isFalse(allowedFor({ ...host, AOKI_TELEMETRY_ENABLED: "false" }, undefined));
+  assert.isFalse(allowedFor({ ...host, CI: "true" }, undefined));
+  assert.isTrue(allowedFor({ ...host, CI: "true", AOKI_TELEMETRY_ENABLED: "true" }, undefined));
+  assert.isFalse(allowedFor(host, undefined, "off"));
+  assert.isFalse(
+    allowedFor({ ...host, AOKI_DESKTOP_SHELL_DISCOVERY_PENDING: "1" }, undefined, "full"),
+  );
   assert.isFalse(
     allowedFor(
-      { AOKI_TELEMETRY_ENABLED: "true" },
+      { ...host, AOKI_TELEMETRY_ENABLED: "true" },
       { organization: "Example Corp", lockedSettings: [], limits: { telemetry: false } },
     ),
   );

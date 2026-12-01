@@ -350,7 +350,7 @@ const isCiEnvironment = (env: Readonly<Record<string, string | undefined>>) =>
 
 /**
  * The tier a host runs at and what locks it. Precedence: managed policy, `DO_NOT_TRACK`,
- * `AOKI_TELEMETRY_ENABLED=false`, `AOKI_TELEMETRY_TIER`, `AOKI_TELEMETRY_ENABLED=true`,
+ * `AOKI_TELEMETRY_ENABLED=false`, a missing `AOKI_TELEMETRY_HOST`, `AOKI_TELEMETRY_TIER`, `AOKI_TELEMETRY_ENABLED=true`,
  * CI detection, then the saved choice. An opt-out always wins over an opt-in.
  */
 export function resolveTelemetryStatus(input: {
@@ -379,14 +379,13 @@ export function resolveTelemetryStatus(input: {
   if (AOKI_TRUE.includes(read("DO_NOT_TRACK"))) return locked("off", "DO_NOT_TRACK");
   const enabled = read("AOKI_TELEMETRY_ENABLED");
   if (AOKI_FALSE.includes(enabled)) return locked("off", "AOKI_TELEMETRY_ENABLED");
+  // Aoki ships no telemetry server, so an opt-in has nowhere to go until an operator names one.
+  if (read("AOKI_TELEMETRY_HOST") === "") return locked("off", "AOKI_TELEMETRY_HOST");
   const tier = read("AOKI_TELEMETRY_TIER");
   // A value we cannot read may be an opt-out, so it never turns telemetry on.
   if (tier !== "") return locked(isTelemetryTier(tier) ? tier : "off", "AOKI_TELEMETRY_TIER");
   if (AOKI_TRUE.includes(enabled)) {
-    return locked(
-      configuredTier === "off" ? "minimal" : configuredTier,
-      "AOKI_TELEMETRY_ENABLED",
-    );
+    return locked(configuredTier === "off" ? "minimal" : configuredTier, "AOKI_TELEMETRY_ENABLED");
   }
   if (isCiEnvironment(input.env)) return locked("off", "CI");
   return { effectiveTier: configuredTier, configuredTier };
@@ -400,8 +399,12 @@ export const isRelayTracingEnabled = (
   Config.all(sdkFlags).pipe(
     Effect.map(
       ({ t3, spec }) =>
-        resolveTelemetryStatus({ env, ...telemetry }).effectiveTier !== "off" &&
-        !(t3.value ?? spec.value ?? false),
+        // Callers without a saved level only ask about the environment and policy.
+        resolveTelemetryStatus({
+          env,
+          ...telemetry,
+          configuredTier: telemetry?.configuredTier ?? "minimal",
+        }).effectiveTier !== "off" && !(t3.value ?? spec.value ?? false),
     ),
     Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnvRecord(env))),
     Effect.orDie,

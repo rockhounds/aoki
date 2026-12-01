@@ -101,6 +101,7 @@ const WSL_FORWARDED_ENV_NAMES = [
   "ANTHROPIC_API_KEY",
   "AOKI_TELEMETRY_ENABLED",
   "AOKI_TELEMETRY_TIER",
+  "AOKI_TELEMETRY_HOST",
   "DO_NOT_TRACK",
   "AOKI_FEATURE_FLAGS",
   // Otherwise the WSL server keeps exporting to endpoints from the bootstrap.

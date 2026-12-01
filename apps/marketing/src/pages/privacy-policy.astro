@@ -82,8 +82,9 @@ const sections = [
               headline.
             </li>
             <li>
-              <strong>Product usage data.</strong> T3 Code has three telemetry levels. At the
-              default level, Minimal, it sends us pseudonymous usage events. Examples include which
+              <strong>Product usage data.</strong> Aoki sends none unless an operator configures a
+              telemetry server, and the data goes only to that server. There are three levels, and
+              the default is Off. At Minimal it receives pseudonymous usage events. Examples include which
               provider and catalog model a turn used, whether it succeeded, its duration and token
               counts, tool and feature usage, your app version and operating system. Events include
               a timestamp and an event ID. Minimal sends a model name when T3 Code’s catalog has it,
@@ -98,7 +99,7 @@ const sections = [
               a count of provider processes that stop during a turn, a count of desktop window and
               server crashes, the result of a server update, and error reports with an error type
               and T3 Code source locations but no error message. Usage events do not include
-              repository names, prompts, responses or file contents. Our ingest service sees your IP
+              repository names, prompts, responses or file contents. The configured server sees your IP
               address to limit abuse. It does not store your IP address, location or user agent with
               usage events from the new endpoint. We use usage data to improve T3 Code. See “Product
               Usage Data” under Your Choices below.
@@ -404,6 +405,10 @@ const sections = [
           </p>
 
           <h3>Product Usage Data</h3>
+          <p>
+            Aoki has no telemetry server of its own. The level is locked to Off unless an operator
+            configures one with{" "}<code>AOKI_TELEMETRY_HOST</code>.
+          </p>
           <p>
             Choose <strong>Off</strong>, <strong>Minimal</strong>, or <strong>Full</strong> under
             {" "}<strong>Settings → General → Privacy &amp; telemetry</strong>{" "}in the web and

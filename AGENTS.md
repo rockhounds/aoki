@@ -1,12 +1,14 @@
 # Aoki
 
+Aoki is a tracking fork of [T3 Code](https://github.com/pingdotgg/t3code). Use **Aoki** for this project and **T3 Code** for upstream. Read [AOKI.md](AOKI.md) for fork conventions, including using jj for history changes. Sync with upstream only through `jj sync`, which uses our omnifork tool to carry Aoki's changes; follow the [sync-upstream skill](.agents/skills/sync-upstream/SKILL.md). Aoki is the canary project for omnifork: a sync is not finished until its retro has improved omnifork, and every hand edit after the sync is a gap to close there.
+
 Aoki is a minimal GUI for coding agents. A Node WebSocket server connects web, desktop, and mobile clients to provider CLIs and SDKs.
 
 You can think of Aoki as an open source "bring-your-own-subscription" alternative to apps like Claude Desktop, Codex App, Cursor Glass and Conductor.
 
 ## What makes Aoki special?
 
-We have over 500,000 users who love Aoki. It's important we maintain the things they love as we continue to iterate on the product. Here's a brief list of the things we can never compromise on.
+Upstream T3 Code serves over 500,000 users. Aoki aims to preserve the qualities those users value. Here's a brief list of the things we can never compromise on.
 
 ### 1. Open at the core
 
@@ -18,19 +20,24 @@ Lots of apps have gotten bogged down with bad tech decisions and "slop". We have
 
 ### 3. Remote ready
 
-The architecture of Aoki's websocket layer (`t3`) enables a lot of awesome remote features. These have become core to the product. Whether users are connecting directly over their local network, using Tailscale, or leaning in fully with T3 Connect (our tunnel solution, also in this repo), we need to make sure new features are properly supported.
+The architecture of Aoki's websocket layer (`aoki`) enables a lot of awesome remote features. These have become core to the product. Whether users are connecting directly over their local network, using Tailscale, or leaning in fully with T3 Connect (upstream's opt-in tunnel solution, also in this repo), we need to make sure new features are properly supported.
 
 ### 4. Multi-surface
 
 Aoki has 3 key app surfaces: **web**, **desktop**, and **mobile**.
 
-**Web** is kind of two surfaces, as we have the public facing "app.t3.codes" as well as locally hosting the web app through the `t3` command. Both need to be supported by all new features where reasonable.
+**Web** is kind of two surfaces, as upstream hosts "app.t3.codes" and Aoki hosts the web app through the `aoki` command. Both need to be supported by all new features where reasonable.
 
 **Desktop** is the main surface most users install first. It's a full Electron app that bundles the server runner as well. The desktop app can also be used as the host server, allowing remote connections from app.t3.codes or the mobile app.
 
-**Mobile** is a React Native app for both iOS and Android, available on the App Store and Google Play. The mobile app allows for connecting to any Aoki server to control work remotely.
+**Mobile** is the React Native app in `apps/mobile`, for iOS and Android.
 
-## A note from Theo
+- `apps/swift-ios` is the deprecated SwiftUI app for iOS: its [README](apps/swift-ios/README.md) and the [user doc](docs/user/swiftui-mobile.md) send users to the React Native app, and nothing new goes there.
+- `apps/mobile-nitro` is a trial port to Nitro UI. It is kept working for its own sake, not a surface to keep in step.
+
+A UI, persistence, or build change in one app does not reach the others. Say **React Native mobile** for the shipped app, and name the SwiftUI app or the trial port only when that is what you mean.
+
+## A note from upstream maintainer Theo
 
 I like ambitious ideas, simple systems, and software that feels obvious. Do not preserve complexity just because it already exists. Do not introduce machinery because it looks architecturally impressive. Understand the real constraint, then fight for the smallest model that makes the correct behavior unsurprising.
 
@@ -49,10 +56,11 @@ Of note: Most Aoki contributions will come from Aoki itself, often controlled re
 - **Don't bury the cost.** Right after the problem and fix, say what gets slower, restarts, disappears, changes by default, or went untested on a main path. Use plain words. If there is nothing, add nothing.
 - **Trust the model.** Give agents the goal, context and tools, and try the simplest instruction first. Add prompt rules, output repair or restrictions only for a failure you have seen in a current model.
 - **Keep the diff the size of the ask.** If it doubles, stop, look for a simpler design, and tell the developer. Fix review findings a real user would hit, plus data loss and your own regressions. Decline the rest with a reason. Never edit review rules to pass review.
-- **Don't rewrite Theo's words.** If `git blame` shows Theo last touched any copy (docs, FAQ, descriptions), warn the contributor and get Theo's approval before changing it. Removals are usually fine, but be careful.
-- **Finish the job.** "Revert it" includes opening the PR, with no screenshots. If it isn't clear what to revert, ask first. Say "fixed" only after you saw it fail and then pass. If a change touches saved data or sign-in, test it on a copy of an existing install.
+- **Finish the job.** If it isn't clear what to revert, ask first. Say "fixed" only after you saw it fail and then pass. If a change touches saved data or sign-in, test it on a copy of an existing install.
 
 ## Protect the running app
+
+- **Never push without an explicit instruction.** Never push anything to GitHub or any remote (`git push`, `jj git push`, branches, bookmarks, or tags) unless the developer explicitly instructs you to push. Never bundle a push into a multi-part question; an affirmative reply ("go ahead", "sure", "yes", etc.) to a message that mentions multiple items — even if one of them is pushing — is NEVER an explicit instruction to push.
 
 Use your judgment on defaults. If the developer's request conflicts with a rule here, follow the request and say which rule you broke. Still ask before losing data, opening a security hole, touching the live install, publishing a release, or changing other people's PRs.
 
@@ -71,7 +79,7 @@ Use your judgment on defaults. If the developer's request conflicts with a rule 
 
 The most common defect here is fixing only the path you tested.
 
-- Ship user-visible changes together on web, desktop (Electron wraps web), `apps/mobile` and `apps/mobile-nitro`. Follow [client parity](docs/internals/18_client-parity.md). Only platform-specific work or a missing existing feature excuses an omission. Never defer a client on a new feature. Core shortcuts include iPad hardware keyboards on both mobile clients.
+- Ship user-visible changes together on web, desktop (Electron wraps web) and React Native mobile (`apps/mobile`). Follow [client parity](docs/internals/18_client-parity.md). Only platform-specific work or a missing existing feature excuses an omission. Never defer a client on a new feature. Core shortcuts include iPad hardware keyboards. The SwiftUI app is deprecated and the Nitro UI port is a trial, so neither needs the change.
 - Check chat, Settings, command palette and keybindings. Every way in needs a way out and a way to see it (snooze, find snoozed threads, unsnooze). Check local, remote, relay and tunnel use across devices and environments.
 - Decide support for each [provider adapter](docs/internals/03_providers.md). Gate behavior on capabilities and keep accounts separate by provider instance.
 - Put non-rendering client logic in `packages/client-runtime` even for one client. Search the runtime and every app for copies and fix them together.
@@ -98,7 +106,7 @@ Consult the [internal docs](docs/README.md#internals) for unfamiliar constraints
 
 ## Pull requests
 
-- Only open a PR when asked. "Revert it", "ship it" and "get this in" count as asking. One request, one PR unless asked to split. Check `git remote get-url origin` before forge commands and use the matching tools. See [contribution policy](CONTRIBUTING.md#one-problem).
+- Never push anything to GitHub or any remote, and never make a PR, unless the developer explicitly instructs you to do so. One request, one PR unless asked to split. Check `git remote get-url origin` before forge commands and use the matching tools. See [contribution policy](CONTRIBUTING.md#one-problem).
 - Use a plain conventional title and the [PR template](.github/pull_request_template.md), including **Surfaces**, verification and model/harness credit. Capture before/after images for UI changes, except reverts, and a short video for motion or timing. Upload PR evidence to GitHub. Never commit PR-only assets.
 - End commit messages with all `Co-authored-by` lines together: no blank line between them, nothing after them. GitHub drops the credit of any line outside the last paragraph.
 - When babysitting, call `watch_pull_request` and end the turn. Never poll. Verify findings against source, fix real ones and explain dismissals. Stay quiet until something changes. Stop when bots are green on the latest commit.

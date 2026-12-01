@@ -48,6 +48,9 @@ function useHostNote() {
   return (host: TelemetryHost): string | null => {
     switch (host.state) {
       case "locked":
+        if (host.status?.lockDetail === "AOKI_TELEMETRY_HOST") {
+          return gt`No telemetry server is configured`;
+        }
         return host.status?.lockDetail === undefined
           ? gt`Locked`
           : gt`Locked by ${{ source: host.status.lockDetail }}`;
@@ -61,19 +64,6 @@ function useHostNote() {
         return host.status?.paused ? gt`Paused until its login shell answers` : null;
     }
   };
-}
-
-/**
- * What to say when an environment variable or a managed policy holds this device's own computer
- * at Off, such as "Telemetry is off on this computer. Locked by DO_NOT_TRACK."
- */
-export function useTelemetryLockedOffMessage(): string | undefined {
-  const gt = useGT();
-  const note = useHostNote();
-  const lock = useAtomValue(primaryTelemetryLockAtom);
-  return lock?.status.effectiveTier === "off"
-    ? `${gt`Telemetry is off on this computer.`} ${note(lock)}.`
-    : undefined;
 }
 
 function HostList({ hosts }: { readonly hosts: ReadonlyArray<TelemetryHost> }) {

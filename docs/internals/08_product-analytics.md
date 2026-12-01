@@ -5,7 +5,8 @@
 
 ## Consent
 
-- Only missing preferences default to Minimal. Unreadable consent means Off without a timestamp.
+- Aoki ships no telemetry server, so a host without `AOKI_TELEMETRY_HOST` is locked at Off.
+- Only missing preferences default to Off. Unreadable consent means Off without a timestamp.
   Desktop sends nothing until the preferred shell answers. A working fallback PATH cannot establish consent.
 - Only `server.setTelemetryTier` changes host consent. Keep the saved tier and timestamp together.
   Locks and pauses cap collection without changing saved choices.

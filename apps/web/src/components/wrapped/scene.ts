@@ -1,6 +1,6 @@
 /* One scene description, two renderers: inline SVG on screen and a 2D canvas for the PNG. */
 
-import { AOKI_WORDMARK_PATH } from "../aokiWordmarkPath";
+import { AOKI_WORDMARK_PATH, AOKI_WORDMARK_WIDTH } from "@aoki/shared/aokiBrand";
 
 /** A one-colour logo and the box its ink sits in. */
 export interface Mark {
@@ -14,11 +14,10 @@ export interface Mark {
   }>;
 }
 
-/* The T sits on y=93 and is 56 tall; the 3 overshoots that box slightly, as a round glyph should. */
 export const T3_MARK: Mark = {
   x: 15.5309,
   y: 37,
-  w: 94.3941,
+  w: AOKI_WORDMARK_WIDTH,
   h: 56,
   paths: [{ d: AOKI_WORDMARK_PATH }],
 };

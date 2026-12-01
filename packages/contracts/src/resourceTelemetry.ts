@@ -480,6 +480,7 @@ export const ShellEnvironmentPatch = Schema.Struct({
   NODE_EXTRA_CA_CERTS: Schema.optionalKey(Schema.NullOr(Schema.String)),
   AOKI_TELEMETRY_ENABLED: Schema.optionalKey(Schema.NullOr(Schema.String)),
   AOKI_TELEMETRY_TIER: Schema.optionalKey(Schema.NullOr(Schema.String)),
+  AOKI_TELEMETRY_HOST: Schema.optionalKey(Schema.NullOr(Schema.String)),
   DO_NOT_TRACK: Schema.optionalKey(Schema.NullOr(Schema.String)),
   AOKI_FEATURE_FLAGS: Schema.optionalKey(Schema.NullOr(Schema.String)),
   AOKI_RELEASE_BASE_URL: Schema.optionalKey(Schema.NullOr(Schema.String)),

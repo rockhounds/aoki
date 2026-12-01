@@ -228,29 +228,38 @@ describe("OtelEnvironment", () => {
 });
 
 describe("isRelayTracingEnabled", () => {
+  const host = { AOKI_TELEMETRY_HOST: "http://localhost" };
+  const enabled = (env: Record<string, string>) =>
+    OtelEnvironment.isRelayTracingEnabled({ ...host, ...env });
+
+  it("stays off until a telemetry server is configured", () => {
+    assert.isFalse(OtelEnvironment.isRelayTracingEnabled({}));
+    assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ AOKI_TELEMETRY_ENABLED: "true" }));
+  });
+
   it("turns off for DO_NOT_TRACK, even when Aoki telemetry is on", () => {
-    assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "1" }));
+    assert.isFalse(enabled({ DO_NOT_TRACK: "1" }));
     assert.isFalse(
-      OtelEnvironment.isRelayTracingEnabled({
+      enabled({
         DO_NOT_TRACK: "true",
         AOKI_TELEMETRY_ENABLED: "1",
       }),
     );
-    assert.isTrue(OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "0" }));
-    assert.isTrue(OtelEnvironment.isRelayTracingEnabled({ DO_NOT_TRACK: "" }));
+    assert.isTrue(enabled({ DO_NOT_TRACK: "0" }));
+    assert.isTrue(enabled({ DO_NOT_TRACK: "" }));
   });
 
   it("defaults on and respects the AOKI SDK override of the standard kill switch", () => {
-    assert.isTrue(OtelEnvironment.isRelayTracingEnabled({}));
-    assert.isFalse(OtelEnvironment.isRelayTracingEnabled({ OTEL_SDK_DISABLED: "true" }));
+    assert.isTrue(enabled({}));
+    assert.isFalse(enabled({ OTEL_SDK_DISABLED: "true" }));
     assert.isTrue(
-      OtelEnvironment.isRelayTracingEnabled({
+      enabled({
         OTEL_SDK_DISABLED: "true",
         AOKI_OTEL_SDK_DISABLED: "false",
       }),
     );
     assert.isFalse(
-      OtelEnvironment.isRelayTracingEnabled({
+      enabled({
         OTEL_SDK_DISABLED: "false",
         AOKI_OTEL_SDK_DISABLED: "true",
       }),
@@ -288,12 +297,24 @@ describe("resolveTelemetryStatus", () => {
     configuredTier?: "off" | "minimal" | "full",
     deniedByPolicy?: string,
   ) => {
-    const status = OtelEnvironment.resolveTelemetryStatus({ env, configuredTier, deniedByPolicy });
+    const status = OtelEnvironment.resolveTelemetryStatus({
+      env: { AOKI_TELEMETRY_HOST: "http://localhost", ...env },
+      configuredTier,
+      deniedByPolicy,
+    });
     return [status.effectiveTier, status.lockDetail ?? null] as const;
   };
 
-  it("uses the saved choice, with Minimal as the default", () => {
-    assert.deepStrictEqual(tierOf({}), ["minimal", null]);
+  it("locks to off without a telemetry server, whatever opts in", () => {
+    assert.deepStrictEqual(
+      tierOf({ AOKI_TELEMETRY_HOST: "", AOKI_TELEMETRY_TIER: "full" }, "full"),
+      ["off", "AOKI_TELEMETRY_HOST"],
+    );
+  });
+
+  it("uses the saved choice, with Off as the default", () => {
+    assert.deepStrictEqual(tierOf({}), ["off", null]);
+    assert.deepStrictEqual(tierOf({}, "minimal"), ["minimal", null]);
     assert.deepStrictEqual(tierOf({}, "full"), ["full", null]);
     assert.deepStrictEqual(tierOf({}, "off"), ["off", null]);
   });

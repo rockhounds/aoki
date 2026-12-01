@@ -18,6 +18,7 @@ import { UsageLimitSourceId } from "@aoki/contracts/usageLimitSourceId";
 import { mcpServerStartsEagerly } from "@aoki/shared/agentTools";
 import { createModelSelection } from "@aoki/shared/model";
 import { assert, it } from "@effect/vitest";
+import * as ConfigProvider from "effect/ConfigProvider";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -143,6 +144,44 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
     }).pipe(Effect.provide(layerServerSettings())),
   );
 
+  it.effect.each([
+    { name: "stays off with no analytics endpoint", env: {}, mode: "off" },
+    {
+      name: "stays off with half an endpoint",
+      env: { AOKI_TELEMETRY_KEY: "phc_test_key" },
+      mode: "off",
+    },
+    {
+      name: "follows the setting with an endpoint",
+      env: { AOKI_TELEMETRY_KEY: "phc_test_key", AOKI_TELEMETRY_HOST: "http://localhost" },
+      mode: "auto",
+    },
+  ])("agent feedback already turned on $name", ({ env, mode }) =>
+    Effect.gen(function* () {
+      const config = yield* ServerConfig.ServerConfig;
+      const fs = yield* FileSystem.FileSystem;
+      yield* fs.writeFileString(config.settingsPath, '{"agentFeedback":{"mode":"auto"}}');
+
+      const service = yield* ServerSettingsModule.ServerSettingsService;
+      assert.equal((yield* service.getSettings).agentFeedback.mode, mode);
+      const onDisk = ServerSettingsModule.readServerSettingsFromDisk.pipe(
+        Effect.provide(ManagedPolicy.layerTest()),
+      );
+      assert.equal((yield* onDisk).agentFeedback.mode, mode);
+
+      // The choice is kept for when an endpoint is configured.
+      yield* service.updateSettings({ enableAgentBrowserAccess: false });
+      const saved = yield* decodeServerSettingsJson(yield* fs.readFileString(config.settingsPath));
+      assert.equal(saved.agentFeedback.mode, "auto");
+    }).pipe(
+      Effect.provide(
+        layerServerSettings().pipe(
+          Layer.provideMerge(ConfigProvider.layer(ConfigProvider.fromEnv({ env }))),
+        ),
+      ),
+    ),
+  );
+
   it.effect("persists and broadcasts model preferences to other connected clients", () =>
     Effect.scoped(
       Effect.gen(function* () {
@@ -243,7 +282,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         (settings) => settings.telemetryTier,
       );
       // No file is a first run.
-      assert.equal(yield* savedTier, "minimal");
+      assert.equal(yield* savedTier, "off");
       yield* fs.writeFileString(settingsPath, `{ "telemetryTier": "full" }`);
       assert.equal(yield* savedTier, "full");
       yield* fs.writeFileString(settingsPath, `{ "telemetryTier": "off"`);

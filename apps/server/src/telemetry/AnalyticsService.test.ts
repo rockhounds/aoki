@@ -46,6 +46,8 @@ type SentBatch = typeof SentBatch.Type;
 const decodeSentBatch = Schema.decodeSync(SentBatch);
 
 interface Harness {
+  /** `""` stands for an install with no telemetry server. */
+  readonly host?: string;
   readonly env?: NodeJS.ProcessEnv;
   readonly policy?: ManagedPolicyDocument;
   readonly settings?: Partial<Pick<Settings, "telemetryTier" | "telemetryTierUpdatedAt">>;
@@ -60,7 +62,14 @@ const sentBy = <E>(
   program: (
     analytics: AnalyticsService.AnalyticsService["Service"],
   ) => Effect.Effect<void, E, never>,
-  { env = {}, policy, settings = {}, statuses = [204], holdFirstSend }: Harness = {},
+  {
+    env = {},
+    host = "http://localhost",
+    policy,
+    settings = { telemetryTier: "minimal" },
+    statuses = [204],
+    holdFirstSend,
+  }: Harness = {},
 ) =>
   Effect.gen(function* () {
     const requests: Array<HttpClientRequest.HttpClientRequest> = [];
@@ -81,12 +90,16 @@ const sentBy = <E>(
               ServerConfig.ServerConfig.layerTest(process.cwd(), { prefix: "aoki-telemetry-" }),
               ConfigProvider.layer(
                 ConfigProvider.fromUnknown({
-                  AOKI_TELEMETRY_HOST: "http://localhost",
+                  AOKI_TELEMETRY_HOST: host,
                   // A name its user chose; only the family may leave the machine.
                   WSL_DISTRO_NAME: "Acme-Client-Secret-Ubuntu",
                 }),
               ),
-              Layer.succeed(HostProcess.Environment, env),
+              Layer.succeed(
+                HostProcess.Environment,
+                // Assigned in place: tests change `env` while the service runs.
+                Object.assign(env, { AOKI_TELEMETRY_HOST: host }),
+              ),
               Layer.succeed(HostProcess.Platform, "linux"),
               Layer.succeed(HostProcess.Architecture, "arm64"),
               Layer.succeed(HttpClient.HttpClient, client),
@@ -413,7 +426,9 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService
           assert.equal(yield* explicit("off", "2026-01-01T00:00:00.000Z"), "off");
           assert.equal(yield* explicit("full", "2026-03-01T00:00:00.000Z"), "off");
         }),
-      { settings: { telemetryTierUpdatedAt: "2026-02-01T00:00:00.000Z" } },
+      {
+        settings: { telemetryTier: "minimal", telemetryTierUpdatedAt: "2026-02-01T00:00:00.000Z" },
+      },
     ),
   );
 
@@ -506,6 +521,19 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService
         "appVersion",
         "channel",
       ]);
+    }),
+  );
+
+  it.effect("sends nothing without a telemetry server, even at Full", () =>
+    Effect.gen(function* () {
+      const sent = yield* sentBy(
+        (analytics) =>
+          analytics
+            .record("feature.used", { feature: "terminal.open" })
+            .pipe(Effect.andThen(analytics.flush)),
+        { host: "", env: { AOKI_TELEMETRY_TIER: "full" }, settings: { telemetryTier: "full" } },
+      );
+      assert.deepEqual(sent, []);
     }),
   );
 

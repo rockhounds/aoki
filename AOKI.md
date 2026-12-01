@@ -161,8 +161,10 @@ version line (`AOKI_MOBILE_VERSION`).
 
 Aoki does not contact T3 Tools' services unless you opt in:
 
-- **Product analytics** are off. The server sends events only when `AOKI_TELEMETRY_KEY` and
-  `AOKI_TELEMETRY_HOST` point at your own PostHog project. [Telemetry](docs/user/telemetry.md) describes the data and controls.
+- **Product analytics** are off. Upstream's Off / Minimal / Full levels default to Off and stay
+  locked there until `AOKI_TELEMETRY_HOST` names a server that accepts `POST /v2/events`; there is
+  no default host. Error reports and agent feedback use the same server.
+  [Telemetry](docs/user/telemetry.md) describes the data and controls.
 - **Releases** come from `rockhounds/aoki`: `aoki update`, server self-update, the mobile apps'
   update checks, desktop release links, and the server archive that desktop SSH environments
   install on the remote machine. `.github/workflows/release-cli.yml` builds the five CLI
