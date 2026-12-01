@@ -23,7 +23,7 @@ running while you work.
 Open **View → Use Custom Frontend…** in the desktop app. Paste a development server URL or a build folder path, then choose **Trust and Use**. Aoki remembers this choice on this device.
 
 - **Live edits** — In a compatible Aoki checkout, run `vp run dev:web` and paste the **Local** URL. React and CSS changes usually appear without a page reload. Changes outside a component can reload the whole window.
-- **Built files** — Paste the full path to the folder containing `index.html`, such as `~/projects/t3code/apps/web/dist`, or choose **Browse…**. Aoki watches the folder and reloads when the build changes.
+- **Built files** — Paste the full path to the folder containing `index.html`, such as `~/projects/aoki/apps/web/dist`, or choose **Browse…**. Aoki watches the folder and reloads when the build changes.
 
 Use a checkout compatible with your desktop app and servers. The URL option requires Aoki’s Vite plugin. For other build tools, use a build folder.
 

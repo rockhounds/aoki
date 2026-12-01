@@ -63,14 +63,14 @@
     ["port"],
     ", version ",
     ["version"],
-    "). If a T3 Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server."
+    "). If an Aoki app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server."
   ],
   "ced465c680b76749": [
     "Another Aoki server (for example `aoki serve`, or one started over SSH) is using this T3 home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). If a T3 Code app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server."
+    "). If an Aoki app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server."
   ],
   "8d0e24a49eef1cd1": "Check the dev server, then try again.",
   "84da4a267b180590": "Build the web app into this folder. The window reloads when index.html appears.",

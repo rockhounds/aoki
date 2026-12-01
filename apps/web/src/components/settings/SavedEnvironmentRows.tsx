@@ -1,4 +1,4 @@
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@aoki/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import {
   ChevronRightIcon,
@@ -17,7 +17,7 @@ import {
   connectReachabilityHelpUrl,
   formatConnectReachable,
   resolveEnvironmentMachineKind,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import {
   connectionRoutes,
   hasSavedBearerRoute,
@@ -26,7 +26,7 @@ import {
   environmentMcpUrl,
   localEnvironmentMcpUrl,
   type ConnectionCatalogEntry,
-} from "@t3tools/client-runtime/connection";
+} from "@aoki/client-runtime/connection";
 import * as Option from "effect/Option";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -52,9 +52,12 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Button, InlineButton } from "../ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../ui/empty";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import { cliReleaseFeedAtom, EMPTY_CLI_RELEASE_FEED } from "~/state/cliReleaseFeed";
 import {
   resolveServerConfigVersionMismatch,
   resolveServerSelfUpdateCapability,
+  resolveServerUpdateTarget,
   supportsDesktopAppUpdate,
 } from "~/versionSkew";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
@@ -69,7 +72,6 @@ import { environmentCatalog } from "~/connection/catalog";
 import { isLoopbackHostname } from "~/environments/primary/target";
 import { readEnvironmentScope } from "~/state/session";
 import { type EnvironmentPresentation, useRelayEnvironmentDiscovery } from "~/state/environments";
-import { APP_VERSION } from "~/branding";
 import { useManagedPolicy } from "~/state/managedPolicy";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useUpdateEnvironmentSettings } from "~/hooks/useSettings";
@@ -204,6 +206,10 @@ export function SavedBackendListRow({
   const { copyToClipboard: copyMcpUrl } = useCopyMcpUrl();
   const versionMismatch = resolveServerConfigVersionMismatch(environment.serverConfig, messages);
   const serverUpdateState = useAtomValue(serverEnvironment.updateStateAtom(environmentId));
+  const releaseFeed = AsyncResult.getOrElse(
+    useAtomValue(cliReleaseFeedAtom),
+    () => EMPTY_CLI_RELEASE_FEED,
+  );
   const resumingServerUpdate =
     serverUpdateState.status === "running" && serverUpdateState.stage === "resuming";
   const status = savedBackendStatus(environment, messages);
@@ -255,10 +261,14 @@ export function SavedBackendListRow({
     .filter((value): value is string => value !== null)
     .join(" · ");
 
+  const updateTarget = resolveServerUpdateTarget(releaseFeed, serverVersion);
+  // An outdated host installs the newest release on its channel; an unknown one gets Stable.
+  const outdatedUpdateTarget =
+    resolveServerUpdateTarget(releaseFeed, lastDescriptor?.serverVersion) ?? releaseFeed.stable;
   const showUpdateAction =
     enabled &&
     isConnected &&
-    versionMismatch !== null &&
+    updateTarget !== undefined &&
     (serverUpdateState.status === "idle" || serverUpdateState.status === "failed");
 
   const statusTooltip = `${
@@ -269,9 +279,11 @@ export function SavedBackendListRow({
         ? connectionStatusText(environment.connection, messages)
         : gt`Switched off`
   }${
-    versionMismatch
-      ? `\n${gt`Update available: ${{ serverVersion: versionMismatch.serverVersion }} → ${{ clientVersion: versionMismatch.clientVersion }}`}`
-      : ""
+    updateTarget !== undefined
+      ? `\n${gt`Update available: ${{ serverVersion: serverVersion ?? "" }} → ${{ version: updateTarget }}`}`
+      : versionMismatch
+        ? `\n${gt`Version mismatch: server ${{ serverVersion: versionMismatch.serverVersion }}, client ${{ clientVersion: versionMismatch.clientVersion }}`}`
+        : ""
   }`;
 
   return (
@@ -403,14 +415,15 @@ export function SavedBackendListRow({
     >
       {unsupported &&
       environment.entry.serverUpdateRequired === true &&
-      serverUpdateState.status !== "running" ? (
+      serverUpdateState.status !== "running" &&
+      outdatedUpdateTarget !== undefined ? (
         <OutdatedServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a T3 server inside sentences such as {serverLabel} updated",
+            context: "names an Aoki server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           fromVersion={lastDescriptor?.serverVersion}
-          targetVersion={APP_VERSION}
+          targetVersion={outdatedUpdateTarget}
           switchedOn={environment.entry.enabled}
           label={serverUpdateState.status === "failed" ? gt`Retry update` : gt`Update`}
         />
@@ -419,12 +432,12 @@ export function SavedBackendListRow({
         <ServerUpdateAction
           environmentId={environmentId}
           serverLabel={gt({
-            context: "names a T3 server inside sentences such as {serverLabel} updated",
+            context: "names an Aoki server inside sentences such as {serverLabel} updated",
           })`${{ label: environment.label }} server`}
           selfUpdate={resolveServerSelfUpdateCapability(environment.serverConfig)}
           installation={environment.serverConfig?.environment.capabilities.serverInstallation}
           desktopAppUpdate={supportsDesktopAppUpdate(environment.serverConfig)}
-          targetVersion={versionMismatch.clientVersion}
+          targetVersion={updateTarget}
           label={serverUpdateState.status === "failed" ? gt`Retry update` : gt`Update`}
           appearance="icon"
         />
@@ -744,7 +757,7 @@ function ConfiguredCloudLinkRow({
   });
   // The server rechecks reachability when the tunnel's 30 s readiness poll changes.
   // Poll while mounted, so a failed read does not stop later ones.
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- refreshes the cloud link state on open and every 30 s while mounted
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- refreshes the cloud link state on open and every 30 s while mounted
   useEffect(() => {
     refreshOnOpen();
     const interval = window.setInterval(() => refreshLinkState(), 30_000);
@@ -876,7 +889,7 @@ function ConfiguredCloudLinkRow({
       ) : (
         <SettingsRow
           title={setting("t3-connect").title}
-          description={gt`Run \`aoki connect link\` on the host, then restart T3 Code there.`}
+          description={gt`Run \`aoki connect link\` on the host, then restart Aoki there.`}
         />
       )}
       {signedOut && showSwitch ? null : (

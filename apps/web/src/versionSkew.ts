@@ -3,9 +3,10 @@ import type {
   ServerConfig,
   ServerInstallation,
   ServerSelfUpdateCapability,
-} from "@t3tools/contracts";
-import type { ServerUpdateState } from "@t3tools/client-runtime/state/server";
-import { compareSemverVersions, parseSemver } from "@t3tools/shared/semver";
+} from "@aoki/contracts";
+import type { ServerUpdateState } from "@aoki/client-runtime/state/server";
+import { cliReleaseChannelOf } from "@aoki/shared/cliRelease";
+import { compareSemverVersions, parseSemver } from "@aoki/shared/semver";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 
@@ -19,7 +20,7 @@ export interface VersionMismatch {
   readonly hint: string;
 }
 
-const VERSION_MISMATCH_DISMISSALS_STORAGE_KEY = "t3code:version-mismatch-dismissals:v1";
+const VERSION_MISMATCH_DISMISSALS_STORAGE_KEY = "aoki:version-mismatch-dismissals:v1";
 
 const dismissedServerUpdateFailures = new WeakSet<ServerUpdateState>();
 
@@ -77,7 +78,7 @@ export function resolveVersionMismatch(
     clientVersion: normalizedClientVersion,
     serverVersion: normalizedServerVersion,
     hint: resolve(
-      msg("Version mismatch. Try syncing the client and server to the same T3 Code version."),
+      msg("Version mismatch. Try syncing the client and server to the same Aoki version."),
     ),
   };
 }
@@ -87,6 +88,24 @@ export function resolveServerConfigVersionMismatch(
   resolve: MessageResolver = m,
 ): VersionMismatch | null {
   return resolveVersionMismatch(serverConfig?.environment.serverVersion, APP_VERSION, resolve);
+}
+
+/**
+ * The release an update can actually deliver for a server on `serverVersion`'s channel:
+ * the feed's newest release on that channel, only when it is newer than the server.
+ * `undefined` means no published update exists, whatever the client's own version says.
+ */
+export function resolveServerUpdateTarget(
+  releases: { readonly stable?: string; readonly nightly?: string },
+  serverVersion: string | null | undefined,
+): string | undefined {
+  if (!serverVersion) return undefined;
+  const channel = cliReleaseChannelOf(serverVersion);
+  const target =
+    channel === "stable" ? releases.stable : channel === "nightly" ? releases.nightly : undefined;
+  return target !== undefined && resolveVersionMismatch(serverVersion, target) !== null
+    ? target
+    : undefined;
 }
 
 export function resolveServerSelfUpdateCapability(
@@ -107,15 +126,15 @@ export function manualServerUpdateCommand(
 ): string {
   const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
   if (installation?.kind === "npm-global") {
-    return `npm install --global --prefix ${quote(installation.prefix)} t3@${targetVersion}`;
+    return `npm install --global --prefix ${quote(installation.prefix)} @rockhounds/aoki@${targetVersion}`;
   }
   if (installation?.kind === "t3-launcher") {
-    // An inherited T3CODE_HOME would otherwise send the update to a home the launcher is not in.
+    // An inherited AOKI_HOME would otherwise send the update to a home the launcher is not in.
     return `${quote(installation.launcher)} update --base-dir ${quote(installation.baseDir)} ${targetVersion}`;
   }
   const runner =
     installation?.kind === "pnpm-dlx" ? "pnpm dlx" : installation?.kind === "bunx" ? "bunx" : "npx";
-  return `${runner} t3@${targetVersion}`;
+  return `${runner} @rockhounds/aoki@${targetVersion}`;
 }
 
 export function buildVersionMismatchDismissalKey(
