@@ -1,0 +1,30 @@
+name: local-only guard
+
+# The Garden and the fleet deployment scripts are the maintainer's local work (AOKI.md,
+# "Local-only work") and must never appear in a pushed tree. This fails the run if they do.
+# Keep the paths in sync with scripts/aoki/check-local-only.sh.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: no local-only work in the tree
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check for local-only paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          hits="$(git ls-files -- apps/aoki-companion 'scripts/aoki/fleet*' docs/operations/aoki-fleet.md)"
+          if [[ -n "$hits" ]]; then
+            echo "::error::Local-only work is in this tree and must not be pushed (AOKI.md, Local-only work)." >&2
+            printf '%s\n' "$hits" >&2
+            exit 1
+          fi

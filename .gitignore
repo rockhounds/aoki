@@ -15,7 +15,7 @@ build/
 .logs/
 release/
 release-mock/
-.t3
+.aoki
 .idea/
 apps/web/.playwright
 apps/web/playwright-report
@@ -51,3 +51,7 @@ node_modules/
 .pnpm-store/
 
 /packages/ssh/.ssh-launcher-test-*/
+npm-packages/
+
+# Command Code local taste; managed per machine, never committed.
+.commandcode/taste/
