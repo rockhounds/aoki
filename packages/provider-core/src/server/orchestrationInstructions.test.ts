@@ -218,3 +218,20 @@ describe("Aoki device instructions", () => {
     assert.equal(stripT3PromptInstructions(prose), prose);
   });
 });
+
+describe("Aoki orchestration instructions", () => {
+  it("keeps review rounds on delegate_task while allowing stateful non-review t3_thread_send follow-ups", () => {
+    assert.include(
+      T3_CODE_ORCHESTRATION_INSTRUCTIONS,
+      "Reviews and re-checks: a new `delegate_task` by default",
+    );
+    assert.include(
+      T3_CODE_ORCHESTRATION_INSTRUCTIONS,
+      "for stateful non-review follow-ups on the same child",
+    );
+    assert.include(
+      T3_CODE_ORCHESTRATION_INSTRUCTIONS,
+      "`t3_thread_send` to the delegate's thread even after it ends",
+    );
+  });
+});
