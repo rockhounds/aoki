@@ -228,11 +228,11 @@ export const unknownHomeOwnerMessage = (baseDir: string | null): string =>
   baseDir === null
     ? m(
         msg(
-          "Another Aoki server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's Aoki home to each command. Then reopen Aoki. You can also set a separate T3CODE_HOME and pair with the running server.",
+          "Another Aoki server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `aoki update`. If the older launcher cannot update, run `aoki service uninstall` and optionally reinstall with `aoki service install` from a current CLI. Use `npx @rockhounds/aoki@latest` if `aoki` is missing or outdated, and pass `--base-dir` with the service's Aoki home to each command. Then reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server.",
         ),
       )
     : m(
-        msg`Another Aoki server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try \`aoki update\`. If the older launcher cannot update, run \`aoki service uninstall\` and optionally reinstall with \`aoki service install\` from a current CLI. Use \`npx @rockhounds/aoki@latest\` if \`t3\` is missing or outdated, and pass \`${{ flag: `--base-dir "${baseDir}"` }}\` to each command. Then reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server.`,
+        msg`Another Aoki server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try \`aoki update\`. If the older launcher cannot update, run \`aoki service uninstall\` and optionally reinstall with \`aoki service install\` from a current CLI. Use \`npx @rockhounds/aoki@latest\` if \`aoki\` is missing or outdated, and pass \`${{ flag: `--base-dir "${baseDir}"` }}\` to each command. Then reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server.`,
       );
 
 /** `baseDir` is the Aoki home itself, not its `userdata` state directory. */

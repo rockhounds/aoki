@@ -22616,12 +22616,12 @@
       "status",
       "select",
       {
-        "completed": "T3 フィードバックを作成しました",
-        "declined": "T3 フィードバックの作成は拒否されました",
-        "failed": "T3 フィードバックを作成できませんでした",
-        "inProgress": "T3 フィードバックを作成しています",
-        "other": "T3 フィードバックを作成しています",
-        "stopped": "T3 フィードバックの作成を中止しました"
+        "completed": "Aoki フィードバックを作成しました",
+        "declined": "Aoki フィードバックの作成は拒否されました",
+        "failed": "Aoki フィードバックを作成できませんでした",
+        "inProgress": "Aoki フィードバックを作成しています",
+        "other": "Aoki フィードバックを作成しています",
+        "stopped": "Aoki フィードバックの作成を中止しました"
       }
     ]
   ],
@@ -22648,12 +22648,12 @@
       "status",
       "select",
       {
-        "completed": "T3 ツールを検索しました",
-        "declined": "T3 ツールの検索は拒否されました",
-        "failed": "T3 ツールを検索できませんでした",
-        "inProgress": "T3 ツールを検索しています",
-        "other": "T3 ツールを検索しています",
-        "stopped": "T3 ツールの検索を中止しました"
+        "completed": "Aoki ツールを検索しました",
+        "declined": "Aoki ツールの検索は拒否されました",
+        "failed": "Aoki ツールを検索できませんでした",
+        "inProgress": "Aoki ツールを検索しています",
+        "other": "Aoki ツールを検索しています",
+        "stopped": "Aoki ツールの検索を中止しました"
       }
     ]
   ],

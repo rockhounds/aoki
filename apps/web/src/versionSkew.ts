@@ -5,6 +5,7 @@ import type {
   ServerSelfUpdateCapability,
 } from "@aoki/contracts";
 import type { ServerUpdateState } from "@aoki/client-runtime/state/server";
+import { cliReleaseChannelOf } from "@aoki/shared/cliRelease";
 import { compareSemverVersions, parseSemver } from "@aoki/shared/semver";
 import * as Schema from "effect/Schema";
 import { mSource, msg } from "gt-react";
@@ -89,6 +90,24 @@ export function resolveServerConfigVersionMismatch(
   return resolveVersionMismatch(serverConfig?.environment.serverVersion, APP_VERSION, resolve);
 }
 
+/**
+ * The release an update can actually deliver for a server on `serverVersion`'s channel:
+ * the feed's newest release on that channel, only when it is newer than the server.
+ * `undefined` means no published update exists, whatever the client's own version says.
+ */
+export function resolveServerUpdateTarget(
+  releases: { readonly stable?: string; readonly nightly?: string },
+  serverVersion: string | null | undefined,
+): string | undefined {
+  if (!serverVersion) return undefined;
+  const channel = cliReleaseChannelOf(serverVersion);
+  const target =
+    channel === "stable" ? releases.stable : channel === "nightly" ? releases.nightly : undefined;
+  return target !== undefined && resolveVersionMismatch(serverVersion, target) !== null
+    ? target
+    : undefined;
+}
+
 export function resolveServerSelfUpdateCapability(
   serverConfig: Pick<ServerConfig, "environment"> | null | undefined,
 ): ServerSelfUpdateCapability | null {
@@ -107,7 +126,7 @@ export function manualServerUpdateCommand(
 ): string {
   const quote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
   if (installation?.kind === "npm-global") {
-    return `npm install --global --prefix ${quote(installation.prefix)} t3@${targetVersion}`;
+    return `npm install --global --prefix ${quote(installation.prefix)} @rockhounds/aoki@${targetVersion}`;
   }
   if (installation?.kind === "t3-launcher") {
     // An inherited AOKI_HOME would otherwise send the update to a home the launcher is not in.
@@ -115,7 +134,7 @@ export function manualServerUpdateCommand(
   }
   const runner =
     installation?.kind === "pnpm-dlx" ? "pnpm dlx" : installation?.kind === "bunx" ? "bunx" : "npx";
-  return `${runner} t3@${targetVersion}`;
+  return `${runner} @rockhounds/aoki@${targetVersion}`;
 }
 
 export function buildVersionMismatchDismissalKey(
