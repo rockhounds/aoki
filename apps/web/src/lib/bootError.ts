@@ -1,8 +1,8 @@
 import type { DesktopBridge, DesktopUpdateState } from "@aoki/contracts";
 
-const FALLBACK_TRIAGE_COMMAND = "npx t3 triage";
-const DOWNLOAD_URL = "https://t3.codes/download";
-const ISSUE_URL = "https://github.com/pingdotgg/t3code/issues/new";
+const FALLBACK_TRIAGE_COMMAND = "npx @rockhounds/aoki triage";
+const DOWNLOAD_URL = "https://github.com/rockhounds/aoki/releases";
+const ISSUE_URL = "https://github.com/rockhounds/aoki/issues/new";
 const LAST_FAILURE_KEY = "aoki:boot-failed-at";
 const REPEAT_FAILURE_MS = 5 * 60_000;
 const MAX_CAUSES = 3;

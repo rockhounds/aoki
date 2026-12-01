@@ -2,7 +2,7 @@
 
 The `aoki` command runs and manages Aoki servers, background services, remote access, threads, workflows, and diagnostics. Run `aoki --help` or `aoki <command> --help` for full flags.
 
-See [Install Aoki](./install.md#command-line) for installation (`curl -fsSL https://t3.codes/install.sh | sh`, `irm https://t3.codes/install.ps1 | iex`, or `npx @rockhounds/aoki@latest`).
+See [Install Aoki](./install.md#command-line) for installation (`curl -fsSL https://raw.githubusercontent.com/rockhounds/aoki/main/scripts/install.sh | sh`, `irm https://raw.githubusercontent.com/rockhounds/aoki/main/scripts/install.ps1 | iex`, or `npx @rockhounds/aoki@latest`).
 
 ## Running and connecting
 

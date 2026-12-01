@@ -12,19 +12,19 @@ Install the `aoki` command to `~/.local/bin`:
 
 ```bash
 # macOS / Linux
-curl -fsSL https://t3.codes/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/rockhounds/aoki/main/scripts/install.sh | sh
 ```
 
 ```powershell
 # Windows (PowerShell)
-irm https://t3.codes/install.ps1 | iex
+irm https://raw.githubusercontent.com/rockhounds/aoki/main/scripts/install.ps1 | iex
 ```
 
-Set `T3CODE_CHANNEL=nightly` for nightly builds or `T3CODE_VERSION=<ver>` to pin a version. To try once without installing, run `npx t3@latest` (requires Node.js; always runs the latest stable release).
+Set `AOKI_CHANNEL=nightly` for nightly builds or `AOKI_VERSION=<ver>` to pin a version. To try once without installing, run `npx @rockhounds/aoki@latest` (requires Node.js; always runs the latest stable release).
 
-| Task                          | Command                                                                 |
-| ----------------------------- | ----------------------------------------------------------------------- |
-| Start server and open web app | `t3` (or `t3 ./my-project`)                                             |
+| Task                          | Command                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| Start server and open web app | `aoki` (or `aoki ./my-project`)                                           |
 | Start server without browser  | `aoki serve`                                                              |
 | Set up remote access          | `aoki up` ([Remote access](./remote-access.md))                           |
 | Run in the background         | `aoki service install` ([Background service](./background-service.md))    |
@@ -39,27 +39,27 @@ If `aoki` reports a server is already running, connect with `aoki pair` or pass 
 There is no standalone `aoki` binary for Intel Macs—use the desktop app, or build a server from source with `vp` ([development runbook](https://github.com/pingdotgg/t3code/blob/main/docs/operations/00_development.md#first-checkout)):
 
 ```bash
-git clone https://github.com/pingdotgg/t3code
+git clone https://github.com/rockhounds/aoki
 cd aoki && vp i && vp run build:desktop
 node apps/server/dist/bin.mjs
 ```
 
 ## Desktop app
 
-Choose your installer on the [download page](https://t3.codes/download) or install via a package manager:
+Choose your installer on the [GitHub Releases](https://github.com/rockhounds/aoki/releases) page or install via a package manager:
 
-| Platform                | Command                                                          |
-| ----------------------- | ---------------------------------------------------------------- |
-| macOS                   | `brew install --cask t3-code`                                    |
+| Platform                | Command                                                        |
+| ----------------------- | -------------------------------------------------------------- |
+| macOS                   | `brew install --cask t3-code`                                  |
 | Windows                 | `winget install T3Tools.T3Code` or `scoop install extras/aoki` |
-| Debian / Ubuntu         | `sudo apt install ./T3-Code-*.deb`                               |
-| Arch Linux              | `yay -S t3code-bin` (or `yay -S t3code-nightly-bin`)             |
+| Debian / Ubuntu         | `sudo apt install ./Aoki-*.deb`                                |
+| Arch Linux              | `yay -S aoki-bin` (or `yay -S aoki-nightly-bin`)               |
 | Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#aoki`     |
 
 If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
 
 - **Ubuntu and Debian**: Install the `.deb` package. Aoki asks for your password when it installs an update.
-- **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./T3-Code-*.AppImage && ./T3-Code-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
+- **Linux AppImage**: Make the file executable and run it directly (`chmod +x ./Aoki-*.AppImage && ./Aoki-*.AppImage`). Extracted copies cannot update themselves. If you already extracted the app, point your shortcut to the original AppImage. On Ubuntu or Debian, you can also install the `.deb` and use its launcher.
 - **Arch Linux**: Update AUR packages with your AUR helper (`yay -Syu`).
 - **NixOS / Home Manager**: Add `pkgs.aoki` to `environment.systemPackages` or `home.packages` (`aoki-desktop` launches the app; `aoki` is included). Update via Nix rather than the in-app updater.
 
@@ -75,9 +75,8 @@ Select a WSL distro in **Settings → Sharing & access** to run agents and proje
 
 ## Mobile app
 
-Install from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code) (QR codes are also in **Settings → About → Mobile app**). The mobile app connects to a server on another machine via [remote access](./remote-access.md).
+[Build Aoki for iOS or Android](https://github.com/rockhounds/aoki/blob/main/apps/mobile/README.md), then [connect to your server](./remote-access.md).
 
-- Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/pingdotgg/t3code/releases?q=android-beta-).
 - If the mobile app crashes on launch, open **Settings → Diagnostics** on the next launch to copy recent startup crash reports.
 
 ## Providers
@@ -109,8 +108,8 @@ If a working CLI times out during Aoki's readiness check, increase its probe dea
 AOKI_CODEX_PROBE_TIMEOUT_MS=60000 AOKI_CLAUDE_PROBE_TIMEOUT_MS=60000 aoki serve
 ```
 
-| Provider     | Environment variable                   |
-| ------------ | -------------------------------------- |
+| Provider     | Environment variable                 |
+| ------------ | ------------------------------------ |
 | Codex        | `AOKI_CODEX_PROBE_TIMEOUT_MS`        |
 | Claude       | `AOKI_CLAUDE_PROBE_TIMEOUT_MS`       |
 | Grok Build   | `AOKI_CURSOR_PROBE_TIMEOUT_MS`       |

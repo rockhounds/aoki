@@ -47,16 +47,12 @@ export default defineConfig({
   footer: {
     copyright: `© ${new Date().getFullYear()} T3 Tools Inc · MIT licensed`,
     links: [
-      { label: "GitHub", href: "https://github.com/pingdotgg/t3code" },
+      { label: "GitHub", href: "https://github.com/rockhounds/aoki" },
       { label: "Discord", href: "https://discord.gg/jn4EGJjrvv" },
-      { label: "Download", href: "https://t3.codes/download" },
+      { label: "Releases", href: "https://github.com/rockhounds/aoki/releases" },
       {
-        label: "iOS app",
-        href: "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
-      },
-      {
-        label: "Android app",
-        href: "https://play.google.com/store/apps/details?id=io.github.rockhounds.aoki",
+        label: "Mobile builds",
+        href: "https://github.com/rockhounds/aoki/blob/main/apps/mobile/README.md",
       },
       { label: "Terms", href: "https://t3.codes/terms-of-service" },
       { label: "Privacy", href: "https://t3.codes/privacy-policy" },

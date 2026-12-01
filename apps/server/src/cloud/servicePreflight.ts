@@ -51,7 +51,7 @@ export function runServicePreflight(input: {
       // reinstall itself and report success, so name the exact install and the path check.
       reason: [
         `The installed service launcher speaks protocol ${launcherProtocol}, but aoki@${version} requires protocol ${SERVICE_LAUNCHER_PROTOCOL}.`,
-        `On the server machine, install this exact CLI: \`curl -fsSL https://t3.codes/install.sh | T3CODE_VERSION=${version} sh\`.`,
+        `On the server machine, install this exact CLI: \`curl -fsSL https://raw.githubusercontent.com/rockhounds/aoki/main/scripts/install.sh | AOKI_VERSION=${version} sh\`.`,
         `Check that \`aoki --version\` prints ${version} and that \`which -a aoki\` lists no older aoki (such as an npm or nvm install) first, then run \`~/.local/bin/aoki service install\` (the installer's default path).`,
         "Updating the desktop app does not update this CLI, and `aoki service update` only repairs the service with whichever CLI runs it.",
       ].join(" "),
