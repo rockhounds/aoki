@@ -151,6 +151,8 @@ export const feedbackCommand = Command.make("feedback", {
     Flag.withDefault(""),
   ),
 }).pipe(
+  // Off until the server has an analytics endpoint, which Aoki does not ship.
+  Command.unlisted,
   Command.withDescription(
     "Send feedback about Aoki to the Aoki team. Needs Agent feedback set to Automatic in Settings > Labs; to approve a report first, ask your agent in a thread.",
   ),

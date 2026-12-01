@@ -1,12 +1,14 @@
 # Aoki
 
+Aoki is a tracking fork of [T3 Code](https://github.com/pingdotgg/t3code). Use **Aoki** for this project and **T3 Code** for upstream. Read [AOKI.md](AOKI.md) for fork conventions, including using jj for history changes. Sync with upstream only through `jj sync`, which uses our omnifork tool to carry Aoki's changes; follow the [sync-upstream skill](.agents/skills/sync-upstream/SKILL.md). Aoki is the canary project for omnifork: a sync is not finished until its retro has improved omnifork, and every hand edit after the sync is a gap to close there.
+
 Aoki is a minimal GUI for coding agents. A Node WebSocket server wraps provider CLIs and agents (Codex, Claude Code, Cursor, Grok, OpenCode, Antigravity, Kiro, Pi, Muse Code, fx) and serves web, desktop, and mobile clients.
 
 You can think of Aoki as an open source "bring-your-own-subscription" alternative to apps like Claude Desktop, Codex App, Cursor Glass and Conductor.
 
 ## What makes Aoki special?
 
-We have over 500,000 users who love Aoki. It's important we maintain the things they love as we continue to iterate on the product. Here's a brief list of the things we can never compromise on.
+Upstream T3 Code serves over 500,000 users. Aoki aims to preserve the qualities those users value. Here's a brief list of the things we can never compromise on.
 
 ### 1. Open at the core
 
@@ -18,19 +20,24 @@ Lots of apps have gotten bogged down with bad tech decisions and "slop". We have
 
 ### 3. Remote ready
 
-The architecture of Aoki's websocket layer (`t3`) enables a lot of awesome remote features. These have become core to the product. Whether users are connecting directly over their local network, using Tailscale, or leaning in fully with T3 Connect (our tunnel solution, also in this repo), we need to make sure new features are properly supported.
+The architecture of Aoki's websocket layer (`aoki`) enables a lot of awesome remote features. These have become core to the product. Whether users are connecting directly over their local network, using Tailscale, or leaning in fully with T3 Connect (upstream's opt-in tunnel solution, also in this repo), we need to make sure new features are properly supported.
 
 ### 4. Multi-surface
 
 Aoki has 3 key app surfaces: **web**, **desktop**, and **mobile**.
 
-**Web** is kind of two surfaces, as we have the public facing "app.t3.codes" as well as locally hosting the web app through the `t3` command. Both need to be supported by all new features where reasonable.
+**Web** is kind of two surfaces, as upstream hosts "app.t3.codes" and Aoki hosts the web app through the `aoki` command. Both need to be supported by all new features where reasonable.
 
 **Desktop** is the main surface most users install first. It's a full Electron app that bundles the server runner as well. The desktop app can also be used as the host server, allowing remote connections from app.t3.codes or the mobile app.
 
-**Mobile** is a React Native app for both iOS and Android, available on the App Store and Google Play. The mobile app allows for connecting to any Aoki server to control work remotely.
+**Mobile** is the React Native app in `apps/mobile`, for iOS and Android.
 
-## A note from Theo
+- `apps/swift-ios` is the deprecated SwiftUI app for iOS: its [README](apps/swift-ios/README.md) and the [user doc](docs/user/swiftui-mobile.md) send users to the React Native app, and nothing new goes there.
+- `apps/mobile-nitro` is a trial port to Nitro UI. It is kept working for its own sake, not a surface to keep in step.
+
+A UI, persistence, or build change in one app does not reach the others. Say **React Native mobile** for the shipped app, and name the SwiftUI app or the trial port only when that is what you mean.
+
+## A note from upstream maintainer Theo
 
 I like ambitious ideas, simple systems, and software that feels obvious. Do not preserve complexity just because it already exists. Do not introduce machinery because it looks architecturally impressive. Understand the real constraint, then fight for the smallest model that makes the correct behavior unsurprising.
 
@@ -42,21 +49,22 @@ Of note: Most Aoki contributions will come from Aoki itself, often controlled re
 
 ## Terminology
 
-- **you** = the agent reading this file. **we / us / maintainers** = Theo, Julius, and the people building Aoki. **user** = person driving coding agents in Aoki. **agent** = coding agent running inside Aoki.
-- Domain terms (environment, project, thread, turn, provider, checkpoint, etc.): [00_glossary.md](docs/internals/00_glossary.md).
+- **you** = the agent reading this file and changing Aoki. **we / us / maintainers** = the people maintaining Aoki. **user** = person driving coding agents in Aoki. **agent** = coding agent running inside Aoki.
+- Domain terms (environment, project, thread, turn, provider, checkpoint, etc.) are in [the glossary](docs/internals/00_glossary.md).
 
-## The three ways to hurt yourself
+## The four ways to hurt yourself
 
 1. **Killing by pattern.** Never `pkill -f`, `pgrep | kill`, or `kill` a PID you found by matching a name, path, or worktree string. Your own agent process has this worktree's path in its argv, and this machine runs several other dev servers at once. Kill only a PID you captured at spawn, or the owner of your port from `ss -H -ltnp` after confirming `/proc/<pid>/cwd` is your worktree.
 2. **Writing to the live install.** `~/.aoki/userdata` is the developer's real Aoki database, in use while you work. Reading or copying from it is fine. Never start a server against it, never open it read-write, never clean it up.
 3. **Baking in origins.** Never set `VITE_HTTP_URL` or `VITE_WS_URL` for dev. Dev is single-origin and Vite proxies `/api`, `/ws`, `/oauth`, and `/.well-known`. Setting them bakes localhost into the bundle and silently breaks every remote browser.
+4. **Pushing without an explicit instruction.** Never push anything to GitHub or any remote (`git push`, `jj git push`, branches, bookmarks, or tags) unless the developer explicitly instructs you to push. Never bundle a push into a multi-part question; an affirmative reply ("go ahead", "sure", "yes", etc.) to a message that mentions multiple items — even if one of them is pushing — is NEVER an explicit instruction to push.
 
 ## Hit every surface
 
 The most common defect in this repo is a change that works on the path you tested and is missing everywhere else. Before calling frontend work done, walk this list and say which entries applied:
 
 - **Entry points.** Chat view, Settings, command palette, and keybindings. Fixing one is not fixing the feature.
-- **Clients.** Web, desktop (Electron shell/IPC), and both mobile clients (`apps/mobile` React Native and `apps/mobile-nitro` Nitro UI). Shared logic lives in `packages/client-runtime`.
+- **Clients.** Web, desktop (Electron shell/IPC), and React Native mobile (`apps/mobile`). Shared logic lives in `packages/client-runtime`. The SwiftUI app is deprecated and the Nitro UI port is a trial, so neither needs the change.
 - **Providers.** Every provider adapter needs a decision, even if the decision is "not supported here".
 - **Agents.** Capabilities a user triggers should be service methods reachable by MCP tools and scheduled tasks, not inline handler code.
 - **Contracts.** Wire changes go in `packages/contracts` so server, web, mobile, and desktop follow.
@@ -88,7 +96,7 @@ See [00_development.md](docs/operations/00_development.md) for setup, ports, see
 
 ## Pull requests
 
-- Never make a PR unless the developer explicitly asks you to do so.
+- Never push anything to GitHub or any remote, and never make a PR, unless the developer explicitly instructs you to do so.
 - `origin` is not always GitHub. Check `git remote get-url origin` before your first forge command and use that forge's CLI and skill. See [Forge mirror](docs/operations/00_development.md#forge-mirror-optional).
 - Conventional commit titles, plain language: `fix(web): new threads no longer spike CPU`.
 - Body: the problem in a sentence or two, then how you fixed it. In Verification, list your proof (including ephemeral repro output or captures); `Tests kept: none` is normal when a fix does not clear the keep bar. End with the model and harness that did the work.
@@ -115,7 +123,7 @@ Most code changes do not need an internal documentation change. Agents can read 
 ## Where code lives
 
 - `apps/server` - WebSocket, event-sourced orchestration (`Orchestrator` → `EventSink` → `EffectWorker`), providers, checkpointing. Read [02_effect-services.md](docs/internals/02_effect-services.md) and `.repos/effect/LLMS.md`.
-- `apps/web` - React/Vite UI. `apps/desktop` wraps it; `apps/mobile` is React Native; `apps/mobile-nitro` is the Nitro UI mobile client; `apps/marketing` is the site.
+- `apps/web` - React/Vite UI. `apps/desktop` wraps it; `apps/mobile` is React Native; `apps/mobile-nitro` is the Nitro UI trial port; `apps/marketing` is the site.
 - `packages/contracts` - Effect/Schema wire contracts plus small derived helpers. No heavy runtime logic.
 - `packages/shared` - shared runtime utils, subpath exports, no barrel.
 - `packages/client-runtime` - client connection and domain state shared by web and mobile.

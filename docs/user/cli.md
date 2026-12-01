@@ -44,11 +44,11 @@ See [Install Aoki](./install.md#command-line) for installation (`curl -fsSL http
 
 ## Diagnostics and maintenance
 
-| Command              | Description                                                                                                |
-| -------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `aoki doctor`        | Inspect database size and reclaim disk space (`--dry-run`, `--fix`); names a settings file it cannot read. |
-| `aoki browser setup` | One-time Linux host setup (AppArmor sandbox profile, libraries, fonts) for the headless preview browser.   |
+| Command              | Description                                                                                                                                                                   |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `aoki doctor`        | Inspect database size and reclaim disk space (`--dry-run`, `--fix`); names a settings file it cannot read.                                                                    |
+| `aoki browser setup` | One-time Linux host setup (AppArmor sandbox profile, libraries, fonts) for the headless preview browser.                                                                      |
 | `aoki browser open`  | Open a URL in the thread's built-in browser or the default browser; Linux terminals use it as `BROWSER`.   |
-| `aoki trace summary` | Summarize local server trace latency and errors (`--since 30m`, `--limit 50`).                             |
-| `aoki triage`        | Launch Claude Code, Codex, or Antigravity in your terminal with the Aoki triage playbook.                  |
-| `aoki feedback`      | Send or inspect agent feedback reports (`list [--json]`, `--kind`, `--subject`, `--expected`, `--actual`). |
+| `aoki trace summary` | Summarize local server trace latency and errors (`--since 30m`, `--limit 50`).                                                                                                |
+| `aoki triage`        | Launch Claude Code, Codex, or Antigravity in your terminal with the Aoki triage playbook.                                                                                     |
+| `aoki feedback`      | With [your own analytics endpoint](./telemetry.md#agent-feedback), send or inspect agent feedback reports (`list [--json]`, `--kind`, `--subject`, `--expected`, `--actual`). |
