@@ -7,13 +7,13 @@ import * as Fiber from "effect/Fiber";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
-import { discardResponseBody, responsePayloads } from "@t3tools/shared/mcpResponsePayloads";
+import { discardResponseBody, responsePayloads } from "@aoki/shared/mcpResponsePayloads";
 
 import {
   MCP_TOOL_EXPOSURE_HEADER,
   type McpToolExposureMode,
   parseMcpToolExposureMode,
-} from "@t3tools/provider-core/server/mcpSession";
+} from "@aoki/provider-core/server/mcpSession";
 
 /** ACP mandates stdio MCP support; HTTP/SSE support varies. */
 
@@ -97,7 +97,7 @@ export interface McpToolSession {
 
 /**
  * One initialized MCP session over T3 Code's HTTP endpoint, terminated when
- * the scope closes. Used by the ACP terminal fallback and `t3 thread`.
+ * the scope closes. Used by the ACP terminal fallback and `aoki thread`.
  */
 export const mcpToolSession = (
   options: McpToolSessionOptions,

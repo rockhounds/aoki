@@ -2,13 +2,13 @@ import type {
   ProviderApprovalOption,
   ProviderUserInputAnswers,
   UserInputQuestion,
-} from "@t3tools/contracts";
-import { isWorkspaceImagePreviewPath } from "@t3tools/shared/filePreview";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+} from "@aoki/contracts";
+import { isWorkspaceImagePreviewPath } from "@aoki/shared/filePreview";
+import { resolveAokiMcpToolId } from "@aoki/shared/aokiMcpToolPresentation";
 import {
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   MAX_TOOL_OUTPUT_IMAGES,
-} from "@t3tools/shared/toolOutput";
+} from "@aoki/shared/toolOutput";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
@@ -18,13 +18,13 @@ import * as AcpWireSchema from "effect-acp/schema-v1";
 import {
   ACP_RAW_INPUT_PATH_KEYS,
   acpChangedPathsOfToolCall,
-} from "@t3tools/provider-acp/server/clientPolicy";
-import type { AcpAdapterV2Flavor } from "@t3tools/provider-acp/server/adapter";
-import { parseElicitationForm } from "@t3tools/provider-acp/server/elicitationForm";
+} from "@aoki/provider-acp/server/clientPolicy";
+import type { AcpAdapterV2Flavor } from "@aoki/provider-acp/server/adapter";
+import { parseElicitationForm } from "@aoki/provider-acp/server/elicitationForm";
 import {
   extractMcpToolCallIdentity,
   type AcpToolCallState,
-} from "@t3tools/provider-acp/server/runtimeModel";
+} from "@aoki/provider-acp/server/runtimeModel";
 
 import {
   ANTIGRAVITY_EDIT_DIFF_OMITTED,
@@ -521,7 +521,7 @@ function stripAntigravityToolSummary(value: unknown): unknown {
  * arguments it received, so the summary is dropped before the shared adapter matches them.
  * Untitled updates cannot be identified and are stripped too; titled non-T3 calls keep it.
  */
-function withoutT3McpToolSummary(
+function withoutAokiMcpToolSummary(
   update: Extract<
     EffectAcpSchema.SessionNotification["update"],
     { readonly sessionUpdate: "tool_call" | "tool_call_update" }
@@ -541,7 +541,7 @@ function withoutT3McpToolSummary(
     });
     if (
       identity === undefined ||
-      resolveT3McpToolId(`${identity.server}.${identity.tool}`) === null
+      resolveAokiMcpToolId(`${identity.server}.${identity.tool}`) === null
     ) {
       return rawInput;
     }
@@ -605,7 +605,7 @@ export function normalizeAntigravitySessionUpdate(
         ? {
             rawInput: withSentRawInputPaths(
               update.rawInput,
-              sanitizeAntigravityToolPayload(withoutT3McpToolSummary(update)),
+              sanitizeAntigravityToolPayload(withoutAokiMcpToolSummary(update)),
             ),
           }
         : {}),

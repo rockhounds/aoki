@@ -3,9 +3,9 @@ import * as NodeHttp from "node:http";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
-import * as RelayClient from "@t3tools/shared/relayClient";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import * as NetService from "@aoki/shared/Net";
+import * as RelayClient from "@aoki/shared/relayClient";
 import { assert, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Console from "effect/Console";
@@ -321,7 +321,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer))
         ]).pipe(
           Effect.provide(
             ConfigProvider.layer(
-              ConfigProvider.fromEnv({ env: { T3CODE_CLOUDFLARED_PATH: relayClientPath } }),
+              ConfigProvider.fromEnv({ env: { AOKI_CLOUDFLARED_PATH: relayClientPath } }),
             ),
           ),
         );

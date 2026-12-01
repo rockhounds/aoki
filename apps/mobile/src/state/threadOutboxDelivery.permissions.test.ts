@@ -6,8 +6,8 @@ import {
   ProjectId,
   ProviderInstanceId,
   ThreadId,
-} from "@t3tools/contracts";
-import { attachmentUploadError } from "@t3tools/client-runtime/state/attachment-uploads";
+} from "@aoki/contracts";
+import { attachmentUploadError } from "@aoki/client-runtime/state/attachment-uploads";
 import * as Effect from "effect/Effect";
 import * as Cause from "effect/Cause";
 import { AsyncResult, type Atom } from "effect/reactivity";
@@ -276,7 +276,7 @@ describe("queued PR checkout", () => {
     });
   const preparedCheckout = {
     branch: "pr-123",
-    worktreePath: "/repo/.t3/worktrees/pr-123",
+    worktreePath: "/repo/.aoki/worktrees/pr-123",
     isOnPullRequestHead: true,
   };
 

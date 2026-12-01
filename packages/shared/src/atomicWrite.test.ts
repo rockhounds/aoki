@@ -160,7 +160,7 @@ it.layer(NodeServices.layer)("writeFileStringAtomically", (it) => {
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-atomic-write-" });
+        const root = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-atomic-write-" });
         const nested = path.join(root, "actual", "nested");
         const link = path.join(root, "settings-link");
         yield* fs.makeDirectory(nested, { recursive: true });

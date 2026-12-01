@@ -16,10 +16,10 @@ import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import { EDITORS } from "@t3tools/contracts";
-import { resolveEditorCommand } from "@t3tools/shared/editor";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
+import { EDITORS } from "@aoki/contracts";
+import { resolveEditorCommand } from "@aoki/shared/editor";
+import * as HostProcess from "@aoki/shared/HostProcess";
+import { SpawnExecutableResolution } from "@aoki/shared/shell";
 import * as ExternalLauncher from "./externalLauncher.ts";
 import { WindowsVerbatimSpawn } from "./windowsVerbatimSpawn.ts";
 
@@ -1358,7 +1358,7 @@ it.effect.skipIf(windowsHost)("opens the macOS Kiro launcher on PATH without ide
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-editor-kiro-" });
+    const home = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-editor-kiro-" });
     const bin = path.join(home, "Applications/Kiro.app/Contents/Resources/app/bin");
     const [bundled, cli, router] = [path.join(bin, "kiro"), `${home}/cli/kiro`, `${home}/r/kiro`];
     // Homebrew links its kiro command to the bundle's `code` shim.
@@ -1405,7 +1405,7 @@ it.effect.skipIf(windowsHost)("opens the Linux and Windows Kiro IDE launchers wi
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-editor-kiro-" });
+    const home = yield* fs.makeTempDirectoryScoped({ prefix: "aoki-editor-kiro-" });
     const [linux, link, win32] = ["opt/kiro/bin/kiro", "usr/bin/kiro", "Kiro/bin/kiro.cmd"];
     const [router, routerCmd] = [`${home}/r/kiro`, `${home}/r/kiro.cmd`];
     yield* writeKiroScripts([linux, win32].map((file) => path.join(home, file)));

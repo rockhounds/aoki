@@ -3,7 +3,7 @@ import * as NodeHttp from "node:http";
 
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./aoki.ts";
 
 // A click opens an alert whose 4,000-character cap falls between the halves of the emoji.
 const PAGE = `<!doctype html>

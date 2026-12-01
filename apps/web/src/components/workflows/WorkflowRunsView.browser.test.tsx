@@ -6,7 +6,7 @@ import {
   type WorkflowRunReference,
   type WorkflowRunsSnapshot,
   type WorkflowStep,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { getTranslationsSnapshot, GTProvider } from "gt-react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page as browserPage, userEvent } from "vite-plus/test/browser";
@@ -789,7 +789,7 @@ describe("WorkflowRunsView", () => {
     await expect.element(screen.getByRole("article", { name: "Release 1.3" })).toBeVisible();
   });
 
-  const KIND_KEY = "t3code:workflows:question-kind";
+  const KIND_KEY = "aoki:workflows:question-kind";
   const asked = (runId: string, kind?: string): WorkflowQuestion => ({
     ...question,
     runId,

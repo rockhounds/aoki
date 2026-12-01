@@ -2,14 +2,14 @@ import type {
   EnvironmentId,
   UserInputAttachmentAnswerPayload,
   UserInputAttachments,
-} from "@t3tools/contracts";
+} from "@aoki/contracts";
 import { Image } from "expo-image";
 import { Pressable, View } from "react-native";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 import {
   getQuestionAnswerText,
   type userInputRequestQuestions,
-} from "@t3tools/client-runtime/work-log/user-input";
+} from "@aoki/client-runtime/work-log/user-input";
 import { AppText as Text } from "../../components/ui/AppText";
 import { assetImageSource } from "../../lib/assetImageSource";
 import { useAssetUrl } from "../../state/assets";

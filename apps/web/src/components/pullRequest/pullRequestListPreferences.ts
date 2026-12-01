@@ -6,8 +6,8 @@ import {
   PullRequestInvolvement,
   PullRequestListFilters,
   PullRequestListState,
-} from "@t3tools/contracts";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
+} from "@aoki/contracts";
+import { splitsSurrogatePair } from "@aoki/shared/assistantCitations";
 
 export const PullRequestListSort = Schema.Literals([
   "ready",

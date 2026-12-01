@@ -109,7 +109,7 @@ T3CODE_CODEX_PROBE_TIMEOUT_MS=60000 T3CODE_CLAUDE_PROBE_TIMEOUT_MS=60000 t3 serv
 | ------------ | -------------------------------------- |
 | Codex        | `T3CODE_CODEX_PROBE_TIMEOUT_MS`        |
 | Claude       | `T3CODE_CLAUDE_PROBE_TIMEOUT_MS`       |
-| Grok Build   | `T3CODE_CURSOR_PROBE_TIMEOUT_MS`       |
+| Grok Build   | `AOKI_CURSOR_PROBE_TIMEOUT_MS`       |
 | Antigravity  | `T3CODE_ANTIGRAVITY_PROBE_TIMEOUT_MS`  |
 | Kiro         | `T3CODE_KIRO_PROBE_TIMEOUT_MS`         |
 | fx           | `T3CODE_FX_PROBE_TIMEOUT_MS`           |

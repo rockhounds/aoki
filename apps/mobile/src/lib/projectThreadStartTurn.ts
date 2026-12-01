@@ -8,12 +8,9 @@ import {
   type ProjectId,
   type ProviderInteractionMode,
   type RuntimeMode,
-} from "@t3tools/contracts";
-import {
-  deriveThreadTitleSeed,
-  threadTitleTextFromPrompt,
-} from "@t3tools/client-runtime/operations";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
+} from "@aoki/contracts";
+import { deriveThreadTitleSeed, threadTitleTextFromPrompt } from "@aoki/client-runtime/operations";
+import { splitsSurrogatePair } from "@aoki/shared/assistantCitations";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../i18n/messages";

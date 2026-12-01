@@ -209,7 +209,7 @@ it.layer(NodeServices.layer)("t3 install", (it) => {
       const output: Array<string> = [];
       yield* provide(Command.runWith(installCommand, { version: VERSION })([]), {
         PATH: `${otherBin}:${newBin}`,
-        T3CODE_INSTALL_BIN_DIR: newBin,
+        AOKI_INSTALL_BIN_DIR: newBin,
       }).pipe(
         Effect.provideService(Console.Console, {
           ...globalThis.console,
