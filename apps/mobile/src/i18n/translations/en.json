@@ -275,13 +275,8 @@
   "82bcca755b3375da": "The preview tunnel is off there, so its local servers only open in the streamed browser.",
   "02149a5e94cf92b9": "This device can't open localhost pages",
   "01e9eeba94f16e47": [["reason"], " You can still use the streamed browser for this tab."],
-  "dfeb121b3d5b58c6": ["Update T3 Code on ", ["environment"]],
   "75468727bc97f171": ["Not connected to ", ["environment"]],
   "ef0966762e0bc8a2": ["Can't reach ", ["host"]],
-  "af5b12bdf2165f3d": [
-    ["environment"],
-    " runs a version of T3 Code that can't open its localhost pages on this device. Update it there, then try again."
-  ],
   "e0024a2eaf9b5531": [
     "Pages on ",
     ["environment"],
@@ -336,44 +331,6 @@
         "other": [["count"], " environments"]
       }
     ]
-  ],
-  "dc169b011b0738a6": [
-    ["device"],
-    " connected through ",
-    ["product"],
-    ". If this was not you, remove it in Settings → Access in T3 Code on that computer."
-  ],
-  "c8b9648b261cadc6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " device"],
-        "other": [["count"], " devices"]
-      }
-    ],
-    " connected through ",
-    ["product"],
-    ". If this was not you, remove them in Settings → Access in T3 Code on that computer."
-  ],
-  "264a434905bff2fe": [
-    ["device"],
-    " connected through ",
-    ["product"],
-    ". If this was not you, remove it in Settings → Access in T3 Code on each computer."
-  ],
-  "6d9f3fb9c7f97392": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " device"],
-        "other": [["count"], " devices"]
-      }
-    ],
-    " connected through ",
-    ["product"],
-    ". If this was not you, remove them in Settings → Access in T3 Code on each computer."
   ],
   "1b724aa461039271": "Deny",
   "24cb27df6ff1c9fc": "Approve",
@@ -632,10 +589,6 @@
   "20de429f218cecde": [["name"], " is overloaded"],
   "cc68f10e6c5a1150": "Agents keep waiting while the system frees up memory, so they may stop responding. Stopping the largest agent helps the rest.",
   "86bfd4007360f1b2": "Agents fail once the disk is full. Remove worktrees you no longer need.",
-  "54088d2b7b56b87b": [
-    ["free"],
-    " left where T3 Code keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
-  ],
   "a2ef71d438eccb33": "Some tasks are waiting for a free CPU.",
   "17fa2f20e4ca5c3f": "Some tasks are waiting for disk reads or writes.",
   "8331636ba4228be0": [["agent"], " (shared)"],
@@ -891,7 +844,6 @@
   "06f372b474ad4cc7": "Environment offline",
   "d499607681259951": "Reconnect to load issues.",
   "9d4dd7d1d3c2c1bf": "Issues unavailable",
-  "129754340233135d": "Update the environment's T3 Code server to browse issues.",
   "a20baba0c6f9c47f": "Connect an environment",
   "6302509a41c43566": "Add an environment in Settings to browse its issues.",
   "ee07a37a7d4fa36f": "The next page failed.",
@@ -2411,20 +2363,15 @@
   "27c4ea0622dd8d08": "No environments connected yet.",
   "20fb17df3ae85930": "Tap + to add one.",
   "30744965b7824336": "Off",
-  "a0027242afc82925": "Agents send no feedback to the T3 team.",
   "67b629d0f2dcabdb": "When I ask",
   "0c642bfe7530bfda": "When you ask, you see a short report and send it if you approve.",
   "7649181bd2173f19": "Automatic",
-  "1c3550ca6f3e631a": "Agents also report T3 Code problems they hit on their own.",
   "81db114dcfa23e26": "Agent feedback",
   "84629ebbe25ce4a5": ["Agent feedback · ", ["label"]],
   "7f4410b72f4ab572": ["Beta: ", ["feature"]],
   "eaa192350a5a77de": "Fast worktree checkout",
-  "852caba091be79ab": "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "bfe8496c33b2169d": "Background compaction",
   "889c35cc22f62748": "MCP gateway",
-  "26cd67453faa971d": "Aoki handles HTTP MCP sign-in. Sign in again here if you signed in elsewhere. Once Aoki knows the tools, Claude starts command servers on first use. To start a server every session, use Settings → Tools. Changes apply when the agent restarts.",
-  "6bcab932555ed08c": "Reports go to the T3 team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
   "e16a9dad2a2b646f": "Connect an environment to try its betas.",
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
   "55e1dbf06069a49a": "Tab order",
@@ -2734,7 +2681,6 @@
   "643ce90b70e3e880": "Worktrees",
   "bc8eac5a8919c85d": "Maintenance",
   "e6535d88f90039cc": "Inherit",
-  "750644884d474a34": "Use the repository's t3.json, or the current checkout.",
   "5d846b3658d199c0": "Start new threads in the existing workspace.",
   "8026905e4e0749c4": "Give each new thread a separate checkout.",
   "112aa42155af0019": "Ask before commands and file changes.",
@@ -2745,7 +2691,6 @@
   "5289ecdc32c9f73d": "Show the answer when the agent finishes.",
   "edb858c509e59378": "Finished paragraphs",
   "4049cded13bd35e9": "Show each paragraph or code block as it completes.",
-  "daf7725a67ee91fe": "Use the repository's t3.json, or initialize recursively.",
   "4f2415e4e64f745b": "Recursive",
   "ce56f2b3158d3b23": "Initialize nested submodules too.",
   "6da640c1bb806b85": "Top level only",
@@ -3465,8 +3410,6 @@
   "334d39ccc4da3883": "Enter values securely",
   "60bdf5a1798475b3": "Enter securely",
   "11635de46626cc0f": "Decline",
-  "40a7e6fe2f6fce24": "Feedback for the T3 team",
-  "04c01f2b2fd9f85e": "Send this report to the T3 team?",
   "b8cf226928423636": "This is everything that leaves your machine. Nothing is sent unless you tap Send.",
   "840a2c62208b6191": "Include the conversation",
   "3edaf4f782a485b3": "Only someone who can run agents on this machine can send or decline it.",
@@ -3633,7 +3576,6 @@
   "08ace06c89b1257e": "Finish sign-in",
   "702686f194689cec": "Don't ask again",
   "688280f8a1e75025": "Turn off",
-  "6a8ce5846e51d3bd": ["Turn off ", ["server"], " for agents in T3 Code"],
   "2f534072153fe558": "Turned off",
   "a10f79215faceff5": [["preview"], ", turned off"],
   "9fe86c1eda93d28b": ["Image unavailable. ", ["detail"]],
@@ -3654,7 +3596,6 @@
   "6d49600afc9dede2": "No messages waiting in this queue.",
   "509a461bc24d0107": "Attachments",
   "7ac271fd763812bc": "Queued message",
-  "202218c66cf95127": "Sent by T3 Code",
   "79dc8f0e03d92a29": "Editing",
   "a4a5a4c55a65e00d": ["Actions for queued message ", ["number"]],
   "30acc752519ca54c": "Send now",
@@ -3899,13 +3840,11 @@
   "16b4c53c12aac779": "Choose folder",
   "82bae19370780d87": "Check again",
   "0019e97b2f3494a0": "Turn on",
-  "10ebf59714ace649": "Servers from your agents' own configs. Add one to Aoki from web or desktop.",
   "9f91196ac3d30cab": "Reading your agents' configs…",
   "8deba54eb5e045d1": "Couldn't read your agents' configs",
   "c0de756bfd28035a": "No MCP servers found",
   "db6d9be9e4adf903": "None of Claude, Codex, Grok Build, Kiro, Antigravity or fx names one in its config.",
   "5b58929ccaaf1135": "SSE transport",
-  "e24849f4b9104688": "Added",
   "cef1b6a90a93731d": "Unsupported",
   "fcd156036dc2d6e9": "Could not change the workspace.",
   "771498d98b72af60": "This thread will continue in an empty folder. Its conversation stays here.",
@@ -4494,11 +4433,6 @@
   "ece7c59acc26a52f": "Resolving deltas",
   "72ff7998c0bc5796": "Checking out files",
   "f999afca00c8768e": "Stalled",
-  "1c0b60942485e277": [["organization"], " manages T3 Code updates."],
-  "3790963245580be2": [
-    ["organization"],
-    " manages T3 Code updates. Only stable releases can be installed."
-  ],
   "78f24f0bffc911e5": [["organization"], " limits threads to Supervised."],
   "3d01047596ba4f86": [["organization"], " limits threads to Auto-accept edits."],
   "82c17aed007413e9": [["organization"], " limits threads to Auto."],
@@ -4519,13 +4453,6 @@
     ["organization"],
     "'s policy does not allow project worktree layout commands."
   ],
-  "b13dfb8a465528df": [
-    "Prepare context while the agent works with ",
-    ["providers"],
-    ". For ",
-    ["openCode"],
-    ", changes apply the next time Aoki starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
-  ],
   "5d32a2f2dc3fa825": "Use default",
   "9166fb07e13f1ba7": "When you return",
   "6df173423afc9e8e": "Before the cache expires (beta)",
@@ -4533,7 +4460,6 @@
   "173fdc5b4643db9d": "Not installed on this machine.",
   "844111bf06abda7b": "Needs Keychain access to read its cookies.",
   "5200d1e06ba2b6af": "No encryption key in your Keychain. Sign in to that browser once, then retry.",
-  "5ca851d41763ed6e": "Give T3 Code Full Disk Access in System Settings → Privacy & Security, then retry.",
   "0014fd338f658c7e": "Quit the browser first so its cookie database can be read.",
   "a9c9b92f663fa340": "Importing from this browser isn't possible on this platform.",
   "d8429a8868b599d8": "The system keyring could not be accessed. Make sure your desktop keyring is running and unlocked, then retry.",
@@ -4679,12 +4605,6 @@
   "883d489d2c10e9c0": ["Accepted for ", ["machine"]],
   "9438f05ee269d191": "Declined",
   "d507ee6caf81d7fd": "Closed",
-  "127f416f5b8ac336": "macOS can include local agents and their tools in Aoki’s memory total.",
-  "0720c6a62e83b5b4": [
-    "Local agents and their tools use about ",
-    ["usage"],
-    ". macOS can include this in Aoki’s memory total."
-  ],
   "cd1f04ec5213bc69": ["closed this as ", ["reason"]],
   "37e7b53aa3d58048": "closed this",
   "1dde5015333c008e": "reopened this",
@@ -7128,13 +7048,9 @@
   "ebdbdde697bb064d": "The MCP gateway is off, so agents don't use these sign-ins.",
   "8fe865d8891b046f": "The MCP gateway is off. Turn it on in Labs to use sign-ins here.",
   "62f675cebd956a18": "Turned off",
-  "e2ee6e4a9f2bcaaa": "Turned off in settings. Aoki still holds its sign-in.",
   "0462bb0803bc46c8": "Local",
-  "cc1a9b02fe13c9a9": "Runs on this machine. Aoki still holds its sign-in.",
   "4fb23f60717d69d3": "Plain HTTP",
-  "507dc2d8e54de112": "Plain HTTP to another machine; Aoki won't send it a sign-in. Aoki still holds its sign-in.",
   "500ee9f256ddaf2f": "Untrusted certificate",
-  "75bda118b81be0be": "Aoki couldn't verify the MCP server's TLS certificate when checking for sign-in. If you use a private CA, set NODE_EXTRA_CA_CERTS to its PEM file and restart the Aoki server.",
   "eb18941d08cbd941": "Unreachable",
   "56f2dbd498ad43c7": "Couldn't reach it to check for a sign-in.",
   "6e26e63dc5feafca": "Uses headers",
@@ -7144,7 +7060,6 @@
   "c81395b5770debd2": "Needs no sign-in. Every agent in this project gets it.",
   "9eac33b5dfe37339": "Needs no sign-in. Every agent gets it.",
   "ad480c858a398334": "Runs on this machine.",
-  "9707bea3eb79cb1a": "Plain HTTP to another machine; Aoki won't send it a sign-in.",
   "87f474254f5564fe": "Turned off in settings.",
   "d6064ab3de2ceb9b": "Forget this send attempt?",
   "95f6e6eb39eb739a": "Delivery is unconfirmed. The original message may still arrive.",
@@ -7209,23 +7124,15 @@
     ["host"],
     "."
   ],
-  "c74f5d4944999841": [
-    "This client requires a newer server. Update T3 Code on ",
-    ["host"],
-    " to connect."
-  ],
   "061db4286660c980": "This device is offline",
   "7ada273df5553bca": "This device is still loading its T3 Connect sign-in",
   "bc1e9f13486ec3a5": [["host"], " is waiting for someone to approve this device"],
-  "48914c27b7c236c1": [["host"], " runs an older T3 Code"],
   "1264a8595d7f54c0": "This device's clock is off",
   "7f1fbbeca06af652": [["host"], " is not linked to your T3 Connect account"],
   "a74cb03733de05dd": "T3 Connect returned an error",
   "9cb566bb725d2984": [["host"], "'s tunnel is still being set up"],
   "57dea97fc7fb406f": ["T3 Connect is not turned on for ", ["host"]],
   "ec84381209552a7a": [["host"], "'s tunnel is offline"],
-  "ff7dd3aab2eb7853": ["Tunnel works, but T3 Code on ", ["host"], " did not answer"],
-  "d5e292bd317ce0f5": ["T3 Code on ", ["host"], " sent an unexpected answer"],
   "1eaee247ae41504e": [["host"], "'s tunnel address did not resolve"],
   "e10f24b8aaffb6cc": ["Secure connection to ", ["host"], "'s tunnel failed"],
   "89afd6fd3f7e1da0": [["host"], "'s tunnel refused the connection"],
@@ -7235,16 +7142,6 @@
   "c987a6d0235cc6c4": "This device can't reach T3 Connect",
   "8f820ec6dbabefd2": ["This device can't reach ", ["host"], "'s tunnel"],
   "5ec39810fe974f5c": ["T3 Connect could not reach ", ["host"], "'s tunnel"],
-  "51ae508ed80acee6": ["T3 Code on ", ["host"], " did not accept this device"],
-  "0bdc021cb93821d7": ["T3 Code on ", ["host"], " did not answer"],
-  "bb54c41bcdcd711b": [
-    "On ",
-    ["host"],
-    ", check Settings > Sharing & access or run `t3 connect status`."
-  ],
-  "b3fb340aca1c3cf1": "Connect this device to the internet. T3 Code reconnects on its own.",
-  "6c121f1343c70355": "Wait a moment. T3 Code retries on its own.",
-  "50aa3d832d08ed63": "If it keeps waiting, reload or restart T3 Code on this device.",
   "d8acbd125d2486c5": [
     "On a device already connected to ",
     ["host"],
@@ -7257,8 +7154,6 @@
     ["host"],
     ", open Settings > Sharing & access and approve this device."
   ],
-  "f3e316ff9ac84c8f": ["Or run `t3 auth connect-device approve ", ["code"], "` on ", ["host"], "."],
-  "2cdb53a074eaf3e2": ["Update T3 Code on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Turn on automatic date and time on this device and on ",
     ["host"],
@@ -7270,18 +7165,13 @@
     ["host"],
     ", open Settings > Sharing & access and turn T3 Connect on."
   ],
-  "5aa542d96a0586e4": "Wait a minute. T3 Code retries on its own.",
-  "da20a85d67fc4a71": "Wait a few minutes. T3 Code retries on its own.",
   "e3f82d69d5f4af68": "If it keeps failing, copy the diagnostics and report it.",
-  "22c061bbf746d551": ["Make sure ", ["host"], " is awake and T3 Code is running on it."],
   "39eb7a38b5f05efa": [
     "A VPN or Tailscale exit node on ",
     ["host"],
     " can block the tunnel (port 7844). Turn it off or allow the tunnel."
   ],
-  "3819e28f9f4791d8": ["Open or restart T3 Code on ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Make sure ", ["host"], " is awake and online."],
-  "66be29976146fa46": "Restart T3 Code on this device.",
   "a06bdd94d9a766d7": [
     "If it keeps failing, remove ",
     ["host"],
@@ -7299,10 +7189,8 @@
     ["host"],
     "."
   ],
-  "af6e26f55b8534f4": ["Make sure T3 Code is running on ", ["host"], "."],
   "908211dc25baaa25": "Retry. If it keeps failing, copy the diagnostics.",
   "febd60fc49e52e52": [["host"], " tunnel"],
-  "77cf0dd437e97fc8": ["T3 Code on ", ["host"]],
   "19525502f7f9d83d": "Cause",
   "142615b813f083e3": "HTTP status",
   "5097e97ca9105f0b": "Attempts",
@@ -7316,13 +7204,6 @@
   "1a0b465bc6ae14a6": [["host"], " did not answer on any saved route."],
   "f5ab5f07f6647836": ["Connection profile ", ["connectionId"], " is unavailable."],
   "1b71a62f4551088c": ["Connection credential ", ["connectionId"], " is unavailable."],
-  "14c3786a3f156c23": [
-    "This address now runs a different T3 Code install (",
-    ["actual"],
-    ", not ",
-    ["expected"],
-    "). Remove this connection and add it again."
-  ],
   "6a7eefcdebd51956": "The environment credential is invalid.",
   "0a923bdf389555ac": "The environment credential does not grant the required access.",
   "b554ce38015db36b": "The environment rejected the authentication request.",
@@ -7344,7 +7225,6 @@
     ],
     ")."
   ],
-  "c8b5aa11f271a13f": ["T3 Code on ", ["host"], " was too busy to answer."],
   "8abbb805af80b2a5": "The pairing details are invalid.",
   "f0d1a3ad1f6a872f": [
     "That address reaches ",
@@ -7354,8 +7234,6 @@
   "9e0bfb0117e752dd": "The environment URL is invalid.",
   "78b74c9039fcde9a": "Only saved bearer environments can be edited.",
   "3aebd53b885b54da": "The saved bearer credential is unavailable.",
-  "b621c5f18bf15dbe": ["Update T3 Code on ", ["host"], " manually; it cannot update itself."],
-  "eb5348123c451d7e": [["host"], " did not come back on a compatible T3 Code version."],
   "967e098b5f1cd486": "Available",
   "e5178e2feb17b236": "Connecting...",
   "fc6c336587b4276a": "Waiting for approval on the host",
@@ -7477,7 +7355,6 @@
   "95690dfe04bff138": ["Relay encountered an internal error (", ["reason"], ")."],
   "451052f59781a678": "Relay timed out before it finished the request (HTTP 504). Try again in a few minutes. If it keeps failing, copy the trace ID when you report it.",
   "cd1b7f7fe4209f60": ["Relay returned an unexpected HTTP ", ["status"], "."],
-  "9aaa21da01497d8d": "Offline for a while, so its T3 Connect tunnel was removed. Start T3 Code on that computer and update it to the latest version to reconnect.",
   "2047a3b7ca77f365": "Could not load relay DPoP proof key.",
   "9516251633488486": "Relay DPoP access token exchange timed out.",
   "1860144bdea16f13": "Relay environment listing timed out.",
@@ -7625,7 +7502,6 @@
   "805d4132c9755233": "Versions have not been checked. Reconnect the host and check versions.",
   "ee8f10f9673d9aa2": "Update pending. Required tools will install automatically when next used. The host needs network access; an older install is not used as a fallback.",
   "97ecf466ac79272d": "Required tools are installed automatically when needed. Checking versions does not install or start anything.",
-  "6f99299bcc321604": "This environment's T3 server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "No DPoP signer is available to authorize the environment request.",
   "1cc3606699b32265": "Could not create the environment request authorization proof.",
   "b99d23b1147d1483": "No relay authorization service is available for the environment request.",
@@ -7867,32 +7743,16 @@
   "94e485621988ab44": ["Path: ", ["path"]],
   "ff56417bdb195448": ["Environment: ", ["environment"]],
   "d4c2ae84e841347e": ["This removes ", ["count"], " grouped project entries."],
-  "883dcb0264d65bf1": "Those threads and any archived threads are deleted from T3 Code. Provider sessions are kept.",
-  "f8991a490732b907": "Any archived threads are deleted from T3 Code. Provider sessions are kept.",
   "bebcd316dae945d9": "This removes only the project entries, not the files on disk.",
   "35dbd4fa0d95b57e": "Other entries in this grouped project are unaffected.",
   "0e54bead1984a4c7": "This action cannot be undone.",
-  "fc2ffe5f298d89fa": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen T3 Code.",
   "f35ed412353e4761": "The environment did not respond to the PR request.",
   "fbd8f6c6e68baa18": "The environment was removed.",
   "d08ccb18ce9f350f": "The environment HTTP connection is not ready.",
   "bc5b3e98befaf0e5": ["Environment ", ["environmentId"], " is offline."],
   "a73d2c3ed489108b": ["Environment ", ["environmentId"], " is blocked."],
   "c1600e511e771dce": ["Environment ", ["environmentId"], " is not connected."],
-  "90164b8a5bf68c9f": [
-    "Could not confirm that the server resumed on t3@",
-    ["version"],
-    ". Reconnect to check the update outcome."
-  ],
-  "0c081aa150cccda2": [
-    "The t3@",
-    ["version"],
-    " update ended before the server accepted the restart."
-  ],
   "a21dc78925a16ea3": "The desktop app resumed without installing the prepared update.",
-  "a39fc2719a7760d6": ["The t3@", ["version"], " update committed."],
-  "94a4108f41bb9fa7": ["The t3@", ["version"], " update rolled-back."],
-  "b0e78051d0f50f7d": ["The t3@", ["version"], " update failed."],
   "271334d88b8554f9": "Server update failed.",
   "65a0c52354e19a48": [
     "This ",
@@ -7934,7 +7794,6 @@
     "."
   ],
   "bea831d808c58a30": "Server update failed:",
-  "806f44c2bf6a1aa6": "Aoki tools",
   "4794fd5ae2302a97": [["count"], " always allowed"],
   "7d58eea9b7b3617b": "Could not synchronize environment data.",
   "1f18ce565b54190e": [
@@ -8116,7 +7975,6 @@
   "86fd5e56fce46f08": "Configured hook",
   "983f531acc51c3c2": "Why am I being asked this?",
   "2f74dfe54d8347e3": "Full access skips approvals, but an ask rule in the agent's own settings matches this action, so it still asks. Remove or narrow that rule to stop these prompts.",
-  "ec72bcb7a2beb08b": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. T3 Code can't turn these off, so check the request and approve it if it's what you expect.",
   "1c7d050a23500052": [
     [
       "count",
@@ -8889,90 +8747,6 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Created T3 threads",
-        "declined": "Declined to create T3 threads",
-        "failed": "Failed to create T3 threads",
-        "inProgress": "Creating T3 threads",
-        "other": "Creating T3 threads",
-        "stopped": "Stopped creating T3 threads"
-      }
-    ]
-  ],
-  "8cba2374c6af2325": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Started a T3 thread",
-        "declined": "Declined to start a T3 thread",
-        "failed": "Failed to start a T3 thread",
-        "inProgress": "Starting a T3 thread",
-        "other": "Starting a T3 thread",
-        "stopped": "Stopped starting a T3 thread"
-      }
-    ]
-  ],
-  "7143e444132a8d5a": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Listed T3 threads",
-        "declined": "Declined to list T3 threads",
-        "failed": "Failed to list T3 threads",
-        "inProgress": "Listing T3 threads",
-        "other": "Listing T3 threads",
-        "stopped": "Stopped listing T3 threads"
-      }
-    ]
-  ],
-  "9361a5a94ab1a281": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Read a T3 thread",
-        "declined": "Declined to read a T3 thread",
-        "failed": "Failed to read a T3 thread",
-        "inProgress": "Reading a T3 thread",
-        "other": "Reading a T3 thread",
-        "stopped": "Stopped reading a T3 thread"
-      }
-    ]
-  ],
-  "6a0a61799496d235": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Sent to a T3 thread",
-        "declined": "Declined to send to a T3 thread",
-        "failed": "Failed to send to a T3 thread",
-        "inProgress": "Sending to a T3 thread",
-        "other": "Sending to a T3 thread",
-        "stopped": "Stopped sending to a T3 thread"
-      }
-    ]
-  ],
-  "3632732db1ce1416": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Waited for a T3 thread",
-        "declined": "Declined to wait for a T3 thread",
-        "failed": "Failed to wait for a T3 thread",
-        "inProgress": "Waiting for a T3 thread",
-        "other": "Waiting for a T3 thread",
-        "stopped": "Stopped waiting for a T3 thread"
-      }
-    ]
-  ],
   "f4dc2a76137673b2": [
     [
       "status",
@@ -8998,20 +8772,6 @@
         "inProgress": "Updating background waits",
         "other": "Updating background waits",
         "stopped": "Stopped updating background waits"
-      }
-    ]
-  ],
-  "0f51af35ebc9e0b0": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Requested an interrupt of a T3 thread",
-        "declined": "Declined to interrupt a T3 thread",
-        "failed": "Failed to interrupt a T3 thread",
-        "inProgress": "Interrupting a T3 thread",
-        "other": "Interrupting a T3 thread",
-        "stopped": "Stopped interrupting a T3 thread"
       }
     ]
   ],
@@ -9659,20 +9419,6 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Updated T3 thread metadata",
-        "declined": "Declined to update T3 thread metadata",
-        "failed": "Failed to update T3 thread metadata",
-        "inProgress": "Updating T3 thread metadata",
-        "other": "Updating T3 thread metadata",
-        "stopped": "Stopped updating T3 thread metadata"
-      }
-    ]
-  ],
   "4324218013bcca9f": [
     [
       "status",
@@ -10219,20 +9965,7 @@
   "b6696b946a92478c": [["name"], " (setup, on settle)"],
   "28876a1af0f91aaf": [["name"], " (setup)"],
   "88cabe9d3d76aa3c": [["name"], " (on settle)"],
-  "1d532ae8b2574e59": [
-    "This prompt is longer than ",
-    ["maxLength"],
-    " characters, so T3 Code did not open it."
-  ],
-  "6c259b0d84925fb1": "This prompt had only hidden characters, so it may be malicious. T3 Code did not open it.",
-  "5ce2e1997e265e92": "This link names a pull request T3 Code cannot read.",
   "7e2a2a42f64ae9aa": "This link has no prompt.",
-  "a1c2c8fb58478ef7": "This link names a repository T3 Code cannot read.",
-  "f6dd82054d2c8b75": [
-    "After you stop, ",
-    ["environment"],
-    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. T3 requests zero data retention; your OpenRouter account may allow safety retention."
-  ],
   "3dddfb8a85fbfab9": [
     "After you stop, ",
     ["environment"],
@@ -10276,15 +10009,8 @@
   "40c8e225eed10ca7": "Update a scheduled task",
   "0e50139ae52e8574": "Delete a scheduled task",
   "426e688beafeafb5": "Ask for a secret",
-  "65c6ae1b8c479bd9": "Create T3 threads",
-  "0bf893cf81f4d690": "Start a T3 thread",
-  "991645bf3b64de7e": "List T3 threads",
-  "fd3ad10da61be23e": "Read a T3 thread",
-  "a4ec28193a956093": "Send to a T3 thread",
-  "aff5dac41c1f2c66": "Wait for a T3 thread",
   "6c0f36e93d8e8707": "Stop a workflow",
   "ad9eee7524568002": "Update background waits",
-  "19b48fcc52328f1a": "Interrupt a T3 thread",
   "c2df5bdda884d8bc": "Hand off thread to a git worktree",
   "d27ed5407327d529": "Get thread worktree status",
   "fc504215ae399b8d": "Get preview browser status",
@@ -10331,7 +10057,6 @@
   "b8f026420851a65e": "Search thread content",
   "5f92fd5ae0997594": "Read thread transfers",
   "51dba0dc3fafe4af": "Organize a thread",
-  "aabc7679b1936396": "Update T3 thread metadata",
   "bfe15d7f26aa7012": "List workspace branches",
   "509b376752a0aaac": "List preview tabs",
   "289a225a6b746ff3": "Close a preview tab",
@@ -10504,7 +10229,6 @@
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "Preview",
   "72204cfcf2944f48": "Mobile control surface for your live coding environments",
-  "4dff75c6cde64b6e": "T3 Code, Threads",
   "fef8fba3d31d6e90": ["Retry uploading ", ["name"]],
   "c487d01b5d9e8bf4": ["Uploading ", ["name"], ", ", ["percent"], "%"],
   "b7fc3c8b11777d62": ["Open ", ["name"]],
@@ -11185,7 +10909,6 @@
       "t": "s"
     }
   },
-  "bb42e5259b4a0da4": "Helps the T3 Code team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About T3 Code > Diagnostics.",
   "303f9e0e53a6ce33": ["Actions for ", ["environment"]],
   "380ac33a4ff9f22e": "Loading environments",
   "5db99c0d6e154509": "Connections on this device are managed in Settings.",
@@ -11231,11 +10954,6 @@
   "ce40c21be0818962": "Copies the trace ID",
   "c084c4ddc415080e": ["Copy trace ID ", ["traceId"]],
   "5cfe84c84ebab779": ["Connect to ", ["environment"]],
-  "063bcb497a48e505": [
-    "Create a pairing code on ",
-    ["environment"],
-    ", in its Settings → Sharing & access or with `t3 auth pairing create`, and enter it here."
-  ],
   "7faad0b047fe4aa9": "Scan QR code",
   "5aecefdf7630f733": "Tap to scan",
   "230a7de3117292db": "Or use the managed relay",
@@ -12234,8 +11952,6 @@
   "ab2634e4754978dc": "No MCP servers",
   "474caea13d8fc842": "No MCP servers configured on this environment.",
   "68175de4e6df4d1d": ["Remove ", ["server"], "?"],
-  "b29ec552c308203a": "Aoki signs out unless another configuration uses this sign-in.",
-  "4f168b63675a02e1": "Agents stop getting it from Aoki.",
   "5debd2174f396089": "Selected project checkouts use different values",
   "2e07ac73a545eb58": "Selected environments use different values",
   "3c65f5fcf5915911": "Mixed",
@@ -12258,8 +11974,6 @@
   "7eb7d22f232d5a47": ["Hide ", ["item"]],
   "3945df5ce3096fc9": ["Sign out of ", ["server"]],
   "ca1bdac0c5379462": ["Check ", ["server"], " again"],
-  "2354a8fa6832f30f": ["Turn ", ["server"], " back on for agents in Aoki"],
-  "961326a902d7b9df": ["Remove ", ["server"], " from Aoki"],
   "51193c00b6c7443c": "This environment",
   "8fad9df87dfc16db": "Search models or languages",
   "840f960ceb691cbb": "Close transcription models",
@@ -12293,7 +12007,6 @@
   "c8c52fccfab3ed12": "Inactive days",
   "bd1801b4c1402c9f": "Auto-settle defaults differ",
   "a39859173ceced06": "Fold working and monitoring threads into a Working section. They return to the top of the list when they need you. While this is on, active threads are ordered by time and cannot be moved.",
-  "3a260203f2c67208": "Reports go to the T3 team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
   "dd96626316161779": ["Download ", ["model"], "?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -12458,7 +12171,6 @@
   ],
   "cd33167e7c49cac0": "This action needs a saved thread.",
   "bd011a70a5d3a000": "Could not pull",
-  "4e0710d19dfc2e7e": "Send this report to the T3 team?",
   "bddfc683c21e1362": "This is everything that leaves your machine. Nothing is sent unless you tap Send.",
   "bf19826f81484328": "Include the conversation",
   "ddb7e6f8ce99e657": "Only someone who can run agents on this machine can send or decline it.",
@@ -13184,7 +12896,6 @@
   ],
   "1f8486f9b5a75976": "Could not save usage access",
   "411d9136c9e0dae3": "Show agent usage?",
-  "b8621dc367f22530": "T3 Code reads these from each agent, system-wide. Pick which agents to allow.",
   "16d1331d666983ae": "You can change this for each agent in web or desktop Settings → Providers.",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
   "a4620bf76d66be52": "Allow",
@@ -13336,7 +13047,6 @@
   "7b24d6356be51736": "Start dictation",
   "6cd19936ba9f9f89": "Retry dictation",
   "136e886dfbe5951a": "The voice recorder isn’t ready. Try again.",
-  "8aa3e3ac3bbc5255": "Update T3 Code to transcribe on an environment.",
   "60fbd9ca94b40a70": ["Reason for ", ["title"]],
   "15cf3d003cde7ed7": [
     {
@@ -13639,9 +13349,7 @@
   "d026e4c5624bd14c": ["Pin ", ["title"]],
   "4b3c32488aeb6888": ["This device's session on ", ["host"], " expired"],
   "4f999b756625e3c9": ["This device's access to ", ["host"], " was revoked"],
-  "2c0262f6931c8c4d": ["T3 Code on ", ["host"], " did not receive this device's sign-in"],
   "96b19540d3b0d48b": "T3 Connect rejected this device's sign-in proof",
-  "133b5b6c6db541b9": ["T3 Code on ", ["host"], " rejected this device's sign-in proof"],
   "99764ff16fb386f2": ["This device does not have permission to access ", ["host"]],
   "f121312ffb55e385": [
     "This device's session on ",
@@ -13693,11 +13401,6 @@
     " does not grant the required access. Pair it again with a pairing link from ",
     ["host"],
     " that grants the needed permissions."
-  ],
-  "a424fe10a4cfed9d": [
-    "T3 Code on ",
-    ["host"],
-    " did not accept this device's sign-in. Retry, or sign out of T3 Connect and sign in again."
   ],
   "57b997ea239b01eb": "The environment did not receive credentials for this request.",
   "4e35f20768655e8d": "The environment session has expired.",
@@ -13902,7 +13605,6 @@
   "06159fe223ae0433": "Skip code blocks",
   "95be9183d2878d55": "Stop preview",
   "92d17671e6a4dff8": "Play preview",
-  "184c28e16922152d": "This is T3 Code. Your agent’s response is ready to read aloud.",
   "8ed56457c94b3078": "Runs on the selected environment, so replies are read without leaving it.",
   "635dac88b4f0e978": ["Cancel ", ["name"], " download"],
   "f3df412f1662e110": [["percent"], "% downloaded"],
@@ -14140,12 +13842,10 @@
   "3191668c53a48a74": "Stop recording video",
   "b3e9819921187846": "Could not open the camera.",
   "ee904ce2d9eb12e8": "This image could not be loaded.",
-  "3b4425712658dc07": "Allow T3 Code to add photos in Settings.",
   "9cbfb8fc9be6b579": ["Watching pull requests ", ["references"]],
   "8aa9ad39cfb09049": "Relay is limiting agent activity updates from this environment.",
   "a00650204a67f954": "Only an address T3 Connect found can be paired directly.",
   "3706b4712aa54731": "Connect to this environment before pairing directly.",
-  "19ec7f443ee94399": "Update T3 Code on this environment to pair directly.",
   "2f27f3ecb9bf8c15": ["The environment could not issue a pairing code: ", ["cause"]],
   "fdf05ae83a79abfe": "This environment is no longer saved.",
   "515cd49a93147b17": "This device could not sign the pairing request.",
@@ -14287,8 +13987,6 @@
   "36f90da0385c22bf": ["Connecting to ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " has not approved this device yet."],
   "9a0dec0467a9d35e": ["Could not connect to ", ["target"], "."],
-  "308d0f4d21435be5": [["target"], " is not online in T3 Code."],
-  "8b02d3cdb4d6ac64": "Start T3 Code there, then reconnect to link without a pairing code.",
   "652e3e4292197762": "Only when a thread needs you",
   "c484a6192b725afd": "Approvals, questions and failures. Finished turns stay quiet.",
   "733b1f24386eec96": "Couldn't update notifications",
@@ -14343,79 +14041,9 @@
   "3b2d9ef9d4799c03": "Opening threads",
   "a4b4399b75cd2179": "Show your last message at the top with the reply below it, instead of jumping to the end.",
   "b7a6a8d6c37949f6": ["Move ", ["name"], " to another machine"],
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Wrote ", ["count"], " T3 feedback report"],
-        "other": ["Wrote ", ["count"], " T3 feedback reports"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to write ", ["count"], " T3 feedback report"],
-        "other": ["Tried to write ", ["count"], " T3 feedback reports"]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Wrote Aoki feedback",
-        "declined": "Declined to write Aoki feedback",
-        "failed": "Failed to write Aoki feedback",
-        "inProgress": "Writing Aoki feedback",
-        "other": "Writing Aoki feedback",
-        "stopped": "Stopped writing Aoki feedback"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Searched T3 tools ", ["count"], " time"],
-        "other": ["Searched T3 tools ", ["count"], " times"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to search T3 tools ", ["count"], " time"],
-        "other": ["Tried to search T3 tools ", ["count"], " times"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Searched Aoki tools",
-        "declined": "Declined to search Aoki tools",
-        "failed": "Failed to search Aoki tools",
-        "inProgress": "Searching Aoki tools",
-        "other": "Searching Aoki tools",
-        "stopped": "Stopped searching Aoki tools"
-      }
-    ]
-  ],
-  "5743338afcf5b9ca": "Ask an agent in Aoki to make a widget",
   "16c8e9fab922a117": "This widget was deleted",
   "78ec8705c8d14b46": "Updated {time}",
   "90edb9eecfedfd91": "Home Screen widgets",
-  "ae51556a21bc11d2": "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the Aoki widget to your Home Screen and pick it.",
   "c543325e531ea56f": "The connection dropped before the widgets loaded.",
   "4d7489f5c0d58939": "This environment's server does not support Home Screen widgets yet.",
   "1a6d5148c6afc7b2": "Loading widgets…",
@@ -14494,26 +14122,13 @@
   ],
   "6310de4b0aa9e385": ["Started a chat in ", ["project"], "."],
   "af14d98ea14638ce": ["Started ", ["title"], "."],
-  "96443cf98fb8d972": "Aoki couldn't do that.",
-  "d1ff4e050cceab22": "That took too long, so Aoki didn't do it. Try again.",
-  "62fbb03140bb2a52": "Aoki couldn't read the project's branches. Try again.",
   "f4b11cba3f95acdb": "Home Screen widget",
   "3de27c47288a73e8": "Loading widget…",
   "79660b93d914e497": "This widget was deleted.",
   "c9dfe145a351c5d0": "Home Screen widget",
   "2c8c9a369371dbc7": "Home Screen widgets aren't supported in this app.",
   "6759f4c70136add9": "Add to Home Screen",
-  "24efeff49e81ac53": [
-    "Touch and hold an empty spot on your Home Screen, tap Edit, then Add Widget. Search for Aoki and add Custom Widget. Then touch and hold it, tap Edit Widget, and choose “",
-    ["title"],
-    "”."
-  ],
   "4db0f99622091c2c": "This widget couldn't load. Check that its environment is connected.",
-  "443675ffe9650859": [
-    "Touch and hold an empty spot on your Home Screen, tap Widgets, and add Custom Widget from Aoki. Then choose “",
-    ["title"],
-    "”."
-  ],
   "1d39176684bf17b3": "Couldn't insert skill instructions. Choose a complete, readable local skill file.",
   "184a922d82984a2b": "These skill instructions would make the message too long to send. Shorten the draft or choose a shorter skill.",
   "0a0aefcbfebac904": [["hop"], " · Failed"],
@@ -14521,5 +14136,436 @@
   "35191466396e93e0": ["+", ["percent"], "% now"],
   "eb1790e015a8b351": ["+", ["percent"], "% Resets momentarily"],
   "8e371011c030c973": ["+", ["percent"], "% in ", ["duration"]],
-  "69b9a667f6add019": ["Reference in ", ["source"]]
+  "69b9a667f6add019": ["Reference in ", ["source"]],
+  "e17db1e06b46be33": "Needs approval",
+  "0126046459f176c2": "Needs input",
+  "41f9b2a2ce163b2f": "Waiting on you",
+  "e781f30d60b5743b": "Preparing",
+  "b269cf0239fe3839": "Working",
+  "b80d25e38e899a56": "Waiting",
+  "3a9404d48c1a480f": "Connecting",
+  "24c8b587b7262eef": "Reconnecting",
+  "1933c389b2320c64": "Offline",
+  "d7607acc9309f2e9": "Failed",
+  "4476b804c8e4293c": "Usage limit",
+  "7e58cfc83d598b03": "Needs reply",
+  "3fe021f9f9d47dab": "Done",
+  "fbe80fe1e66d7164": ["Sent · ", ["title"]],
+  "d8018e0580937dde": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Sent to ", ["count"], " thread"],
+        "other": ["Sent to ", ["count"], " threads"]
+      }
+    ]
+  ],
+  "bb3e8e5eb9ff11f3": ["on ", ["label"], " · ", ["status"]],
+  "8df675b6d1620c3c": "Opens this thread",
+  "e5a2c30f2ec3fc56": "Open",
+  "58342f60500e0700": ["Open approval for ", ["title"]],
+  "c083d55ceb1f0047": ["Open question for ", ["title"]],
+  "103f900027b2bc6c": "Sent to",
+  "e45ae227726c10fc": ["Open background work, ", ["work"]],
+  "a918ad44090a50cd": "Opens this thread's background work",
+  "78336bc9af8e4636": "Ask an agent in Aoki to make a widget",
+  "791f368d647da4a6": [["free"], " left"],
+  "a43869cbfe6d41c5": "That took too long, so Aoki didn't do it. Try again.",
+  "087a39f100f2ec3d": "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the Aoki widget to your Home Screen and pick it.",
+  "100183e87c4804c4": "Workspace preparation failed",
+  "bf4476949185116c": "Aoki tools",
+  "4bc9cf976dfef1d5": "Retry fetch",
+  "74edfe11edcdd880": ["Use local ", ["branch"]],
+  "3b2657bb46022a53": "Use project folder",
+  "4345e8607f42faad": "The agent will work directly in the project folder and can change files there. Continue without a separate worktree?",
+  "bef67bdf45cd21d6": "Allow Aoki to add photos in Settings.",
+  "94d8e9344b772f50": ["Update Aoki on ", ["environment"]],
+  "a8d025e9f8e5b526": [
+    ["environment"],
+    " runs a version of Aoki that can't open its localhost pages on this device. Update it there, then try again."
+  ],
+  "f914a98adf8ec30e": [
+    ["device"],
+    " connected through ",
+    ["product"],
+    ". If this was not you, remove it in Settings → Access in Aoki on that computer."
+  ],
+  "17f5f08ec0aa3048": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " device"],
+        "other": [["count"], " devices"]
+      }
+    ],
+    " connected through ",
+    ["product"],
+    ". If this was not you, remove them in Settings → Access in Aoki on that computer."
+  ],
+  "c63604825c96865b": [
+    ["device"],
+    " connected through ",
+    ["product"],
+    ". If this was not you, remove it in Settings → Access in Aoki on each computer."
+  ],
+  "d397b475cef25763": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " device"],
+        "other": [["count"], " devices"]
+      }
+    ],
+    " connected through ",
+    ["product"],
+    ". If this was not you, remove them in Settings → Access in Aoki on each computer."
+  ],
+  "e8d2079c2908d056": [
+    ["free"],
+    " left where Aoki keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
+  ],
+  "c7d8649393e60c95": "Update the environment's Aoki server to browse issues.",
+  "796434f3b2ce413d": "Agents send no feedback to the Aoki team.",
+  "49046b471df57880": "Agents also report Aoki problems they hit on their own.",
+  "67d8007361f7f1a3": "On a Mac, clone new worktrees from a checkout cached in the Aoki home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
+  "b6786ab23d7b97d6": "Reports go to the Aoki team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
+  "57bbee1d3fb00985": "Feedback for the Aoki team",
+  "70a23f18374b8c18": "Send this report to the Aoki team?",
+  "c2ba16b6f25b21f1": "Sent by Aoki",
+  "dd55400d9e8a56f1": [["organization"], " manages Aoki updates."],
+  "f8b51e224e726a3d": [
+    ["organization"],
+    " manages Aoki updates. Only stable releases can be installed."
+  ],
+  "1e3c27c1ae00a0c1": "Give Aoki Full Disk Access in System Settings → Privacy & Security, then retry.",
+  "7756203bfe5e7717": [
+    "This client requires a newer server. Update Aoki on ",
+    ["host"],
+    " to connect."
+  ],
+  "47175a94842b3ceb": [["host"], " runs an older Aoki"],
+  "3f83e7151000eda6": ["Aoki on ", ["host"], " did not receive this device's sign-in"],
+  "87a24a5bf72a1381": ["Aoki on ", ["host"], " rejected this device's sign-in proof"],
+  "656bc4ccf7cae89a": ["Tunnel works, but Aoki on ", ["host"], " did not answer"],
+  "d89945773b9c454e": ["Aoki on ", ["host"], " sent an unexpected answer"],
+  "58630f5124474cc0": ["Aoki on ", ["host"], " did not accept this device"],
+  "e24452b723b0ff66": ["Aoki on ", ["host"], " did not answer"],
+  "5474bc90698f8033": [
+    "On ",
+    ["host"],
+    ", check Settings > Sharing & access or run `aoki connect status`."
+  ],
+  "b348f35946fa859e": "Connect this device to the internet. Aoki reconnects on its own.",
+  "2b680d0a65bd7d78": "Wait a moment. Aoki retries on its own.",
+  "2ca830ace1a1c5c5": "If it keeps waiting, reload or restart Aoki on this device.",
+  "b71de639568c74dc": [
+    "Or run `aoki auth connect-device approve ",
+    ["code"],
+    "` on ",
+    ["host"],
+    "."
+  ],
+  "7c92c6e0820cc08f": ["Update Aoki on ", ["host"], "."],
+  "6af425a07266168b": "Wait a minute. Aoki retries on its own.",
+  "bd0136d6c437d6b0": "Wait a few minutes. Aoki retries on its own.",
+  "5a047b9c53414ad0": ["Make sure ", ["host"], " is awake and Aoki is running on it."],
+  "6f46cab9bf5898d2": ["Open or restart Aoki on ", ["host"], "."],
+  "8c6364054ce9dc71": "Restart Aoki on this device.",
+  "06b467e620c005b3": [
+    "Aoki on ",
+    ["host"],
+    " did not accept this device's sign-in. Retry, or sign out of T3 Connect and sign in again."
+  ],
+  "39c7af76bdf6962b": ["Make sure Aoki is running on ", ["host"], "."],
+  "dc123c1d08e2bc69": ["Aoki on ", ["host"]],
+  "31b1b40e8a38f2cc": [
+    "This address now runs a different Aoki install (",
+    ["actual"],
+    ", not ",
+    ["expected"],
+    "). Remove this connection and add it again."
+  ],
+  "27348b324fd8f7d5": ["Aoki on ", ["host"], " was too busy to answer."],
+  "9a2ed63c6e2d3684": "Update Aoki on this environment to pair directly.",
+  "1809afed8a4e9004": ["Update Aoki on ", ["host"], " manually; it cannot update itself."],
+  "8ae644d74edf2b3c": [["host"], " did not come back on a compatible Aoki version."],
+  "7a2a2000f827b950": "Offline for a while, so its T3 Connect tunnel was removed. Start Aoki on that computer and update it to the latest version to reconnect.",
+  "f1a661ba6a5ab281": "This environment's Aoki server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
+  "8c5789d565c15a1c": "Those threads and any archived threads are deleted from Aoki. Provider sessions are kept.",
+  "475ba59df41718f2": "Any archived threads are deleted from Aoki. Provider sessions are kept.",
+  "eddaafa8119e76bf": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Aoki.",
+  "a3556337ac4b3ca3": [
+    "Could not confirm that the server resumed on aoki@",
+    ["version"],
+    ". Reconnect to check the update outcome."
+  ],
+  "a849bf843aafb9fe": [
+    "The aoki@",
+    ["version"],
+    " update ended before the server accepted the restart."
+  ],
+  "31a7b793ee7622a5": ["The aoki@", ["version"], " update committed."],
+  "48024b835bf2beca": ["The aoki@", ["version"], " update rolled-back."],
+  "91c7b77b99df18bf": ["The aoki@", ["version"], " update failed."],
+  "37558bb14e72f88c": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. Aoki can't turn these off, so check the request and approve it if it's what you expect.",
+  "e3f344b6366a3d27": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Created Aoki threads",
+        "declined": "Declined to create Aoki threads",
+        "failed": "Failed to create Aoki threads",
+        "inProgress": "Creating Aoki threads",
+        "other": "Creating Aoki threads",
+        "stopped": "Stopped creating Aoki threads"
+      }
+    ]
+  ],
+  "4a7df66eef6ae57d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Started an Aoki thread",
+        "declined": "Declined to start an Aoki thread",
+        "failed": "Failed to start an Aoki thread",
+        "inProgress": "Starting an Aoki thread",
+        "other": "Starting an Aoki thread",
+        "stopped": "Stopped starting an Aoki thread"
+      }
+    ]
+  ],
+  "95e42ea85a2d8b4c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Listed Aoki threads",
+        "declined": "Declined to list Aoki threads",
+        "failed": "Failed to list Aoki threads",
+        "inProgress": "Listing Aoki threads",
+        "other": "Listing Aoki threads",
+        "stopped": "Stopped listing Aoki threads"
+      }
+    ]
+  ],
+  "88a1b61e1205c599": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Read an Aoki thread",
+        "declined": "Declined to read an Aoki thread",
+        "failed": "Failed to read an Aoki thread",
+        "inProgress": "Reading an Aoki thread",
+        "other": "Reading an Aoki thread",
+        "stopped": "Stopped reading an Aoki thread"
+      }
+    ]
+  ],
+  "a5c47fd258244396": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Sent to an Aoki thread",
+        "declined": "Declined to send to an Aoki thread",
+        "failed": "Failed to send to an Aoki thread",
+        "inProgress": "Sending to an Aoki thread",
+        "other": "Sending to an Aoki thread",
+        "stopped": "Stopped sending to an Aoki thread"
+      }
+    ]
+  ],
+  "bbf4e5875aa16163": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Waited for an Aoki thread",
+        "declined": "Declined to wait for an Aoki thread",
+        "failed": "Failed to wait for an Aoki thread",
+        "inProgress": "Waiting for an Aoki thread",
+        "other": "Waiting for an Aoki thread",
+        "stopped": "Stopped waiting for an Aoki thread"
+      }
+    ]
+  ],
+  "2c192ea920fc4f85": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Requested an interrupt of an Aoki thread",
+        "declined": "Declined to interrupt an Aoki thread",
+        "failed": "Failed to interrupt an Aoki thread",
+        "inProgress": "Interrupting an Aoki thread",
+        "other": "Interrupting an Aoki thread",
+        "stopped": "Stopped interrupting an Aoki thread"
+      }
+    ]
+  ],
+  "81c62b2ef27b0f4d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Updated Aoki thread metadata",
+        "declined": "Declined to update Aoki thread metadata",
+        "failed": "Failed to update Aoki thread metadata",
+        "inProgress": "Updating Aoki thread metadata",
+        "other": "Updating Aoki thread metadata",
+        "stopped": "Stopped updating Aoki thread metadata"
+      }
+    ]
+  ],
+  "9a9062a0c2b7f25e": "Create Aoki threads",
+  "1bf3a0bcd2939903": "Start an Aoki thread",
+  "05fa3b2397cef4fe": "List Aoki threads",
+  "f765337d412e380f": "Read an Aoki thread",
+  "860fdd44863aa581": "Send to an Aoki thread",
+  "fdd5382ccea9d138": "Wait for an Aoki thread",
+  "6243bf5d076ae9d3": "Interrupt an Aoki thread",
+  "fee1b1d0fd8ca5e8": "Update Aoki thread metadata",
+  "43e8a17c52c244bf": [
+    "This prompt is longer than ",
+    ["maxLength"],
+    " characters, so Aoki did not open it."
+  ],
+  "03892536d493ebd5": "This prompt had only hidden characters, so it may be malicious. Aoki did not open it.",
+  "74249338c1a97369": "This link names a pull request Aoki cannot read.",
+  "14f4d602d77802ea": "This link names a repository Aoki cannot read.",
+  "c487f91ffa9d5cf7": [
+    "After you stop, ",
+    ["environment"],
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. Aoki requests zero data retention; your OpenRouter account may allow safety retention."
+  ],
+  "ac49abb41c687db5": "Aoki",
+  "006c7da8aa4225d2": "Aoki, Threads",
+  "3928703683db8c2a": "Aoki",
+  "e06baa149a498ceb": "Helps the T3 Code team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About Aoki > Diagnostics.",
+  "6733a72860a9a93e": [
+    "Create a pairing code on ",
+    ["environment"],
+    ", in its Settings → Sharing & access or with `aoki auth pairing create`, and enter it here."
+  ],
+  "38d6bebee9e45bcb": "This is Aoki. Your agent’s response is ready to read aloud.",
+  "030de1ff2e5520b7": "Use the repository's aoki.json, or initialize recursively.",
+  "727355929975818d": "Use the repository's aoki.json, or the current checkout.",
+  "30d8517d1eedd47b": "Reports go to the Aoki team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
+  "b2e884f0bb4b6ab3": "Send this report to the Aoki team?",
+  "9cdefa60df6e6804": "Aoki reads these from each agent, system-wide. Pick which agents to allow.",
+  "a9d4e0fe7c25848e": "Update Aoki to transcribe on an environment.",
+  "67028202c573a654": [["target"], " is not online in Aoki."],
+  "28f19f1903486793": "Start Aoki there, then reconnect to link without a pairing code.",
+  "87774956b0a12f75": ["Turn off ", ["server"], " for agents in Aoki"],
+  "0d86e0cd9d61e9e0": "macOS can include local agents and their tools in Aoki’s memory total.",
+  "a312588867434fff": [
+    "Local agents and their tools use about ",
+    ["usage"],
+    ". macOS can include this in Aoki’s memory total."
+  ],
+  "072ce72002756814": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wrote ", ["count"], " Aoki feedback report"],
+        "other": ["Wrote ", ["count"], " Aoki feedback reports"]
+      }
+    ]
+  ],
+  "56ed57588beda5ea": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to write ", ["count"], " Aoki feedback report"],
+        "other": ["Tried to write ", ["count"], " Aoki feedback reports"]
+      }
+    ]
+  ],
+  "2785cc252cedc2f5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Searched Aoki tools ", ["count"], " time"],
+        "other": ["Searched Aoki tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2d18d88784e61834": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to search Aoki tools ", ["count"], " time"],
+        "other": ["Tried to search Aoki tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "47a2d41142104972": [
+    "Prepare context while the agent works with ",
+    ["providers"],
+    ". For ",
+    ["openCode"],
+    ", changes apply the next time Aoki starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
+  ],
+  "3b7f237af5c97a8d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wrote Aoki feedback",
+        "declined": "Declined to write Aoki feedback",
+        "failed": "Failed to write Aoki feedback",
+        "inProgress": "Writing Aoki feedback",
+        "other": "Writing Aoki feedback",
+        "stopped": "Stopped writing Aoki feedback"
+      }
+    ]
+  ],
+  "3a86e1964f2d3b87": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Searched Aoki tools",
+        "declined": "Declined to search Aoki tools",
+        "failed": "Failed to search Aoki tools",
+        "inProgress": "Searching Aoki tools",
+        "other": "Searching Aoki tools",
+        "stopped": "Stopped searching Aoki tools"
+      }
+    ]
+  ],
+  "3062f2443ef624f9": "Aoki couldn't read the project's branches. Try again.",
+  "200fcf43f85ae2df": "Aoki couldn't do that.",
+  "9d042e764aac59dd": [
+    "Touch and hold an empty spot on your Home Screen, tap Widgets, and add Custom Widget from Aoki. Then choose “",
+    ["title"],
+    "”."
+  ],
+  "41719817eef24c35": [
+    "Touch and hold an empty spot on your Home Screen, tap Edit, then Add Widget. Search for Aoki and add Custom Widget. Then touch and hold it, tap Edit Widget, and choose “",
+    ["title"],
+    "”."
+  ],
+  "048801034ffb75ed": "Aoki handles HTTP MCP sign-in. Sign in again here if you signed in elsewhere. Once Aoki knows the tools, Claude starts command servers on first use. To start a server every session, use Settings → Tools. Changes apply when the agent restarts.",
+  "7c50323410d7f28d": "Aoki signs out unless another configuration uses this sign-in.",
+  "d0b4be6d5c6feff8": "Agents stop getting it from Aoki.",
+  "8752b95d038bebd2": "Servers from your agents' own configs. Add one to Aoki from web or desktop.",
+  "3f7911b8c721d1e2": "Added",
+  "23ee55e51c5ee1ca": "Turned off in settings. Aoki still holds its sign-in.",
+  "ecd390ee4006ca85": "Runs on this machine. Aoki still holds its sign-in.",
+  "f475a9f5c1f77966": "Plain HTTP to another machine; Aoki won't send it a sign-in. Aoki still holds its sign-in.",
+  "d946c7ad2c75411b": "Aoki couldn't verify the MCP server's TLS certificate when checking for sign-in. If you use a private CA, set NODE_EXTRA_CA_CERTS to its PEM file and restart the Aoki server.",
+  "05dd607e1742acdf": "Plain HTTP to another machine; Aoki won't send it a sign-in.",
+  "8c49f3e1958beb14": ["Turn ", ["server"], " back on for agents in Aoki"],
+  "4b05f989507a6066": ["Remove ", ["server"], " from Aoki"]
 }
