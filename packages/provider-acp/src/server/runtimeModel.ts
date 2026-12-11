@@ -1080,6 +1080,13 @@ const T3_MCP_COMMAND_CALL = /^\s*(?<program>mcp__[A-Za-z0-9_.-]+)(?<args>(?:\s[\
 const T3_MCP_TITLE_SUFFIX_CALL =
   /^(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*?)(?: \(t3[-_ ]?code MCP Server\)(?::|$)|[-_.]t3[-_ ]?code$)/i;
 
+// Droid prettifies tool names into a sentence ("T3 thread read"); Devin phrases the call.
+const T3_MCP_PRETTY_TITLE_CALL =
+  /^(?:@|mcp[-_]{1,2})?t3[-_ ]?code\s*:\s+(?<pretty>[A-Za-z0-9]+(?: [A-Za-z0-9]+)+)$/i;
+
+const T3_MCP_PHRASED_TITLE_CALL =
+  /^(?:Called|Calling|Failed to call) (?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*) from t3[-_ ]?code$/i;
+
 /**
  * glm and Kimi use bare names. Kimi appends streamed JSON arguments. Require a
  * name or JSON opening brace so built-ins titled "<tool>: <description>" cannot
@@ -1092,6 +1099,27 @@ const ANTIGRAVITY_TOOL_TITLE = /^Run(?:ning)? (?<name>[^\s?]+)\??$/;
 
 const T3_MCP_TOOL_CALL_PROXY = "tool_call";
 
+/** Only inventory names count, so a built-in whose title merely reads like a sentence cannot pass. */
+function toolFromTitle(name: string): string | undefined {
+  const phrased = T3_MCP_PHRASED_TITLE_CALL.exec(name)?.groups?.tool;
+  if (phrased !== undefined) return phrased;
+  const pretty = T3_MCP_PRETTY_TITLE_CALL.exec(name)?.groups?.pretty;
+  if (pretty === undefined) return undefined;
+  const snake = pretty.toLowerCase().replaceAll(" ", "_");
+  return snake === T3_MCP_TOOL_CALL_PROXY || AOKI_MCP_TOOL_NAMES.has(snake) ? snake : undefined;
+}
+
+function recordFromJsonOrValue(value: unknown): Record<string, unknown> | undefined {
+  if (isRecord(value)) return value;
+  if (typeof value !== "string") return undefined;
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return isRecord(parsed) ? parsed : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function unwrapAokiToolCallProxy(
   identity: AcpMcpToolCallIdentity,
   rawInput: Record<string, unknown> | undefined,
@@ -1103,11 +1131,8 @@ function unwrapAokiToolCallProxy(
   const innerRaw =
     typeof rawInput?.name === "string"
       ? rawInput
-      : isRecord(rawInput?.arguments)
-        ? rawInput.arguments
-        : isRecord(rawInput?.tool_input)
-          ? rawInput.tool_input
-          : undefined;
+      : (recordFromJsonOrValue(rawInput?.arguments) ??
+        (isRecord(rawInput?.tool_input) ? rawInput.tool_input : undefined));
   const delegated = typeof innerRaw?.name === "string" ? innerRaw.name.trim() : "";
   if (
     delegated.length === 0 ||
@@ -1116,7 +1141,7 @@ function unwrapAokiToolCallProxy(
   ) {
     return identity;
   }
-  const delegatedInput = isRecord(innerRaw?.arguments) ? innerRaw.arguments : {};
+  const delegatedInput = recordFromJsonOrValue(innerRaw?.arguments) ?? {};
   return {
     server: "t3-code",
     tool: delegated,
@@ -1244,12 +1269,13 @@ export function extractMcpToolCallIdentity(
     if (qualified?.[1] && qualified[2] && !/^t3[-_ ]?code$/i.test(qualified[1]))
       return { server: qualified[1], tool: qualified[2] };
     const name = ANTIGRAVITY_TOOL_TITLE.exec(trimmed)?.groups?.name ?? trimmed;
-    const qualifiedMatch = T3_MCP_TITLE_CALL.exec(name) ?? T3_MCP_TITLE_SUFFIX_CALL.exec(name);
-    if (qualifiedMatch?.groups?.tool === T3_MCP_TOOL_CALL_PROXY) {
+    const qualifiedTool =
+      (T3_MCP_TITLE_CALL.exec(name) ?? T3_MCP_TITLE_SUFFIX_CALL.exec(name))?.groups?.tool ??
+      toolFromTitle(name);
+    if (qualifiedTool === T3_MCP_TOOL_CALL_PROXY) {
       return unwrapAokiToolCallProxy({ server: "t3-code", tool: T3_MCP_TOOL_CALL_PROXY }, rawInput);
     }
-    const match = qualifiedMatch ?? T3_MCP_BARE_TITLE_CALL.exec(name);
-    const candidateTool = match?.groups?.tool;
+    const candidateTool = qualifiedTool ?? T3_MCP_BARE_TITLE_CALL.exec(name)?.groups?.tool;
     if (candidateTool !== undefined && AOKI_MCP_TOOL_NAMES.has(candidateTool)) {
       return { server: "t3-code", tool: candidateTool };
     }
@@ -1305,6 +1331,48 @@ function acpMcpFallbackCall(command: string): AcpMcpToolCallIdentity | undefined
     }
   }
   return undefined;
+}
+
+const T3_MCP_SERVER_MENTION = /(?:^|[^A-Za-z0-9])(?:t3|aoki)[-_ ]?code(?:$|[^A-Za-z0-9])/i;
+
+// A tools/list is no call to a tool, and no call of Aoki's server is recorded for it.
+const MCP_TOOL_LISTING_TITLE = /^(?:Listed|Listing|List)\b.*\btools\b/i;
+
+/**
+ * What a tool call whose title names Aoki's MCP server but no known tool may have sent that
+ * server: the tool and input it took directly, or the ones a `tool_call` proxy forwarded. The
+ * server records every call it handles, so an adapter can claim the matching record. Undefined
+ * for a call that does not name the server, which no record may be claimed for.
+ */
+export function aokiMcpClaimCandidates(
+  toolCall: AcpToolCallState,
+): ReadonlyArray<{ readonly toolName?: string; readonly input: unknown }> | undefined {
+  const title = typeof toolCall.data.title === "string" ? toolCall.data.title.trim() : "";
+  if (!T3_MCP_SERVER_MENTION.test(title) || MCP_TOOL_LISTING_TITLE.test(title)) return undefined;
+  const rawInput = isRecord(toolCall.data.rawInput) ? toolCall.data.rawInput : undefined;
+  const proxiedTool = typeof rawInput?.name === "string" ? rawInput.name.trim() : "";
+  return [
+    ...(proxiedTool.length === 0
+      ? []
+      : [
+          {
+            toolName: proxiedTool,
+            input: recordFromJsonOrValue(rawInput?.arguments) ?? {},
+          },
+        ]),
+    { input: rawInput ?? {} },
+  ];
+}
+
+/** The identity of a call whose tool the server told us, with a proxy's own input unwrapped. */
+export function claimedAokiMcpToolCallIdentity(
+  toolCall: AcpToolCallState,
+  tool: string,
+): AcpMcpToolCallIdentity {
+  const rawInput = isRecord(toolCall.data.rawInput) ? toolCall.data.rawInput : undefined;
+  return typeof rawInput?.name === "string" && rawInput.name.trim() === tool
+    ? { server: "t3-code", tool, input: recordFromJsonOrValue(rawInput.arguments) ?? {} }
+    : { server: "t3-code", tool };
 }
 
 /** Capture IDs before resolveEmbeddedTerminalContent replaces them with text, to recover commands later. */
