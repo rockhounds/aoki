@@ -123,6 +123,8 @@ import {
   acpContentBlockFullText,
   boundedContentText,
   embeddedTerminalIdsFromSessionUpdate,
+  aokiMcpClaimCandidates,
+  claimedAokiMcpToolCallIdentity,
   extractMcpToolCallIdentity,
   findModelConfigOption,
   makeAcpUnreadToolCalls,
@@ -2186,6 +2188,8 @@ interface ActiveAcpTurn {
   readonly tools: Map<string, AcpToolCallState>;
   /** Confirmed T3 MCP tool outputs keyed by `${toolCallId}\0${tool}\0${inputHash}`. */
   readonly claimedToolResults: Map<string, unknown>;
+  /** Tool names the MCP server told us for tool calls whose provider title did not name one. */
+  readonly claimedMcpTools: Map<string, string>;
   /** Image characters recovered into `claimedToolResults` this turn. */
   recoveredImageChars: number;
   /** `${toolCallId}\0${tool}\0${inputHash}` keys that already drained a recorded MCP result. */
@@ -7278,12 +7282,26 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           const rawOutput = toolCall.data.rawOutput ?? toolCall.data.content;
           const rawInputRecord = unknownRecord(toolCall.data.rawInput);
           const rawOutputRecord = unknownRecord(rawOutput);
-          const mcpIdentity = extractMcpToolCallIdentity(toolCall, {
+          let mcpIdentity = extractMcpToolCallIdentity(toolCall, {
             embeddedTerminalCommands: embeddedTerminalCommands(
               context.nativeThreadId,
               toolCall.toolCallId,
             ),
           });
+          if (mcpIdentity === undefined) {
+            // The provider titled the call for Aoki's server without naming a known tool; the
+            // server itself recorded which tool it ran.
+            const candidates = aokiMcpClaimCandidates(toolCall);
+            if (candidates !== undefined) {
+              const claimed =
+                context.claimedMcpTools.get(toolCall.toolCallId) ??
+                (yield* mcpSessions.claimToolCall(context.input.threadId, candidates));
+              if (claimed !== undefined) {
+                context.claimedMcpTools.set(toolCall.toolCallId, claimed);
+                mcpIdentity = claimedAokiMcpToolCallIdentity(toolCall, claimed);
+              }
+            }
+          }
           let turnItem: OrchestrationV2TurnItem;
           if (toolCall.toolCallId.startsWith("acp-compaction:")) {
             const summary =
@@ -13358,6 +13376,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
               nativeMetadata: initialNativeMetadata,
               tools: new Map(),
               claimedToolResults: new Map(),
+              claimedMcpTools: new Map(),
               recoveredImageChars: 0,
               drainedToolResultKeys: new Set(),
               closedInputRecoveryKeys: new Set(),
