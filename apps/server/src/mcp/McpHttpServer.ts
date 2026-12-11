@@ -1399,22 +1399,31 @@ const withToolResultCapture = Effect.fn("McpHttpServer.withToolResultCapture")(f
     ...server,
     addTool: Effect.fn("McpServer.addTool", { attributes: routineSpan })(function (options) {
       const toolName = options.tool.name;
+      // The exact tool a thread's call names, noted before it runs so an adapter can name the
+      // provider's tool item for it whatever that provider titled the call.
+      const observe = Effect.fnUntraced(function* (payload: unknown) {
+        const scopeOption = yield* Effect.serviceOption(McpInvocationContext.McpInvocationContext);
+        const thread = Option.getOrUndefined(scopeOption)?.thread;
+        if (thread === undefined) return { thread, epoch: undefined };
+        const epoch = yield* mcpSessions.value.toolResultEpoch(thread.threadId);
+        yield* mcpSessions.value.recordToolCall(thread.threadId, toolName, payload, {
+          providerSessionId: thread.providerSessionId,
+          epoch,
+        });
+        return { thread, epoch };
+      });
       // html_render tracks its own path/hash recovery with publish cleanup in HtmlRender.
       if (toolName === HTML_RENDER_TOOL_NAME) {
-        return server.addTool(options);
+        return server.addTool({
+          ...options,
+          handle: (payload) => Effect.andThen(observe(payload), () => options.handle(payload)),
+        });
       }
       return server.addTool({
         ...options,
         // Untraced: withToolSpans already opens a span per tool call.
         handle: Effect.fnUntraced(function* (payload) {
-          const scopeOption = yield* Effect.serviceOption(
-            McpInvocationContext.McpInvocationContext,
-          );
-          const thread = Option.getOrUndefined(scopeOption)?.thread;
-          const epoch =
-            thread === undefined
-              ? undefined
-              : yield* mcpSessions.value.toolResultEpoch(thread.threadId);
+          const { thread, epoch } = yield* observe(payload);
           return yield* options.handle(payload).pipe(
             Effect.onExit(
               Effect.fnUntraced(function* (exit) {

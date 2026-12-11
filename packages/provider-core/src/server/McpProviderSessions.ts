@@ -24,6 +24,7 @@ import { randomUuidV4 } from "./randomUuid.ts";
 // Other providers may never consume these references.
 const MAX_KEPT_HTML_RENDERS = 64;
 const MAX_KEPT_TOOL_RESULTS = 64;
+const MAX_OBSERVED_TOOL_CALLS = 64;
 // Screenshots make kept results large; a thread keeps at most this much until its turn ends.
 const MAX_KEPT_TOOL_RESULT_BYTES = 32 * 1024 * 1024;
 // A request whose call never comes back for its answer stays until the session ends.
@@ -65,8 +66,21 @@ export interface KeptApprovalRequest extends T3ApprovalRequest {
   readonly approved?: boolean | undefined;
 }
 
+/** A call T3's MCP server started, as it received it: the exact tool, whatever the provider titled it. */
+interface ObservedToolCall {
+  readonly toolName: string;
+  readonly inputHash: string;
+}
+
+/** What a provider's tool call may have sent T3's MCP server: an optional tool name and its input. */
+export interface ToolCallClaimCandidate {
+  readonly toolName?: string | undefined;
+  readonly input: unknown;
+}
+
 interface ToolResultState {
   readonly entries: ReadonlyMap<ThreadId, ReadonlyArray<KeptToolResult>>;
+  readonly observed: ReadonlyMap<ThreadId, ReadonlyArray<ObservedToolCall>>;
   readonly epochs: ReadonlyMap<ThreadId, number>;
 }
 
@@ -133,6 +147,23 @@ export class McpProviderSessions extends Context.Service<
       reported?: Record<string, unknown>,
     ) => Effect.Effect<Record<string, unknown> | undefined>;
     readonly clearToolResults: (threadId: ThreadId) => Effect.Effect<void>;
+    // Providers title T3's own tool calls in their own ways, but the MCP server is told the exact
+    // tool. It notes each call as it starts; an adapter whose tool item is titled for T3's server
+    // yet names no tool claims the call by its input. The tool is returned only when every call
+    // that matches names the same one: an ambiguous match claims nothing.
+    readonly recordToolCall: (
+      threadId: ThreadId,
+      toolName: string,
+      input: unknown,
+      options?: {
+        readonly providerSessionId?: string | undefined;
+        readonly epoch?: number | undefined;
+      },
+    ) => Effect.Effect<void>;
+    readonly claimToolCall: (
+      threadId: ThreadId,
+      candidates: ReadonlyArray<ToolCallClaimCandidate>,
+    ) => Effect.Effect<string | undefined>;
     // The provider's client hands an adapter a server name and the message. This is how the
     // adapter learns a request is T3's own, and what it names, from T3 itself: kept from when
     // T3 asks until it has the answer. Recording returns the request's own id, and only that id
@@ -273,9 +304,37 @@ const withinLimits = (kept: ReadonlyArray<KeptToolResult>): ReadonlyArray<KeptTo
 const clearThreadToolResults = (state: ToolResultState, threadId: ThreadId): ToolResultState => {
   const entries = new Map(state.entries);
   entries.delete(threadId);
+  const observed = new Map(state.observed);
+  observed.delete(threadId);
   const epochs = new Map(state.epochs);
   epochs.set(threadId, (state.epochs.get(threadId) ?? 0) + 1);
-  return { entries, epochs };
+  return { entries, observed, epochs };
+};
+
+const claimableToolCallIndex = (
+  observed: ReadonlyArray<ObservedToolCall>,
+  candidates: ReadonlyArray<ToolCallClaimCandidate>,
+): number => {
+  const wanted = candidates.map((candidate) => ({
+    toolName:
+      candidate.toolName === undefined
+        ? undefined
+        : (resolveAokiMcpToolId(candidate.toolName) ?? candidate.toolName),
+    inputHash: hashToolInput(candidate.input),
+  }));
+  const matches = observed.flatMap((call, index) =>
+    wanted.some(
+      (candidate) =>
+        candidate.inputHash === call.inputHash &&
+        (candidate.toolName === undefined || candidate.toolName === call.toolName),
+    )
+      ? [index]
+      : [],
+  );
+  if (matches.length === 0) return -1;
+  const first = observed[matches[0]!]!.toolName;
+  // The same tool with the same input is interchangeable; different tools are not.
+  return matches.every((index) => observed[index]!.toolName === first) ? matches[0]! : -1;
 };
 
 interface ThreadStoreState {
@@ -290,7 +349,7 @@ const make = Effect.gen(function* () {
   const store = yield* Ref.make<ThreadStoreState>({
     sessions: new Map(),
     htmlRenders: new Map(),
-    toolResultState: { entries: new Map(), epochs: new Map() },
+    toolResultState: { entries: new Map(), observed: new Map(), epochs: new Map() },
     approvalRequests: new Map(),
   });
   const approvalRequestsShownBy = yield* Ref.make<ReadonlySet<ProviderInstanceId>>(new Set());
@@ -485,6 +544,49 @@ const make = Effect.gen(function* () {
         });
       },
     ),
+    recordToolCall: Effect.fn("McpProviderSessions.recordToolCall")(
+      function (threadId, toolName, input, options) {
+        const providerSessionId = options?.providerSessionId;
+        const expectedEpoch = options?.epoch;
+        const call: ObservedToolCall = {
+          toolName: resolveAokiMcpToolId(toolName) ?? toolName,
+          inputHash: hashToolInput(input),
+        };
+        return Ref.update(store, (current) => {
+          const activeSession = current.sessions.get(threadId);
+          if (
+            providerSessionId !== undefined &&
+            activeSession !== undefined &&
+            activeSession.providerSessionId !== providerSessionId
+          ) {
+            return current;
+          }
+          const state = current.toolResultState;
+          if (expectedEpoch !== undefined && (state.epochs.get(threadId) ?? 0) !== expectedEpoch) {
+            return current;
+          }
+          const observed = new Map(state.observed);
+          observed.set(
+            threadId,
+            [...(observed.get(threadId) ?? []), call].slice(-MAX_OBSERVED_TOOL_CALLS),
+          );
+          return { ...current, toolResultState: { ...state, observed } };
+        });
+      },
+    ),
+    claimToolCall: Effect.fn("McpProviderSessions.claimToolCall")(function (threadId, candidates) {
+      return Ref.modify(store, (current) => {
+        const state = current.toolResultState;
+        const kept = state.observed.get(threadId) ?? [];
+        const index = claimableToolCallIndex(kept, candidates);
+        if (index === -1) return [undefined, current];
+        const rest = kept.filter((_, keptIndex) => keptIndex !== index);
+        const observed = new Map(state.observed);
+        if (rest.length === 0) observed.delete(threadId);
+        else observed.set(threadId, rest);
+        return [kept[index]!.toolName, { ...current, toolResultState: { ...state, observed } }];
+      });
+    }),
     clearToolResults: Effect.fn("McpProviderSessions.clearToolResults")(function (threadId) {
       return Ref.update(store, (current) => ({
         ...current,

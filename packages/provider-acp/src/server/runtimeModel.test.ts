@@ -6,6 +6,8 @@ import {
   decideToolCallUpdateEmission,
   applyAcpAgentTerminalUpdate,
   acpContentBlockDisplayText,
+  aokiMcpClaimCandidates,
+  claimedAokiMcpToolCallIdentity,
   extractMcpToolCallIdentity,
   mergeToolCallState,
   parsePermissionRequest,
@@ -1646,6 +1648,92 @@ describe("extractMcpToolCallIdentity", () => {
     }
   });
 
+  const sentArguments = { threadId: "thread-1", message: "hi" };
+
+  // Titles as each harness wrote them for Aoki's own tools, measured on a real database.
+  it.each([
+    { harness: "Droid", title: "t3-code: Delegate task", tool: "delegate_task" },
+    { harness: "Droid", title: "t3-code: T3 thread read", tool: "t3_thread_read" },
+    { harness: "Droid", title: "t3-code: Tool search", tool: "tool_search" },
+    { harness: "Devin", title: "Called preview_act from t3-code", tool: "preview_act" },
+    {
+      harness: "Devin",
+      title: "Failed to call t3_thread_send from t3-code",
+      tool: "t3_thread_send",
+    },
+    { harness: "Claude", title: "mcp__t3-code__t3_thread_send", tool: "t3_thread_send" },
+    { harness: "Antigravity", title: "Run mcp_t3-code_t3_thread_send", tool: "t3_thread_send" },
+    { harness: "Command Code", title: "t3-code___t3_thread_send", tool: "t3_thread_send" },
+  ])("identifies $tool from the $harness title $title", ({ title, tool }) => {
+    const toolCall = toolCallFromUpdate({
+      sessionUpdate: "tool_call",
+      toolCallId: "title-1",
+      kind: "other",
+      title,
+      status: "pending",
+      rawInput: sentArguments,
+    });
+    expect(extractMcpToolCallIdentity(toolCall)).toEqual({ server: "t3-code", tool });
+  });
+
+  it.each([
+    { harness: "Droid", title: "t3-code: Tool call" },
+    { harness: "Devin", title: "Called tool_call from t3-code" },
+    { harness: "Devin", title: "Failed to call tool_call from t3-code" },
+  ])("unwraps the tool_call proxy behind the $harness title $title", ({ title }) => {
+    const toolCall = toolCallFromUpdate({
+      sessionUpdate: "tool_call",
+      toolCallId: "proxy-title-1",
+      kind: "other",
+      title,
+      status: "pending",
+      rawInput: { name: "t3_thread_send", arguments: sentArguments },
+    });
+    expect(extractMcpToolCallIdentity(toolCall)).toEqual({
+      server: "t3-code",
+      tool: "t3_thread_send",
+      input: sentArguments,
+    });
+  });
+
+  it("unwraps a tool_call proxy whose arguments arrive as a JSON string", () => {
+    const toolCall = toolCallFromUpdate({
+      sessionUpdate: "tool_call",
+      toolCallId: "proxy-title-2",
+      kind: "other",
+      title: "t3-code: Tool call",
+      status: "pending",
+      rawInput: { name: "t3_thread_send", arguments: JSON.stringify(sentArguments) },
+    });
+    expect(extractMcpToolCallIdentity(toolCall)).toEqual({
+      server: "t3-code",
+      tool: "t3_thread_send",
+      input: sentArguments,
+    });
+  });
+
+  it.each([
+    // The server's tool listing is not a call to one of its tools.
+    "Listed MCP tools for t3-code",
+    // Another server's tool, or a built-in, must not take Aoki's name.
+    "Called preview_act from playwright",
+    "Failed to call preview_act from playwright",
+    "other-server: Delegate task",
+    "Delegate task",
+    "Called ls from t3-code",
+    "t3-code: Do something else",
+  ])("leaves the title %s unidentified", (title) => {
+    const toolCall = toolCallFromUpdate({
+      sessionUpdate: "tool_call",
+      toolCallId: "foreign-title-1",
+      kind: "other",
+      title,
+      status: "pending",
+      rawInput: sentArguments,
+    });
+    expect(extractMcpToolCallIdentity(toolCall)).toBeUndefined();
+  });
+
   it.each([
     { _meta: { claudeCode: { toolName: "mcp__weather__get_weather" } } },
     { _meta: { toolName: "mcp::weather::get_weather", serverId: "weather" } },
@@ -1660,6 +1748,59 @@ describe("extractMcpToolCallIdentity", () => {
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({
       server: "weather",
       tool: "get_weather",
+    });
+  });
+
+  it("offers server-recorded calls only to a title that names Aoki's server", () => {
+    const claimable = (title: string, rawInput: unknown) =>
+      aokiMcpClaimCandidates(
+        toolCallFromUpdate({
+          sessionUpdate: "tool_call",
+          toolCallId: "claim-1",
+          kind: "other",
+          title,
+          status: "pending",
+          rawInput,
+        }),
+      );
+
+    expect(claimable("t3-code: Something new", { threadId: "thread-1" })).toEqual([
+      { input: { threadId: "thread-1" } },
+    ]);
+    expect(
+      claimable("t3-code: Tool call", {
+        name: "t3_thread_read",
+        arguments: JSON.stringify({ threadId: "thread-1" }),
+      }),
+    ).toEqual([
+      { toolName: "t3_thread_read", input: { threadId: "thread-1" } },
+      { input: { name: "t3_thread_read", arguments: JSON.stringify({ threadId: "thread-1" }) } },
+    ]);
+    expect(claimable("Called something from t3-code", undefined)).toEqual([{ input: {} }]);
+    // Foreign servers, built-ins, and a tool listing never take a record of Aoki's server.
+    expect(claimable("playwright: Click", { selector: "#a" })).toBeUndefined();
+    expect(claimable("Ran command", { command: "ls" })).toBeUndefined();
+    expect(claimable("Read t3-codex.md", { path: "t3-codex.md" })).toBeUndefined();
+    expect(claimable("Listed MCP tools for t3-code", {})).toBeUndefined();
+  });
+
+  it("unwraps a claimed proxy call's own input and keeps a direct call's as sent", () => {
+    const proxy = toolCallFromUpdate({
+      sessionUpdate: "tool_call",
+      toolCallId: "claim-2",
+      kind: "other",
+      title: "t3-code: Tool call",
+      status: "pending",
+      rawInput: { name: "t3_thread_read", arguments: { threadId: "thread-1" } },
+    });
+    expect(claimedAokiMcpToolCallIdentity(proxy, "t3_thread_read")).toEqual({
+      server: "t3-code",
+      tool: "t3_thread_read",
+      input: { threadId: "thread-1" },
+    });
+    expect(claimedAokiMcpToolCallIdentity(proxy, "t3_thread_list")).toEqual({
+      server: "t3-code",
+      tool: "t3_thread_list",
     });
   });
 
