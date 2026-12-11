@@ -216,6 +216,145 @@ describe("McpProviderSessions tool results", () => {
   );
 });
 
+describe("McpProviderSessions tool call claims", () => {
+  const threadId = ThreadId.make("thread-tool-call-claims");
+
+  it.effect("names the tool the server ran for a call claimed by its input", () =>
+    Effect.gen(function* () {
+      const sessions = yield* McpProviderSessions.McpProviderSessions;
+      yield* sessions.recordToolCall(threadId, "t3_thread_send", { threadId: "a", message: "hi" });
+
+      assert.strictEqual(
+        yield* sessions.claimToolCall(threadId, [{ input: { threadId: "a", message: "hi" } }]),
+        "t3_thread_send",
+      );
+      // A call is claimed once.
+      assert.strictEqual(
+        yield* sessions.claimToolCall(threadId, [{ input: { threadId: "a", message: "hi" } }]),
+        undefined,
+      );
+    }).pipe(Effect.provide(McpProviderSessions.layer)),
+  );
+
+  it.effect("claims through a tool_call proxy only for the tool it named", () =>
+    Effect.gen(function* () {
+      const sessions = yield* McpProviderSessions.McpProviderSessions;
+      yield* sessions.recordToolCall(threadId, "t3_thread_read", { threadId: "a" });
+      yield* sessions.recordToolCall(threadId, "t3_thread_wait", { threadId: "a" });
+
+      assert.strictEqual(
+        yield* sessions.claimToolCall(threadId, [
+          { toolName: "t3-code.t3_thread_wait", input: { threadId: "a" } },
+          { input: { name: "t3_thread_wait", arguments: { threadId: "a" } } },
+        ]),
+        "t3_thread_wait",
+      );
+    }).pipe(Effect.provide(McpProviderSessions.layer)),
+  );
+
+  it.effect("claims nothing when different tools match the same input", () =>
+    Effect.gen(function* () {
+      const sessions = yield* McpProviderSessions.McpProviderSessions;
+      yield* sessions.recordToolCall(threadId, "t3_thread_list", {});
+      yield* sessions.recordToolCall(threadId, "t3_project_list", {});
+
+      assert.strictEqual(yield* sessions.claimToolCall(threadId, [{ input: {} }]), undefined);
+      // Neither call was consumed by the ambiguous claim.
+      assert.strictEqual(
+        yield* sessions.claimToolCall(threadId, [{ toolName: "t3_project_list", input: {} }]),
+        "t3_project_list",
+      );
+    }).pipe(Effect.provide(McpProviderSessions.layer)),
+  );
+
+  it.effect("hands repeated identical calls out in turn and claims nothing without a match", () =>
+    Effect.gen(function* () {
+      const sessions = yield* McpProviderSessions.McpProviderSessions;
+      yield* sessions.recordToolCall(threadId, "preview_act", { action: "click" });
+      yield* sessions.recordToolCall(threadId, "preview_act", { action: "click" });
+
+      assert.strictEqual(
+        yield* sessions.claimToolCall(threadId, [{ input: { action: "scroll" } }]),
+        undefined,
+      );
+      for (let claim = 0; claim < 2; claim += 1) {
+        assert.strictEqual(
+          yield* sessions.claimToolCall(threadId, [{ input: { action: "click" } }]),
+          "preview_act",
+        );
+      }
+      assert.strictEqual(
+        yield* sessions.claimToolCall(threadId, [{ input: { action: "click" } }]),
+        undefined,
+      );
+      // Another thread never sees this thread's calls.
+      yield* sessions.recordToolCall(threadId, "preview_act", { action: "click" });
+      assert.strictEqual(
+        yield* sessions.claimToolCall(ThreadId.make("thread-other"), [
+          { input: { action: "click" } },
+        ]),
+        undefined,
+      );
+    }).pipe(Effect.provide(McpProviderSessions.layer)),
+  );
+
+  it.effect("forgets calls of a replaced session and of a closed turn", () =>
+    Effect.gen(function* () {
+      const sessions = yield* McpProviderSessions.McpProviderSessions;
+      yield* sessions.set({
+        environmentId: EnvironmentId.make("env-tool-call-claims"),
+        threadId,
+        providerSessionId: "session-2",
+        providerInstanceId: ProviderInstanceId.make("codex"),
+        endpoint: "http://127.0.0.1/mcp",
+        authorizationHeader: "Bearer token",
+        browserToolsAvailable: false,
+      });
+      yield* sessions.recordToolCall(
+        threadId,
+        "t3_thread_read",
+        { threadId: "old" },
+        {
+          providerSessionId: "session-1",
+        },
+      );
+      assert.strictEqual(
+        yield* sessions.claimToolCall(threadId, [{ input: { threadId: "old" } }]),
+        undefined,
+      );
+
+      const turnEpoch = yield* sessions.toolResultEpoch(threadId);
+      yield* sessions.recordToolCall(
+        threadId,
+        "t3_thread_read",
+        { threadId: "kept" },
+        {
+          providerSessionId: "session-2",
+          epoch: turnEpoch,
+        },
+      );
+      yield* sessions.clearToolResults(threadId);
+      assert.strictEqual(
+        yield* sessions.claimToolCall(threadId, [{ input: { threadId: "kept" } }]),
+        undefined,
+      );
+      yield* sessions.recordToolCall(
+        threadId,
+        "t3_thread_read",
+        { threadId: "late" },
+        {
+          providerSessionId: "session-2",
+          epoch: turnEpoch,
+        },
+      );
+      assert.strictEqual(
+        yield* sessions.claimToolCall(threadId, [{ input: { threadId: "late" } }]),
+        undefined,
+      );
+    }).pipe(Effect.provide(McpProviderSessions.layer)),
+  );
+});
+
 describe("McpProviderSessions approval requests", () => {
   const threadId = ThreadId.make("thread-approval-requests");
   const pushHooks = { branch: "tools", files: [".husky/pre-push"], commands: [] };

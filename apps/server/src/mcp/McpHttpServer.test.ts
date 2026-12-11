@@ -566,6 +566,39 @@ it.effect("decodes null optional arguments the way it decodes omitted ones", () 
   }).pipe(Effect.provide(layerRecordingTools(calls)));
 });
 
+it.effect(
+  "records the exact tool each thread call runs so a provider's title need not name it",
+  () => {
+    const calls: Array<unknown> = [];
+    return Effect.gen(function* () {
+      const sessions = yield* McpProviderSessions.McpProviderSessions;
+      const sent = { threadId: "thread-claimed" };
+
+      yield* callTool("t3_thread_read", sent);
+      yield* callTool("t3_thread_list", {});
+      yield* callTool("t3_project_list", {});
+
+      // A call no provider item matches claims nothing.
+      expect(yield* sessions.claimToolCall(threadId, [{ input: { threadId: "elsewhere" } }])).toBe(
+        undefined,
+      );
+      // Two tools took the same empty input, so the input alone cannot say which an item is.
+      expect(yield* sessions.claimToolCall(threadId, [{ input: {} }])).toBe(undefined);
+      // A proxy item names its tool as well, which settles it.
+      expect(
+        yield* sessions.claimToolCall(threadId, [{ toolName: "t3_project_list", input: {} }]),
+      ).toBe("t3_project_list");
+      expect(yield* sessions.claimToolCall(threadId, [{ input: {} }])).toBe("t3_thread_list");
+      expect(yield* sessions.claimToolCall(threadId, [{ input: sent }])).toBe("t3_thread_read");
+      expect(yield* sessions.claimToolCall(threadId, [{ input: sent }])).toBe(undefined);
+    }).pipe(
+      Effect.provide(
+        layerRecordingTools(calls).pipe(Layer.provideMerge(McpProviderSessions.layer)),
+      ),
+    );
+  },
+);
+
 it.effect("decodes a JSON-stringified delegate target as the same object", () => {
   const calls: Array<unknown> = [];
   return Effect.gen(function* () {
