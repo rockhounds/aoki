@@ -8,6 +8,7 @@ import {
   hostPressureExplanation,
   hostPressureSummary,
   hostPressureTitle,
+  machinesByFreeSpace,
   macOSMemoryMessage,
   shownHostPressureKinds,
 } from "@aoki/client-runtime/host-pressure-dismissals";
@@ -324,13 +325,26 @@ function MachinesDetails(props: {
           </Text>
         </View>
       ))}
-      {props.strained.map((entry) => (
+      {machinesByFreeSpace(props.strained).map(({ entry, free }, index) => (
         <View key={entry.environmentId} layout={{ gap: 8 }}>
           <View layout={{ height: 1 }} style={{ background: theme.border }} />
           <View layout={{ gap: 2 }}>
-            <Text fontSize={13} fontWeight="medium" color={theme.foreground}>
-              {entry.label}
-            </Text>
+            <View layout={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              <Text
+                fontSize={13}
+                numberOfLines={1}
+                layout={{ flex: 1 }}
+                fontWeight="medium"
+                color={theme.foreground}
+              >
+                {entry.label}
+              </Text>
+              {free !== null ? (
+                <Text fontSize={13} color={index === 0 ? theme.danger : theme.muted}>
+                  {m(msg`${{ free: formatBytes(free) }} left`)}
+                </Text>
+              ) : null}
+            </View>
             {kinds.length > 1 ? (
               <Text fontSize={12} color={theme.muted}>
                 {entry.kinds.map((kind) => m(hostPressureTitle(kind, null))).join(" · ")}
