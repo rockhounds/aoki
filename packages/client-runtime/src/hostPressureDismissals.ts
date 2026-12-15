@@ -141,6 +141,14 @@ export interface ShownHostPressure extends HostPressureTarget {
   readonly kinds: ReadonlyArray<HostPressureKind>;
 }
 
+export function machinesByFreeSpace<T extends ShownHostPressure>(machines: ReadonlyArray<T>) {
+  const rows = machines.map((entry) => ({
+    entry,
+    free: entry.kinds.includes("disk") ? entry.pressure.diskFreeBytes : null,
+  }));
+  return rows.sort((a, b) => (a.free ?? Infinity) - (b.free ?? Infinity));
+}
+
 /**
  * Hides the kinds the notice displayed, dropping hides that have expired. Not recomputed here:
  * a hide expiring between render and press would hide a kind the user never saw.
