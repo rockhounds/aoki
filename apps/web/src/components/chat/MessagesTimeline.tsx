@@ -35,8 +35,9 @@ import {
   ThreadId,
 } from "@aoki/contracts/baseSchemas";
 import type {
-  OrchestrationV2Run,
   OrchestrationV2TurnItem,
+  OrchestrationV2Run,
+  WorkspaceFetchFallback,
 } from "@aoki/contracts/orchestrationV2";
 import type { WorktreeSetupSnapshot } from "@aoki/contracts/worktreeSetup";
 import { deriveTimelineMinimapItems } from "./timelineMinimapItems";
@@ -308,7 +309,7 @@ interface MessagesTimelineProps {
   worktreeSetup?: WorktreeSetupSnapshot | null;
   onCancelWorktreeSetup?: () => void;
   retryableWorkspacePreparationRunIds?: ReadonlySet<RunId>;
-  onRetryWorkspacePreparation?: (runId: RunId) => void;
+  onRetryWorkspacePreparation?: (runId: RunId, workspaceFallback?: WorkspaceFetchFallback) => void;
   onWorktreeSetupWorkLocally?: () => void;
   onOpenWorktreeSetupTerminal?: (terminalId: string) => void;
   isPreparingWorktree?: boolean;

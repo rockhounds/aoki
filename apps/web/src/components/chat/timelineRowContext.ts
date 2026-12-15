@@ -14,7 +14,7 @@ import {
 import type { AssistantCitation } from "@aoki/contracts/assistantCitations";
 import type { ResponseContextRecord } from "@aoki/contracts/composerContext";
 import type { ScopedThreadRef } from "@aoki/contracts/environment";
-import type { OrchestrationV2TurnItem } from "@aoki/contracts/orchestrationV2";
+import type { OrchestrationV2TurnItem, WorkspaceFetchFallback } from "@aoki/contracts/orchestrationV2";
 import type { ProviderApprovalDecision } from "@aoki/contracts/providerPolicy";
 import type { WorktreeSetupSnapshot } from "@aoki/contracts/worktreeSetup";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -114,7 +114,9 @@ export interface TimelineRowSharedState {
   onToggleWorkEntry: (anchorKey: string) => void;
   onCancelWorktreeSetup: (() => void) | null;
   retryableWorkspacePreparationRunIds: ReadonlySet<RunId>;
-  onRetryWorkspacePreparation: ((runId: RunId) => void) | null;
+  onRetryWorkspacePreparation:
+    | ((runId: RunId, workspaceFallback?: WorkspaceFetchFallback) => void)
+    | null;
   onWorktreeSetupWorkLocally: (() => void) | null;
   onOpenWorktreeSetupTerminal: ((terminalId: string) => void) | null;
   workGroupViewState: WorkGroupViewState;

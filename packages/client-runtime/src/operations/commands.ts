@@ -28,6 +28,7 @@ import {
   type OrchestrationV2Command,
   type OrchestrationV2CreationSource,
   type OrchestrationV2GetThreadProjectionInput,
+  type WorkspaceFetchFallback,
   type ThreadGroup,
 } from "@aoki/contracts/orchestrationV2";
 import type {
@@ -335,6 +336,7 @@ export interface ReorderQueuedRunInput extends ThreadCommandInput {
 }
 
 export interface RetryWorkspacePreparationInput extends ThreadCommandInput {
+  readonly workspaceFallback?: WorkspaceFetchFallback | undefined;
   readonly runId: RunId;
 }
 
@@ -1480,6 +1482,7 @@ export const retryWorkspacePreparation = Effect.fn("EnvironmentCommands.retryWor
   function* (input: RetryWorkspacePreparationInput) {
     return yield* dispatch({
       type: "prepared-run.retry",
+      workspaceFallback: input.workspaceFallback,
       commandId: yield* allocateCommandId(input),
       threadId: input.threadId,
       runId: input.runId,

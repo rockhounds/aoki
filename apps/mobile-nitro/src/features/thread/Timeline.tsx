@@ -1,4 +1,8 @@
 import type { CaptainStatus } from "@aoki/client-runtime/state/captain";
+import {
+  workspacePreparationRetryRunIds,
+  workspaceRetryActions,
+} from "@aoki/client-runtime/state/turn-item-presentation";
 import { useAtomValue } from "@effect/atom-react";
 import { toServerClock } from "@aoki/client-runtime/clock";
 import { scopedThreadKey } from "@aoki/client-runtime/environment";
@@ -13,7 +17,6 @@ import { voiceMessageDuration } from "@aoki/shared/speech";
 import { formatMessageTimestamp } from "@aoki/shared/messageTimestamp";
 import { commandNotificationLabel } from "@aoki/shared/toolActivity";
 import { notificationChildThreadId } from "@aoki/client-runtime/state/thread-execution";
-import { workspacePreparationRetryRunIds } from "@aoki/client-runtime/state/turn-item-presentation";
 import {
   type SubagentThreadTarget,
   subagentThreadTarget,
@@ -63,6 +66,7 @@ import type { ThreadGuestMessage } from "@aoki/contracts/guestShare";
 import {
   ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
   type OrchestrationV2ProjectedTurnItem,
+  type OrchestrationV2ProviderFailure,
 } from "@aoki/contracts/orchestrationV2";
 import { isThreadMoveMessage } from "@aoki/contracts/orchestratorMcp";
 import {
@@ -116,7 +120,7 @@ import { resolveUserMessageIntentBadge } from "./userMessageIntentBadge.ts";
 import { Pressable } from "../../ui/Pressable.tsx";
 import { Shimmer } from "../../ui/Shimmer.tsx";
 import { colorWithAlpha, type Theme, useTheme } from "../../ui/theme.ts";
-import { alert, prompt } from "../../ui/uikit.ts";
+import { alert, prompt, confirmAlert } from "../../ui/uikit.ts";
 import { AgentRequestCard, isAgentRequestActivityGroup } from "./AgentRequestCards.tsx";
 import { VoiceMessage } from "./AttachmentStrip.tsx";
 import {
@@ -1603,8 +1607,14 @@ export function CommandOutputNotice({ path }: { path: string | null }) {
 // A row unmounts when its thread is closed, so a sent retry is kept here until its outcome shows.
 const sentSetupRetriesAtom = Atom.make<ReadonlySet<string>>(new Set<string>()).pipe(Atom.keepAlive);
 
-/** apps/mobile's Retry under a worktree setup that failed or was stopped, while it can still run. */
-function WorkspacePreparationRetry({ runId }: { readonly runId: RunId }) {
+/** apps/mobile's choices under a worktree setup that failed or was stopped, while it can still run. */
+function WorkspacePreparationRetry({
+  runId,
+  fetch,
+}: {
+  readonly runId: RunId;
+  readonly fetch: OrchestrationV2ProviderFailure["workspaceFetch"];
+}) {
   const m = useMessages();
   const { threadRef } = useActions();
   const canOperate = useEnvironmentScope(threadRef.environmentId, AuthOrchestrationOperateScope);
@@ -1626,7 +1636,16 @@ function WorkspacePreparationRetry({ runId }: { readonly runId: RunId }) {
   const stop = `${scopedThreadKey(threadRef)}:${runId}:${stoppedAt}`;
   const sent = useAtomValue(sentSetupRetriesAtom, (stops) => stops.has(stop));
   if (!canOperate || stoppedAt === null) return null;
-  const retry = async () => {
+  const retry = async ({
+    label,
+    fallback,
+    confirmation,
+  }: ReturnType<typeof workspaceRetryActions>[number]) => {
+    if (
+      confirmation &&
+      !(await confirmAlert({ title: label, message: confirmation, confirmTitle: label }))
+    )
+      return;
     const stops = appAtomRegistry.get(sentSetupRetriesAtom);
     if (stops.has(stop)) return;
     appAtomRegistry.set(sentSetupRetriesAtom, new Set([...stops, stop]));
@@ -1642,7 +1661,10 @@ function WorkspacePreparationRetry({ runId }: { readonly runId: RunId }) {
     const result = await runAtomCommand(
       appAtomRegistry,
       threadEnvironment.retryWorkspacePreparation,
-      { environmentId: threadRef.environmentId, input: { threadId: threadRef.threadId, runId } },
+      {
+        environmentId: threadRef.environmentId,
+        input: { threadId: threadRef.threadId, runId, workspaceFallback: fallback },
+      },
       { reportFailure: false },
     );
     if (result._tag !== "Failure") return;
@@ -1654,14 +1676,16 @@ function WorkspacePreparationRetry({ runId }: { readonly runId: RunId }) {
     );
   };
   return (
-    <View layout={{ flexDirection: "row", marginLeft: 26, paddingTop: 6, paddingBottom: 4 }}>
-      <Button
-        label={m(msg("Retry"))}
-        icon="arrow.clockwise"
-        compact
-        disabled={sent}
-        onPress={() => void retry()}
-      />
+    <View layout={{ marginLeft: 26, gap: 6, paddingTop: 6, paddingBottom: 4 }}>
+      {workspaceRetryActions(fetch, m).map((action) => (
+        <Button
+          key={action.fallback ?? "retry"}
+          label={action.label}
+          compact
+          disabled={sent}
+          onPress={() => void retry(action)}
+        />
+      ))}
     </View>
   );
 }
@@ -1715,7 +1739,7 @@ function ErrorRow(props: { readonly row: ThreadFeedActivity }) {
     return (
       <View>
         {errorRow}
-        <WorkspacePreparationRetry runId={item.runId} />
+        <WorkspacePreparationRetry runId={item.runId} fetch={item.failure.workspaceFetch} />
       </View>
     );
   }
@@ -2008,7 +2032,7 @@ const WorkRow = memo(function WorkRow(props: {
         <WorkRowDetail row={row} fetched={null} liveReasoningText={liveReasoningText} />
       )}
       {item.type === "run_interrupt_result" && item.runId !== null ? (
-        <WorkspacePreparationRetry runId={item.runId} />
+        <WorkspacePreparationRetry runId={item.runId} fetch={undefined} />
       ) : null}
     </View>
   );

@@ -1,5 +1,6 @@
 import { toServerClock } from "@aoki/client-runtime/clock";
 import type { ThreadStructure } from "@aoki/client-runtime/state/shell";
+import type { WorkspaceFetchFallback } from "@aoki/contracts/orchestrationV2";
 import type { EnvironmentId, RunId, ThreadId } from "@aoki/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import {
@@ -192,14 +193,16 @@ export function useWorktreeSetup(input: {
     });
     return result._tag === "Success" && result.value.cancelled;
   });
-  const retryPreparation = useStableCallback((runId: RunId) => {
-    if (!threadRef || retryingWorkspacePreparationRunIds.has(runId)) return;
-    retryingWorkspacePreparationRunIds.add(runId);
-    void retryWorkspacePreparation({
-      environmentId: threadRef.environmentId,
-      input: { threadId: threadRef.threadId, runId },
-    }).finally(() => retryingWorkspacePreparationRunIds.delete(runId));
-  });
+  const retryPreparation = useStableCallback(
+    (runId: RunId, workspaceFallback?: WorkspaceFetchFallback) => {
+      if (!threadRef || retryingWorkspacePreparationRunIds.has(runId)) return;
+      retryingWorkspacePreparationRunIds.add(runId);
+      void retryWorkspacePreparation({
+        environmentId: threadRef.environmentId,
+        input: { threadId: threadRef.threadId, runId, workspaceFallback },
+      }).finally(() => retryingWorkspacePreparationRunIds.delete(runId));
+    },
+  );
   // Failed bootstrap deletes threads and terminals; expose terminals only for active threads.
   const setupThreadRef =
     worktreeSetup && threadRef && worktreeSetup.threadId === threadRef.threadId ? threadRef : null;
