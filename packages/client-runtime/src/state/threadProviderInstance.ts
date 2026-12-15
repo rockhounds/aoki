@@ -4,6 +4,7 @@ import {
   type ProviderDriverKind,
 } from "@aoki/contracts";
 
+import { formatModelSlugName } from "@aoki/shared/model";
 import type { EnvironmentThreadShell } from "./models.ts";
 import {
   normalizeProviderAccentColor,
@@ -64,6 +65,21 @@ export function createThreadRowProviderInstanceResolver(
     cache.set(cacheKey, resolved);
     return resolved;
   };
+}
+
+export function threadRowModelName(
+  thread: EnvironmentThreadShell,
+  provider: ThreadListProvider | undefined,
+) {
+  const { instanceId, model } = thread.modelSelection;
+  if (
+    (thread.runtime?.providerInstanceId ?? instanceId) !== instanceId ||
+    !model.trim() ||
+    /^default$/i.test(model)
+  )
+    return null;
+  const name = provider?.models?.find((entry) => entry.slug === model)?.name.trim();
+  return name && name !== model ? name : formatModelSlugName(model);
 }
 
 /** Local ACP agents share one fallback glyph, so a badge alone cannot tell instances apart. */

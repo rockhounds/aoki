@@ -34,7 +34,7 @@ import {
 import type { ThreadGroupRow } from "@aoki/client-runtime/state/thread-groups";
 import type { ThreadListProvider } from "@aoki/client-runtime/state/thread-list-environments";
 import {
-  providerInstanceNameLabel,
+  threadRowModelName,
   type ThreadRowProviderInstance,
 } from "@aoki/client-runtime/state/thread-provider-instance";
 import type { EnvironmentThreadSearchMatch } from "@aoki/client-runtime/state/thread-search";
@@ -751,21 +751,16 @@ interface ThreadCardProps {
 function threadCardProvider(thread: EnvironmentThreadShell, context: CardContext) {
   const instance = context.providerInstance;
   if (instance === null) return null;
-  const iconUrl = context.providers?.find(
+  const provider = context.providers?.find(
     (provider) =>
       provider.instanceId ===
       (thread.runtime?.providerInstanceId ?? thread.modelSelection.instanceId),
-  )?.iconUrl;
+  );
   return {
     instance,
-    iconUrl,
+    iconUrl: provider?.iconUrl,
     historyDrivers: resolveThreadListProviderDrivers(thread, context.providers).slice(0, -1),
-    nameLabel: providerInstanceNameLabel({
-      provider: instance.driverKind,
-      iconUrl,
-      displayName: instance.displayName,
-      showBadge: instance.showBadge,
-    }),
+    nameLabel: threadRowModelName(thread, provider) ?? instance.displayName,
   };
 }
 
