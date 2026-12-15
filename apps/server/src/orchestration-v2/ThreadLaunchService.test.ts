@@ -860,6 +860,64 @@ it.live("a custom generated branch name that is taken gets a free suffix", () =>
   ),
 );
 
+it.live.each(["local", "root"] as const)(
+  "recovers from a failed fetch in the same run using %s",
+  (workspaceFallback) =>
+    withGitRepo("launch-fetch-recover-", ({ repo, git }) =>
+      Effect.gen(function* () {
+        yield* git.execute({
+          operation: "launch-test",
+          cwd: repo,
+          args: ["remote", "add", "origin", `${repo}-missing`],
+        });
+        const fixture = makeLaunchFixture({ workspaceRoot: repo });
+        yield* Effect.gen(function* () {
+          const launches = yield* ThreadLaunch.ThreadLaunchService;
+          const threads = yield* ThreadManagement.ThreadManagementService;
+          const launched = yield* launches.launch(
+            launchInput({
+              command: "command:launch:fetch-failure",
+              thread: "thread:launch:fetch-failure",
+              message: "Start from origin",
+              workspace: { type: "worktree", baseRef: "main", startFromOrigin: true },
+            }),
+          );
+          const failed = yield* preparationSettled(launched.threadId);
+          assert.equal(failed.runs[0]?.status, "failed");
+          assert.equal(failed.thread.worktreePath, null);
+          const failure = failed.turnItems.find((item) => item.type === "error")?.failure;
+          assert.deepEqual(failure?.workspaceFetch, { localBranch: "main" });
+          const runId = failed.runs[0]!.id;
+          yield* launches.retryPreparation({
+            commandId: CommandId.make("command:launch:recover-fetch"),
+            threadId: launched.threadId,
+            runId,
+            workspaceFallback,
+          });
+          yield* threads.streamStoredEventsFrom({ threadId: launched.threadId }).pipe(
+            Stream.filter(
+              (stored) =>
+                stored.commandId === "command:launch:recover-fetch:release" &&
+                stored.event.type === "run.updated" &&
+                stored.event.payload.status === "starting",
+            ),
+            Stream.runHead,
+          );
+          const retried = yield* threads.getThreadProjection(launched.threadId);
+          assert.deepEqual(
+            retried.runs.map((run) => run.id),
+            [runId],
+          );
+          assert.deepEqual(
+            retried.messages.map((message) => message.text),
+            ["Start from origin"],
+          );
+          assert.equal(retried.thread.worktreePath === null, workspaceFallback === "root");
+        }).pipe(Effect.provide(fixture.layer));
+      }),
+    ),
+);
+
 it.live("refuses a new worktree whose explicit branch already exists", () =>
   withGitRepo("launch-branch-exists-", ({ tmp, repo, git }) =>
     Effect.gen(function* () {

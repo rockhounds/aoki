@@ -25,6 +25,7 @@ import {
   type ProviderInteractionMode,
   type ProviderUserInputAnswers,
   type RunId,
+  type WorkspaceFetchFallback,
   type RuntimeMode,
   type RuntimeRequestId,
   type ThreadGroup,
@@ -319,6 +320,7 @@ export interface ReorderQueuedRunInput extends ThreadCommandInput {
 }
 
 export interface RetryWorkspacePreparationInput extends ThreadCommandInput {
+  readonly workspaceFallback?: WorkspaceFetchFallback | undefined;
   readonly runId: RunId;
 }
 
@@ -1367,6 +1369,7 @@ export const retryWorkspacePreparation = Effect.fn("EnvironmentCommands.retryWor
   function* (input: RetryWorkspacePreparationInput) {
     return yield* dispatch({
       type: "prepared-run.retry",
+      workspaceFallback: input.workspaceFallback,
       commandId: yield* allocateCommandId(input),
       threadId: input.threadId,
       runId: input.runId,

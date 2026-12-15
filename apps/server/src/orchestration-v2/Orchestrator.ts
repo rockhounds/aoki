@@ -15192,6 +15192,32 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       providerInstanceId: state.run.providerInstanceId,
       occurredAt: now,
     };
+    let workspacePreparation = state.run.workspacePreparation;
+    if (command.workspaceFallback !== undefined) {
+      const fetch = failureItem?.failure.workspaceFetch;
+      if (
+        !fetch ||
+        state.run.status !== "failed" ||
+        workspacePreparation.type !== "worktree" ||
+        !workspacePreparation.startFromOrigin ||
+        projection.thread.worktreePath !== null ||
+        (command.workspaceFallback === "local" && fetch.localBranch === null)
+      ) {
+        return yield* new OrchestratorDispatchError({
+          commandId: command.commandId,
+          commandType: command.type,
+          cause: "That workspace fallback is no longer available.",
+        });
+      }
+      workspacePreparation =
+        command.workspaceFallback === "root"
+          ? { type: "root" }
+          : {
+              ...workspacePreparation,
+              baseRef: `refs/heads/${fetch.localBranch}`,
+              startFromOrigin: false,
+            };
+    }
     // Retry reuses the run, so an earlier Stop must stop applying to it.
     for (const item of projection.turnItems) {
       if (
@@ -15230,7 +15256,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
     yield* emitEvent({
       ...scope,
       type: "run.updated",
-      payload: { ...state.run, status: "preparing", completedAt: null },
+      payload: { ...state.run, workspacePreparation, status: "preparing", completedAt: null },
     });
     // Messages held by this preparation follow the run again. A later run's hold stays in place.
     const preparationOwnsQueue = latestExecutedRun(projection.runs)?.id === state.run.id;

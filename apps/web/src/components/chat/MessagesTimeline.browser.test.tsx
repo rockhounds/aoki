@@ -410,6 +410,42 @@ describe("MessagesTimeline work rows", () => {
     expect(Math.max(...shortfalls)).toBeLessThanOrEqual(1);
   });
 
+  it("offers a local checkout after a failed remote fetch", async () => {
+    const runId = RunId.make("retry-fetch");
+    const retry = vi.fn();
+    const entries = deriveTimelineEntriesFromVisibleTurnItems({
+      visibleTurnItems: [
+        v2Item("error", {
+          runId,
+          status: "failed",
+          title: "Workspace preparation failed",
+          updatedAt: DateTime.makeUnsafe(CREATED_AT),
+          failure: {
+            class: "validation_error",
+            message:
+              "Git could not authenticate with the remote. Check Git credentials or SSH access on the server, then retry.",
+            code: "workspace_preparation_failed",
+            retryable: false,
+            workspaceFetch: { localBranch: "main" },
+          },
+        }),
+      ],
+      optimisticMessages: [],
+    });
+    await using screen = await renderTimeline(entries, {
+      retryableWorkspacePreparationRunIds: new Set([runId]),
+      onRetryWorkspacePreparation: retry,
+    });
+    screen.container.style.width = "390px";
+    await expect.element(screen.getByRole("button", { name: "Use project folder" })).toBeVisible();
+    expect(screen.button("Use project folder").getBoundingClientRect().right).toBeLessThanOrEqual(
+      screen.container.getBoundingClientRect().right,
+    );
+    await click(screen.button("Use local main"));
+    expect(retry).toHaveBeenCalledWith(runId, "local");
+    await click(screen.button("Retry fetch"));
+    expect(retry).toHaveBeenLastCalledWith(runId, undefined);
+  });
   it.each([
     { targetEnvironment: ENVIRONMENT_ID, href: `/${ENVIRONMENT_ID}/older-thread`, refresh: true },
     {

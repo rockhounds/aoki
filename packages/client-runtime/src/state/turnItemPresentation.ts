@@ -1,9 +1,12 @@
 import {
   ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
   type OrchestrationV2Run,
+  type OrchestrationV2ProviderFailure,
+  type WorkspaceFetchFallback,
   type OrchestrationV2TurnItem,
 } from "@aoki/contracts";
 
+import { msg, type M } from "gt-i18n";
 import type { ThreadStructureTurnItem } from "./models.ts";
 
 const WORKSPACE_PREPARATION_INPUT = "Preparing workspace";
@@ -27,6 +30,35 @@ export function turnItemIsWithdrawnReply(item: OrchestrationV2TurnItem): boolean
     item.text.length === 0 &&
     !item.attachments?.length
   );
+}
+
+export function workspaceRetryActions(
+  fetch: OrchestrationV2ProviderFailure["workspaceFetch"],
+  resolve: M,
+) {
+  const actions: Array<{
+    label: string;
+    fallback?: WorkspaceFetchFallback;
+    confirmation?: string;
+  }> = [{ label: fetch ? resolve(msg("Retry fetch")) : resolve(msg("Retry")) }];
+  if (fetch) {
+    if (fetch.localBranch !== null) {
+      actions.push({
+        label: resolve(msg`Use local ${{ branch: fetch.localBranch }}`),
+        fallback: "local",
+      });
+    }
+    actions.push({
+      label: resolve(msg("Use project folder")),
+      fallback: "root",
+      confirmation: resolve(
+        msg(
+          "The agent will work directly in the project folder and can change files there. Continue without a separate worktree?",
+        ),
+      ),
+    });
+  }
+  return actions;
 }
 
 export function workspacePreparationRetryRunIds(

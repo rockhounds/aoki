@@ -1,4 +1,5 @@
 import { ProviderIcon } from "../../components/ProviderIcon";
+import * as Dialog from "../../components/ui/Dialog";
 import { Button } from "../../components/ui/Button";
 import { ProposedPlanCard } from "./ProposedPlanCard";
 import {
@@ -49,6 +50,7 @@ import {
   ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
   type EnvironmentId,
   type RunId,
+  type OrchestrationV2ProviderFailure,
   type ScopedThreadRef,
   type ServerSettings,
   type ThreadId,
@@ -60,7 +62,10 @@ import { useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import * as DateTime from "effect/DateTime";
 import { scopeThreadRef } from "@aoki/client-runtime/environment";
-import { workspacePreparationRetryRunIds } from "@aoki/client-runtime/state/turn-item-presentation";
+import {
+  workspacePreparationRetryRunIds,
+  workspaceRetryActions,
+} from "@aoki/client-runtime/state/turn-item-presentation";
 import { serverEnvironment } from "../../state/server";
 import { environmentThreadDetails, threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -882,6 +887,7 @@ function workLogRowKey(row: ThreadFeedActivity): string {
 }
 
 function WorkspacePreparationRetryButton(props: {
+  readonly fetch?: OrchestrationV2ProviderFailure["workspaceFetch"];
   readonly environmentId: EnvironmentId;
   readonly threadId: ThreadId;
   readonly runId: RunId;
@@ -900,26 +906,42 @@ function WorkspacePreparationRetryButton(props: {
     },
   );
   const gt = useGT();
+  const m = useMessages();
   const retry = useAtomCommand(threadEnvironment.retryWorkspacePreparation, "retry setup");
   const [busy, setBusy] = useState(false);
   if (!retryable) return null;
   return (
-    <View className={props.inline ? "shrink-0" : "ml-7 mt-2"}>
-      <Button
-        label={gt`Retry`}
-        tone="secondary"
-        accessibilityLabel={gt`Retry workspace preparation`}
-        disabled={busy}
-        onPress={() => {
+    <View className={props.inline ? "shrink-0" : "ml-7 mt-2 flex-row flex-wrap gap-2"}>
+      {workspaceRetryActions(props.fetch, m).map(({ label, fallback, confirmation }) => {
+        const run = () => {
           setBusy(true);
           void Haptics.selectionAsync();
           void retry({
             environmentId: props.environmentId,
-            input: { threadId: props.threadId, runId: props.runId },
+            input: { threadId: props.threadId, runId: props.runId, workspaceFallback: fallback },
           }).finally(() => setBusy(false));
-        }}
-        icon="arrow.clockwise"
-      />
+        };
+        return (
+          <Button
+            key={fallback ?? "retry"}
+            label={label}
+            tone="secondary"
+            accessibilityLabel={props.fetch ? label : gt`Retry workspace preparation`}
+            disabled={busy}
+            onPress={() =>
+              confirmation
+                ? Dialog.confirm({
+                    title: label,
+                    message: confirmation,
+                    confirmText: label,
+                    onConfirm: run,
+                  })
+                : run()
+            }
+            {...(fallback === undefined ? { icon: "arrow.clockwise" as const } : {})}
+          />
+        );
+      })}
     </View>
   );
 }
@@ -1188,17 +1210,25 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
               {failureItem.failure.message}
             </Text>
           ) : null}
-          {failureItem.failure.code === ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE &&
-          failureItem.runId !== null ? (
-            <WorkspacePreparationRetryButton
-              environmentId={props.environmentId}
-              threadId={failureItem.threadId}
-              runId={failureItem.runId}
-            />
-          ) : null}
         </View>
       </WorkLogPressable>
     );
+    if (
+      failureItem.failure.code === ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE &&
+      failureItem.runId !== null
+    ) {
+      return (
+        <View>
+          {errorRow}
+          <WorkspacePreparationRetryButton
+            environmentId={props.environmentId}
+            threadId={failureItem.threadId}
+            runId={failureItem.runId}
+            fetch={failureItem.failure.workspaceFetch}
+          />
+        </View>
+      );
+    }
     const verificationUrl = failureItem.failure.verificationUrl;
     return verificationUrl === undefined ? (
       errorRow
