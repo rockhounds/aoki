@@ -1,3 +1,7 @@
+import {
+  workspacePreparationRetryRunIds,
+  workspaceRetryActions,
+} from "@aoki/client-runtime/state/turn-item-presentation";
 import { useAtomValue } from "@effect/atom-react";
 import { errorDisplayMessage } from "@aoki/client-runtime/errors";
 import {
@@ -54,6 +58,8 @@ import {
   type OrchestrationMessageContext,
   type OrchestrationV2ProjectedTurnItem,
   type ReviewCommentContextRecord,
+  ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
+  type OrchestrationV2ProviderFailure,
   type RunId,
   type ScopedThreadRef,
   type ThreadGuestMessage,
@@ -87,13 +93,17 @@ import { orchestrationEnvironment } from "../../state/orchestration.ts";
 import { projectEnvironment } from "../../state/projects.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { useScheduledTaskTitle } from "../../state/server.ts";
-import { environmentThreadDetails, environmentThreadShells } from "../../state/threads.ts";
+import {
+  environmentThreadDetails,
+  environmentThreadShells,
+  threadEnvironment,
+} from "../../state/threads.ts";
 import { Button } from "../../ui/Button.tsx";
 import { Icon } from "../../ui/Icon.tsx";
 import { Pressable } from "../../ui/Pressable.tsx";
 import { Shimmer } from "../../ui/Shimmer.tsx";
 import { type Theme, useTheme } from "../../ui/theme.ts";
-import { alert, prompt } from "../../ui/uikit.ts";
+import { alert, prompt, confirmAlert } from "../../ui/uikit.ts";
 import { AgentRequestCard, isAgentRequestActivityGroup } from "./AgentRequestCards.tsx";
 import { VoiceMessage } from "./AttachmentStrip.tsx";
 import {
@@ -1395,6 +1405,63 @@ function WorkRowDetail(props: {
   );
 }
 
+function WorkspaceRetryActions(props: {
+  readonly runId: RunId;
+  readonly fetch: OrchestrationV2ProviderFailure["workspaceFetch"];
+}) {
+  const { threadRef } = useActions();
+  const m = useMessages();
+  const [busy, setBusy] = useState(false);
+  const retryable = useAtomValue(environmentThreadDetails.threadAtom(threadRef), (thread) => {
+    const projection = thread?.projection;
+    return (
+      projection !== undefined &&
+      workspacePreparationRetryRunIds(projection.runs, projection.turnItems).has(props.runId)
+    );
+  });
+  if (!retryable) return null;
+  return (
+    <View layout={{ marginLeft: 26, gap: 6, paddingTop: 6 }}>
+      {workspaceRetryActions(props.fetch, m).map(({ label, fallback, confirmation }) => (
+        <Button
+          key={fallback ?? "retry"}
+          label={label}
+          compact
+          disabled={busy}
+          onPress={async () => {
+            if (
+              confirmation &&
+              !(await confirmAlert({ title: label, message: confirmation, confirmTitle: label }))
+            )
+              return;
+            setBusy(true);
+            const result = await runAtomCommand(
+              appAtomRegistry,
+              threadEnvironment.retryWorkspacePreparation,
+              {
+                environmentId: threadRef.environmentId,
+                input: {
+                  threadId: threadRef.threadId,
+                  runId: props.runId,
+                  workspaceFallback: fallback,
+                },
+              },
+            );
+            setBusy(false);
+            if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
+              alert(
+                label,
+                errorDisplayMessage(squashAtomCommandFailure(result), mNow) ??
+                  mNow(msg("Workspace preparation failed")),
+              );
+            }
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+
 function ErrorRow(props: { readonly row: ThreadFeedActivity }) {
   const theme = useTheme();
   const m = useMessages();
@@ -1437,6 +1504,17 @@ function ErrorRow(props: { readonly row: ThreadFeedActivity }) {
       )}
     </Pressable>
   );
+  if (
+    item.failure.code === ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE &&
+    item.runId !== null
+  ) {
+    return (
+      <View>
+        {errorRow}
+        <WorkspaceRetryActions runId={item.runId} fetch={item.failure.workspaceFetch} />
+      </View>
+    );
+  }
   return verificationUrl === undefined ? (
     errorRow
   ) : (
