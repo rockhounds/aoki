@@ -35,6 +35,7 @@ import {
   type RunAttemptId,
   type ServerProviderSkill,
   type RunId,
+  type WorkspaceFetchFallback,
   ThreadId,
 } from "@aoki/contracts";
 import { parseScopedThreadKey } from "@aoki/client-runtime/environment";
@@ -288,7 +289,7 @@ interface MessagesTimelineProps {
   worktreeSetup?: WorktreeSetupSnapshot | null;
   onCancelWorktreeSetup?: () => void;
   retryableWorkspacePreparationRunIds?: ReadonlySet<RunId>;
-  onRetryWorkspacePreparation?: (runId: RunId) => void;
+  onRetryWorkspacePreparation?: (runId: RunId, workspaceFallback?: WorkspaceFetchFallback) => void;
   onWorktreeSetupWorkLocally?: () => void;
   onOpenWorktreeSetupTerminal?: (terminalId: string) => void;
   isPreparingWorktree?: boolean;
