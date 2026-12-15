@@ -11,6 +11,7 @@ import {
   shouldShowInstanceBadge,
 } from "./providerInstanceDisplay.ts";
 import { acpRegistryAgentIdFor, type ThreadListProvider } from "./threadListEnvironments.ts";
+import { formatModelSlugName } from "@aoki/shared/model";
 
 function withInstanceBadges<Provider extends ThreadListProvider>(
   providers: ReadonlyArray<Provider>,
@@ -81,6 +82,21 @@ export function createThreadRowProviderInstanceResolver(
     cache.set(cacheKey, resolved);
     return resolved;
   };
+}
+
+export function threadRowModelName(
+  thread: EnvironmentThreadShell,
+  provider: ThreadListProvider | undefined,
+) {
+  const { instanceId, model } = thread.modelSelection;
+  if (
+    (thread.runtime?.providerInstanceId ?? instanceId) !== instanceId ||
+    !model.trim() ||
+    /^default$/i.test(model)
+  )
+    return null;
+  const name = provider?.models?.find((entry) => entry.slug === model)?.name.trim();
+  return name && name !== model ? name : formatModelSlugName(model);
 }
 
 /** Local ACP agents share one fallback glyph, so a badge alone cannot tell instances apart. */

@@ -103,11 +103,8 @@ import type {
   ThreadListVariant,
 } from "@aoki/client-runtime/state/thread-list";
 import type { HomeProjectScope } from "../home/homeThreadList";
-import {
-  ProviderIcon,
-  ProviderInstanceIcon,
-  providerInstanceNameLabel,
-} from "../../components/ProviderIcon";
+import { ProviderIcon, ProviderInstanceIcon } from "../../components/ProviderIcon";
+import { threadRowModelName } from "@aoki/client-runtime/state/thread-provider-instance";
 import { useNowAfter } from "../../lib/clock";
 import { cn } from "../../lib/cn";
 import { copyTextWithHaptic } from "../../lib/copyTextWithHaptic";
@@ -1612,7 +1609,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
   const multiSelected = selectionMode && props.multiSelected === true;
   const inFolder = variant === "folder";
 
-  const { providerStack, providerIconUrl } = useMemo(() => {
+  const { providerStack, providerIconUrl, modelName } = useMemo(() => {
     const provider = props.providers?.find(
       (candidate) =>
         candidate.instanceId ===
@@ -1621,18 +1618,12 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
     return {
       providerStack: resolveThreadListProviderStack(thread, props.providers),
       providerIconUrl: provider?.iconUrl,
+      modelName: threadRowModelName(thread, provider),
     };
   }, [thread, props.providers]);
 
   const providerInstance = props.providerInstance;
-  const providerNameLabel = providerInstance
-    ? providerInstanceNameLabel({
-        provider: providerInstance.driverKind,
-        iconUrl: providerIconUrl,
-        displayName: providerInstance.displayName,
-        showBadge: providerInstance.showBadge,
-      })
-    : null;
+  const providerNameLabel = modelName ?? providerInstance?.displayName;
   const livePr = useThreadPr(props.preview ? null : thread);
   const pr = props.preview ? presentThreadLinkedPullRequests(thread.pullRequests, m) : livePr;
   const prBadgeLabel = pr ? resolveThreadPrBadgeAction(pr, m).accessibilityLabel : null;
@@ -1732,7 +1723,8 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
       statusLabel: pendingSync ? undefined : (statusLabel?.label ?? undefined),
       timeLabel,
       snoozeWakeLabel: snoozedRow && !pendingSync ? snoozeWakeLabelText : undefined,
-      providerNameLabel,
+      providerNameLabel:
+        [providerInstance?.displayName, modelName].filter(Boolean).join(", ") || null,
       hasQueuedMessages: props.hasQueuedMessages === true,
       regeneratingTitle: isRegeneratingTitle,
     },
@@ -2516,7 +2508,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
       ? {
           instance: providerInstance,
           iconUrl: providerIconUrl,
-          nameLabel: providerNameLabel,
+          nameLabel: providerNameLabel ?? null,
           earlier: providerStack.slice(0, -1),
         }
       : null,
