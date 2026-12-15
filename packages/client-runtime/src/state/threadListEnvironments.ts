@@ -10,7 +10,7 @@ import { Atom } from "effect/reactivity";
 export type ThreadListProvider = Pick<
   ServerProvider,
   "instanceId" | "driver" | "enabled" | "displayName" | "accentColor" | "iconUrl"
->;
+> & { readonly models?: ReadonlyArray<Pick<ServerProvider["models"][number], "slug" | "name">> };
 
 interface ListEnvironment {
   readonly config: ServerConfig;
@@ -35,7 +35,13 @@ function sameProviders(
         provider.enabled === other.enabled &&
         provider.displayName === other.displayName &&
         provider.accentColor === other.accentColor &&
-        provider.iconUrl === other.iconUrl
+        provider.iconUrl === other.iconUrl &&
+        (provider.models === other.models ||
+          (provider.models?.length === other.models?.length &&
+            provider.models?.every(
+              (model, i) =>
+                model.slug === other.models?.[i]?.slug && model.name === other.models[i]?.name,
+            )))
       );
     })
   );
@@ -84,13 +90,14 @@ function selectEnvironment(
     prior !== undefined && sameProviders(prior.providers, config.providers)
       ? prior.providers
       : config.providers.map(
-          ({ instanceId, driver, enabled, displayName, accentColor, iconUrl }) => ({
+          ({ instanceId, driver, enabled, displayName, accentColor, iconUrl, models }) => ({
             instanceId,
             driver,
             enabled,
             displayName,
             accentColor,
             iconUrl,
+            models,
           }),
         );
   const machineKind = resolveEnvironmentMachineKind(config);
