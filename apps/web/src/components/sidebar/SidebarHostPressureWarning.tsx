@@ -5,6 +5,7 @@ import {
   type HostPressureHide,
   HostPressureDismissals,
   hideHostPressure,
+  machinesByFreeSpace,
   macOSMemoryMessage,
   shownHostPressureKinds,
 } from "@aoki/client-runtime/host-pressure-dismissals";
@@ -226,9 +227,20 @@ function MachinesDetails(props: { readonly strained: ReadonlyArray<Strained> }) 
   return (
     <>
       <KindExplanations kinds={kinds} pressure={null} machineName={null} />
-      {props.strained.map((entry) => (
+      {machinesByFreeSpace(props.strained).map(({ entry, free }, index) => (
         <section key={entry.environmentId} className="mt-3 border-t border-border/60 pt-2">
-          <p className="truncate text-xs font-medium">{entry.label}</p>
+          <div className="flex items-baseline justify-between gap-2 text-xs font-medium">
+            <p className="truncate">{entry.label}</p>
+            {free !== null ? (
+              <span
+                className={
+                  index === 0
+                    ? "shrink-0 tabular-nums text-destructive"
+                    : "shrink-0 tabular-nums text-muted-foreground"
+                }
+              >{gt`${{ free: formatBytes(free) }} left`}</span>
+            ) : null}
+          </div>
           {kinds.length > 1 ? (
             <p className="mt-0.5 text-2xs text-muted-foreground">
               {[...new Set(entry.kinds.map((kind) => kindTitle(gt, kind, null)))].join(" · ")}

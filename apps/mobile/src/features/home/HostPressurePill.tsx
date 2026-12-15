@@ -4,6 +4,7 @@ import {
   canHideHostPressureUntilClear,
   type HostPressureHide,
   hideHostPressure,
+  machinesByFreeSpace,
   macOSMemoryMessage,
   shownHostPressureKinds,
 } from "@aoki/client-runtime/host-pressure-dismissals";
@@ -289,12 +290,28 @@ function MachinesDetails(props: {
           </AppText>
         </View>
       ))}
-      {props.strained.map((entry) => (
+      {machinesByFreeSpace(props.strained).map(({ entry, free }, index) => (
         <View key={entry.environmentId} className="gap-2 border-t border-border pt-2">
           <View className="gap-0.5">
-            <AppText textRole="footnote" className="font-aoki-medium text-foreground">
-              {entry.label}
-            </AppText>
+            <View className="flex-row items-baseline justify-between gap-2">
+              <AppText
+                textRole="footnote"
+                numberOfLines={1}
+                className="min-w-0 shrink font-aoki-medium text-foreground"
+              >
+                {entry.label}
+              </AppText>
+              {free !== null ? (
+                <AppText
+                  textRole="footnote"
+                  className={
+                    index === 0
+                      ? "font-aoki-medium tabular-nums text-danger-foreground"
+                      : "tabular-nums text-foreground-muted"
+                  }
+                >{gt`${{ free: formatBytes(free) }} left`}</AppText>
+              ) : null}
+            </View>
             {kinds.length > 1 ? (
               <AppText textRole="caption" className="text-foreground-muted">
                 {[...new Set(entry.kinds.map((kind) => kindTitle(gt, kind, null)))].join(" · ")}

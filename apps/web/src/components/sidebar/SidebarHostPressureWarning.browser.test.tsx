@@ -93,6 +93,21 @@ describe("SidebarHostPressureWarning", () => {
     await expect.element(page.getByRole("group", { name: "Dismiss notice" })).toBeVisible();
   });
 
+  it("shows free space per machine with the least space first", async () => {
+    setup({
+      laptop: { disk: "severe", diskFreeBytes: 2 * 1024 ** 3, heaviestAgents: [] },
+      desktop: { disk: "severe", diskFreeBytes: 512 * 1024 ** 2, heaviestAgents: [] },
+      server: { disk: "severe", diskFreeBytes: null, heaviestAgents: [] },
+    });
+    await using screen = await render(<SidebarProvider>{warning}</SidebarProvider>);
+    screen.container.querySelector<HTMLButtonElement>("[data-host-pressure]")!.click();
+    await vi.waitFor(() => {
+      expect(
+        [...document.querySelectorAll("section")].map((section) => section.textContent),
+      ).toEqual(["desktop512 MB left", "laptop2.00 GB left", "server"]);
+    });
+  });
+
   it("stays hidden until the problem clears, then shows its return", async () => {
     using _dismissals = { [Symbol.dispose]: () => localStorage.clear() };
     setup({ cups: { cpu: "severe", severeSince: { cpu: 1_000 } } });
