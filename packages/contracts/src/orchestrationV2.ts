@@ -924,6 +924,9 @@ export const OrchestrationV2ThreadLaunchWorkspaceStrategy = Schema.Union([
 export type OrchestrationV2ThreadLaunchWorkspaceStrategy =
   typeof OrchestrationV2ThreadLaunchWorkspaceStrategy.Type;
 
+export const WorkspaceFetchFallback = Schema.Literals(["local", "root"]);
+export type WorkspaceFetchFallback = typeof WorkspaceFetchFallback.Type;
+
 export const ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE = "workspace_preparation_failed";
 
 /** What a run returned as data: a value the server accepted against the run's `outputSchema`. */
@@ -1968,6 +1971,7 @@ export const OrchestrationV2ProviderFailure = Schema.Struct({
   retryable: Schema.NullOr(Schema.Boolean),
   resetAt: Schema.optional(Schema.NullOr(IsoDateTime)),
   verificationUrl: Schema.optionalKey(GoogleAccountVerificationUrl),
+  workspaceFetch: Schema.optionalKey(Schema.Struct({ localBranch: Schema.NullOr(GitRefName) })),
 });
 export type OrchestrationV2ProviderFailure = typeof OrchestrationV2ProviderFailure.Type;
 
@@ -3919,6 +3923,7 @@ export const OrchestrationV2Command = Schema.Union([
   }),
   Schema.Struct({
     type: Schema.Literal("prepared-run.retry"),
+    workspaceFallback: Schema.optional(WorkspaceFetchFallback),
     commandId: CommandId,
     threadId: ThreadId,
     runId: RunId,
