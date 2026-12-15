@@ -13,6 +13,7 @@ export type ThreadListProvider = Pick<
 > & {
   /** Distinct registry agents have distinct logos; local agents share one fallback glyph. */
   readonly acpRegistryAgentId?: string | undefined;
+  readonly models?: ReadonlyArray<Pick<ServerProvider["models"][number], "slug" | "name">>;
 };
 
 function acpRegistryAgentIdFor(config: ServerConfig, provider: ServerProvider) {
@@ -48,7 +49,13 @@ function sameProviders(
         provider.displayName === other.displayName &&
         provider.accentColor === other.accentColor &&
         provider.iconUrl === other.iconUrl &&
-        provider.acpRegistryAgentId === other.acpRegistryAgentId
+        provider.acpRegistryAgentId === other.acpRegistryAgentId &&
+        (provider.models === other.models ||
+          (provider.models?.length === other.models?.length &&
+            provider.models?.every(
+              (model, i) =>
+                model.slug === other.models?.[i]?.slug && model.name === other.models[i]?.name,
+            )))
       );
     })
   );
@@ -101,6 +108,7 @@ function selectEnvironment(
     accentColor: provider.accentColor,
     iconUrl: provider.iconUrl,
     acpRegistryAgentId: acpRegistryAgentIdFor(config, provider),
+    models: provider.models,
   }));
   const providers =
     prior !== undefined && sameProviders(prior.providers, selectedProviders)
