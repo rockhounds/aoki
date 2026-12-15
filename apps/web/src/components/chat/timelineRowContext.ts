@@ -15,6 +15,7 @@ import {
   type RunAttemptId,
   type ScopedThreadRef,
   type RunId,
+  type WorkspaceFetchFallback,
   ThreadId,
   type TurnItemId,
 } from "@aoki/contracts";
@@ -105,7 +106,9 @@ export interface TimelineRowSharedState {
   onToggleWorkEntry: (anchorKey: string) => void;
   onCancelWorktreeSetup: (() => void) | null;
   retryableWorkspacePreparationRunIds: ReadonlySet<RunId>;
-  onRetryWorkspacePreparation: ((runId: RunId) => void) | null;
+  onRetryWorkspacePreparation:
+    | ((runId: RunId, workspaceFallback?: WorkspaceFetchFallback) => void)
+    | null;
   onWorktreeSetupWorkLocally: (() => void) | null;
   onOpenWorktreeSetupTerminal: ((terminalId: string) => void) | null;
   workGroupViewState: WorkGroupViewState;

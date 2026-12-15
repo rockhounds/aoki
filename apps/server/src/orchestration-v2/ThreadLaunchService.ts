@@ -26,7 +26,8 @@ import {
   type RunId,
   type RuntimeMode,
   type ScheduledTaskId,
-  type GitCommandError,
+  GitCommandError,
+  type WorkspaceFetchFallback,
   type GitManagerServiceError,
   TaskFolderError,
   ThreadId,
@@ -159,6 +160,7 @@ type PreparationInput = Pick<
 };
 
 export interface ThreadLaunchPreparationInput {
+  readonly workspaceFallback?: WorkspaceFetchFallback | undefined;
   readonly commandId: CommandId;
   readonly threadId: ThreadId;
   readonly runId: RunId;
@@ -175,6 +177,9 @@ export interface ThreadLaunchResult {
 export class ThreadLaunchError extends Schema.TaggedError<ThreadLaunchError>()(
   "ThreadLaunchError",
   {
+    workspaceFetch: Schema.optionalKey(
+      Schema.Struct({ localBranch: Schema.NullOr(Schema.String) }),
+    ),
     operation: Schema.Literals([
       "resolve-project",
       "read-receipt",
@@ -333,10 +338,12 @@ export class ThreadLaunchService extends Context.Service<
 >()("aoki/orchestration-v2/ThreadLaunchService") {}
 
 const isThreadLaunchError = Schema.is(ThreadLaunchError);
+const isGitCommandError = Schema.is(GitCommandError);
 
 function failureDetail(error: unknown): string {
   if (isThreadLaunchError(error)) {
     const cause = error.cause;
+    if (error.workspaceFetch && isGitCommandError(cause)) return cause.detail;
     const detail = cause instanceof Error ? cause.message : String(cause);
     return `Workspace preparation failed during ${error.operation.replaceAll("-", " ")}: ${detail}`;
   }
@@ -853,7 +860,26 @@ const make = Effect.gen(function* () {
               refName: input.workspaceStrategy.baseRef,
               remote,
             })
-            .pipe(Effect.mapError(mapError(input, "provision-worktree", threadId)));
+            .pipe(
+              Effect.catch((cause) =>
+                Effect.gen(function* () {
+                  const local = yield* git
+                    .hasCommit({
+                      cwd: project.workspaceRoot,
+                      refName: `refs/heads/${remote.branchName}`,
+                    })
+                    .pipe(Effect.orElseSucceed(() => false));
+                  return yield* new ThreadLaunchError({
+                    operation: "provision-worktree",
+                    commandId: input.commandId,
+                    projectId: project.id,
+                    threadId,
+                    cause,
+                    workspaceFetch: { localBranch: local ? remote.branchName : null },
+                  });
+                }),
+              ),
+            );
           if (remoteBase !== null) {
             startRef = remoteBase.commitSha;
             baseRefName = `refs/remotes/${remoteBase.remoteRefName}`;
@@ -874,7 +900,8 @@ const make = Effect.gen(function* () {
               refName: startRef === "-" ? "@{-1}" : startRef,
             })
             .pipe(Effect.mapError(mapError(input, "provision-worktree", threadId))));
-        if (!recordedBaseResolves) {
+        // An explicitly named local ref must never silently switch to a remote or HEAD.
+        if (!recordedBaseResolves && !requestedBaseRef.startsWith("refs/heads/")) {
           const remoteName =
             remote?.remoteName ??
             (yield* git
@@ -1414,12 +1441,17 @@ const make = Effect.gen(function* () {
       commandId: CommandId.make(`${input.commandId}:fail`),
       threadId,
       runId,
-      failure: makeProviderFailure({
-        cause,
-        message: failureDetail(cause),
-        class: "validation_error",
-        retryable: false,
-      }),
+      failure: {
+        ...makeProviderFailure({
+          cause,
+          message: failureDetail(cause),
+          class: "validation_error",
+          retryable: false,
+        }),
+        ...(isThreadLaunchError(cause) && cause.workspaceFetch
+          ? { workspaceFetch: cause.workspaceFetch }
+          : {}),
+      },
     });
     const runIsPreparing = threads.getThreadRecords(threadId, ["runs"], { runIds: [runId] }).pipe(
       Effect.map((current) =>
@@ -1933,6 +1965,7 @@ const make = Effect.gen(function* () {
       const dispatched = yield* threads
         .dispatch({
           type: "prepared-run.retry",
+          workspaceFallback: input.workspaceFallback,
           commandId: input.commandId,
           threadId: input.threadId,
           runId: input.runId,

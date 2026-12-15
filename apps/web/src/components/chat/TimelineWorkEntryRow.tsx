@@ -1,3 +1,5 @@
+import { workspaceRetryActions } from "@aoki/client-runtime/state/turn-item-presentation";
+import { readLocalApi } from "../../localApi";
 import { TimelinePendingApprovalRow } from "./TimelinePendingApprovalRow";
 import { workEntryIconName } from "@aoki/client-runtime/work-log/entry-icon";
 import { WorkLogDetails, WorkLogRow } from "./WorkLog";
@@ -562,16 +564,25 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
           </div>
         ) : null}
         {retryRunId !== null && onRetryWorkspacePreparation ? (
-          <div className="ms-7.5 pb-1">
-            <Button
-              type="button"
-              size="xs"
-              variant="outline"
-              onClick={() => onRetryWorkspacePreparation(retryRunId)}
-            >
-              <RotateCcwIcon aria-hidden />
-              <T>Retry</T>
-            </Button>
+          <div className="ms-7.5 flex flex-wrap gap-2 pb-1">
+            {workspaceRetryActions(item.failure.workspaceFetch, m).map(
+              ({ label, fallback, confirmation }) => (
+                <Button
+                  key={fallback ?? "retry"}
+                  type="button"
+                  size="xs"
+                  variant="outline"
+                  onClick={async () => {
+                    if (confirmation && !(await readLocalApi()?.dialogs.confirm(confirmation)))
+                      return;
+                    onRetryWorkspacePreparation(retryRunId, fallback);
+                  }}
+                >
+                  {fallback === undefined ? <RotateCcwIcon aria-hidden /> : null}
+                  {label}
+                </Button>
+              ),
+            )}
           </div>
         ) : null}
       </WorkLogRow>
