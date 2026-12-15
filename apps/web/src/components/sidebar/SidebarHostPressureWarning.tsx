@@ -9,6 +9,7 @@ import {
   hostPressureExplanation,
   hostPressureSummary,
   hostPressureTitle,
+  machinesByFreeSpace,
   macOSMemoryMessage,
   shownHostPressureKinds,
 } from "@aoki/client-runtime/host-pressure-dismissals";
@@ -172,17 +173,29 @@ function KindExplanations(props: {
 /** Each problem is explained once; each machine then lists its own problems and agents. */
 function MachinesDetails(props: { readonly strained: ReadonlyArray<Strained> }) {
   const m = useMessages();
+  const gt = useGT();
   const kinds = HOST_PRESSURE_KINDS.filter((kind) =>
     props.strained.some((entry) => entry.kinds.includes(kind)),
   );
   return (
     <>
       <KindExplanations kinds={kinds} pressure={null} machineName={null} />
-      {props.strained.map((entry) => (
+      {machinesByFreeSpace(props.strained).map(({ entry, free }, index) => (
         <section key={entry.environmentId} className="mt-3 border-t border-border/60 pt-2">
-          <p dir="auto" className="truncate text-xs font-medium">
-            {entry.label}
-          </p>
+          <div className="flex items-baseline justify-between gap-2 text-xs font-medium">
+            <p dir="auto" className="truncate">
+              {entry.label}
+            </p>
+            {free !== null ? (
+              <span
+                className={
+                  index === 0
+                    ? "shrink-0 tabular-nums text-destructive"
+                    : "shrink-0 tabular-nums text-muted-foreground"
+                }
+              >{gt`${{ free: formatBytes(free) }} left`}</span>
+            ) : null}
+          </div>
           {kinds.length > 1 ? (
             <p className="mt-0.5 text-2xs text-muted-foreground">
               {entry.kinds.map((kind) => m(hostPressureTitle(kind, null))).join(" · ")}
