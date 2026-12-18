@@ -374,6 +374,7 @@ import {
   useQuietThreadShell,
   useQuietThreadShellSelector,
   useReopenedRemoteTasks,
+  useSentThreadReferences,
   useThreadCheckpointSummaries,
 } from "../state/entities";
 import { useEnvironmentShellHasSnapshot } from "../state/shell";
@@ -2473,6 +2474,7 @@ export default function ChatView(props: ChatViewProps) {
     rolledBackOnlyChildThreadIds,
   );
   const reopenedRemoteTasks = useReopenedRemoteTasks(subagentsOwnerRef);
+  const sentThreadReferences = useSentThreadReferences(subagentsOwnerRef);
   const hasActiveSubagents = hasActiveFamilySubagents({
     projectedSubagents,
     pendingSubagentTasks,
@@ -2485,6 +2487,7 @@ export default function ChatView(props: ChatViewProps) {
     activeThreadId !== null &&
     (pendingSubagentTasks.length > 0 ||
       (activeThreadShell?.runningSubagentCount ?? 0) > 0 ||
+      sentThreadReferences.length > 0 ||
       hasAnyThreadSubagents({
         currentThreadId: activeThreadId,
         projection: serverProjection,
@@ -3019,6 +3022,7 @@ export default function ChatView(props: ChatViewProps) {
     activeBranchMismatchKey,
     attentionNow,
     workNow,
+    sentWorkNow,
     childInputNow,
     goalNow,
     handleSwitchCheckoutToThread,
@@ -4103,7 +4107,9 @@ export default function ChatView(props: ChatViewProps) {
 
   const shownThreadSyncPhase = activeEnvironmentUnavailable ? null : delayedThreadSyncPhase;
   const shownWorkNow = captainView === null ? workNow : null;
-  const hasThreadNow = attentionNow !== null || shownWorkNow !== null || goalNow !== null;
+  const shownSentWorkNow = captainView === null ? sentWorkNow : null;
+  const hasThreadNow =
+    attentionNow !== null || shownWorkNow !== null || shownSentWorkNow !== null || goalNow !== null;
   const queuedRunCount = serverProjection ? getUserQueuedThreadRuns(serverProjection).length : 0;
   // The queue control is mounted for every server thread but joins the footer only while it shows
   // something, by its own rule: an optimistic message stops counting once the server has it.
@@ -4165,6 +4171,7 @@ export default function ChatView(props: ChatViewProps) {
           key={routeThreadKey}
           attention={attentionNow}
           work={shownWorkNow}
+          sent={shownSentWorkNow}
           goal={goalNow}
         />
         {threadStatusLine}
