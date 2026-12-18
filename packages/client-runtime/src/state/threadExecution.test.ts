@@ -27,6 +27,7 @@ import {
   formatSelectedEffort,
   isBackgroundWorkStopPending,
   presentRunStop,
+  backgroundWorkSignal,
   threadRuntimeHasInterruptibleRun,
   deriveThreadPendingBackgroundTasks,
 } from "./threadExecution.ts";
@@ -613,5 +614,38 @@ describe("deriveThreadPendingBackgroundTasks", () => {
         }),
       ),
     ).toEqual([{ taskId: "task-1", kind: "background_task" }]);
+  });
+});
+
+describe("backgroundWorkSignal", () => {
+  const forTheUser = {
+    taskId: "sign-in",
+    kind: "command",
+    description: "Open the sign-in link",
+    needsUserAction: true,
+  } as const;
+  const review = { taskId: "review", kind: "subagent", description: "Review the diff" } as const;
+
+  it("counts the commands and monitors running without the user, and reads as the line title", () => {
+    expect(
+      backgroundWorkSignal([
+        { taskId: "dev-server", kind: "command", description: "pnpm dev" },
+        { taskId: "release-watch", kind: "monitor", description: "Watch v0.4.1" },
+        forTheUser,
+      ]),
+    ).toEqual({ count: 2, title: "Running 1 command and 1 monitor" });
+    expect(
+      backgroundWorkSignal([{ taskId: "dev-server", kind: "command", description: "pnpm dev" }]),
+    ).toEqual({ count: 1, title: "Running · pnpm dev" });
+  });
+
+  it("leaves subagents to the agents pill", () => {
+    expect(backgroundWorkSignal([review])).toBeNull();
+    expect(backgroundWorkSignal([review, forTheUser])).toBeNull();
+  });
+
+  it("shows no signal when the user is the only one with work left", () => {
+    expect(backgroundWorkSignal([forTheUser])).toBeNull();
+    expect(backgroundWorkSignal([])).toBeNull();
   });
 });

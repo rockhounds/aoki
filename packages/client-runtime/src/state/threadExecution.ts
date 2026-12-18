@@ -1043,6 +1043,25 @@ export function splitPendingBackgroundWork(
   };
 }
 
+export interface BackgroundWorkSignal {
+  readonly count: number;
+  readonly title: string;
+}
+
+/**
+ * The commands, monitors, and background tasks still running without the user's help. Subagents are
+ * left out: the agents pill, the timeline's agent count, and the child-input line already name them.
+ */
+export function backgroundWorkSignal(
+  tasks: ReadonlyArray<OrchestrationV2PendingBackgroundTask>,
+  resolve: M = mSource,
+): BackgroundWorkSignal | null {
+  const running = tasks.filter((task) => task.needsUserAction !== true && task.kind !== "subagent");
+  const presentation = presentPendingBackgroundWork(running, resolve);
+  if (presentation === null) return null;
+  return { count: running.length, title: presentation.title };
+}
+
 function backgroundWorkSingleTitle(kind: BackgroundWorkKind, waiting: boolean, resolve: M): string {
   switch (kind) {
     case "subagent":

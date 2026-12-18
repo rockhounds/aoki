@@ -3918,9 +3918,23 @@ export default function ChatView(props: ChatViewProps) {
         message.inputIntent === "queued_turn" &&
         !serverProjection?.messages.some((committed) => committed.id === message.id),
     );
+  // A scrolled-up thread has no work line in view, so the summary names the commands still running.
+  // Subagents are left out: the work fold above already counts them.
+  const runningBackgroundWorkCount = pendingBackgroundTasks.filter(
+    (task) => task.needsUserAction !== true && task.kind !== "subagent",
+  ).length;
   const scrollToEndSummary =
     [
       childInputNow?.waitingLabel ?? null,
+      runningBackgroundWorkCount === 0
+        ? null
+        : gt`${plural(
+            { count: runningBackgroundWorkCount },
+            {
+              one: gtPart`${{ count: runningBackgroundWorkCount }} running`,
+              other: gtPart`${{ count: runningBackgroundWorkCount }} running`,
+            },
+          )}`,
       queuedRunCount === 0
         ? null
         : gt`${plural(
