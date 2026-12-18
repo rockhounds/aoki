@@ -36,7 +36,12 @@ import { Fragment } from "react";
 import type { MessageResolver } from "~/i18n/messages";
 import { tickLiveDuration } from "~/lib/tickTextContent";
 import { isMacPlatform } from "~/lib/utils";
-import { BackgroundWorkDetailsPanel, BackgroundWorkDetailsTrigger } from "./BackgroundWorkDetails";
+import {
+  BackgroundWorkDetailsPanel,
+  BackgroundWorkDetailsTrigger,
+  BackgroundWorkOpenThreadAction,
+  backgroundWorkTurnItem,
+} from "./BackgroundWorkDetails";
 import { UserExclamationIcon } from "../UserExclamationIcon";
 import { Button, InlineButton } from "../ui/button";
 import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
@@ -273,17 +278,23 @@ function backgroundWorkNowItem(
   const presentation = presentPendingBackgroundWork(input.tasks, resolve);
   if (presentation === null) return null;
   const rows = presentation.items.map((task) => {
-    const itemKey =
-      input.tasks.find((pending) => pending.taskId === task.taskId)?.nativeItemId ?? task.taskId;
-    // Same key derivePendingBackgroundWork gives turn-item tasks; subagent items carry progress.
-    const item = input.turnItems.findLast(
-      (candidate) => (candidate.nativeItemRef?.nativeId || candidate.id) === itemKey,
-    );
+    const pending = input.tasks.find((candidate) => candidate.taskId === task.taskId);
+    // The panel's own lookup, so the line and the panel describe the same turn item.
+    const item =
+      pending === undefined ? undefined : backgroundWorkTurnItem(pending, input.turnItems);
     const subagent = item?.type === "subagent" ? item : undefined;
+    const remoteChild = subagent?.remoteChild ?? null;
+    const childThreadId = task.childThreadId ?? subagent?.childThreadId ?? null;
     return {
       task,
       taskId: task.taskId,
       kind: task.kind,
+      openThread:
+        remoteChild !== null
+          ? { threadId: remoteChild.threadId, environmentId: remoteChild.environmentId }
+          : childThreadId === null
+            ? null
+            : { threadId: childThreadId },
       label:
         item?.type === "command_execution" && commandDisplayText(item.input) === task.label ? (
           <span className="font-mono in-data-[slot=popover-popup]:whitespace-pre-wrap">
@@ -300,6 +311,9 @@ function backgroundWorkNowItem(
     };
   });
   const [only] = rows.length === 1 ? rows : [];
+  // One task on the line whose thread can be opened: the click belongs on the line, since the
+  // panel would only repeat the title and status already there.
+  const openThread = only?.openThread ?? null;
   const newest = rows
     .filter((row) => row.activity)
     .toSorted((left, right) => right.updatedAtMs - left.updatedAtMs)[0];
@@ -357,13 +371,23 @@ function backgroundWorkNowItem(
         {startedAtMs === null ? null : (
           <span ref={tickLiveDuration(startedAtMs, resolve)} className="tabular-nums" />
         )}
+        {/* Where the line carries the click, Details only adds a title the line cuts off. */}
         <BackgroundWorkDetailsTrigger
           environmentId={input.environmentId}
           threadId={input.threadId}
           tasks={input.tasks}
           turnItems={input.turnItems}
           lineLabel={forUser ? undefined : only?.task.label}
+          onlyWhenCutOff={openThread !== null}
         />
+        {openThread === null ? null : (
+          <BackgroundWorkOpenThreadAction
+            environmentId={input.environmentId}
+            threadId={input.threadId}
+            target={openThread}
+            onOpenThread={onOpenThread}
+          />
+        )}
         {input.showStop ? (
           <InlineButton disabled={input.stopDisabled} onClick={() => void input.onStop()}>
             {input.stopping ? (
