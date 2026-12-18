@@ -2,6 +2,11 @@ import { scopeThreadRef } from "@aoki/client-runtime/environment";
 import type { ThreadStructure } from "@aoki/client-runtime/state/shell";
 import type { CommandOutputView } from "@aoki/client-runtime/state/command-output";
 import { commandDisplayText } from "@aoki/client-runtime/work-log/command-label";
+import {
+  sentThreadWorkStatusLabel,
+  sentThreadWorkTitle,
+  type ActiveSentThreadWork,
+} from "@aoki/client-runtime/state/sent-thread-work";
 import { formatSubagentDisplayTitle } from "@aoki/client-runtime/state/subagent-display";
 import {
   type EnvironmentId,
@@ -14,7 +19,7 @@ import {
   isPullRequestWatchTask,
 } from "@aoki/shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
-import { T, useGT, useMessages } from "gt-react";
+import { T, Var, useGT, useMessages } from "gt-react";
 import { use, useId, useState, type ComponentProps } from "react";
 
 import { cn } from "~/lib/utils";
@@ -440,4 +445,114 @@ export function BackgroundWorkDetailsPanel(props: BackgroundWorkDetailsProps) {
   const { open, panelId } = useThreadNowDisclosure();
   if (!open) return null;
   return <BackgroundWorkDetailsContent {...props} panelId={panelId} />;
+}
+
+export function SentThreadWorkOpenAction(props: {
+  readonly item: ActiveSentThreadWork;
+  readonly onOpenThread: ComponentProps<typeof SubagentTurnItemLink>["onOpenThread"];
+}) {
+  const canOpen = use(SideThreadsOpenContext);
+  const trigger = useSideThreadTrigger();
+  if (!canOpen) return null;
+  const { item } = props;
+  return (
+    <InlineButton
+      {...trigger((intent) => {
+        props.onOpenThread(item.threadId, item.environmentId, intent);
+      })}
+    >
+      {item.status === "approval" ? (
+        <T>Open approval</T>
+      ) : item.status === "input" ? (
+        <T>Open question</T>
+      ) : (
+        <T>Open thread</T>
+      )}
+    </InlineButton>
+  );
+}
+
+export function SentThreadWorkDetailsTrigger(props: { readonly onlyWhenCutOff?: boolean }) {
+  const { open, setOpen, panelId } = useThreadNowDisclosure();
+  const canOpenSideThreads = use(SideThreadsOpenContext);
+  const hideUntilCutOff = props.onlyWhenCutOff === true && canOpenSideThreads;
+  return (
+    <InlineButton
+      aria-expanded={open}
+      aria-controls={panelId}
+      className={!open && hideUntilCutOff ? "hidden in-data-text-cut-off:inline-flex" : undefined}
+      onClick={() => setOpen(!open)}
+    >
+      {open ? <T>Hide</T> : <T>Details</T>}
+    </InlineButton>
+  );
+}
+
+export function SentThreadWorkDetailsPanel(props: {
+  readonly items: ReadonlyArray<ActiveSentThreadWork>;
+  readonly onOpenThread: ComponentProps<typeof SubagentTurnItemLink>["onOpenThread"];
+}) {
+  const { open, panelId } = useThreadNowDisclosure();
+  const gt = useGT();
+  const m = useMessages();
+  const canOpen = use(SideThreadsOpenContext);
+  const trigger = useSideThreadTrigger();
+  if (!open) return null;
+  return (
+    <div
+      id={panelId}
+      role="region"
+      aria-label={gt`Sent work`}
+      className="grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-200 ease-out starting:grid-rows-[0fr] starting:opacity-0 motion-reduce:transition-none"
+    >
+      <div className="min-h-0 overflow-hidden">
+        <div className="mb-1.5 max-h-96 overflow-y-auto pe-0.5">
+          {props.items.map((item, index) => {
+            const title = sentThreadWorkTitle(item, m);
+            const action =
+              item.status === "approval" ? (
+                <span className="shrink-0 text-info-foreground group-hover/subagent:underline underline-offset-2">
+                  <T>Open approval</T>
+                </span>
+              ) : item.status === "input" ? (
+                <span className="shrink-0 text-info-foreground group-hover/subagent:underline underline-offset-2">
+                  <T>Open question</T>
+                </span>
+              ) : (
+                <span className="shrink-0 text-xs font-normal text-muted-foreground/70">
+                  {sentThreadWorkStatusLabel(item.status, m)}
+                </span>
+              );
+            return (
+              <BackgroundWorkBranchRow
+                key={`${item.environmentId}:${item.threadId}`}
+                isLast={index === props.items.length - 1}
+              >
+                <ThreadDetailsControl
+                  part="backgroundAgent"
+                  {...(canOpen
+                    ? trigger((intent) => {
+                        props.onOpenThread(item.threadId, item.environmentId, intent);
+                      })
+                    : { render: <div /> })}
+                >
+                  <span className="min-w-0 flex-1 truncate text-xs font-normal text-muted-foreground transition-colors group-hover/subagent:text-foreground">
+                    {title}
+                    {item.remote && item.environmentLabel ? (
+                      <span className="ms-1 text-muted-foreground/70">
+                        <T>
+                          on <Var>{item.environmentLabel}</Var>
+                        </T>
+                      </span>
+                    ) : null}
+                  </span>
+                  {action}
+                </ThreadDetailsControl>
+              </BackgroundWorkBranchRow>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
 }

@@ -41,6 +41,14 @@ import {
 import { environmentThreadDetails, environmentThreadShells, threadFamilies } from "./threads";
 import { waitForAtomValue } from "./waitForAtomValue";
 import { translatableError } from "@aoki/client-runtime/errors";
+import {
+  createSentThreadReferencesAtom,
+  createSentThreadWorkAtom,
+  EMPTY_SENT_THREAD_REFERENCES,
+  EMPTY_SENT_THREAD_WORK,
+  type ActiveSentThreadWork,
+  type SentThreadReference,
+} from "@aoki/client-runtime/state/sent-thread-work";
 import { hasAnyThreadSubagents } from "@aoki/client-runtime/state/thread-subagents";
 import { quietThreadShellList } from "@aoki/client-runtime/state/threads";
 
@@ -592,12 +600,13 @@ const NO_SUBAGENTS_ATOM = Atom.make(false);
 
 const threadHasSubagentsAtomFamily = Atom.family((key: string) => {
   const ref = parseThreadKey(key);
-  return Atom.make((get) =>
-    hasAnyThreadSubagents({
-      currentThreadId: ref.threadId,
-      projection: get(environmentThreadDetails.quietThreadAtom(ref))?.projection ?? null,
-      shells: get(environmentThreadShells.descendantSubagentsAtom(ref)),
-    }),
+  return Atom.make(
+    (get) =>
+      hasAnyThreadSubagents({
+        currentThreadId: ref.threadId,
+        projection: get(environmentThreadDetails.quietThreadAtom(ref))?.projection ?? null,
+        shells: get(environmentThreadShells.descendantSubagentsAtom(ref)),
+      }) || get(sentThreadReferencesAtom(ref)).length > 0,
   ).pipe(Atom.withLabel(`web-thread-has-subagents:${key}`));
 });
 
@@ -652,6 +661,43 @@ const reopenedRemoteTasksAtomFamily = Atom.family((key: string) => {
 export function useReopenedRemoteTasks(ref: ScopedThreadRef | null): ReadonlySet<NodeId> {
   return useAtomValue(
     ref === null ? EMPTY_NODE_ID_SET_ATOM : reopenedRemoteTasksAtomFamily(threadKey(ref)),
+  );
+}
+
+const EMPTY_SENT_THREAD_WORK_ATOM = Atom.make(EMPTY_SENT_THREAD_WORK).pipe(
+  Atom.withLabel("web-sent-thread-work:empty"),
+);
+const EMPTY_SENT_THREAD_REFERENCES_ATOM = Atom.make(EMPTY_SENT_THREAD_REFERENCES).pipe(
+  Atom.withLabel("web-sent-thread-references:empty"),
+);
+
+const sentThreadWorkAtom = createSentThreadWorkAtom({
+  quietThreadAtom: environmentThreadDetails.quietThreadAtom,
+  quietThreadShellAtom: environmentThreadShells.quietThreadShellAtom,
+  presentationAtom: environmentPresentations.presentationAtom,
+  labelPrefix: "web-sent-thread-work",
+});
+
+const sentThreadReferencesAtom = createSentThreadReferencesAtom({
+  quietThreadAtom: environmentThreadDetails.quietThreadAtom,
+  quietThreadShellAtom: environmentThreadShells.quietThreadShellAtom,
+  presentationAtom: environmentPresentations.presentationAtom,
+  labelPrefix: "web-sent-thread-references",
+});
+
+/** Active threads this thread sent work to via `t3_thread_send` that are not tracked as subagents. */
+export function useSentThreadWork(
+  ref: ScopedThreadRef | null,
+): ReadonlyArray<ActiveSentThreadWork> {
+  return useAtomValue(ref === null ? EMPTY_SENT_THREAD_WORK_ATOM : sentThreadWorkAtom(ref));
+}
+
+/** All threads this thread sent work to via `t3_thread_send` (active or finished), excluding subagents. */
+export function useSentThreadReferences(
+  ref: ScopedThreadRef | null,
+): ReadonlyArray<SentThreadReference> {
+  return useAtomValue(
+    ref === null ? EMPTY_SENT_THREAD_REFERENCES_ATOM : sentThreadReferencesAtom(ref),
   );
 }
 

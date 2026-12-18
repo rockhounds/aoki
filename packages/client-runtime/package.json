@@ -588,6 +588,10 @@
       "types": "./src/state/threadExecution.ts",
       "default": "./src/state/threadExecution.ts"
     },
+    "./state/sent-thread-work": {
+      "types": "./src/state/sentThreadWork.ts",
+      "default": "./src/state/sentThreadWork.ts"
+    },
     "./state/pending-user-input": {
       "types": "./src/state/pendingUserInput.ts",
       "default": "./src/state/pendingUserInput.ts"
