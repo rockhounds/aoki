@@ -23,6 +23,7 @@ import {
   useEnvironmentServerConfig,
   useThreadReportedModelSelection,
 } from "../../state/entities";
+import { useSentThreadWork } from "../../state/sent-thread-work";
 import { MissingWorkspaceCard } from "./ThreadWorkspaceSheet";
 import type { useMissingWorkspace } from "./useThreadWorkspace";
 import { UsageLimitRecoveryCard } from "./UsageLimitRecoveryCard";
@@ -78,6 +79,11 @@ import {
   type ThreadUserInputQuestion,
 } from "@aoki/client-runtime/state/thread-requests";
 import { useDeadlinePassed } from "../../lib/clock";
+import {
+  sentThreadWorkDetailText,
+  sentThreadWorkSummaryTitle,
+  sentThreadWorkTitle,
+} from "@aoki/client-runtime/state/sent-thread-work";
 import {
   BACKGROUND_WORK_STOP_RETRY_AFTER_MS,
   type BackgroundWorkStopRequest,
@@ -649,6 +655,7 @@ function ThreadDetailBody(
     environmentId: props.environmentId,
     threadId: props.selectedThread.id,
   });
+  const sentThreadWork = useSentThreadWork(props.selectedThreadDetailRef);
   const composerError = messages(
     useAtomValue(threadComposerErrorsAtom)[selectedThreadKey]?.message ?? null,
   );
@@ -962,7 +969,53 @@ function ThreadDetailBody(
       },
     };
   })();
-  const statusLines = [userActionLine, lifecycleLine].filter((line) => line !== null);
+  const sentWorkLines: ReadonlyArray<ThreadStatusLineModel> =
+    contentPresentationKind === "ready"
+      ? sentThreadWork.map((item) => {
+          const title = sentThreadWorkTitle(item, messages);
+          const summary = sentThreadWorkSummaryTitle([item], messages);
+          const detail = sentThreadWorkDetailText(item, messages);
+          const open = () => {
+            Keyboard.dismiss();
+            openLinkedThread({ environmentId: item.environmentId, threadId: item.threadId });
+          };
+          const actionLabel =
+            item.status === "approval"
+              ? gt`Open approval`
+              : item.status === "input"
+                ? gt`Open question`
+                : gt({ context: "verb, opens a thread" })`Open`;
+          const actionAccessibilityLabel =
+            item.status === "approval"
+              ? gt`Open approval for ${{ title }}`
+              : item.status === "input"
+                ? gt`Open question for ${{ title }}`
+                : gt`Open ${{ title }}`;
+          return {
+            key: `sent:${item.environmentId}:${item.threadId}`,
+            icon:
+              item.status === "approval"
+                ? "exclamationmark.shield"
+                : item.status === "input"
+                  ? "text.bubble"
+                  : item.status === "action"
+                    ? "user.exclamation"
+                    : "arrow.up.right",
+            label: summary,
+            accessibilityLabel: `${summary}, ${detail}`,
+            onOpen: open,
+            action: {
+              label: actionLabel,
+              accessibilityLabel: actionAccessibilityLabel,
+              disabled: false,
+              onPress: open,
+            },
+          };
+        })
+      : [];
+  const statusLines = [userActionLine, ...sentWorkLines, lifecycleLine].filter(
+    (line) => line !== null,
+  );
   const goalPresentation =
     props.selectedThread.goal !== null && contentPresentationKind === "ready"
       ? presentProviderGoal(

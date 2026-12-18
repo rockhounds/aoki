@@ -21,6 +21,11 @@ import {
   type RuntimeSubagent,
 } from "@aoki/client-runtime/state/subagentRuntime";
 import {
+  sentThreadReferenceStatusLabel,
+  sentThreadWorkTitle,
+  type SentThreadReference,
+} from "@aoki/client-runtime/state/sent-thread-work";
+import {
   deriveThreadSubagentsOverview,
   type ThreadSubagentOverviewRow,
 } from "@aoki/client-runtime/state/thread-subagents";
@@ -63,6 +68,7 @@ import {
   useQuietThreadProjection,
   useQuietThreadShell,
   useReopenedRemoteTasks,
+  useSentThreadReferences,
   useServerConfigs,
 } from "~/state/entities";
 import {
@@ -836,6 +842,58 @@ function SubagentRowItem(props: {
   );
 }
 
+function SentThreadRow(props: {
+  readonly reference: SentThreadReference;
+  readonly onOpen: (reference: SentThreadReference, intent: SideThreadOpenIntent) => void;
+}) {
+  const m = useMessages();
+  const trigger = useSideThreadTrigger();
+  const { reference } = props;
+  const title = sentThreadWorkTitle(reference, m);
+  const failed = reference.status === "failed" || reference.status === "limited";
+  return (
+    <li className="list-none">
+      <SubagentRowLayout
+        rowId={`sent:${reference.environmentId}:${reference.threadId}`}
+        depth={0}
+        avatar={
+          <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-muted/60 text-muted-foreground">
+            <ArrowUpRightIcon aria-hidden className="size-3.5" />
+          </span>
+        }
+        title={title}
+        titleBadge={
+          reference.remote && reference.environmentLabel !== null ? (
+            <span className="shrink-0 text-2xs text-muted-foreground">
+              <T>
+                on <Var>{reference.environmentLabel}</Var>
+              </T>
+            </span>
+          ) : null
+        }
+        trailing={
+          <span
+            className={cn(
+              "flex items-center gap-1",
+              reference.active
+                ? "text-info"
+                : failed
+                  ? "text-destructive"
+                  : "text-muted-foreground",
+            )}
+          >
+            {sentThreadReferenceStatusLabel(reference.status, m)}
+          </span>
+        }
+        updatedAt={!reference.active ? reference.updatedAt : null}
+        triggerProps={trigger((intent) => props.onOpen(reference, intent), {
+          panel: !reference.remote,
+        })}
+      />
+    </li>
+  );
+}
+
 export function ThreadSubagentsPanel({ threadRef }: { readonly threadRef: ScopedThreadRef }) {
   const configs = useServerConfigs();
   if (configs.get(threadRef.environmentId) === undefined) return null;
@@ -860,6 +918,7 @@ function EnabledThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
   const projection = useQuietThreadProjection(threadRef)?.projection ?? null;
   const currentShell = useQuietThreadShell(threadRef);
   const descendantShells = useDescendantSubagentShells(threadRef);
+  const sentReferences = useSentThreadReferences(threadRef);
   const providersByEnvironment = useEnvironmentProvidersIgnoringCheckedAt();
   const hiddenKeys = useHiddenThreadKeys();
   const allProjects = useProjects();
@@ -938,7 +997,7 @@ function EnabledThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
     }
   };
 
-  if (overview.rows.length === 0) {
+  if (overview.rows.length === 0 && sentReferences.length === 0) {
     const loadingEmpty =
       familyReadState === "pending" ||
       (familyReadState !== "failed" &&
@@ -1034,17 +1093,52 @@ function EnabledThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
               className="flex flex-col p-1.5"
             >
               {/* A long-running thread keeps every agent it ever started; only the rows in view
-                are mounted. */}
-              <LegendList<ThreadSubagentOverviewRow>
-                role="list"
-                aria-label={gt`Subagents`}
-                scrollElement={scrollElement}
-                data={overview.rows}
-                keyExtractor={(row) => row.key}
-                renderItem={({ item: row }) => <SubagentRowItem row={row} />}
-                estimatedItemSize={48}
-                drawDistance={480}
-              />
+                  are mounted. */}
+              {overview.rows.length > 0 ? (
+                <LegendList<ThreadSubagentOverviewRow>
+                  role="list"
+                  aria-label={gt`Subagents`}
+                  scrollElement={scrollElement}
+                  data={overview.rows}
+                  keyExtractor={(row) => row.key}
+                  renderItem={({ item: row }) => <SubagentRowItem row={row} />}
+                  estimatedItemSize={48}
+                  drawDistance={480}
+                />
+              ) : null}
+              {sentReferences.length > 0 ? (
+                <section
+                  aria-label={gt`Sent to`}
+                  className={cn(overview.rows.length > 0 && "mt-2 border-t border-border/60 pt-2")}
+                >
+                  <h3 className="px-2 pb-1 text-2xs font-medium text-muted-foreground">
+                    <T>Sent to</T>
+                  </h3>
+                  <ul className="m-0 flex list-none flex-col p-0">
+                    {sentReferences.map((reference) => (
+                      <SentThreadRow
+                        key={`${reference.environmentId}:${reference.threadId}`}
+                        reference={reference}
+                        onOpen={(target, intent) => {
+                          const targetRef = scopeThreadRef(target.environmentId, target.threadId);
+                          const opened = openSideThread({
+                            threadRef: targetRef,
+                            panelRef: threadRef,
+                            intent,
+                            navigate: (ref) =>
+                              void navigate({
+                                to: "/$environmentId/$threadId",
+                                params: buildThreadRouteParams(ref),
+                              }),
+                          });
+                          if (opened === "panel")
+                            focusOpenedPanelThread(threadRef, target.threadId);
+                        }}
+                      />
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
               {familyReadState === "failed" ? (
                 <div className="mt-2 flex items-center justify-between gap-2 border-t border-border/60 px-2 pt-2 text-xs text-muted-foreground">
                   <span className="min-w-0 truncate">
@@ -1064,15 +1158,27 @@ function EnabledThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
 
           <footer className="flex items-center justify-between border-t border-border/60 px-2.5 py-1.5 text-2xs text-muted-foreground">
             <span className="min-w-0 truncate tabular-nums">
-              {summarizeSubagentStatuses(overview.statuses, m)}
-              {" · "}
-              {gt`${plural(
-                { count: overview.totalCount },
-                {
-                  one: part`${{ count: overview.totalCount }} subagent`,
-                  other: part`${{ count: overview.totalCount }} subagents`,
-                },
-              )}`}
+              {overview.totalCount > 0 ? (
+                <>
+                  {summarizeSubagentStatuses(overview.statuses, m)}
+                  {" · "}
+                  {gt`${plural(
+                    { count: overview.totalCount },
+                    {
+                      one: part`${{ count: overview.totalCount }} subagent`,
+                      other: part`${{ count: overview.totalCount }} subagents`,
+                    },
+                  )}`}
+                </>
+              ) : (
+                gt`${plural(
+                  { count: sentReferences.length },
+                  {
+                    one: part`Sent to ${{ count: sentReferences.length }} thread`,
+                    other: part`Sent to ${{ count: sentReferences.length }} threads`,
+                  },
+                )}`
+              )}
             </span>
           </footer>
         </div>

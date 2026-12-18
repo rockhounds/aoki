@@ -4,10 +4,9 @@ import type {
   OrchestrationV2Run,
   OrchestrationV2ThreadShell,
   OrchestrationV2TurnItem,
-  ThreadId,
   ThreadPullRequestLink,
 } from "@aoki/contracts";
-import { isOrchestrationV2WorkActive, RunId } from "@aoki/contracts";
+import { isOrchestrationV2WorkActive, RunId, ThreadId } from "@aoki/contracts";
 import * as Predicate from "effect/Predicate";
 
 import { resolveAokiMcpToolId } from "./aokiMcpToolPresentation.ts";
@@ -254,6 +253,97 @@ function pendingTaskFromTurnItem(
     default:
       return { ...named, kind: "background_task" };
   }
+}
+
+export interface SentThreadWork {
+  /** Null when the send targeted this thread's own environment. */
+  readonly environmentId: string | null;
+  readonly threadId: ThreadId;
+}
+
+const THREAD_SEND_TOOL_IDS = new Set(["t3_thread_send", "t3_thread_send_attachments"]);
+
+function fieldRecord(value: unknown): Readonly<Record<string, unknown>> | null {
+  if (typeof value === "string") {
+    try {
+      return fieldRecord(JSON.parse(value) as unknown);
+    } catch {
+      return null;
+    }
+  }
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+    ? (value as Readonly<Record<string, unknown>>)
+    : null;
+}
+
+function sendFields(toolName: string, input: unknown): Readonly<Record<string, unknown>> | null {
+  const directId = resolveAokiMcpToolId(toolName);
+  const fields = fieldRecord(input);
+  if (fields === null) return null;
+  if (directId !== null && THREAD_SEND_TOOL_IDS.has(directId)) {
+    // Adapters differ: some nest the call's arguments, some record stringified JSON.
+    return Object.hasOwn(fields, "threadId") ? fields : (fieldRecord(fields.args) ?? fields);
+  }
+  // Deferred Aoki MCP calls can remain wrapped in `tool_call({ name, arguments })`.
+  if (/(?:^|[:_./ ])tool[_ ]call$/i.test(toolName.trim())) {
+    const proxiedName = fieldString(fields, "name");
+    const proxiedId = proxiedName === null ? null : resolveAokiMcpToolId(proxiedName);
+    if (proxiedId === null || !THREAD_SEND_TOOL_IDS.has(proxiedId)) return null;
+    return fieldRecord(fields.arguments);
+  }
+  return null;
+}
+
+function fieldString(fields: Readonly<Record<string, unknown>>, key: string): string | null {
+  const value = fields[key];
+  return typeof value === "string" && value.trim().length > 0 ? value.trim() : null;
+}
+
+/**
+ * Threads this thread's agent handed work to with its own send tool. The call completes as soon as
+ * the message lands, so whether that work is still running is the target thread's state to report,
+ * not this thread's: callers decide from the target's shell whether to show a reference.
+ */
+export function deriveSentThreadWork(
+  turnItems: ReadonlyArray<PendingBackgroundWorkTurnItem>,
+  options?: {
+    readonly runs?: ReadonlyArray<PendingBackgroundWorkRun>;
+    readonly self?: { readonly environmentId: string; readonly threadId: string };
+  },
+): ReadonlyArray<SentThreadWork> {
+  const rolledBackRunIds = new Set(
+    (options?.runs ?? [])
+      .filter((run) => run.status === "rolled_back")
+      .map((run) => String(run.id)),
+  );
+  const byTarget = new Map<string, SentThreadWork>();
+  for (const item of turnItems) {
+    if (item.type !== "dynamic_tool") continue;
+    if (item.status === "failed" || item.status === "cancelled") continue;
+    if (item.runId != null && rolledBackRunIds.has(String(item.runId))) continue;
+    const toolName: unknown = Reflect.get(item, "toolName");
+    if (typeof toolName !== "string") continue;
+    const fields = sendFields(toolName, Reflect.get(item, "input"));
+    if (fields === null) continue;
+    const threadId = fieldString(fields, "threadId");
+    if (threadId === null) continue;
+    const environmentId = fieldString(fields, "environmentId");
+    if (
+      options?.self !== undefined &&
+      (environmentId ?? options.self.environmentId) === options.self.environmentId &&
+      threadId === options.self.threadId
+    ) {
+      continue;
+    }
+    const key = `${environmentId ?? ""}:${threadId}`;
+    // Re-insert so the most recently sent target sits last, then reverse to surface newest first.
+    byTarget.delete(key);
+    byTarget.set(key, {
+      environmentId,
+      threadId: ThreadId.make(threadId),
+    });
+  }
+  return [...byTarget.values()].reverse();
 }
 
 function nativeTaskIdFromTurnItem(item: PendingBackgroundWorkTurnItem): string {

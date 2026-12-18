@@ -64,7 +64,12 @@ import { composerDraftHasUserContent, useComposerDraftStore } from "../../compos
 import { useEnvironmentScope, useEnvironmentScopeDenied } from "~/state/session";
 import { threadEnvironment } from "../../state/threads";
 import { vcsEnvironment } from "../../state/vcs";
-import { useChildThreadInputs, readThreadShell, waitForThreadShell } from "../../state/entities";
+import {
+  useChildThreadInputs,
+  useSentThreadWork,
+  readThreadShell,
+  waitForThreadShell,
+} from "../../state/entities";
 import { serverEnvironment } from "../../state/server";
 import { environmentShell } from "../../state/shell";
 import {
@@ -84,6 +89,7 @@ import {
   childInputNowItem,
   goalNowItem,
   runStopNowItem,
+  sentThreadWorkNowItem,
 } from "./ThreadActivityBanners";
 import { useForceStopThread } from "./useForceStopThread";
 import { useAtomValue } from "@effect/atom-react";
@@ -676,6 +682,17 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
         messages,
       )
     : null;
+  const sentThreadWork = useSentThreadWork(threadDetailRef);
+  const sentWorkNow = activeThread
+    ? sentThreadWorkNowItem(
+        {
+          threadId: activeThread.id,
+          items: sentThreadWork,
+          onOpenThread: onOpenRelatedThreadStable,
+        },
+        messages,
+      )
+    : null;
   const snoozedUntil = activeThreadShell?.snoozedUntil ?? null;
   const settledAt = activeThreadShell?.settledAt ?? null;
   const threadStatusLine = activeThreadSnoozed ? (
@@ -821,6 +838,7 @@ export function useThreadLifecycle(input: ThreadLifecycleInput) {
         ? runStopNow
         : (backgroundWorkNow?.userAction ?? childInputNow),
     workNow: runStop?.state === "stopping" ? runStopNow : (backgroundWorkNow?.background ?? null),
+    sentWorkNow,
     childInputNow,
     goalNow,
     handleSwitchCheckoutToThread,

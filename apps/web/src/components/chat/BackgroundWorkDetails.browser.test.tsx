@@ -45,7 +45,7 @@ vi.mock(import("../../state/entities"), async (importOriginal) => ({
 
 import { render } from "../../../test/render";
 import { SideThreadsOpenContext } from "../../hooks/useSideThreadTrigger";
-import { backgroundWorkNowItems } from "./ThreadActivityBanners";
+import { backgroundWorkNowItems, sentThreadWorkNowItem } from "./ThreadActivityBanners";
 import { ThreadNow } from "./ThreadNow";
 
 it("opens a subagent running in a linked environment from the line", async () => {
@@ -313,4 +313,85 @@ it("keeps Details where the line has no click to offer", async () => {
     .not.toBeInTheDocument();
   await screen.getByRole("button", { name: "Details", exact: true }).click();
   await expect.element(page.getByRole("region", { name: "Background work" })).toBeVisible();
+});
+
+it("opens a remote thread this thread sent work to without offering Stop", async () => {
+  const opened: Array<[ThreadId, EnvironmentId | undefined]> = [];
+  await using screen = await render(
+    <div style={{ width: 600 }}>
+      <ThreadNow
+        attention={null}
+        work={null}
+        sent={sentThreadWorkNowItem({
+          threadId: ThreadId.make("parent"),
+          items: [
+            {
+              environmentId: EnvironmentId.make("mac"),
+              threadId: ThreadId.make("mac-install"),
+              remote: true,
+              environmentLabel: "MacBook Pro",
+              title: "Install latest Aoki on Mac + iPhone",
+              status: "working",
+            },
+          ],
+          onOpenThread: (threadId, environmentId) => {
+            opened.push([threadId, environmentId]);
+          },
+        })}
+        goal={null}
+      />
+    </div>,
+  );
+  await expect.element(page.getByText(/Sent · Install latest Aoki on Mac \+ iPhone/)).toBeVisible();
+  await expect.element(page.getByText("on MacBook Pro · Working")).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Stop", exact: true }))
+    .not.toBeInTheDocument();
+  await expect
+    .element(page.getByRole("button", { name: "Details", exact: true }))
+    .not.toBeInTheDocument();
+  await screen.getByRole("button", { name: "Open thread", exact: true }).click();
+  expect(opened).toEqual([[ThreadId.make("mac-install"), EnvironmentId.make("mac")]]);
+});
+
+it("lists multiple active sent threads in Details and opens the clicked one", async () => {
+  const opened: Array<[ThreadId, EnvironmentId | undefined]> = [];
+  await using screen = await render(
+    <ThreadNow
+      attention={null}
+      work={null}
+      sent={sentThreadWorkNowItem({
+        threadId: ThreadId.make("parent"),
+        items: [
+          {
+            environmentId: EnvironmentId.make("linux"),
+            threadId: ThreadId.make("verify"),
+            remote: false,
+            environmentLabel: null,
+            title: "Verify build",
+            status: "approval",
+          },
+          {
+            environmentId: EnvironmentId.make("mac"),
+            threadId: ThreadId.make("mac-install"),
+            remote: true,
+            environmentLabel: "MacBook Pro",
+            title: "Install latest Aoki",
+            status: "working",
+          },
+        ],
+        onOpenThread: (threadId, environmentId) => {
+          opened.push([threadId, environmentId]);
+        },
+      })}
+      goal={null}
+    />,
+  );
+  await expect.element(page.getByText(/Sent to 2 threads/)).toBeVisible();
+  await screen.getByRole("button", { name: "Details", exact: true }).click();
+  const region = page.getByRole("region", { name: "Sent work" });
+  await expect.element(region).toBeVisible();
+  await expect.element(region.getByText("Open approval")).toBeVisible();
+  await region.getByRole("button", { name: /Install latest Aoki/ }).click();
+  expect(opened).toEqual([[ThreadId.make("mac-install"), EnvironmentId.make("mac")]]);
 });

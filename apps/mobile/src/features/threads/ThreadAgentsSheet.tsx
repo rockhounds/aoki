@@ -3,6 +3,11 @@ import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { LegendList } from "@legendapp/list/react-native";
 import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
 import {
+  sentThreadReferenceStatusLabel,
+  sentThreadWorkTitle,
+  type SentThreadReference,
+} from "@aoki/client-runtime/state/sent-thread-work";
+import {
   deriveThreadSubagentsOverview,
   deriveThreadTurnSubagents,
   hasAnyThreadSubagents,
@@ -44,6 +49,7 @@ import { cn } from "../../lib/cn";
 import { LIST_SECTION_RADIUS } from "../../components/ui/ListSection";
 import { NativeScrollView } from "../../native/NativeScrollViewMarker";
 import { useEnvironmentServerConfig, useProjects, useQuietThreadShell } from "../../state/entities";
+import { useSentThreadReferences } from "../../state/sent-thread-work";
 import {
   environmentThreadDetails,
   environmentThreadShells,
@@ -96,6 +102,19 @@ type AgentsListItem =
       readonly group: SubagentWorkflowGroup;
       readonly subagent: OrchestrationV2Subagent;
       readonly gapBefore: boolean;
+    }
+  | {
+      readonly kind: "sent-header";
+      readonly key: string;
+      readonly gapBefore: boolean;
+    }
+  | {
+      readonly kind: "sent";
+      readonly key: string;
+      readonly reference: SentThreadReference;
+      readonly firstInCard: boolean;
+      readonly lastInCard: boolean;
+      readonly topDivider: boolean;
     };
 
 /** Rebuilds the tree from rows flattened parent-first with their depth. */
@@ -291,8 +310,9 @@ export function useThreadHasSubagents(target: AgentsTarget | null): boolean {
       : environmentThreadShells.quietThreadShellAtom(target),
     (shell) => (shell?.runningSubagentCount ?? 0) > 0,
   );
+  const sentReferences = useSentThreadReferences(target);
   if (target === null) return false;
-  if (hasRunningSubagent) return true;
+  if (hasRunningSubagent || sentReferences.length > 0) return true;
   return hasAnyThreadSubagents({
     currentThreadId: target.threadId,
     projection: subagentsSource,
@@ -319,6 +339,7 @@ export function ThreadAgentsSheet(props: ThreadAgentsSheetProps) {
 
   const subagentsSource = useAtomValue(environmentThreadDetails.subagentsSourceAtom(target));
   const descendantShells = useAtomValue(environmentThreadShells.descendantSubagentsAtom(target));
+  const sentReferences = useSentThreadReferences(target);
   const parentShell = useQuietThreadShell(target)?.source ?? null;
   const serverConfig = useEnvironmentServerConfig(target.environmentId);
   const allProjects = useProjects();
@@ -419,6 +440,25 @@ export function ThreadAgentsSheet(props: ThreadAgentsSheetProps) {
   };
 
   const listItems: AgentsListItem[] = flattenOverviewToListItems(overview.rows, false);
+  if (sentReferences.length > 0) {
+    listItems.push({
+      kind: "sent-header",
+      key: "sent-to:header",
+      gapBefore: listItems.length > 0,
+    });
+    const lastSentIndex = sentReferences.length - 1;
+    for (let i = 0; i < sentReferences.length; i += 1) {
+      const reference = sentReferences[i]!;
+      listItems.push({
+        kind: "sent",
+        key: `sent:${reference.environmentId}:${reference.threadId}`,
+        reference,
+        firstInCard: i === 0,
+        lastInCard: i === lastSentIndex,
+        topDivider: i > 0,
+      });
+    }
+  }
 
   const content = (
     <LegendList
@@ -442,6 +482,78 @@ export function ThreadAgentsSheet(props: ThreadAgentsSheetProps) {
         paddingBottom: Math.max(insets.bottom, 16) + 8,
       }}
       renderItem={({ item }) => {
+        if (item.kind === "sent-header") {
+          return (
+            <Text
+              accessibilityRole="header"
+              className="px-1 pb-2 font-aoki-medium text-xs text-foreground-muted"
+              style={item.gapBefore ? { marginTop: 18 } : undefined}
+            >
+              <T>Sent to</T>
+            </Text>
+          );
+        }
+        if (item.kind === "sent") {
+          const { reference } = item;
+          const tone = reference.active
+            ? "working"
+            : reference.status === "failed" || reference.status === "limited"
+              ? "failed"
+              : "completed";
+          const title = sentThreadWorkTitle(reference, messages);
+          return (
+            <View
+              className="overflow-hidden border-continuous border-border bg-grouped-card"
+              style={{
+                borderTopLeftRadius: item.firstInCard ? CARD_RADIUS : 0,
+                borderTopRightRadius: item.firstInCard ? CARD_RADIUS : 0,
+                borderBottomLeftRadius: item.lastInCard ? CARD_RADIUS : 0,
+                borderBottomRightRadius: item.lastInCard ? CARD_RADIUS : 0,
+                borderTopWidth: item.topDivider ? StyleSheet.hairlineWidth : 0,
+              }}
+            >
+              <TreeRow
+                level={0}
+                branch={null}
+                stem={null}
+                leading={<SubagentStatusDot tone={tone} placement="sheet" halo />}
+                title={title}
+                meta={
+                  <>
+                    <Text
+                      textRole="label"
+                      className={cn("shrink-0 font-aoki-medium", SUBAGENT_TONE_TEXT_CLASS[tone])}
+                    >
+                      {sentThreadReferenceStatusLabel(reference.status, messages)}
+                    </Text>
+                    {reference.remote && reference.environmentLabel !== null ? (
+                      <>
+                        <MetaSeparator />
+                        <Text
+                          textRole="label"
+                          numberOfLines={1}
+                          className="shrink text-foreground-muted"
+                        >
+                          <T>
+                            on <Var>{reference.environmentLabel}</Var>
+                          </T>
+                        </Text>
+                      </>
+                    ) : null}
+                  </>
+                }
+                onPress={() =>
+                  openChildThread(
+                    { environmentId: reference.environmentId, threadId: reference.threadId },
+                    title,
+                  )
+                }
+                accessibilityHint={gt`Opens this thread`}
+                stop={null}
+              />
+            </View>
+          );
+        }
         if (item.kind === "workflow") {
           return (
             <View style={item.gapBefore ? { marginTop: 16 } : undefined}>

@@ -12,6 +12,12 @@ import {
   type SideThreadOpenIntent,
 } from "@aoki/client-runtime/side-thread";
 import {
+  sentThreadWorkDetailText,
+  sentThreadWorkSummaryTitle,
+  sentThreadWorkTitle,
+  type ActiveSentThreadWork,
+} from "@aoki/client-runtime/state/sent-thread-work";
+import {
   compactBackgroundWorkLabels,
   presentPendingBackgroundWork,
   presentProviderGoal,
@@ -23,6 +29,7 @@ import { commandDisplayText } from "@aoki/client-runtime/work-log/command-label"
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, T, Var } from "gt-react";
 import {
+  ArrowUpRightIcon,
   CircleDashedIcon,
   CircleStopIcon,
   GitBranchIcon,
@@ -41,6 +48,9 @@ import {
   BackgroundWorkDetailsTrigger,
   BackgroundWorkOpenThreadAction,
   backgroundWorkTurnItem,
+  SentThreadWorkDetailsPanel,
+  SentThreadWorkDetailsTrigger,
+  SentThreadWorkOpenAction,
 } from "./BackgroundWorkDetails";
 import { UserExclamationIcon } from "../UserExclamationIcon";
 import { Button, InlineButton } from "../ui/button";
@@ -418,6 +428,51 @@ function backgroundWorkNowItem(
         lineLabel={forUser ? undefined : only?.task.label}
       />
     ),
+  };
+}
+
+/** Active threads this thread sent work to via `t3_thread_send` (reference only, no ownership). */
+export function sentThreadWorkNowItem(
+  input: {
+    readonly threadId: ThreadId;
+    readonly items: ReadonlyArray<ActiveSentThreadWork>;
+    readonly onOpenThread: (
+      threadId: ThreadId,
+      environmentId?: EnvironmentId,
+      intent?: SideThreadOpenIntent,
+    ) => void;
+  },
+  resolve: MessageResolver = mSource,
+): ThreadNowItem | null {
+  const first = input.items[0];
+  if (first === undefined) return null;
+  const single = input.items.length === 1 ? first : undefined;
+  return {
+    id: `sent-work:${input.threadId}`,
+    icon:
+      first.status === "approval" ? (
+        <ShieldQuestionIcon className="text-info-foreground" />
+      ) : first.status === "input" ? (
+        <MessageCircleIcon className="text-info-foreground" />
+      ) : first.status === "action" ? (
+        <UserExclamationIcon className="text-info-foreground" />
+      ) : (
+        <ArrowUpRightIcon />
+      ),
+    title: sentThreadWorkSummaryTitle(input.items, resolve),
+    description:
+      single !== undefined
+        ? sentThreadWorkDetailText(single, resolve)
+        : input.items.map((item) => sentThreadWorkTitle(item, resolve)).join(", "),
+    actions: (
+      <>
+        <SentThreadWorkDetailsTrigger onlyWhenCutOff={single !== undefined} />
+        {single !== undefined ? (
+          <SentThreadWorkOpenAction item={single} onOpenThread={input.onOpenThread} />
+        ) : null}
+      </>
+    ),
+    details: <SentThreadWorkDetailsPanel items={input.items} onOpenThread={input.onOpenThread} />,
   };
 }
 

@@ -126,17 +126,21 @@ export function ThreadSyncStatus({ phase }: { readonly phase: ThreadSyncPhase })
 export function ThreadNow({
   attention,
   work,
+  sent = null,
   goal,
 }: {
   /** Something that needs you elsewhere, such as a subagent's question. */
   readonly attention: ThreadNowItem | null;
   readonly work: ThreadNowItem | null;
+  /** Active threads this thread sent work to, without ownership. */
+  readonly sent?: ThreadNowItem | null;
   readonly goal: ThreadNowItem | null;
 }): ReactNode {
   return (
     <>
       {attention ? <ThreadNowLine item={attention} announce /> : null}
       {work ? <ThreadNowLine item={work} /> : null}
+      {sent ? <ThreadNowLine item={sent} /> : null}
       {goal ? <ThreadNowLine item={goal} /> : null}
     </>
   );
