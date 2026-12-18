@@ -1,4 +1,6 @@
 import type { EnvironmentConnectionPhase } from "@aoki/client-runtime/connection";
+import type { BackgroundWorkSignal } from "@aoki/client-runtime/state/thread-execution";
+import type { SubagentPillSegment } from "@aoki/client-runtime/state/thread-subagents";
 import { mSource, msg } from "gt-react-native";
 
 import type { MessageResolver } from "../../i18n/messages";
@@ -39,6 +41,26 @@ export type FloatingWorkingStatus =
       readonly label: string;
       readonly onPress: () => void;
     };
+
+/**
+ * Whether the floating control shows a capsule. The thread screen reserves room above the composer
+ * from this, so a new capsule segment belongs here rather than only in the control's own condition.
+ */
+export function floatingCapsuleVisible(input: {
+  readonly status: FloatingWorkingStatus | null;
+  readonly agents: SubagentPillSegment | null;
+  readonly backgroundWork: BackgroundWorkSignal | null;
+  readonly queuedCount: number;
+  readonly preview: boolean;
+}): boolean {
+  return (
+    input.status !== null ||
+    input.agents !== null ||
+    input.backgroundWork !== null ||
+    input.queuedCount > 0 ||
+    input.preview
+  );
+}
 
 /** A connection still retrying on its own; short enough for the thread header subtitle. */
 export function connectionRetryLabel(

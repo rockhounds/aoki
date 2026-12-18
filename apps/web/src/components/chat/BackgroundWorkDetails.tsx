@@ -15,11 +15,11 @@ import {
 } from "@aoki/shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useMessages } from "gt-react";
-import { useId, useState, type ComponentProps } from "react";
+import { use, useId, useState, type ComponentProps } from "react";
 
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
-import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
+import { SideThreadsOpenContext, useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
 import { useChildThreadInputs, useQuietThreadShell } from "../../state/entities";
 import { orchestrationEnvironment } from "../../state/orchestration";
 import { useEnvironmentQuery } from "../../state/query";
@@ -46,6 +46,26 @@ export interface BackgroundWorkDetailsProps extends BackgroundWorkCommonProps {
   readonly onOpenThread: ComponentProps<typeof SubagentTurnItemLink>["onOpenThread"];
 }
 
+/**
+ * The turn item behind a background task. The line and the panel resolve it the same way so both
+ * describe the same work; a task from a provider names its item, a derived one names its source.
+ */
+export function backgroundWorkTurnItem(
+  task: OrchestrationV2PendingBackgroundTask,
+  turnItems: ThreadStructure["turnItems"],
+) {
+  const itemKey = task.nativeItemId ?? task.taskId;
+  return turnItems.findLast((candidate) =>
+    task.itemId === undefined
+      ? candidate.id === itemKey ||
+        candidate.nativeItemRef?.nativeId === itemKey ||
+        (task.kind === "subagent" &&
+          candidate.type === "subagent" &&
+          candidate.subagentId === task.taskId)
+      : candidate.id === task.itemId,
+  );
+}
+
 function buildBackgroundSections(
   tasks: ReadonlyArray<OrchestrationV2PendingBackgroundTask>,
   turnItems: ThreadStructure["turnItems"],
@@ -70,16 +90,7 @@ function buildBackgroundSections(
   return tasks
     .filter((task) => !isPullRequestWatchTask(task))
     .map((task) => {
-      const itemKey = task.nativeItemId ?? task.taskId;
-      const item = turnItems.findLast((candidate) =>
-        task.itemId === undefined
-          ? candidate.id === itemKey ||
-            candidate.nativeItemRef?.nativeId === itemKey ||
-            (task.kind === "subagent" &&
-              candidate.type === "subagent" &&
-              candidate.subagentId === task.taskId)
-          : candidate.id === task.itemId,
-      );
+      const item = backgroundWorkTurnItem(task, turnItems);
       const command = task.command ?? (item?.type === "command_execution" ? item.input : undefined);
       const description = task.description?.trim();
       const describedApart = !!description && description !== command?.trim();
@@ -180,9 +191,54 @@ function PendingSubagentRow({
   );
 }
 
-export function BackgroundWorkDetailsTrigger(props: BackgroundWorkCommonProps) {
+/**
+ * Opens a background subagent's thread from the line itself, so the thread is one click away
+ * instead of behind Details, and a child waiting on the user says which kind of answer it wants.
+ */
+export function BackgroundWorkOpenThreadAction(props: {
+  readonly environmentId: EnvironmentId;
+  readonly threadId: ThreadId;
+  readonly target: { readonly threadId: ThreadId; readonly environmentId?: EnvironmentId };
+  readonly onOpenThread: ComponentProps<typeof SubagentTurnItemLink>["onOpenThread"];
+}) {
+  const canOpen = use(SideThreadsOpenContext);
+  const trigger = useSideThreadTrigger();
+  const requests = useChildThreadInputs(scopeThreadRef(props.environmentId, props.threadId));
+  if (!canOpen) return null;
+  const { target } = props;
+  const request = requests.find(
+    (child) =>
+      child.environmentId === (target.environmentId ?? props.environmentId) &&
+      child.id === target.threadId,
+  );
+  return (
+    <InlineButton
+      {...trigger((intent) => {
+        props.onOpenThread(target.threadId, target.environmentId, intent);
+      })}
+    >
+      {request ? (
+        request.hasPendingApprovals ? (
+          <T>Open approval</T>
+        ) : (
+          <T>Open question</T>
+        )
+      ) : (
+        <T>Open thread</T>
+      )}
+    </InlineButton>
+  );
+}
+
+export function BackgroundWorkDetailsTrigger(
+  props: BackgroundWorkCommonProps & {
+    /** Set where the line carries the click itself, so Details is only for a title it cuts off. */
+    readonly onlyWhenCutOff?: boolean;
+  },
+) {
   const gt = useGT();
   const { open, setOpen, panelId } = useThreadNowDisclosure();
+  const canOpenSideThreads = use(SideThreadsOpenContext);
   const streamsOutput = useCommandOutputStreaming(props.environmentId);
   const sections = buildBackgroundSections(
     props.tasks,
@@ -213,8 +269,10 @@ export function BackgroundWorkDetailsTrigger(props: BackgroundWorkCommonProps) {
   if (probedItemId && probe.data && probe.data.output.text.length > 0) {
     setOutputSeenFor(probedItemId);
   }
+  // Where side threads cannot be opened, the line carries no click, so Details stays the way in.
   const repeatsLine =
-    !!only && !only.addsToLine && (!only.outputItemId || only.outputItemId !== outputSeenFor);
+    (props.onlyWhenCutOff === true && canOpenSideThreads) ||
+    (!!only && !only.addsToLine && (!only.outputItemId || only.outputItemId !== outputSeenFor));
   return (
     <InlineButton
       aria-expanded={open}
