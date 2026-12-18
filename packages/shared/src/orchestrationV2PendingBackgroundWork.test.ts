@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ProviderInstanceId, ProviderThreadId } from "@aoki/contracts";
+import {
+  ProviderInstanceId,
+  ProviderThreadId,
+  ThreadId,
+  type OrchestrationV2TurnItem,
+} from "@aoki/contracts";
 import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,
   deriveRunningSubagentCount,
+  deriveSentThreadWork,
   monitorHoldsWakeCompletion,
 } from "./orchestrationV2PendingBackgroundWork.ts";
 
@@ -648,5 +654,65 @@ describe("deriveRunningSubagentCount", () => {
         ],
       }),
     ).toBe(1);
+  });
+});
+
+describe("deriveSentThreadWork", () => {
+  // Built here rather than as a literal in the call: `toolName` is not on the item's minimal type.
+  const sendCall = (
+    input: unknown,
+    toolName = "t3_thread_send",
+    status: OrchestrationV2TurnItem["status"] = "completed",
+    runId?: string,
+  ) => ({
+    id: "send-item",
+    type: "dynamic_tool" as const,
+    status,
+    title: null,
+    toolName,
+    input,
+    ...(runId === undefined ? {} : { runId }),
+  });
+
+  it("links direct and proxied sends to a thread in another environment", () => {
+    expect(
+      deriveSentThreadWork([
+        sendCall(
+          JSON.stringify({ environmentId: "mac", threadId: "install-thread" }),
+          "mcp__t3-code__t3_thread_send",
+        ),
+        sendCall(
+          {
+            name: "t3_thread_send",
+            arguments: JSON.stringify({ environmentId: "vps", threadId: "deploy-thread" }),
+          },
+          "mcp__t3-code__tool_call",
+        ),
+      ]),
+    ).toEqual([
+      { environmentId: "vps", threadId: ThreadId.make("deploy-thread") },
+      { environmentId: "mac", threadId: ThreadId.make("install-thread") },
+    ]);
+  });
+
+  it("keeps one reference per target and skips self-sends, rolled-back runs, and non-sends", () => {
+    expect(
+      deriveSentThreadWork(
+        [
+          sendCall({ threadId: "here" }),
+          sendCall({ threadId: "here" }),
+          sendCall({ threadId: "self" }),
+          sendCall({ environmentId: "local", threadId: "self" }),
+          sendCall({ threadId: "rewound" }, "t3_thread_send", "completed", "run-1"),
+          sendCall({ threadId: "other" }, "t3_thread_read"),
+          sendCall({ message: "no target" }),
+          sendCall({ threadId: "refused" }, "t3_thread_send", "failed"),
+        ],
+        {
+          runs: [{ id: "run-1" as never, ordinal: 1, status: "rolled_back" }],
+          self: { environmentId: "local", threadId: "self" },
+        },
+      ),
+    ).toEqual([{ environmentId: null, threadId: ThreadId.make("here") }]);
   });
 });
