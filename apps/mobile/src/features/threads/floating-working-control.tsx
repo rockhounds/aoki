@@ -1,3 +1,4 @@
+import type { BackgroundWorkSignal } from "@aoki/client-runtime/state/thread-execution";
 import { GlassContainer, GlassView } from "expo-glass-effect";
 import { useGT, plural, part } from "gt-react-native";
 import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
@@ -22,7 +23,11 @@ import { ControlPill } from "../../components/ui/ControlPill";
 import { NATIVE_LIQUID_GLASS_SUPPORTED } from "../../native/native-glass";
 import { BrowserPreviewButton } from "../browser/browser-preview-button";
 import { DevicePreviewButton } from "../devices/device-preview-button";
-import type { FloatingStatusAction, FloatingWorkingStatus } from "./floating-working-status";
+import {
+  floatingCapsuleVisible,
+  type FloatingStatusAction,
+  type FloatingWorkingStatus,
+} from "./floating-working-status";
 import { ShimmeringWorkContent } from "./thread-work-log";
 
 const CONTROL_HEIGHT = 44;
@@ -67,6 +72,8 @@ export function FloatingWorkingControl(props: {
   readonly browserPreview: { readonly count: number; readonly onPress: () => void } | null;
   readonly showScrollToEnd: boolean;
   readonly onScrollToEnd: () => void;
+  readonly backgroundWork: BackgroundWorkSignal | null;
+  readonly onOpenBackgroundWork: () => void;
   readonly queuedCount: number;
   readonly onOpenQueue: () => void;
   readonly lift?: SharedValue<number>;
@@ -87,9 +94,12 @@ export function FloatingWorkingControl(props: {
       : props.status?.kind === "stop" && props.status.action !== null
         ? [props.status.action]
         : [];
+  const [backgroundWidth, setBackgroundWidth] = useState(0);
   const hasQueue = props.queuedCount > 0;
   const hasPreview = props.devicePreview !== null || props.browserPreview !== null;
   const [previewWidth, setPreviewWidth] = useState(0);
+  const backgroundWork = props.backgroundWork;
+  const hasBackgroundWork = backgroundWork !== null;
   // Only reserve the scroll button's slot while it is visible; otherwise match the composer's side inset.
   const reservedWidth = props.showScrollToEnd ? SCROLL_BUTTON_WIDTH + CONTROL_ROW_GAP + 24 : 24;
   const availableLabelWidth = Math.max(
@@ -98,6 +108,7 @@ export function FloatingWorkingControl(props: {
       reservedWidth -
       (actions.length > 0 ? actionWidth : 0) -
       (hasQueue ? queueWidth : 0) -
+      (hasBackgroundWork ? backgroundWidth : 0) -
       (hasPreview ? previewWidth : 0),
   );
   const labelWidth = Math.max(
@@ -135,7 +146,12 @@ export function FloatingWorkingControl(props: {
     capsuleWidth.set(first ? width : withTiming(width, CONTROL_TIMING));
   };
   const hasStatus = props.status !== null;
-  const hasCapsule = hasStatus || hasQueue || hasPreview;
+  const hasCapsule = floatingCapsuleVisible({
+    status: props.status,
+    backgroundWork,
+    queuedCount: props.queuedCount,
+    preview: hasPreview,
+  });
   // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- clears the Reanimated capsule width value and measured width when the status goes away
   useEffect(() => {
     if (!hasStatus) {
@@ -157,14 +173,22 @@ export function FloatingWorkingControl(props: {
   }
 
   const previewCompact =
-    hasStatus || hasQueue || (props.devicePreview !== null && props.browserPreview !== null);
+    hasStatus ||
+    hasBackgroundWork ||
+    hasQueue ||
+    (props.devicePreview !== null && props.browserPreview !== null);
   const statusInteractive =
     props.status?.kind === "connection" ||
     props.status?.kind === "extension" ||
     props.status?.kind === "child-input" ||
     props.status?.kind === "goal";
   const capsuleInteractive =
-    statusInteractive || extensionStatus !== null || actions.length > 0 || hasQueue || hasPreview;
+    statusInteractive ||
+    extensionStatus !== null ||
+    actions.length > 0 ||
+    hasQueue ||
+    hasBackgroundWork ||
+    hasPreview;
   const statusContent =
     props.status !== null ? (
       <View
@@ -247,6 +271,22 @@ export function FloatingWorkingControl(props: {
           ) : null}
         </View>
       ) : null}
+      {backgroundWork !== null ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={gt`Open background work, ${{ work: backgroundWork.title }}`}
+          accessibilityHint={gt`Opens this thread's background work`}
+          onPress={props.onOpenBackgroundWork}
+          onLayout={(event) => setBackgroundWidth(settleWidth(event.nativeEvent.layout.width))}
+          className="h-11 flex-row items-center gap-1.5 px-3 active:opacity-70"
+        >
+          {hasStatus || hasPreview ? <View className="absolute left-0 h-4 w-px bg-border" /> : null}
+          <SymbolView name="terminal" size={13} tintColorClassName="accent-foreground" />
+          <Text className="font-aoki-medium text-xs tabular-nums" numberOfLines={1}>
+            {backgroundWork.count}
+          </Text>
+        </Pressable>
+      ) : null}
       {hasQueue ? (
         <Pressable
           accessibilityRole="button"
@@ -263,7 +303,9 @@ export function FloatingWorkingControl(props: {
           style={{ maxWidth: Math.min(overlayWidth, windowWidth) * 0.45 }}
           className="h-11 flex-row items-center gap-2 px-3 active:opacity-70"
         >
-          {hasStatus || hasPreview ? <View className="absolute left-0 h-4 w-px bg-border" /> : null}
+          {hasStatus || hasPreview || hasBackgroundWork ? (
+            <View className="absolute left-0 h-4 w-px bg-border" />
+          ) : null}
           <SymbolView name="list.number" size={13} tintColorClassName="accent-foreground" />
           <Text className="shrink font-aoki-medium text-xs tabular-nums" numberOfLines={1}>
             {gt`${plural(

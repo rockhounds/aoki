@@ -2,6 +2,7 @@ import "~/index.css";
 import { EnvironmentId, NodeId, ThreadId, TurnItemId } from "@aoki/contracts/baseSchemas";
 import { ProviderDriverKind, ProviderInstanceId } from "@aoki/contracts/providerInstance";
 import type { CommandOutputView } from "@aoki/client-runtime/state/command-output";
+import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/shell";
 import { EMPTY_TERMINAL_OUTPUT } from "@aoki/shared/terminalOutput";
 import * as DateTime from "effect/DateTime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -31,12 +32,20 @@ vi.mock(import("../../state/orchestration"), async (importOriginal) => {
   };
 });
 
+const childInputs = vi.hoisted(() => ({ value: [] as EnvironmentThreadShell[] }));
+vi.mock(import("../../state/entities"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  useChildThreadInputs: (() => childInputs.value) as never,
+}));
+
 import { render } from "../../../test/render";
+import { SideThreadsOpenContext } from "../../hooks/useSideThreadTrigger";
 import { backgroundWorkNowItems } from "./ThreadActivityBanners";
 import { ThreadNow } from "./ThreadNow";
 
-it("offers to open a subagent running in a linked environment", async () => {
+it("opens a subagent running in a linked environment from the line", async () => {
   const remoteItemId = TurnItemId.make("subagent-item-1");
+  const opened: Array<[ThreadId, EnvironmentId | undefined]> = [];
   await using screen = await render(
     <ThreadNow
       attention={null}
@@ -67,7 +76,8 @@ it("offers to open a subagent running in a linked environment", async () => {
               ordinal: 1,
               status: "running",
               title: "Implement Anzen",
-              startedAt: DateTime.makeUnsafe("2026-11-09T00:00:00Z"),
+              // The line shows the age, and a long one cuts the title off.
+              startedAt: DateTime.nowUnsafe(),
               completedAt: null,
               updatedAt: DateTime.makeUnsafe("2026-11-09T00:00:00Z"),
               type: "subagent",
@@ -88,18 +98,19 @@ it("offers to open a subagent running in a linked environment", async () => {
           stopDisabled: false,
           stopping: false,
           onStop: async () => undefined,
-          onOpenThread: () => undefined,
+          onOpenThread: (threadId, environmentId) => {
+            opened.push([threadId, environmentId]);
+          },
         }).background
       }
     />,
   );
-  await screen.getByRole("button", { name: "Details", exact: true }).click();
-  const details = page.getByRole("region", { name: "Background work" });
-  await expect.element(details.getByRole("heading", { name: "Subagents" })).toBeVisible();
-  const agent = details.getByRole("button", { name: "Open subagent: Implement Anzen" });
-  await expect.element(agent.getByText("Running")).toBeVisible();
-  await screen.getByRole("button", { name: "Hide", exact: true }).click();
-  await expect.element(details).not.toBeInTheDocument();
+  // The line carries the click, so Details waits for a line that cuts its title off.
+  await expect
+    .element(page.getByRole("button", { name: "Details", exact: true }))
+    .not.toBeInTheDocument();
+  await screen.getByRole("button", { name: "Open thread", exact: true }).click();
+  expect(opened).toEqual([[ThreadId.make("remote-child"), EnvironmentId.make("boat")]]);
 });
 
 it("offers Details for a task the line already shows only when the line is cut off", async () => {
@@ -235,4 +246,128 @@ it("keeps the ticking timer out of the alert that says a task waits on you", asy
   await expect.element(timer).toBeVisible();
   // Every tick inside an alert is announced again.
   expect(timer.element().closest("[aria-live], [role]")?.getAttribute("role")).not.toBe("alert");
+});
+
+it("opens the child thread a waiting subagent wants an answer from", async () => {
+  const childThreadId = ThreadId.make("child-thread");
+  childInputs.value = [
+    {
+      id: childThreadId,
+      environmentId: EnvironmentId.make("test"),
+      title: "Child",
+      hasPendingApprovals: false,
+      lineage: { sideChat: false },
+    } as EnvironmentThreadShell,
+  ];
+  using _inputs = {
+    [Symbol.dispose]: () => {
+      childInputs.value = [];
+    },
+  };
+  const opened: Array<[ThreadId, EnvironmentId | undefined]> = [];
+  await using screen = await render(
+    <ThreadNow
+      attention={null}
+      goal={null}
+      work={
+        backgroundWorkNowItems({
+          environmentId: EnvironmentId.make("test"),
+          locale: undefined,
+          threadId: ThreadId.make("thread"),
+          tasks: [
+            {
+              taskId: "local-task",
+              kind: "subagent",
+              description: "Install latest Aoki on Mac + iPhone",
+              childThreadId,
+            },
+          ],
+          turnItems: [],
+          stopDisabled: false,
+          stopping: false,
+          onStop: async () => undefined,
+          onOpenThread: (threadId, environmentId) => {
+            opened.push([threadId, environmentId]);
+          },
+        }).background
+      }
+    />,
+  );
+  // The child wants an answer in this environment, so the line says which kind.
+  await screen.getByRole("button", { name: "Open question", exact: true }).click();
+  expect(opened).toEqual([[childThreadId, undefined]]);
+});
+
+it("keeps Details for a subagent line that cuts its title off", async () => {
+  await using screen = await render(
+    <div style={{ width: 200 }}>
+      <ThreadNow
+        attention={null}
+        goal={null}
+        work={
+          backgroundWorkNowItems({
+            environmentId: EnvironmentId.make("test"),
+            locale: undefined,
+            threadId: ThreadId.make("thread"),
+            tasks: [
+              {
+                taskId: "local-task",
+                kind: "subagent",
+                description: "Install the latest Aoki build on every Mac and iPhone we have",
+                childThreadId: ThreadId.make("child-thread"),
+              },
+            ],
+            turnItems: [],
+            stopDisabled: false,
+            stopping: false,
+            onStop: async () => undefined,
+            onOpenThread: () => undefined,
+          }).background
+        }
+      />
+    </div>,
+  );
+  await expect
+    .element(page.getByRole("button", { name: "Open thread", exact: true }))
+    .toBeVisible();
+  await screen.getByRole("button", { name: "Details", exact: true }).click();
+  await expect.element(page.getByRole("region", { name: "Background work" })).toBeVisible();
+});
+
+it("keeps Details where the line has no click to offer", async () => {
+  await using screen = await render(
+    <SideThreadsOpenContext value={false}>
+      <ThreadNow
+        attention={null}
+        goal={null}
+        work={
+          backgroundWorkNowItems({
+            environmentId: EnvironmentId.make("test"),
+            locale: undefined,
+            threadId: ThreadId.make("thread"),
+            tasks: [
+              {
+                taskId: "local-task",
+                kind: "subagent",
+                description: "Review the diff",
+                childThreadId: ThreadId.make("child-thread"),
+              },
+            ],
+            turnItems: [],
+            stopDisabled: false,
+            stopping: false,
+            onStop: async () => undefined,
+            onOpenThread: () => undefined,
+          }).background
+        }
+      />
+    </SideThreadsOpenContext>,
+  );
+  // Nothing here can open the child thread, so Details stays the way into the work.
+  await expect.element(page.getByRole("button", { name: "Details", exact: true })).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Open thread", exact: true }))
+    .not.toBeInTheDocument();
+  await screen.getByRole("button", { name: "Details", exact: true }).click();
+  await expect.element(page.getByRole("region", { name: "Background work" })).toBeVisible();
 });

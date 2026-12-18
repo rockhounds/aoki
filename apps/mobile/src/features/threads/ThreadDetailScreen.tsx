@@ -106,6 +106,7 @@ import {
   threadLimitRecoveryOwnsSnooze,
   compactBackgroundWorkLabels,
   splitPendingBackgroundWork,
+  backgroundWorkSignal,
   presentProviderGoal,
   providerGoalControls,
 } from "@aoki/client-runtime/state/thread-execution";
@@ -260,6 +261,7 @@ import {
 } from "./floating-working-control";
 import {
   connectionFloatingStatus,
+  floatingCapsuleVisible,
   type FloatingStatusAction,
   type FloatingWorkingStatus,
 } from "./floating-working-status";
@@ -784,6 +786,10 @@ function ThreadDetailBody(
       ? NO_WORKFLOW_AGENTS_ATOM
       : environmentThreadDetails.workflowAgentCountsAtom(props.selectedThreadDetailRef),
   );
+  const backgroundWorkSegment = backgroundWorkSignal(
+    props.selectedThread.pendingBackgroundTasks ?? [],
+    messages,
+  );
   const defaultComposerEditorRef = useRef<ComposerEditorHandle>(null);
   const composerEditorRef = props.draftMode?.editorRef ?? defaultComposerEditorRef;
   const isProviderSubagent = isProviderNativeSubagentThread(props.selectedThread.source);
@@ -1032,7 +1038,7 @@ function ThreadDetailBody(
               .join(", ")}`,
       onOpen: () => {
         Keyboard.dismiss();
-        props.onCloseBackground?.();
+        // The line stays put: its work keeps running behind the sheet.
         navigation.navigate("ThreadBackgroundWork", {
           environmentId: props.environmentId,
           threadId: props.selectedThread.id,
@@ -1048,7 +1054,7 @@ function ThreadDetailBody(
         : undefined,
     };
   };
-  // The background line shows only while its toggle is on; the user's line always shows.
+  // The parent shows this line while its work runs, so only then does it supply the close handler.
   const backgroundLine = props.onCloseBackground ? workLine("background", background, true) : null;
   const userActionLine = workLine("user-action", userAction, backgroundLine === null);
   const lifecycleLine = ((): ThreadStatusLineModel | null => {
@@ -1215,9 +1221,12 @@ function ThreadDetailBody(
     }
     return null;
   })();
-  const showWorkingControl = floatingStatus !== null;
-  const showFloatingStatus =
-    showWorkingControl || queuedCount > 0 || devicePreviewCount > 0 || browserTabCount > 0;
+  const showFloatingStatus = floatingCapsuleVisible({
+    status: floatingStatus,
+    backgroundWork: backgroundWorkSegment,
+    queuedCount,
+    preview: devicePreviewCount > 0 || browserTabCount > 0,
+  });
   const selectedThreadFeed = props.selectedThreadFeed;
   const rowsRef = selectedThreadFeed === undefined ? props.selectedThreadDetailRef : null;
   // A palette message result opens the thread at that message: earlier
@@ -2191,6 +2200,14 @@ function ThreadDetailBody(
                     }
                     showScrollToEnd={showScrollToEndButton}
                     onScrollToEnd={handleScrollToEnd}
+                    backgroundWork={backgroundWorkSegment}
+                    onOpenBackgroundWork={() => {
+                      Keyboard.dismiss();
+                      navigation.navigate("ThreadBackgroundWork", {
+                        environmentId: props.environmentId,
+                        threadId: props.selectedThread.id,
+                      });
+                    }}
                     queuedCount={queuedCount}
                     onOpenQueue={() => {
                       Keyboard.dismiss();
