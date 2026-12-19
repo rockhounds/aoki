@@ -700,9 +700,11 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
       ? replacedSuggestion.height
       : 0,
   );
+  const compactRowHeight = compactEditor.rowHeight;
   useAnimatedReaction(
-    () => compactEditor.rowHeight.get(),
+    () => compactRowHeight.get(),
     (height) => rowHeight?.set(height),
+    [compactRowHeight, rowHeight],
   );
   const nativePasteSubmit = useSubmitAfterNativeImages({
     draftKey: composerDraftKey,
