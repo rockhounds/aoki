@@ -678,9 +678,11 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     draftMessage.length > 0 || offeredPromptSuggestion !== null,
     Platform.OS === "ios" && isFocused,
   );
+  const compactRowHeight = compactEditor.rowHeight;
   useAnimatedReaction(
-    () => compactEditor.rowHeight.get(),
+    () => compactRowHeight.get(),
     (height) => rowHeight?.set(height),
+    [compactRowHeight, rowHeight],
   );
   const nativePasteSubmit = useSubmitAfterNativeImages({
     draftKey: composerDraftKey,

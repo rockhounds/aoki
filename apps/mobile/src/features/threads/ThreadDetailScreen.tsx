@@ -1364,19 +1364,24 @@ function ThreadDetailBody(
   // A send keeps the JS thread busy, so the composer's layout events arrive late, and the feed
   // caught up on its collapse in one jump after the keyboard had closed. Follow the editor row's
   // animated height on the UI thread instead; it leads the measured layout by a frame.
-  const measureComposerOverlay = () => {
+  const measureComposerOverlay = (fallbackOverlayHeight?: number) => {
     "worklet";
     const overlay = measure(composerOverlayRef);
-    if (overlay === null) return;
+    const overlayHeight = overlay?.height ?? fallbackOverlayHeight ?? null;
+    if (overlayHeight === null || overlayHeight <= 0) return;
     const row = measure(composerRowRef);
+    const targetRowHeight = composerRowHeight.get();
     contentInsetEndAdjustment.set(
-      overlay.height + (row === null ? 0 : composerRowHeight.get() - row.height),
+      overlayHeight +
+        (row === null || row.height <= 0 || targetRowHeight <= 0
+          ? 0
+          : targetRowHeight - row.height),
     );
   };
   useAnimatedReaction(
     () => composerRowHeight.get(),
     (height, previous) => {
-      if (!questionInFlow && previous !== null && height !== previous) measureComposerOverlay();
+      if (!questionInFlow && height > 0 && height !== previous) measureComposerOverlay();
     },
     [questionInFlow],
   );
@@ -1416,9 +1421,9 @@ function ThreadDetailBody(
   const usageLimitsOpen = usageLimitsReport !== null && activeUserInputRequestId === null;
   const [usageLimitsLayout, setUsageLimitsLayout] = useState({ overlay: 0, panel: 0 });
   const handleComposerOverlayLayout = (event: LayoutChangeEvent) => {
-    if (!questionInFlow) scheduleOnUI(measureComposerOverlay);
-    if (!usageLimitsOpen) return;
     const overlay = event.nativeEvent.layout.height;
+    if (!questionInFlow) scheduleOnUI(measureComposerOverlay, overlay);
+    if (!usageLimitsOpen) return;
     setUsageLimitsLayout((current) =>
       current.overlay === overlay ? current : { ...current, overlay },
     );
@@ -1477,7 +1482,9 @@ function ThreadDetailBody(
   );
   const userInputCoverageApplies = Platform.OS === "ios" && activeUserInputRequestId !== null;
   const questionStatusSpace = useAnimatedStyle(() => ({ height: floatingControlCoverage.value }));
-  const combinedContentInsetEndAdjustment = useSharedValue(estimatedOverlayHeight);
+  const combinedContentInsetEndAdjustment = useSharedValue(
+    estimatedOverlayHeight + Math.max(FEED_END_GAP, floatingCoverageTarget),
+  );
   useAnimatedReaction(
     () =>
       questionInFlow
