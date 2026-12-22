@@ -71,6 +71,7 @@ import * as Atom from "effect/reactivity/Atom";
 import * as DateTime from "effect/DateTime";
 import { scopeThreadRef } from "@aoki/client-runtime/environment";
 import { setupCardCoversFailure } from "@aoki/client-runtime/worktree-setup";
+import { useMessageTimeFormatter } from "./useMessageTimeFormatter";
 import {
   workspacePreparationRetryRunIds,
   workspaceRetryActions,
@@ -1102,6 +1103,7 @@ function FailedErrorRow(props: {
   readonly onCopyRow: (request: Omit<WorkRowCopyRequest, "fetchTurnItem">) => void;
 }) {
   const gt = useGT();
+  const formatTime = useMessageTimeFormatter();
   const failedSetupStartedAt = useContext(FailedSetupContext);
   const { row, item } = props;
   const warning = item.failure.class === "usage_limit";
@@ -1109,12 +1111,7 @@ function FailedErrorRow(props: {
   const resetAt = item.failure.resetAt;
   // The reset time is the viewer's local time; naming the zone keeps it unambiguous.
   const resetTime = resetAt
-    ? `${new Date(resetAt).toLocaleString(undefined, {
-        month: "short",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-      })} (${new Intl.DateTimeFormat().resolvedOptions().timeZone})`
+    ? `${formatTime(resetAt)} (${new Intl.DateTimeFormat().resolvedOptions().timeZone})`
     : null;
   const label = warning
     ? resetTime
@@ -1177,12 +1174,7 @@ function FailedErrorRow(props: {
             accessibilityLabel={timestamp.toLocaleString()}
             className="shrink-0 text-xs text-foreground-muted"
           >
-            {timestamp.toLocaleString(undefined, {
-              month: "short",
-              day: "numeric",
-              hour: "numeric",
-              minute: "2-digit",
-            })}
+            {formatTime(row.createdAt)}
           </Text>
         </View>
         {!warning ? (

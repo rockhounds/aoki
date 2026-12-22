@@ -24,6 +24,7 @@ vi.mock("react-native", () => ({
   ),
 }));
 vi.mock("../../lib/copyTextWithHaptic", () => ({ tryCopyTextWithHaptic: vi.fn() }));
+vi.mock("./useMessageTimeFormatter", () => ({ useMessageTimeFormatter: () => String }));
 vi.mock("../../components/ProviderIcon", () => ({ ProviderIcon: () => null }));
 vi.mock("../../components/ui/AppText", () => ({
   AppText: ({ children, className }: { children: ReactNode; className?: string }) => (

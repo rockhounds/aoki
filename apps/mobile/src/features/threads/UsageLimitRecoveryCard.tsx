@@ -24,6 +24,7 @@ import { useDeadlinePassed, useNowAfter } from "../../lib/clock";
 import { tryCopyTextWithHaptic } from "../../lib/copyTextWithHaptic";
 import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { useMessageTimeFormatter } from "./useMessageTimeFormatter";
 
 export function UsageLimitRecoveryCard({
   thread,
@@ -34,6 +35,7 @@ export function UsageLimitRecoveryCard({
 }) {
   const m = useMessages();
   const gt = useGT();
+  const formatTime = useMessageTimeFormatter();
   const updateMetadata = useAtomCommand(threadEnvironment.updateMetadata);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -78,14 +80,7 @@ export function UsageLimitRecoveryCard({
   const isRetry = resetAt !== (thread.runtime.usageLimitResetAt ?? null);
   const retryPending = displayPassed && isRetry;
   const shownAt = resumesUpcoming ? displayAt : resetAt;
-  const resetDate = shownAt
-    ? new Date(shownAt).toLocaleString(undefined, {
-        month: "short",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-      })
-    : null;
+  const resetDate = shownAt ? formatTime(shownAt) : null;
   const resetText = retryPending
     ? gt`Waiting to retry.`
     : resetDate === null
