@@ -170,6 +170,8 @@ interface BoxThread {
   readonly releaseRead: Deferred.Deferred<void>;
   /** Messages sent to the thread there after its launch, each starting a later run. */
   readonly sent: Ref.Ref<ReadonlyArray<string>>;
+  /** Runs as the box takes a message, before the laptop hears back. */
+  readonly afterSend: Ref.Ref<Effect.Effect<void>>;
   readonly queuedStarted: Deferred.Deferred<"started" | "promoted">;
   /** Runs as the launch there is answered, before the laptop hears back. */
   readonly afterLaunch: Ref.Ref<Effect.Effect<void>>;
@@ -213,6 +215,7 @@ const makeBoxThread = Effect.gen(function* () {
     readStarted: yield* Deferred.make<void>(),
     releaseRead: yield* Deferred.make<void>(),
     sent: yield* Ref.make<ReadonlyArray<string>>([]),
+    afterSend: yield* Ref.make<Effect.Effect<void>>(Effect.void),
     queuedStarted: yield* Deferred.make<"started" | "promoted">(),
     afterLaunch: yield* Ref.make<Effect.Effect<void>>(Effect.void),
     real: yield* Ref.make<ThreadManagement.ThreadManagementService["Service"] | null>(null),
@@ -674,6 +677,7 @@ const boxToolkitLayer = (thread: BoxThread, options?: BoxOptions) => {
     sendToThread: (input) => {
       const queued = input.mode === "queue" || input.mode === "restart";
       return Ref.update(thread.sent, (seen) => [...seen, input.text]).pipe(
+        Effect.andThen(Effect.flatten(Ref.get(thread.afterSend))),
         Effect.andThen(Ref.get(thread.laterTaskId)),
         Effect.map((delegatedTaskId) => ({
           dispatch: { sequence: 0, storedEvents: [] },
@@ -2453,6 +2457,123 @@ it.effect("a follow-up is still a task when an old run of its parent cannot be r
       });
       expect(sent.isError, JSON.stringify(sent.content)).toBe(false);
       expect(sent.structuredContent).toHaveProperty("taskId");
+    }),
+  ).pipe(Effect.provide(NodeHttpServer.layerTest)),
+);
+
+it.effect("an answer from the box starts its follower's back-off over", () =>
+  Effect.scoped(
+    Effect.gen(function* () {
+      const thread = yield* makeBoxThread;
+      const b = yield* serveBox(thread);
+      const offers = yield* SubscriptionRef.make<
+        ReadonlyArray<ProviderContinuationRequests.ProviderContinuationRequest>
+      >([]);
+      const database = yield* SqlitePersistence.layerMemory.pipe(Layer.build);
+      // Every follow attempt fails but the third, which finds the run there still going.
+      yield* Deferred.succeed(thread.finished, undefined);
+      let attempts = 0;
+      const beforeFollow = Effect.suspend(() => {
+        attempts += 1;
+        if (attempts > 5) return Effect.never;
+        return attempts === 3
+          ? Effect.void
+          : Effect.fail(new Orchestrator.OrchestratorProjectionError({ threadId: parentThreadId }));
+      });
+      const retries = yield* Queue.unbounded<number>();
+      const schedule = Schedule.forever.pipe(
+        Schedule.tap(({ attempt }) => Queue.offer(retries, attempt)),
+      );
+      const a = yield* makeLaptop(database, offers, undefined, beforeFollow).pipe(
+        Effect.provideService(RemoteDelegation.FollowRetrySchedule, schedule),
+      );
+      yield* linkTo(a.links, b, "full-access");
+      yield* seedParent(a);
+      yield* delegateToBox(a);
+      expect(yield* Queue.takeN(retries, 4)).toEqual([1, 2, 1, 2]);
+    }),
+  ).pipe(Effect.provide(NodeHttpServer.layerTest)),
+);
+
+/** A task there whose follower here failed once and now waits to retry, with the box awake again. */
+const delegateWithFollowerBehind = Effect.gen(function* () {
+  const thread = yield* makeBoxThread;
+  const b = yield* serveBox(thread);
+  const offers = yield* SubscriptionRef.make<
+    ReadonlyArray<ProviderContinuationRequests.ProviderContinuationRequest>
+  >([]);
+  const database = yield* SqlitePersistence.layerMemory.pipe(Layer.build);
+  const retries = yield* steppedRetries;
+  const a = yield* makeLaptop(database, offers).pipe(
+    Effect.provideService(RemoteDelegation.FollowRetrySchedule, retries.schedule),
+  );
+  yield* linkTo(a.links, b, "full-access");
+  yield* seedParent(a);
+  const sleep = Ref.set(b.descriptor, descriptorOf("environment-elsewhere", "Elsewhere"));
+  const wake = Ref.set(b.descriptor, box);
+  yield* Ref.set(thread.afterLaunch, sleep);
+  const delegated = yield* delegateToBox(a);
+  yield* Queue.take(retries.failed);
+  yield* wake;
+  return { thread, a, delegated, retries, sleep, wake };
+});
+
+it.effect.each([{ recorded: "not yet recorded" }, { recorded: "already recorded" }])(
+  "a finished result the parent reads there, $recorded here, does not wake it",
+  ({ recorded }) =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const { thread, a, delegated, retries } = yield* delegateWithFollowerBehind;
+        yield* Ref.set(thread.reply, "All green.");
+        yield* Ref.set(thread.status, "completed");
+        yield* Deferred.succeed(thread.finished, undefined);
+        if (recorded === "already recorded") {
+          yield* Queue.offer(retries.retry, undefined);
+          yield* taskResult(a, delegated.taskId);
+        }
+        const read = yield* a.call("t3_thread_read", {
+          environmentId: box.environmentId,
+          threadId: delegated.remoteChild.threadId,
+        });
+        expect(read.isError, JSON.stringify(read.content)).toBe(false);
+        const { subagents, runs } = yield* a.orchestrator.getThreadProjection(parentThreadId);
+        expect(subagents).toMatchObject([
+          {
+            status: "completed",
+            result: "All green.",
+            completionDelivery: { state: "acknowledged", observedByRunId: parentRunId },
+          },
+        ]);
+        expect(
+          runs.find((run) => run.id === parentRunId)?.delegatedCompletion?.delivery,
+        ).toBeNull();
+      }),
+    ).pipe(Effect.provide(NodeHttpServer.layerTest)),
+);
+
+it.effect("a stop still owed there goes ahead of the parent's next message", () =>
+  Effect.scoped(
+    Effect.gen(function* () {
+      const { thread, a, delegated, sleep, wake } = yield* delegateWithFollowerBehind;
+      yield* sleep;
+      yield* a.call("task_cancel", { taskId: delegated.taskId });
+      yield* wake;
+      const stopsBeforeSend = yield* Ref.make(0);
+      yield* Ref.set(
+        thread.afterSend,
+        Ref.get(thread.interrupted).pipe(
+          Effect.flatMap((count) => Ref.set(stopsBeforeSend, count)),
+        ),
+      );
+      const sent = yield* a.call("t3_thread_send", {
+        environmentId: box.environmentId,
+        threadId: delegated.remoteChild.threadId,
+        message: "Run the slow suite instead.",
+      });
+      expect(sent.isError, JSON.stringify(sent.content)).toBe(false);
+      expect(yield* Ref.get(stopsBeforeSend)).toBe(1);
+      // Nothing is owed any more, so the follower sends no later stop.
+      expect((yield* stoppedThere(a, delegated.taskId, null))?.status).toBe("cancelled");
     }),
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),
 );

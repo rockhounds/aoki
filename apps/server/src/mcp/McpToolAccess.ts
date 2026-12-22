@@ -71,11 +71,11 @@ type RemoteCheck<P> = (
 let remoteCheckOf: <Handler>(declaration: Declaration<Handler>) => RemoteCheck<never> | undefined;
 
 /** What a call answered in a linked environment does here before it returns. */
-type Forwarded<P, A, E, R> = (
-  params: P,
-  environmentId: EnvironmentId,
-  result: A,
-) => Effect.Effect<A, E, R>;
+interface Forwarded<P, A, E, R> {
+  (params: P, environmentId: EnvironmentId, result: A): Effect.Effect<A, E, R>;
+  /** Runs ahead of the call; failing keeps it from going. */
+  readonly before?: (params: P, environmentId: EnvironmentId) => Effect.Effect<void, E, R>;
+}
 let forwardedOf: <Handler>(
   declaration: Declaration<Handler>,
 ) => Forwarded<never, unknown, unknown, unknown> | undefined;
@@ -366,16 +366,18 @@ export const either = <P, A, E, R, A2, E2, R2>(
 
 /**
  * `declaration`, whose result from a linked environment then goes through
- * `forwarded` here, for what this environment records about the call.
+ * `forwarded` here, for what this environment records about the call. `before`
+ * runs ahead of the call, for what must reach that environment first.
  */
 export const afterForwarding = <P, A, E, R, E2, R2>(
   declaration: Declaration<(params: P) => Effect.Effect<A, E, R>>,
   forwarded: Forwarded<P, A, E2, R2>,
+  before?: Forwarded<P, A, E2, R2>["before"],
 ) =>
   declare(
     checkedHandler(declaration) as (params: P) => Effect.Effect<A, E | E2, R | R2>,
     remoteCheckOf(declaration) as RemoteCheck<P> | undefined,
-    forwarded,
+    before === undefined ? forwarded : Object.assign(forwarded, { before }),
   );
 
 const fullAccessRequired =
@@ -530,6 +532,7 @@ const routed = Effect.fn("McpToolAccess.routed")(function* <Tools extends Record
           linkOnly.length === 0
             ? params
             : Object.fromEntries(Object.entries(params).filter(([key]) => !linkOnly.includes(key)));
+        if (forwarded?.before !== undefined) yield* forwarded.before(params, target);
         const result = yield* forwarding.value.call(scope, tool, target, {
           ...sent,
           environmentId,

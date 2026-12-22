@@ -1,4 +1,8 @@
-import { OrchestratorMcpFailure } from "@aoki/contracts/orchestratorMcp";
+import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
+import {
+  OrchestratorMcpFailure,
+  type OrchestratorMcpThreadReadPage,
+} from "@aoki/contracts/orchestratorMcp";
 import { OrchestratorToolkit } from "./tools.ts";
 import * as Effect from "effect/Effect";
 
@@ -16,6 +20,18 @@ import * as ThreadMetadataMcpService from "../../ThreadMetadataMcpService.ts";
 
 // A linked machine with Thread groups on answers with groups; this machine's setting still decides.
 const withoutGroup = <T extends { readonly group?: unknown }>({ group: _, ...thread }: T) => thread;
+
+/** No task there is this thread's, so only this side can mark its result as read. */
+const markRemoteResultsRead = Effect.fn("OrchestratorToolkit.markRemoteResultsRead")(function* (
+  environmentId: EnvironmentId,
+  read: OrchestratorMcpThreadReadPage,
+) {
+  const scope = yield* McpInvocationContext.McpInvocationContext;
+  const remote = yield* RemoteDelegation.RemoteDelegation;
+  const service = yield* OrchestratorMcpService.OrchestratorMcpService;
+  for (const taskId of yield* remote.resultsRead(scope, environmentId, read))
+    yield* service.taskStatus(scope, taskId).pipe(Effect.ignoreCause({ log: true }));
+});
 
 const UNMATCHED_WAIT_CODES = {
   finished: "task_not_found_finished",
@@ -207,11 +223,11 @@ const handlers = {
         return yield* service.readThread(scope, input);
       }),
     ),
-    (input, _environmentId, read) =>
+    (input, environmentId, read) =>
       Effect.map(McpInvocationContext.McpInvocationContext, (scope) => {
         const page = OrchestratorMcpService.threadReadPageFor(scope, input, read);
         return scope.threadGroups === true ? page : { ...page, thread: withoutGroup(page.thread) };
-      }),
+      }).pipe(Effect.tap(() => markRemoteResultsRead(environmentId, read))),
   ),
   t3_thread_update: McpToolAccess.writesThreads(
     (input) => [input.threadId],
@@ -244,6 +260,12 @@ const handlers = {
           sent,
         );
         return recorded;
+      }),
+    (input, environmentId) =>
+      Effect.gen(function* () {
+        const scope = yield* McpInvocationContext.McpInvocationContext;
+        const remote = yield* RemoteDelegation.RemoteDelegation;
+        yield* remote.sendOwedStops(scope, environmentId, input.threadId);
       }),
   ),
   t3_thread_wait: McpToolAccess.reads((input) =>

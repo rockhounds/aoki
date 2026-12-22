@@ -75,8 +75,8 @@ const linkingDependencies = [
   PeerLinkRequests.PeerLinkRequests,
   PeerLinks.PeerLinks,
 ];
-/** A send there may record a follow-up to a remote task. */
-const sendDependencies = [...dependencies, RemoteDelegation.RemoteDelegation];
+/** A send there may record a follow-up to a remote task, and a read there may show its result. */
+const remoteTaskDependencies = [...dependencies, RemoteDelegation.RemoteDelegation];
 const threadMetadataDependencies = [
   McpInvocationContext.McpInvocationContext,
   ThreadManagementService.ThreadManagementService,
@@ -269,7 +269,7 @@ const ThreadReadTool = Tool.make("t3_thread_read", {
   success: OrchestratorMcpThreadReadPage,
   failure: OrchestratorMcpFailure,
   failureMode: "return",
-  dependencies,
+  dependencies: remoteTaskDependencies,
 })
   .annotate(Tool.Title, "Read an Aoki thread")
   .annotate(Tool.Strict, true)
@@ -302,7 +302,7 @@ const ThreadSendTool = Tool.make("t3_thread_send", {
   success: OrchestratorMcpThreadSendResult,
   failure: OrchestratorMcpFailure,
   failureMode: "return",
-  dependencies: sendDependencies,
+  dependencies: remoteTaskDependencies,
 })
   .annotate(Tool.Title, "Send to an Aoki thread")
   .annotate(Tool.Destructive, true)
