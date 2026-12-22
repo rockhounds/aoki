@@ -8317,6 +8317,13 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
         assert.equal(terminal.failure.class, "usage_limit");
         assert.equal(terminal.failure.message, compactError);
         assert.isFalse(yield* h.runtime.usageLoginForEvent!(terminal)!());
+        // The limit notice states the reset, so the compaction row drops Claude's raw text.
+        const settled = h.harness
+          .eventsOf("turn_item.updated")
+          .flatMap((e) => (e.turnItem.type === "compaction" ? [e.turnItem] : []))
+          .at(-1);
+        assert.equal(settled?.status, "failed");
+        assert.isUndefined(settled?.summary);
         assert.equal(
           terminal.failure.resetAt,
           DateTime.formatIso(DateTime.makeUnsafe(resetsAt * 1000)),

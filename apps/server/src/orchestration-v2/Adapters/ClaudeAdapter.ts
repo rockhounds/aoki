@@ -6789,7 +6789,10 @@ interface ActiveClaudeTurnContext {
   } | null;
   // Set while this turn's latest compaction status reports a failure, with
   // Claude's error text when it sent one.
-  compactionFailure: { readonly message: string | undefined } | null;
+  compactionFailure: {
+    readonly message: string | undefined;
+    readonly item?: Extract<OrchestrationV2TurnItem, { type: "compaction" }>;
+  } | null;
   // The title a `session_title_changed` frame reported; a `/rename` result applies it to the thread.
   nativeSessionTitle: string | null;
   // Steers end segments whose usage is excluded from the final result; bill them too, oldest first.
@@ -15230,6 +15233,12 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                 driver: CLAUDE_PROVIDER,
                 turnItem: context.compaction,
               });
+              if (failed && context.compactionFailure !== null) {
+                context.compactionFailure = {
+                  ...context.compactionFailure,
+                  item: context.compaction,
+                };
+              }
               if (message.compact_result !== "success") {
                 context.compaction = null;
                 const budget = pdfBudgets.get(context.nativeThreadId);
@@ -16402,6 +16411,16 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                     failureHint,
                     usageLimited,
                   );
+            // The limit notice reports this, in the viewer's own time format.
+            const limitedItem = context.compactionFailure?.item;
+            if (resultFailure?.class === "usage_limit" && limitedItem !== undefined) {
+              const { summary: _, ...turnItem } = limitedItem;
+              yield* emitProviderEvent({
+                type: "turn_item.updated",
+                driver: CLAUDE_PROVIDER,
+                turnItem,
+              });
+            }
             const resultResetAt =
               resultFailure?.class === "usage_limit" ? resultFailure.resetAt : null;
             // An untyped rejection without a reset is the gateway's own 429; its text names the reset.
