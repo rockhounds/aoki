@@ -6248,10 +6248,22 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
           ),
         );
         yield* client.handleServerNotification("model/rerouted", (payload) =>
-          Effect.sync(() => {
+          Effect.gen(function* () {
             reroutedTurnModels.set(payload.turnId, payload.toModel);
             reroutedThreads.add(payload.threadId);
-          }).pipe(Effect.andThen(updateSubagentSelection(payload.threadId, payload.toModel))),
+            yield* updateSubagentSelection(payload.threadId, payload.toModel);
+            if ((yield* Ref.get(subagentThreads)).has(payload.threadId)) return;
+            const context = yield* findActiveTurnByNativeThreadId(payload.threadId);
+            if (context === undefined) return;
+            // A reroute covers this turn only, so the picked model stays.
+            yield* emitSystemNotice(
+              context,
+              `model-rerouted:${payload.turnId}`,
+              `Codex answered this turn with ${payload.toModel} instead of ${payload.fromModel}.`,
+              `Codex flagged the request as possible high-risk cyber activity.`,
+              "warning",
+            );
+          }),
         );
 
         yield* client.handleServerNotification("mcpServer/startupStatus/updated", (payload) =>

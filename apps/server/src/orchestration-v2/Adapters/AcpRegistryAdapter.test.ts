@@ -806,6 +806,37 @@ describe("AcpRegistryAdapter", () => {
       },
     );
 
+    it.effect("moves the thread to the model an agent switches to mid-turn", () =>
+      Effect.gen(function* () {
+        const reg = yield* openRegistryHarness({
+          settings: "fixture-agent",
+          storedModel: "opus",
+          runtime: {
+            initializeResult: defaultAcpInitializeResult({ protocolVersion: 1 }),
+            configOptions: [selectOpt("model", "model", "opus", ["opus", "glm"])],
+            onPrompt: (_p, _o, ctrl) =>
+              ctrl
+                .emitSessionUpdate({
+                  sessionUpdate: "config_option_update",
+                  configOptions: [selectOpt("model", "model", "glm", ["opus", "glm"])],
+                })
+                .pipe(Effect.as(END_TURN)),
+          },
+        });
+        yield* reg.thread.turn("Hello.");
+        assert.deepEqual(
+          reg.harness.eventsOf("thread_model_selection.updated").map((event) => event.modelChange),
+          [{ from: "opus", to: "glm" }],
+        );
+        assert.include(
+          reg.harness
+            .eventsOf("turn_item.updated")
+            .flatMap(({ turnItem }) => (turnItem.type === "system_notice" ? [turnItem.title] : [])),
+          "The agent switched from opus to glm.",
+        );
+      }).pipe(Effect.provide(layerTest)),
+    );
+
     // regression: #19519 models come from session model state, not a hardcoded list
     it.effect("keeps unadvertised default and auto selections agent-controlled", () =>
       Effect.gen(function* () {

@@ -169,8 +169,10 @@ Aoki does not contact T3 Tools' services unless you opt in:
   archives and publishes them for `v*.*.*` tags; the first release is v0.3.4. Upstream's
   `release.yml` stays dormant here: it queues on self-hosted runners and signing secrets the
   fork does not run.
-- **The model list** refreshes from `apps/server/src/provider/model-manifest.json` on Aoki's
-  `main`.
+- **The model list** is the one exception: it refreshes from upstream's
+  `apps/server/src/provider/model-manifest.json` on `pingdotgg/t3code`'s `main` (a public file on
+  GitHub), so new models arrive without waiting for a sync. Aoki's copy is only the bundled offline
+  fallback; keep it identical to upstream's.
 - **T3 Connect** (Clerk sign-in and the relay) exists only in builds made with T3 Connect values
   in `.env` (see `.env.example`). Copied thread links still open `app.t3.codes`.
 

@@ -10076,6 +10076,48 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           yield* publishSessionConfiguration(targetRuntime);
         });
 
+        let lastAgentModelSwitch: { readonly turn: ActiveAcpTurn; readonly to: string } | null =
+          null;
+        // An agent can move off the picked model mid-turn, e.g. Droid at its usage limit.
+        const reportAgentModelSwitch = Effect.fnUntraced(function* (
+          targetRuntime: AcpSessionRuntime.AcpSessionRuntime["Service"],
+          context: ActiveAcpTurn,
+        ) {
+          // These flavors write a different id than the picked slug, so the two cannot be compared.
+          if (flavor.applyModelSelection !== undefined || flavor.resolveModelId !== undefined) {
+            return;
+          }
+          const option = findModelConfigOption(yield* targetRuntime.getConfigOptions);
+          if (option?.type !== "select") return;
+          const selection = yield* Ref.get(activeSelection);
+          const from =
+            lastAgentModelSwitch?.turn === context
+              ? lastAgentModelSwitch.to
+              : context.input.modelSelection.model;
+          // A turn that did not apply its own pick has nothing to compare against.
+          if (selection === null || selection.model !== from) return;
+          const to = option.currentValue;
+          const choices = flattenSelectChoices(option.options);
+          // "default" and "auto" leave the choice to the agent.
+          if (from === to || from === "default" || from === "auto") return;
+          lastAgentModelSwitch = { turn: context, to };
+          yield* Ref.set(activeSelection, { ...selection, model: to });
+          yield* emitProviderEvent({
+            type: "thread_model_selection.updated",
+            driver,
+            threadId: context.input.threadId,
+            instanceId: selection.instanceId,
+            modelChange: { from, to },
+            changes: [],
+          });
+          const name = (value: string) =>
+            choices.find((choice) => choice.value === value)?.name ?? value;
+          yield* emitNotice(context, {
+            severity: "warning",
+            title: `The agent switched from ${name(from)} to ${name(to)}.`,
+          });
+        });
+
         const wireAcpRuntimeHandlers = Effect.fnUntraced(function* (
           targetRuntime: AcpSessionRuntime.AcpSessionRuntime["Service"],
           handlerGeneration: number,
@@ -10095,7 +10137,12 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 handlerGeneration,
                 Effect.andThen(
                   event._tag === "ConfigOptionsUpdated"
-                    ? refreshModelSwitchCapability
+                    ? Effect.andThen(
+                        refreshModelSwitchCapability,
+                        Effect.flatMap(Ref.get(activeTurn), (turn) =>
+                          turn === null ? Effect.void : reportAgentModelSwitch(targetRuntime, turn),
+                        ),
+                      )
                     : event._tag === "SessionSetupAdopted"
                       ? Effect.suspend(() => {
                           const adopt = adoptLateSessionSetup(
@@ -11615,6 +11662,8 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
           },
         ): Effect.fn.Return<void> {
           if (context.finalized) return;
+          // The update's event can still be queued when the prompt response settles the turn.
+          yield* reportAgentModelSwitch(runtime, context);
           const settledStatus = context.interrupted ? "interrupted" : status;
           const threadDisposition = options?.threadDisposition ?? "reusable";
           context.finalizedStatus = settledStatus;
