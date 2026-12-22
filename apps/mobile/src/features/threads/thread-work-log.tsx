@@ -29,6 +29,8 @@ import type { LegendListRef } from "@legendapp/list/react-native";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import { useIsFocused } from "@react-navigation/native";
 import {
+  createContext,
+  useContext,
   useEffect,
   useId,
   useLayoutEffect,
@@ -58,14 +60,21 @@ import {
   MessageId,
 } from "@aoki/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@aoki/contracts/environment";
-import { ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE, type OrchestrationV2ProviderFailure } from "@aoki/contracts/orchestrationV2";
+import {
+  ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
+  type OrchestrationV2ProviderFailure,
+} from "@aoki/contracts/orchestrationV2";
 import type { ToolActivityIcon } from "@aoki/contracts/providerRuntime";
 import type { ServerSettings } from "@aoki/contracts/settings";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import * as DateTime from "effect/DateTime";
 import { scopeThreadRef } from "@aoki/client-runtime/environment";
-import { workspacePreparationRetryRunIds, workspaceRetryActions } from "@aoki/client-runtime/state/turn-item-presentation";
+import { setupCardCoversFailure } from "@aoki/client-runtime/worktree-setup";
+import {
+  workspacePreparationRetryRunIds,
+  workspaceRetryActions,
+} from "@aoki/client-runtime/state/turn-item-presentation";
 import { serverEnvironment } from "../../state/server";
 import { environmentThreadDetails, threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -1081,6 +1090,135 @@ function WorkspacePreparationRetryButton(props: {
   );
 }
 
+/** When the setup card's failed attempt started, so its error row can leave the title to it. */
+export const FailedSetupContext = createContext<string | null>(null);
+
+function FailedErrorRow(props: {
+  readonly row: ThreadFeedActivity;
+  readonly item: Extract<ThreadFeedActivity["projectedItem"]["item"], { type: "error" }>;
+  readonly environmentId: EnvironmentId;
+  readonly iconSubtleColor: ColorValue;
+  readonly copied: boolean;
+  readonly onCopyRow: (request: Omit<WorkRowCopyRequest, "fetchTurnItem">) => void;
+}) {
+  const gt = useGT();
+  const failedSetupStartedAt = useContext(FailedSetupContext);
+  const { row, item } = props;
+  const warning = item.failure.class === "usage_limit";
+  const timestamp = new Date(row.createdAt);
+  const resetAt = item.failure.resetAt;
+  // The reset time is the viewer's local time; naming the zone keeps it unambiguous.
+  const resetTime = resetAt
+    ? `${new Date(resetAt).toLocaleString(undefined, {
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      })} (${new Intl.DateTimeFormat().resolvedOptions().timeZone})`
+    : null;
+  const label = warning
+    ? resetTime
+      ? gt`Usage limit reached. Retry after ${{ resetTime }}.`
+      : gt`Usage limit reached.`
+    : row.summary;
+  const retry =
+    item.failure.code === ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE &&
+    item.runId !== null ? (
+      <WorkspacePreparationRetryButton
+        environmentId={props.environmentId}
+        threadId={item.threadId}
+        runId={item.runId}
+        fetch={item.failure.workspaceFetch}
+      />
+    ) : null;
+  // The setup card above names the failure but keeps its reason behind Details.
+  if (retry && setupCardCoversFailure(item, failedSetupStartedAt)) {
+    return (
+      <View>
+        <Text selectable className="ml-7 text-sm text-foreground">
+          {item.failure.message}
+        </Text>
+        {retry}
+      </View>
+    );
+  }
+  const errorRow = (
+    <WorkLogPressable
+      accessibilityLabel={
+        warning ? label : gt`${{ summary: row.summary }}: ${{ message: item.failure.message }}`
+      }
+      accessibilityHint={gt`Long press to copy.`}
+      onLongPress={() => props.onCopyRow({ row, fetchedItem: null, isRead: false })}
+    >
+      <View className="flex-1 py-1">
+        <View className="flex-row items-center gap-1.5">
+          <WorkLogIconSlot>
+            <WorkLogIcon
+              icon="exclamationmark.circle"
+              color={props.iconSubtleColor}
+              colorClassName={warning ? "accent-warning-foreground" : "accent-danger-foreground"}
+            />
+          </WorkLogIconSlot>
+          <Text
+            className={
+              warning
+                ? "min-w-0 flex-1 font-aoki-medium text-sm text-warning-foreground"
+                : "min-w-0 flex-1 font-aoki-medium text-sm text-adaptive-rose-600-400"
+            }
+          >
+            {label}
+          </Text>
+          {props.copied ? (
+            <Text className="pr-1 font-aoki-medium text-3xs text-adaptive-emerald-600-400">
+              <T>Copied</T>
+            </Text>
+          ) : null}
+          <Text
+            accessibilityLabel={timestamp.toLocaleString()}
+            className="shrink-0 text-xs text-foreground-muted"
+          >
+            {timestamp.toLocaleString(undefined, {
+              month: "short",
+              day: "numeric",
+              hour: "numeric",
+              minute: "2-digit",
+            })}
+          </Text>
+        </View>
+        {!warning ? (
+          <Text selectable className="ml-7 text-sm text-foreground">
+            {item.failure.message}
+          </Text>
+        ) : null}
+      </View>
+    </WorkLogPressable>
+  );
+  if (retry) {
+    return (
+      <View>
+        {errorRow}
+        {retry}
+      </View>
+    );
+  }
+  const verificationUrl = item.failure.verificationUrl;
+  return verificationUrl === undefined ? (
+    errorRow
+  ) : (
+    <View>
+      {errorRow}
+      <View className="ml-7 mt-1.5 pb-1">
+        <Button
+          label={gt`Verify Google account`}
+          size="compact"
+          tone="secondary"
+          onPress={() => void tryOpenExternalUrl(verificationUrl, "provider-auth")}
+        />
+      </View>
+    </View>
+  );
+}
+
 function ToolCodeText({
   code,
   language,
@@ -1280,107 +1418,15 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
   );
   const failureItem = row.projectedItem.item;
   if (failureItem.type === "error" && failureItem.status === "failed") {
-    const warning = failureItem.failure.class === "usage_limit";
-    const timestamp = new Date(row.createdAt);
-    const resetAt = failureItem.failure.resetAt;
-    // The reset time is the viewer's local time; naming the zone keeps it unambiguous.
-    const resetTime = resetAt
-      ? `${new Date(resetAt).toLocaleString(undefined, {
-          month: "short",
-          day: "numeric",
-          hour: "numeric",
-          minute: "2-digit",
-        })} (${new Intl.DateTimeFormat().resolvedOptions().timeZone})`
-      : null;
-    const label = warning
-      ? resetTime
-        ? gt`Usage limit reached. Retry after ${{ resetTime }}.`
-        : gt`Usage limit reached.`
-      : row.summary;
-    const errorRow = (
-      <WorkLogPressable
-        accessibilityLabel={
-          warning
-            ? label
-            : gt`${{ summary: row.summary }}: ${{ message: failureItem.failure.message }}`
-        }
-        accessibilityHint={gt`Long press to copy.`}
-        onLongPress={() => props.onCopyRow({ row, fetchedItem: null, isRead: false })}
-      >
-        <View className="flex-1 py-1">
-          <View className="flex-row items-center gap-1.5">
-            <WorkLogIconSlot>
-              <WorkLogIcon
-                icon="exclamationmark.circle"
-                color={props.iconSubtleColor}
-                colorClassName={warning ? "accent-warning-foreground" : "accent-danger-foreground"}
-              />
-            </WorkLogIconSlot>
-            <Text
-              className={
-                warning
-                  ? "min-w-0 flex-1 font-aoki-medium text-sm text-warning-foreground"
-                  : "min-w-0 flex-1 font-aoki-medium text-sm text-adaptive-rose-600-400"
-              }
-            >
-              {label}
-            </Text>
-            {props.copied ? (
-              <Text className="pr-1 font-aoki-medium text-3xs text-adaptive-emerald-600-400">
-                <T>Copied</T>
-              </Text>
-            ) : null}
-            <Text
-              accessibilityLabel={timestamp.toLocaleString()}
-              className="shrink-0 text-xs text-foreground-muted"
-            >
-              {timestamp.toLocaleString(undefined, {
-                month: "short",
-                day: "numeric",
-                hour: "numeric",
-                minute: "2-digit",
-              })}
-            </Text>
-          </View>
-          {!warning ? (
-            <Text selectable className="ml-7 text-sm text-foreground">
-              {failureItem.failure.message}
-            </Text>
-          ) : null}
-        </View>
-      </WorkLogPressable>
-    );
-    if (
-      failureItem.failure.code === ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE &&
-      failureItem.runId !== null
-    ) {
-      return (
-        <View>
-          {errorRow}
-          <WorkspacePreparationRetryButton
-            environmentId={props.environmentId}
-            threadId={failureItem.threadId}
-            runId={failureItem.runId}
-            fetch={failureItem.failure.workspaceFetch}
-          />
-        </View>
-      );
-    }
-    const verificationUrl = failureItem.failure.verificationUrl;
-    return verificationUrl === undefined ? (
-      errorRow
-    ) : (
-      <View>
-        {errorRow}
-        <View className="ml-7 mt-1.5 pb-1">
-          <Button
-            label={gt`Verify Google account`}
-            size="compact"
-            tone="secondary"
-            onPress={() => void tryOpenExternalUrl(verificationUrl, "provider-auth")}
-          />
-        </View>
-      </View>
+    return (
+      <FailedErrorRow
+        row={row}
+        item={failureItem}
+        environmentId={props.environmentId}
+        iconSubtleColor={props.iconSubtleColor}
+        copied={props.copied}
+        onCopyRow={props.onCopyRow}
+      />
     );
   }
   const notifiedSubagentThreadId =

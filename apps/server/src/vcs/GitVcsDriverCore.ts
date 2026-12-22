@@ -881,6 +881,8 @@ function gitCommandContext(
 
 // Stderr can echo credentials from argv/URLs; classify fixed patterns without exposing matched text.
 const GIT_FAILURE_REASON_PATTERNS: ReadonlyArray<readonly [RegExp, GitCommandFailureReason]> = [
+  // A failed file write during checkout names no cause, and a full disk is the usual one.
+  [/no space left on device|disk quota exceeded|^error: unable to write file /im, "no_space_left"],
   [/would clobber existing tag/i, "tag_would_be_clobbered"],
   [/is already (?:used by worktree at|checked out at)/i, "branch_checked_out_in_worktree"],
   [/a branch named .+ already exists/i, "branch_already_exists"],
@@ -924,6 +926,7 @@ const GIT_FAILURE_REASON_DETAILS: Partial<Record<GitCommandFailureReason, string
     "Git could not verify the remote host's SSH key. Connect with ssh on the server to check the key, then retry.",
   remote_unreachable:
     "Git could not access the remote repository. Check the remote URL, network connection and repository permissions on the server, then retry.",
+  no_space_left: "Git couldn't write files because the disk is full. Free up space, then retry.",
   push_rejected_by_remote:
     "The remote rejected the push. Push this branch from a terminal to see the server's message.",
   push_rejected_non_fast_forward:
@@ -973,7 +976,8 @@ function classifyGitFailure(stderr: string): GitCommandFailureReason | null {
   const diagnostics = stderr
     // `color.ui`/`color.push` set to always put color codes before Git's diagnostic prefixes.
     .replace(/\u001b\[[0-9;]*m/g, "")
-    .split(/\r?\n/)
+    // Progress lines end in a bare `\r`, which would otherwise hide the diagnostic after them.
+    .split(/\r\n|\r|\n/)
     .filter(
       (line) =>
         GIT_DIAGNOSTIC_LINE_PATTERN.test(line) ||
@@ -2364,7 +2368,11 @@ export const makeGitVcsDriverCore = Effect.fn("makeGitVcsDriverCore")(function* 
           new GitCommandError({
             ...gitCommandContext({ operation, cwd, args }),
             ...(reason === null ? {} : { reason }),
-            detail: options.fallbackErrorDetail ?? detail ?? gitFailureDetail(reason),
+            detail:
+              detail ??
+              (reason === null ? undefined : GIT_FAILURE_REASON_DETAILS[reason]) ??
+              options.fallbackErrorDetail ??
+              gitFailureDetail(reason),
             ...(result.exitCode === null ? {} : { exitCode: result.exitCode }),
             stdoutLength: result.stdout.length,
             stderrLength: result.stderr.length,

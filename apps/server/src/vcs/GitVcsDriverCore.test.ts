@@ -3324,6 +3324,12 @@ describe("rejected git refs", () => {
       reason: "push_rejected_non_fast_forward" as const,
       detail: "Pull or rebase",
     },
+    {
+      label: "a full disk behind a progress line",
+      stderr: ["Updating files:  10% (3/30)\rerror: unable to write file private-branch"],
+      reason: "no_space_left" as const,
+      detail: "the disk is full",
+    },
   ])("names $label without quoting stderr", ({ stderr, reason, detail }) =>
     Effect.gen(function* () {
       const error = yield* failWith(stderr.join("\n"));

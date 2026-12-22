@@ -113,7 +113,10 @@ import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection
 import type { ShortcutMatchContext } from "~/keybindings";
 import { type AssistantCitationRequest } from "./AssistantCitationSource";
 import { useAssistantCitationTarget } from "./useAssistantCitationTarget";
-import { worktreeSetupAgentStarted } from "@aoki/client-runtime/worktree-setup";
+import {
+  failedWorktreeSetupStartedAt,
+  worktreeSetupAgentStarted,
+} from "@aoki/client-runtime/worktree-setup";
 import { resolveCitationPhase, type CitedHistory } from "./citationProcedure";
 import {
   resolveTimelineIsAtEnd,
@@ -1647,6 +1650,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
     onToggleWorkEntry,
     onCancelWorktreeSetup: onCancelWorktreeSetup ?? null,
     retryableWorkspacePreparationRunIds,
+    failedSetupStartedAt: failedWorktreeSetupStartedAt(worktreeSetup),
     onRetryWorkspacePreparation: onRetryWorkspacePreparation ?? null,
     onWorktreeSetupWorkLocally: onWorktreeSetupWorkLocally ?? null,
     onOpenWorktreeSetupTerminal: onOpenWorktreeSetupTerminal ?? null,

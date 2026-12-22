@@ -390,7 +390,8 @@ function isRetryableGitFailure(error: unknown): boolean {
 function failureDetail(error: unknown): string {
   if (isThreadLaunchError(error)) {
     const cause = error.cause;
-    if (error.workspaceFetch && isGitCommandError(cause)) return cause.detail;
+    // Git's detail is already a sentence; its message adds only internal names and paths.
+    if (isGitCommandError(cause)) return cause.detail;
     const detail = cause instanceof Error ? cause.message : String(cause);
     return `Workspace preparation failed during ${error.operation.replaceAll("-", " ")}: ${detail}`;
   }

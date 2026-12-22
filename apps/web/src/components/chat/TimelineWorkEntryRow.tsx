@@ -73,6 +73,7 @@ import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import type { MessageResolver } from "~/i18n/messages";
 import { formatUpcomingTimestamp } from "../../timestampFormat";
+import { setupCardCoversFailure } from "@aoki/client-runtime/worktree-setup";
 import { FetchedToolOutput, TurnItemDetailStatus, V2ItemInspector } from "./V2ItemInspector";
 import { ThreadNameLink } from "./ThreadNameLink";
 import { SubagentNotificationLink } from "./V2LifecycleRow";
@@ -416,6 +417,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
   const m = useMessages();
   const { threadRef, onImageExpand, timestampFormat } = ctx;
   const { retryableWorkspacePreparationRunIds, onRetryWorkspacePreparation } = ctx;
+  const { failedSetupStartedAt } = ctx;
   const threadTarget = useThreadReadTarget(
     workEntry,
     ctx.activeThreadEnvironmentId,
@@ -530,6 +532,31 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
       item.failure.code === ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE
         ? item.runId
         : null;
+    const retryActions =
+      retryRunId !== null && onRetryWorkspacePreparation ? (
+        <div className="ms-7.5 flex flex-wrap gap-2 pb-1">
+          {workspaceRetryActions(item.failure.workspaceFetch, m).map(
+            ({ label, fallback, confirmation }) => (
+              <Button
+                key={fallback ?? "retry"}
+                type="button"
+                size="xs"
+                variant="outline"
+                onClick={async () => {
+                  if (confirmation && !(await readLocalApi()?.dialogs.confirm(confirmation)))
+                    return;
+                  onRetryWorkspacePreparation(retryRunId, fallback);
+                }}
+              >
+                {fallback === undefined ? <RotateCcwIcon aria-hidden /> : null}
+                {label}
+              </Button>
+            ),
+          )}
+        </div>
+      ) : null;
+    // The setup card directly above states this failure, so only its way out is left.
+    if (retryActions && setupCardCoversFailure(item, failedSetupStartedAt)) return retryActions;
     return (
       <WorkLogRow
         data-v2-item-type="error"
@@ -575,28 +602,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
             </Button>
           </div>
         ) : null}
-        {retryRunId !== null && onRetryWorkspacePreparation ? (
-          <div className="ms-7.5 flex flex-wrap gap-2 pb-1">
-            {workspaceRetryActions(item.failure.workspaceFetch, m).map(
-              ({ label, fallback, confirmation }) => (
-                <Button
-                  key={fallback ?? "retry"}
-                  type="button"
-                  size="xs"
-                  variant="outline"
-                  onClick={async () => {
-                    if (confirmation && !(await readLocalApi()?.dialogs.confirm(confirmation)))
-                      return;
-                    onRetryWorkspacePreparation(retryRunId, fallback);
-                  }}
-                >
-                  {fallback === undefined ? <RotateCcwIcon aria-hidden /> : null}
-                  {label}
-                </Button>
-              ),
-            )}
-          </div>
-        ) : null}
+        {retryActions}
       </WorkLogRow>
     );
   }

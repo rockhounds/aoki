@@ -1,4 +1,7 @@
-import type { OrchestrationV2Run } from "@aoki/contracts/orchestrationV2";
+import {
+  ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
+  type OrchestrationV2Run,
+} from "@aoki/contracts/orchestrationV2";
 import type { WorktreeSetupSnapshot } from "@aoki/contracts/worktreeSetup";
 import * as DateTime from "effect/DateTime";
 
@@ -30,6 +33,26 @@ export function resolveVisibleWorktreeSetup(input: {
   if (snapshot.phase !== "done") return snapshot;
   if (!input.runs.some((run) => run.startedAt !== null)) return snapshot;
   return snapshot.stages.some((stage) => stage.status === "failed") ? snapshot : null;
+}
+
+/** Start of the attempt whose failure the setup card shows, else null. */
+export function failedWorktreeSetupStartedAt(
+  snapshot: WorktreeSetupSnapshot | null | undefined,
+): string | null {
+  return snapshot?.phase === "failed" && snapshot.error ? snapshot.startedAt : null;
+}
+
+/** The card already announces this error row's failure, so the row need not repeat it. */
+export function setupCardCoversFailure(
+  item: { readonly failure: { code: string | null }; readonly completedAt: DateTime.Utc | null },
+  failedSetupStartedAt: string | null,
+): boolean {
+  return (
+    failedSetupStartedAt !== null &&
+    item.failure.code === ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE &&
+    item.completedAt !== null &&
+    DateTime.toEpochMillis(item.completedAt) >= Date.parse(failedSetupStartedAt)
+  );
 }
 
 /**

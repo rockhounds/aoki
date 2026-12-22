@@ -336,6 +336,7 @@ import {
 import {
   collapsedWorkLogHeight,
   joinedWorkGroupHeight,
+  FailedSetupContext,
   ThreadDisclosureChevron,
   THREAD_DISCLOSURE_TRANSITION_MS,
   ThreadWorkGroupToggle,
@@ -346,6 +347,7 @@ import {
   WORK_GROUP_TOGGLE_HEIGHT,
   workRowWraps,
 } from "./thread-work-log";
+import { failedWorktreeSetupStartedAt } from "@aoki/client-runtime/worktree-setup";
 import { SubagentStatusDot } from "./SubagentStatusDot";
 import { ThreadSubagentGroup } from "./thread-subagent-group";
 import {
@@ -3216,28 +3218,30 @@ function renderFeedEntry(
     );
   }
   return (
-    <ThreadWorkLog
-      onGroupResize={props.onWorkGroupResize}
-      activities={entry.activities}
-      continuesWorkLog={entry.continuesWorkLog}
-      detailRef={props.detailRef}
-      environmentId={props.environmentId}
-      workspaceRoot={props.workspaceRoot}
-      anchorKey={entry.id}
-      copiedRowId={props.copiedRowId}
-      expandedRows={props.expandedWorkRows}
-      rowSizing={props.workRowSizing}
-      scrollPositions={props.workGroupScrollPositions}
-      expandedRowHeights={props.expandedWorkRowHeights}
-      iconSubtleColor={iconSubtleColor}
-      edgeFadeColor={props.screenColor}
-      themeAppearance={props.themeAppearance}
-      onCopyRow={props.onCopyWorkRow}
-      onToggleRow={props.onToggleToolRow}
-      renderImage={props.renderViewedImage}
-      renderReasoning={props.renderReasoning}
-      onPressPreview={props.onPressPreview}
-    />
+    <FailedSetupContext value={failedWorktreeSetupStartedAt(props.worktreeSetup?.snapshot)}>
+      <ThreadWorkLog
+        onGroupResize={props.onWorkGroupResize}
+        activities={entry.activities}
+        continuesWorkLog={entry.continuesWorkLog}
+        detailRef={props.detailRef}
+        environmentId={props.environmentId}
+        workspaceRoot={props.workspaceRoot}
+        anchorKey={entry.id}
+        copiedRowId={props.copiedRowId}
+        expandedRows={props.expandedWorkRows}
+        rowSizing={props.workRowSizing}
+        scrollPositions={props.workGroupScrollPositions}
+        expandedRowHeights={props.expandedWorkRowHeights}
+        iconSubtleColor={iconSubtleColor}
+        edgeFadeColor={props.screenColor}
+        themeAppearance={props.themeAppearance}
+        onCopyRow={props.onCopyWorkRow}
+        onToggleRow={props.onToggleToolRow}
+        renderImage={props.renderViewedImage}
+        renderReasoning={props.renderReasoning}
+        onPressPreview={props.onPressPreview}
+      />
+    </FailedSetupContext>
   );
 }
 
@@ -4758,6 +4762,7 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
     pendingFoldMessageId,
     setupAnchorId: presentedFeed[setupAnchorIndex]?.id,
     setupFoldRowId,
+    failedSetupStartedAt: failedWorktreeSetupStartedAt(props.worktreeSetup?.snapshot),
     gapRowsKey,
     gapLoading: gapSeamsByRow.size > 0 && historyLoading,
   };
