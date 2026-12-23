@@ -226,8 +226,17 @@ export function ThreadBackgroundWorkSheet({ route }: StaticScreenProps<Backgroun
                 const title =
                   command && (!pending?.description || command === item.label) ? null : item.label;
                 const showHeader = !!title || item.needsUserAction;
+                // The call that launched the command completes as soon as it is backgrounded,
+                // so a pending row counts from its start and is still running.
                 const elapsed = execution?.startedAt ? (
-                  <AgentElapsed environmentId={target.environmentId} subagent={execution} />
+                  <AgentElapsed
+                    environmentId={target.environmentId}
+                    subagent={{
+                      status: "running",
+                      startedAt: execution.startedAt,
+                      completedAt: null,
+                    }}
+                  />
                 ) : null;
                 const actionLabel =
                   title ?? gt({ context: "noun, a running shell command" })`Command`;
