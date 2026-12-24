@@ -332,6 +332,7 @@ import {
   resolveThreadFeedReflowAnchor,
   type ThreadFeedReflowAnchor,
   type ThreadWorkGroupScrollPosition,
+  resolveThreadFeedDisclosureOffset,
 } from "./thread-feed-scroll-position";
 import {
   collapsedWorkLogHeight,
@@ -3610,13 +3611,6 @@ const DISCLOSURE_DETAIL_DELAY_MS = 135;
 const DISCLOSURE_DETAIL_FADE_MS = 70;
 const unsubscribeNothing = () => {};
 
-function feedContentEnd(state: ReturnType<LegendListRef["getState"]>): number | undefined {
-  const last = state.data.length - 1;
-  if (last < 0) return undefined;
-  const position = state.positionAtIndex(last);
-  return position === undefined ? undefined : position + state.sizeAtIndex(last);
-}
-
 const SYNC_DIMMED_STYLE = { opacity: 0.76 } as const;
 
 function DisclosureRow(props: {
@@ -3650,15 +3644,16 @@ function DisclosureRow(props: {
   const getOffset = () => {
     if (!layout || layout.playing || previous === undefined) return 0;
     const state = layout.list.getState();
-    const position = state.positionAtIndex(props.index);
-    if (position === undefined) return 0;
-    if (state.isFollowingEnd || state.isAtEnd) {
-      const end = feedContentEnd(state);
-      return end === undefined ? 0 : previous - layout.anchorToEnd - (position - end);
-    }
-    if (previous <= 0) return 0;
-    const anchor = state.positionAtIndex(layout.anchorIndex);
-    return anchor === undefined ? 0 : previous - (position - anchor);
+    return resolveThreadFeedDisclosureOffset({
+      anchorIndex: layout.anchorIndex,
+      anchorToEnd: layout.anchorToEnd,
+      index: props.index,
+      previous,
+      isAtEnd: state.isAtEnd,
+      isFollowingEnd: state.isFollowingEnd,
+      positionAtIndex: state.positionAtIndex,
+      rowContentEnd: state.rowContentEnd,
+    });
   };
   const offset = useSyncExternalStore(subscribe, getOffset, getOffset);
   const entering = !!layout && previous === undefined;
@@ -5120,13 +5115,16 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
     if (list && !working && !reduceMotion) {
       const state = list.getState();
       const anchorIndex = state.indexByKey(anchorKey);
-      if (anchorIndex !== undefined) {
-        const anchor = state.positionAtIndex(anchorIndex);
-        const anchorTop = state.elementAtIndex(anchorIndex)?.getBoundingClientRect().top;
+      const anchor = state.positionByKey(anchorKey);
+      if (anchorIndex !== undefined && anchor !== undefined) {
+        const anchorTop = state
+          .elementAtIndex(anchorIndex)
+          ?.firstElementChild?.getBoundingClientRect().top;
         const positions = new Map<string, number>();
         for (let i = state.startBuffered; i <= state.endBuffered; i++) {
           const item = groupedFeed[i];
-          if (!item) continue;
+          const position = state.positionAtIndex(i);
+          if (!item || position === undefined) continue;
           const displayed =
             disclosureMotionRef.current &&
             state.elementAtIndex(i)?.firstElementChild?.getBoundingClientRect().top;
@@ -5134,13 +5132,13 @@ export const ThreadFeed = memo(function ThreadFeed(props: ThreadFeedProps) {
             item.id,
             displayed != null && anchorTop !== undefined
               ? displayed - anchorTop
-              : state.positionAtIndex(i) - anchor,
+              : position - anchor,
           );
         }
         const motion = {
           positions,
           anchorIndex,
-          anchorToEnd: (feedContentEnd(state) ?? anchor) - anchor,
+          anchorToEnd: state.rowContentEnd - anchor,
           list,
           playing: false,
         };

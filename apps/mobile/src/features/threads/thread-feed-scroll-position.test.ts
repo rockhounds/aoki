@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
+  resolveThreadFeedDisclosureOffset,
   resolveThreadFeedReflowAnchor,
   resolveThreadFeedSubmissionAnchor,
 } from "./thread-feed-scroll-position";
@@ -30,6 +31,39 @@ describe("resolveThreadFeedSubmissionAnchor", () => {
         queuedMessageCount: 0,
       }),
     ).toBeNull();
+  });
+});
+
+describe("resolveThreadFeedDisclosureOffset", () => {
+  const rowTops = [0, 240];
+
+  // regression: a last row with only an estimated size left the content end NaN and crashed Core Animation
+  it("holds rows against the laid-out content end when the last row is not measured", () => {
+    expect(
+      resolveThreadFeedDisclosureOffset({
+        anchorIndex: 0,
+        anchorToEnd: 560,
+        index: 1,
+        previous: 100,
+        isAtEnd: true,
+        isFollowingEnd: true,
+        positionAtIndex: (index) => rowTops[index],
+        rowContentEnd: 600,
+      }),
+    ).toBe(-100);
+  });
+
+  it("holds rows below the anchor and leaves rows above it alone", () => {
+    const state = {
+      anchorIndex: 0,
+      anchorToEnd: 560,
+      isAtEnd: false,
+      isFollowingEnd: false,
+      positionAtIndex: (index: number) => rowTops[index],
+      rowContentEnd: 600,
+    };
+    expect(resolveThreadFeedDisclosureOffset({ ...state, index: 1, previous: 150 })).toBe(-90);
+    expect(resolveThreadFeedDisclosureOffset({ ...state, index: 1, previous: -40 })).toBe(0);
   });
 });
 

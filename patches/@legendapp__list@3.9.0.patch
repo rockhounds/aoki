@@ -1,5 +1,52 @@
+diff --git a/animated.d.ts b/animated.d.ts
+index 30517af71de5820f99dff7fe9524bd8fe0df4aaa..067cd2612733fe28ef78ccf360a252a83cdb78bf 100644
+--- a/animated.d.ts
++++ b/animated.d.ts
+@@ -618,6 +618,7 @@ type LegendListState = {
+     listenToPosition: (key: string, callback: (value: number) => void) => () => void;
+     positionAtIndex: (index: number) => number;
+     positionByKey: (key: string) => number | undefined;
++    rowContentEnd: number;
+     scroll: number;
+     scrollLength: number;
+     scrollVelocity: number;
+diff --git a/keyboard-legacy.d.ts b/keyboard-legacy.d.ts
+index d77f38dd19f1aece26ea1f021708a70d88f19deb..3c2f0c4d0f7950291a3169c8d891097cc9b016d7 100644
+--- a/keyboard-legacy.d.ts
++++ b/keyboard-legacy.d.ts
+@@ -116,6 +116,7 @@ type LegendListState = {
+     listenToPosition: (key: string, callback: (value: number) => void) => () => void;
+     positionAtIndex: (index: number) => number;
+     positionByKey: (key: string) => number | undefined;
++    rowContentEnd: number;
+     scroll: number;
+     scrollLength: number;
+     scrollVelocity: number;
+diff --git a/keyboard.d.ts b/keyboard.d.ts
+index 4e5274352dd64d3683f7bd3ecce8b58679202c66..47f3da41e33376421225ac3dcc8f2ebb15476021 100644
+--- a/keyboard.d.ts
++++ b/keyboard.d.ts
+@@ -134,6 +134,7 @@ type LegendListState = {
+     listenToPosition: (key: string, callback: (value: number) => void) => () => void;
+     positionAtIndex: (index: number) => number;
+     positionByKey: (key: string) => number | undefined;
++    rowContentEnd: number;
+     scroll: number;
+     scrollLength: number;
+     scrollVelocity: number;
+diff --git a/react-native.d.ts b/react-native.d.ts
+index 4c3bc016daca018a1334bf42996254249bb66b15..5531d6de5c0cfa8db0407644f56f98872f4b10bf 100644
+--- a/react-native.d.ts
++++ b/react-native.d.ts
+@@ -618,6 +618,7 @@ type LegendListState$1 = {
+     listenToPosition: (key: string, callback: (value: number) => void) => () => void;
+     positionAtIndex: (index: number) => number;
+     positionByKey: (key: string) => number | undefined;
++    rowContentEnd: number;
+     scroll: number;
+     scrollLength: number;
+     scrollVelocity: number;
 diff --git a/react-native.js b/react-native.js
-index 785118ab1ac204e831ea6167331a6e8dbc34ed98..e1a07a1adba5f3446ada7392eb80f69e873c7d05 100644
 --- a/react-native.js
 +++ b/react-native.js
 @@ -1344,7 +1344,8 @@ function checkAtBottom(ctx, allowedEdge, allowGateCreatedInCurrentCheck) {
@@ -141,8 +188,20 @@ index 785118ab1ac204e831ea6167331a6e8dbc34ed98..e1a07a1adba5f3446ada7392eb80f69e
        elementAtIndex: (index) => {
          var _a3;
          return (_a3 = ctx.viewRefs.get(findContainerId(ctx, getId(state, index)))) == null ? void 0 : _a3.current;
+@@ -8312,6 +8351,12 @@ function createImperativeHandle(ctx, scheduleImperativeScrollCommit) {
+         const index = state.indexByKey.get(key);
+         return index === void 0 ? void 0 : state.positions[index];
+       },
++      // T3 patch: end of the laid-out rows in item space, from the same sizes positionAtIndex uses.
++      rowContentEnd: Math.max(
++        0,
++        (state.pendingTotalSize !== void 0 ? state.pendingTotalSize : state.totalSize) -
++          (state.props.data.length > 0 ? ctx.scrollAxisGap : 0)
++      ),
+       scroll: state.scroll,
+       scrollLength: state.scrollLength,
+       scrollVelocity: getScrollVelocity(state),
 diff --git a/react-native.mjs b/react-native.mjs
-index 8aae009e1fcd890150e5f216c488ef8ee1747940..b8ecf1ed9ad8d513eb1018d467b445c1513bf602 100644
 --- a/react-native.mjs
 +++ b/react-native.mjs
 @@ -1323,7 +1323,8 @@ function checkAtBottom(ctx, allowedEdge, allowGateCreatedInCurrentCheck) {
@@ -284,8 +343,33 @@ index 8aae009e1fcd890150e5f216c488ef8ee1747940..b8ecf1ed9ad8d513eb1018d467b445c1
        elementAtIndex: (index) => {
          var _a3;
          return (_a3 = ctx.viewRefs.get(findContainerId(ctx, getId(state, index)))) == null ? void 0 : _a3.current;
+@@ -8291,6 +8330,12 @@ function createImperativeHandle(ctx, scheduleImperativeScrollCommit) {
+         const index = state.indexByKey.get(key);
+         return index === void 0 ? void 0 : state.positions[index];
+       },
++      // T3 patch: end of the laid-out rows in item space, from the same sizes positionAtIndex uses.
++      rowContentEnd: Math.max(
++        0,
++        (state.pendingTotalSize !== void 0 ? state.pendingTotalSize : state.totalSize) -
++          (state.props.data.length > 0 ? ctx.scrollAxisGap : 0)
++      ),
+       scroll: state.scroll,
+       scrollLength: state.scrollLength,
+       scrollVelocity: getScrollVelocity(state),
+diff --git a/react-native.web.d.ts b/react-native.web.d.ts
+index b639519650112548ee2f1e526d0b3f474ff49e84..4689cb0772a8dd8b4f68c5497dfb16f60da1c483 100644
+--- a/react-native.web.d.ts
++++ b/react-native.web.d.ts
+@@ -645,6 +645,7 @@ type LegendListState$1 = {
+     listenToPosition: (key: string, callback: (value: number) => void) => () => void;
+     positionAtIndex: (index: number) => number;
+     positionByKey: (key: string) => number | undefined;
++    rowContentEnd: number;
+     scroll: number;
+     scrollLength: number;
+     scrollVelocity: number;
 diff --git a/react-native.web.js b/react-native.web.js
-index ca0217afce6086dcd0bb6d50492abd7a624cd2ae..43db6848f3303fe6628e2402ce6d7df6c1b06c53 100644
+index ca0217afce6086dcd0bb6d50492abd7a624cd2ae..191d21e25c79389eb53a571763b6509057608778 100644
 --- a/react-native.web.js
 +++ b/react-native.web.js
 @@ -9024,7 +9024,10 @@ function createImperativeHandle(ctx, scheduleImperativeScrollCommit) {
@@ -300,8 +384,21 @@ index ca0217afce6086dcd0bb6d50492abd7a624cd2ae..43db6848f3303fe6628e2402ce6d7df6
        elementAtIndex: (index) => {
          var _a3;
          return (_a3 = ctx.viewRefs.get(findContainerId(ctx, getId(state, index)))) == null ? void 0 : _a3.current;
+@@ -9048,6 +9051,12 @@ function createImperativeHandle(ctx, scheduleImperativeScrollCommit) {
+         const index = state.indexByKey.get(key);
+         return index === void 0 ? void 0 : state.positions[index];
+       },
++      // T3 patch: end of the laid-out rows in item space, from the same sizes positionAtIndex uses.
++      rowContentEnd: Math.max(
++        0,
++        (state.pendingTotalSize !== void 0 ? state.pendingTotalSize : state.totalSize) -
++          (state.props.data.length > 0 ? ctx.scrollAxisGap : 0)
++      ),
+       scroll: state.scroll,
+       scrollLength: state.scrollLength,
+       scrollVelocity: getScrollVelocity(state),
 diff --git a/react-native.web.mjs b/react-native.web.mjs
-index 801cd3d7ab65c0abe63f7ceedac69a524d283fe8..590710611f4ceb3b77d84883d2ac196adb3ba5c0 100644
+index 801cd3d7ab65c0abe63f7ceedac69a524d283fe8..cf19b0cdf90e160f2afa0c5c088b871046ec83a3 100644
 --- a/react-native.web.mjs
 +++ b/react-native.web.mjs
 @@ -9003,7 +9003,10 @@ function createImperativeHandle(ctx, scheduleImperativeScrollCommit) {
@@ -316,6 +413,31 @@ index 801cd3d7ab65c0abe63f7ceedac69a524d283fe8..590710611f4ceb3b77d84883d2ac196a
        elementAtIndex: (index) => {
          var _a3;
          return (_a3 = ctx.viewRefs.get(findContainerId(ctx, getId(state, index)))) == null ? void 0 : _a3.current;
+@@ -9027,6 +9030,12 @@ function createImperativeHandle(ctx, scheduleImperativeScrollCommit) {
+         const index = state.indexByKey.get(key);
+         return index === void 0 ? void 0 : state.positions[index];
+       },
++      // T3 patch: end of the laid-out rows in item space, from the same sizes positionAtIndex uses.
++      rowContentEnd: Math.max(
++        0,
++        (state.pendingTotalSize !== void 0 ? state.pendingTotalSize : state.totalSize) -
++          (state.props.data.length > 0 ? ctx.scrollAxisGap : 0)
++      ),
+       scroll: state.scroll,
+       scrollLength: state.scrollLength,
+       scrollVelocity: getScrollVelocity(state),
+diff --git a/react.d.ts b/react.d.ts
+index b639519650112548ee2f1e526d0b3f474ff49e84..4689cb0772a8dd8b4f68c5497dfb16f60da1c483 100644
+--- a/react.d.ts
++++ b/react.d.ts
+@@ -645,6 +645,7 @@ type LegendListState$1 = {
+     listenToPosition: (key: string, callback: (value: number) => void) => () => void;
+     positionAtIndex: (index: number) => number;
+     positionByKey: (key: string) => number | undefined;
++    rowContentEnd: number;
+     scroll: number;
+     scrollLength: number;
+     scrollVelocity: number;
 diff --git a/react.js b/react.js
 index ca0217afce6086dcd0bb6d50492abd7a624cd2ae..db8952e7a7d72cb91ceb555439699229fa79a2f6 100644
 --- a/react.js
@@ -850,7 +972,20 @@ index ca0217afce6086dcd0bb6d50492abd7a624cd2ae..db8952e7a7d72cb91ceb555439699229
        elementAtIndex: (index) => {
          var _a3;
          return (_a3 = ctx.viewRefs.get(findContainerId(ctx, getId(state, index)))) == null ? void 0 : _a3.current;
-@@ -9613,7 +9707,7 @@ var LegendListInner = typedForwardRef(function LegendListInner2(props, forwarded
+@@ -9048,6 +9142,12 @@ function createImperativeHandle(ctx, scheduleImperativeScrollCommit) {
+         const index = state.indexByKey.get(key);
+         return index === void 0 ? void 0 : state.positions[index];
+       },
++      // T3 patch: end of the laid-out rows in item space, from the same sizes positionAtIndex uses.
++      rowContentEnd: Math.max(
++        0,
++        (state.pendingTotalSize !== void 0 ? state.pendingTotalSize : state.totalSize) -
++          (state.props.data.length > 0 ? ctx.scrollAxisGap : 0)
++      ),
+       scroll: state.scroll,
+       scrollLength: state.scrollLength,
+       scrollVelocity: getScrollVelocity(state),
+@@ -9613,7 +9713,7 @@ var LegendListInner = typedForwardRef(function LegendListInner2(props, forwarded
          props: {},
          queuedCalculateItemsInView: 0,
          refScroller: { current: null },
@@ -1393,7 +1528,20 @@ index 801cd3d7ab65c0abe63f7ceedac69a524d283fe8..855072c7bd89accdfe76684d72268005
        elementAtIndex: (index) => {
          var _a3;
          return (_a3 = ctx.viewRefs.get(findContainerId(ctx, getId(state, index)))) == null ? void 0 : _a3.current;
-@@ -9592,7 +9686,7 @@ var LegendListInner = typedForwardRef(function LegendListInner2(props, forwarded
+@@ -9027,6 +9121,12 @@ function createImperativeHandle(ctx, scheduleImperativeScrollCommit) {
+         const index = state.indexByKey.get(key);
+         return index === void 0 ? void 0 : state.positions[index];
+       },
++      // T3 patch: end of the laid-out rows in item space, from the same sizes positionAtIndex uses.
++      rowContentEnd: Math.max(
++        0,
++        (state.pendingTotalSize !== void 0 ? state.pendingTotalSize : state.totalSize) -
++          (state.props.data.length > 0 ? ctx.scrollAxisGap : 0)
++      ),
+       scroll: state.scroll,
+       scrollLength: state.scrollLength,
+       scrollVelocity: getScrollVelocity(state),
+@@ -9592,7 +9692,7 @@ var LegendListInner = typedForwardRef(function LegendListInner2(props, forwarded
          props: {},
          queuedCalculateItemsInView: 0,
          refScroller: { current: null },
@@ -1402,6 +1550,30 @@ index 801cd3d7ab65c0abe63f7ceedac69a524d283fe8..855072c7bd89accdfe76684d72268005
          scroll: 0,
          scrollAdjustHandler: new ScrollAdjustHandler(ctx),
          scrollForNextCalculateItemsInView: void 0,
+diff --git a/reanimated.d.ts b/reanimated.d.ts
+index 2b2cde9993b19a0c2d407284274957d70f9f388c..033b8ad6ff359bc4a67382bae7b65abf2b9db3a2 100644
+--- a/reanimated.d.ts
++++ b/reanimated.d.ts
+@@ -619,6 +619,7 @@ type LegendListState = {
+     listenToPosition: (key: string, callback: (value: number) => void) => () => void;
+     positionAtIndex: (index: number) => number;
+     positionByKey: (key: string) => number | undefined;
++    rowContentEnd: number;
+     scroll: number;
+     scrollLength: number;
+     scrollVelocity: number;
+diff --git a/section-list.d.ts b/section-list.d.ts
+index bf531286d4edd26e86fbae4a7939a1396dc5792a..2f993be621211ba9cf03f0335c0f4a3f839631a3 100644
+--- a/section-list.d.ts
++++ b/section-list.d.ts
+@@ -675,6 +675,7 @@ type LegendListState = {
+     listenToPosition: (key: string, callback: (value: number) => void) => () => void;
+     positionAtIndex: (index: number) => number;
+     positionByKey: (key: string) => number | undefined;
++    rowContentEnd: number;
+     scroll: number;
+     scrollLength: number;
+     scrollVelocity: number;
 diff --git a/reanimated.js b/reanimated.js
 index 93312d62a72c3f45d7a2f6ef366ed534e8e65bd6..01bf49987fe5c9ef42120b38b747e4dbe348b69c 100644
 --- a/reanimated.js

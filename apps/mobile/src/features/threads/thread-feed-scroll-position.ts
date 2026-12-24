@@ -41,6 +41,36 @@ export interface ThreadFeedReflowAnchor {
   readonly size: number;
 }
 
+export interface ThreadFeedDisclosureGeometryState {
+  readonly anchorIndex: number;
+  readonly anchorToEnd: number;
+  readonly index: number;
+  readonly previous: number;
+  readonly isAtEnd: boolean;
+  readonly isFollowingEnd: boolean;
+  readonly positionAtIndex: (index: number) => number | undefined;
+  /** End of the laid-out rows in item space, including estimated row sizes. */
+  readonly rowContentEnd: number;
+}
+
+/**
+ * Shifts a row to its pre-toggle screen spot while the list lays out the new heights:
+ * relative to the content end at the bottom, otherwise relative to the anchor row.
+ */
+export function resolveThreadFeedDisclosureOffset(
+  input: ThreadFeedDisclosureGeometryState,
+): number {
+  const { anchorIndex, anchorToEnd, index, previous, isAtEnd, isFollowingEnd } = input;
+  const position = input.positionAtIndex(index);
+  if (position === undefined) return 0;
+  if (isFollowingEnd || isAtEnd) {
+    return previous - anchorToEnd - (position - input.rowContentEnd);
+  }
+  if (previous <= 0) return 0;
+  const anchor = input.positionAtIndex(anchorIndex);
+  return anchor === undefined ? 0 : previous - (position - anchor);
+}
+
 /** The visible row under the reading line (in item positions) and the line's place in it. */
 export function resolveThreadFeedReflowAnchor(
   rows: ReadonlyArray<{ readonly id: string }>,
