@@ -10,6 +10,7 @@ import {
   type LinkedThreadFailure,
   type LinkedThreadTarget,
 } from "@aoki/client-runtime/linked-thread";
+import { derivePendingThreadRequests } from "@aoki/client-runtime/state/thread-requests";
 import {
   toolCallLines,
   turnItemDetailRevision,
@@ -38,6 +39,10 @@ import {
   buildThreadFeed,
   createThreadFeedCache,
   formatItemFullDetail,
+  isFeedbackRequestActivityGroup,
+  isHandoffRequestActivityGroup,
+  isLinkRequestActivityGroup,
+  isSecretRequestActivityGroup,
   type ThreadFeedActivity,
   type ThreadFeedEntry,
 } from "@aoki/client-runtime/work-log/thread-feed";
@@ -155,6 +160,53 @@ function ActivityRow(props: {
   );
 }
 
+type LinkedRequestKind = "approval" | "question" | "secret" | "feedback" | "link" | "handoff";
+
+type LinkedRequestNoticeInput = {
+  readonly key: string;
+  readonly kind: LinkedRequestKind;
+  readonly title?: string;
+  readonly detail?: string;
+};
+
+function LinkedRequestNotice({ kind, title, detail }: Omit<LinkedRequestNoticeInput, "key">) {
+  const gt = useGT();
+  const heading = {
+    approval: gt`Approval needed`,
+    question: gt`Input requested`,
+    secret: gt`Secret requested`,
+    feedback: gt`Feedback requested`,
+    link: gt`Machine link requested`,
+    handoff: gt`Thread move requested`,
+  }[kind];
+  const body = {
+    approval: gt`This linked thread is waiting for an approval decision. Connect to interact to approve or decline.`,
+    question: gt`This linked thread is waiting for an answer. Connect to interact to respond.`,
+    secret: gt`This linked thread is waiting for a secret or login detail. Connect to interact to provide it.`,
+    feedback: gt`A feedback report is waiting for review. Connect to interact to open it.`,
+    link: gt`Another machine or environment link is waiting. Connect to interact to review it.`,
+    handoff: gt`A move to another machine is waiting. Connect to interact to review it.`,
+  }[kind];
+  return (
+    <View className="mx-1 my-2 gap-1 rounded-2xl border border-border bg-card-alt p-4">
+      <Text className="font-aoki-bold text-sm text-foreground">{heading}</Text>
+      {title ? (
+        <Text className="font-sans text-xs leading-5 text-foreground-secondary">{title}</Text>
+      ) : null}
+      {detail ? (
+        <Text
+          selectable
+          numberOfLines={10}
+          className="font-sans text-xs leading-5 text-foreground-secondary"
+        >
+          {detail}
+        </Text>
+      ) : null}
+      <Text className="font-sans text-xs leading-5 text-foreground-muted">{body}</Text>
+    </View>
+  );
+}
+
 /**
  * One entry of the thread's feed, as the thread screen's own feed model has it. Only reading
  * rows are drawn: what needs the thread's environment (files, visuals, apps) is left out.
@@ -167,6 +219,10 @@ function LinkedThreadEntry(props: {
   const styles = useMarkdownPreviewStyles();
   const m = useMessages();
   if (entry.type === "activity-group") {
+    if (isSecretRequestActivityGroup(entry)) return <LinkedRequestNotice kind="secret" />;
+    if (isFeedbackRequestActivityGroup(entry)) return <LinkedRequestNotice kind="feedback" />;
+    if (isLinkRequestActivityGroup(entry)) return <LinkedRequestNotice kind="link" />;
+    if (isHandoffRequestActivityGroup(entry)) return <LinkedRequestNotice kind="handoff" />;
     return (
       <View className="gap-1.5">
         {entry.activities.map((activity) => (
@@ -306,6 +362,33 @@ export function LinkedThreadView(props: {
           resolve: m,
           locale,
         });
+  const pendingThreadRequests =
+    projection === null
+      ? null
+      : derivePendingThreadRequests({
+          runtimeRequests: projection.runtimeRequests,
+          turnItems: projection.turnItems,
+        });
+  const pendingNotices: LinkedRequestNoticeInput[] =
+    pendingThreadRequests === null
+      ? []
+      : [
+          ...pendingThreadRequests.approvals.map((approval): LinkedRequestNoticeInput => ({
+            key: approval.requestId,
+            kind: "approval",
+            ...(approval.appName === undefined ? {} : { title: approval.appName }),
+            detail: [approval.detail, approval.reason].filter(Boolean).join("\n\n") || undefined,
+          })),
+          ...pendingThreadRequests.userInputs.map((input): LinkedRequestNoticeInput => ({
+            key: input.requestId,
+            kind: "question",
+            detail:
+              input.questions
+                .map((question) => question.question)
+                .filter(Boolean)
+                .join("\n") || undefined,
+          })),
+        ];
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   // Follows new items only while the reader is already at the end.
   const atEnd = useRef(true);
@@ -609,6 +692,13 @@ export function LinkedThreadView(props: {
           className="gap-2 px-3 pt-1.5"
           style={{ paddingBottom: Math.max(insets.bottom, 10) + 6 }}
         >
+          {pendingNotices.length > 0 ? (
+            <View className="gap-2 pb-1">
+              {pendingNotices.map(({ key, ...notice }) => (
+                <LinkedRequestNotice key={key} {...notice} />
+              ))}
+            </View>
+          ) : null}
           <LinkedThreadComposer
             label={label}
             via={via}
