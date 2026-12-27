@@ -77,10 +77,10 @@ describe("rightPanelStore", () => {
       shown += 1;
     });
 
-    store.openThread(refA, ThreadId.make("subagent"));
+    store.openThread(refA, scopeThreadRef(refA.environmentId, ThreadId.make("subagent")));
     expect(shown).toBe(1);
     // Asking for the tab that is already active still has to show it.
-    store.openThread(refA, ThreadId.make("subagent"));
+    store.openThread(refA, scopeThreadRef(refA.environmentId, ThreadId.make("subagent")));
     expect(shown).toBe(2);
     startPanelOpen()(() => store.openFile(refA, "src/late.ts"));
     expect(shown).toBe(3);
@@ -464,7 +464,7 @@ describe("rightPanelStore", () => {
     store.open(refA, "subagents");
     store.setThreadPanelOpen(refA, "popover", true);
     expect(popoverOpen()).toBe(true);
-    store.openThread(refA, ThreadId.make("child-1"));
+    store.openThread(refA, scopeThreadRef(refA.environmentId, ThreadId.make("child-1")));
     expect(popoverOpen()).toBe(false);
     expect(selectActiveRightPanelSurface(useRightPanelStore.getState().byThreadKey, refA)?.id).toBe(
       "thread:child-1",
@@ -517,10 +517,10 @@ describe("rightPanelStore", () => {
   it("opens a side chat or subagent once per thread, and never the panel's own thread", () => {
     const store = useRightPanelStore.getState();
     const child = ThreadId.make("child");
-    store.openThread(refA, child);
+    store.openThread(refA, scopeThreadRef(refA.environmentId, child));
     store.open(refA, "diff");
-    store.openThread(refA, child);
-    store.openThread(refA, refA.threadId);
+    store.openThread(refA, scopeThreadRef(refA.environmentId, child));
+    store.openThread(refA, refA);
     const panel = selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, refA);
     expect(panel.surfaces.map((surface) => surface.id)).toEqual(["thread:child", "diff"]);
     expect(panel.activeSurfaceId).toBe("thread:child");
@@ -529,7 +529,7 @@ describe("rightPanelStore", () => {
   // regression: #56014 a starting subagent switched an active side chat to the Subagents tab
   it("keeps an active side chat in front when subagents are offered proactively", () => {
     const store = useRightPanelStore.getState();
-    store.openThread(refA, ThreadId.make("side"));
+    store.openThread(refA, scopeThreadRef(refA.environmentId, ThreadId.make("side")));
     const revisionAtTurnStart = store.getUserActionRevision(refA);
     store.openProactive(refA, { kind: "subagents", key: "c1" }, revisionAtTurnStart);
     expect(selectActiveRightPanelSurface(useRightPanelStore.getState().byThreadKey, refA)?.id).toBe(
@@ -539,7 +539,7 @@ describe("rightPanelStore", () => {
 
   it("adds the subagents tab behind an active side chat, and in front of one that shows no composer", () => {
     const store = useRightPanelStore.getState();
-    store.openThread(refA, ThreadId.make("side"));
+    store.openThread(refA, scopeThreadRef(refA.environmentId, ThreadId.make("side")));
     const revision = store.getUserActionRevision(refA);
     expect(store.openProactive(refA, { kind: "subagents", key: "c1" }, revision)).toBe(true);
     const behind = selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, refA);

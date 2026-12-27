@@ -19,7 +19,7 @@ import {
   useRightPanelStore,
 } from "../rightPanelStore";
 import { connectPairing, reachesEnvironment } from "../connection/onboarding";
-import { openLinkedThreadRead } from "../lib/sideChatPane";
+import { openLinkedThreadRead, openSideThread } from "../lib/sideChatPane";
 import type { LinkedThreadSurface } from "../linkedThreadSurface";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { executeAtomQuery } from "@aoki/client-runtime/state/runtime";
@@ -52,9 +52,10 @@ export function useLinkedThreadOpen(
 }
 
 /**
- * How a click opens a thread `panelRef` says is on a linked environment: in place when this client
- * is connected there, else read-only through `panelRef`'s environment, in its right panel or on
- * the main screen as the click asks.
+ * How a click opens a thread `panelRef` says is on a linked environment, in `panelRef`'s right
+ * panel or on the main screen as the click asks: the thread itself when this client is connected
+ * there, else read-only through `panelRef`'s environment. A saved environment whose link is gone
+ * opens the thread itself.
  */
 export function useLinkedThreadOpener(
   panelRef: ScopedThreadRef,
@@ -93,9 +94,15 @@ export function useLinkedThreadOpener(
         });
         return;
       }
-      void navigate({
-        to: "/$environmentId/$threadId",
-        params: buildThreadRouteParams(scopeThreadRef(thread.environmentId, thread.threadId)),
+      openSideThread({
+        threadRef: scopeThreadRef(thread.environmentId, thread.threadId),
+        panelRef,
+        intent,
+        navigate: (ref) =>
+          void navigate({
+            to: "/$environmentId/$threadId",
+            params: buildThreadRouteParams(ref),
+          }),
       });
     },
   };
@@ -316,16 +323,20 @@ export function useConnectLinkedEnvironment(
     if (outcome.type === "connected") {
       setState({ phase: "idle" });
       if (tabClosed) return outcome;
-      const shouldNavigate = stayed();
-      // The thread opens where every thread on a connected environment does, so its tab is done.
-      if (panelRef !== null) useRightPanelStore.getState().closeSurface(panelRef, surface.id);
-      if (!shouldNavigate) return outcome;
-      void navigate({
-        to: "/$environmentId/$threadId",
-        params: buildThreadRouteParams(scopeThreadRef(surface.environmentId, surface.threadId)),
-        // The read-only page has nothing left to go back to.
-        replace: panelRef === null,
-      });
+      const showThread = stayed();
+      const threadRef = scopeThreadRef(surface.environmentId, surface.threadId);
+      if (panelRef !== null) {
+        // The thread's own tab takes the read-only one's place.
+        useRightPanelStore.getState().closeSurface(panelRef, surface.id);
+        if (showThread) useRightPanelStore.getState().openThread(panelRef, threadRef);
+      } else if (showThread) {
+        void navigate({
+          to: "/$environmentId/$threadId",
+          params: buildThreadRouteParams(threadRef),
+          // The read-only page has nothing left to go back to.
+          replace: true,
+        });
+      }
       return outcome;
     }
     const prefill = {

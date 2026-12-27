@@ -159,15 +159,13 @@ function formatCompactPreview(raw: string | null | undefined): string | null {
   return subagentCardDetail(cleaned.length > 0 ? cleaned : raw);
 }
 
-function focusOpenedPanelThread(parentRef: ScopedThreadRef, childThreadId: ThreadId) {
-  const kind = sideThreadKindOf(
-    readThreadShell(scopeThreadRef(parentRef.environmentId, childThreadId))?.source ?? null,
-  );
+function focusOpenedPanelThread(childRef: ScopedThreadRef) {
+  const kind = sideThreadKindOf(readThreadShell(childRef)?.source ?? null);
   requestWorkspaceFocus(
     kind !== null && sideThreadComposer(kind) === "composer"
       ? {
           area: "panel",
-          selector: `[data-side-chat-pane="${CSS.escape(childThreadId)}"] [data-workspace-area="composer"] [contenteditable="true"]`,
+          selector: `[data-side-chat-pane="${CSS.escape(childRef.threadId)}"] [data-workspace-area="composer"] [contenteditable="true"]`,
         }
       : { area: "panel" },
   );
@@ -437,7 +435,7 @@ function RemoteSubagentRow(props: {
           ) : null
         }
         updatedAt={!row.active && row.updatedAt ? DateTime.formatIso(row.updatedAt) : null}
-        triggerProps={opener ? trigger(opener.open, { panel: opener.mode === "linked" }) : null}
+        triggerProps={opener ? trigger(opener.open) : null}
         tooltip={
           <TooltipPopup side="left">
             <span className="block font-medium">{title}</span>
@@ -905,9 +903,7 @@ function SentThreadRow(props: {
           </span>
         }
         updatedAt={!reference.active ? reference.updatedAt : null}
-        triggerProps={trigger((intent) => props.onOpen(reference, intent), {
-          panel: !reference.remote,
-        })}
+        triggerProps={trigger((intent) => props.onOpen(reference, intent))}
       />
     </li>
   );
@@ -1075,8 +1071,9 @@ export function ThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
           canOperate,
           canOperateWorkflow,
           openSideThread: (targetThreadId, intent) => {
+            const targetRef = scopeThreadRef(environmentId, targetThreadId);
             const target = openSideThread({
-              threadRef: scopeThreadRef(environmentId, targetThreadId),
+              threadRef: targetRef,
               panelRef: threadRef,
               intent,
               navigate: (ref) =>
@@ -1085,7 +1082,7 @@ export function ThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
                   params: buildThreadRouteParams(ref),
                 }),
             });
-            if (target === "panel") focusOpenedPanelThread(threadRef, targetThreadId);
+            if (target === "panel") focusOpenedPanelThread(targetRef);
           },
           openInMain,
           stopTarget: (stopKey, target) => void stopTarget(stopKey, target),
@@ -1140,8 +1137,7 @@ export function ThreadSubagentsPanel({ threadRef }: { readonly threadRef: Scoped
                                 params: buildThreadRouteParams(ref),
                               }),
                           });
-                          if (opened === "panel")
-                            focusOpenedPanelThread(threadRef, target.threadId);
+                          if (opened === "panel") focusOpenedPanelThread(targetRef);
                         }}
                       />
                     ))}

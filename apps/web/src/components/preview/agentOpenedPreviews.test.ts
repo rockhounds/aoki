@@ -237,7 +237,7 @@ describe("revealServerTabs", () => {
     const sideChatRef = scopeThreadRef(ref.environmentId, ThreadId.make("side-chat-1"));
     const stopHosting = hostRightPanel(sideChatRef, ref);
     try {
-      useRightPanelStore.getState().openThread(ref, sideChatRef.threadId);
+      useRightPanelStore.getState().openThread(ref, sideChatRef);
       revealServerTabs(sideChatRef, [{ ...tab("tab_side", true), threadId: "side-chat-1" }], {
         autoShowFloatingPreview: true,
       });

@@ -30,10 +30,7 @@ import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextFragment,
 } from "@aoki/shared/composerContextClipboard";
-import {
-  HTML_RENDER_SELECTION_SCRIPT,
-  injectHtmlRenderBootstrap,
-} from "@aoki/shared/htmlRender";
+import { HTML_RENDER_SELECTION_SCRIPT, injectHtmlRenderBootstrap } from "@aoki/shared/htmlRender";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@aoki/shared/keybindings";
 import { serializeAssistantCitation } from "@aoki/shared/assistantCitations";
 import { formatComposerContextReference } from "@aoki/shared/composerContextReferences";
@@ -1617,7 +1614,11 @@ it("/fork in an embedded side chat forks from its last completed response", asyn
   using _environment = installFakeEnvironment([parent, sideChat], { acceptCommands: true });
   await using _app = await openApp(`/${ENVIRONMENT_ID}/${parent.id}`);
   await expect.element(page.getByText(`Answer 0 for ${parent.id}.`)).toBeVisible();
-  act(() => useRightPanelStore.getState().openThread(parentRef, sideChat.id));
+  act(() =>
+    useRightPanelStore
+      .getState()
+      .openThread(parentRef, scopeThreadRef(parentRef.environmentId, sideChat.id)),
+  );
   await expect.element(page.getByText(`Answer 0 for ${sideChat.id}.`)).toBeVisible();
 
   const sideEditor = page.getByTestId("side-thread-pane").getByTestId("composer-editor");
@@ -2171,7 +2172,7 @@ it("keeps an unused side chat with an unsent draft when closing its tab", async 
   using _environment = installFakeEnvironment([parent, sideChat], { acceptCommands: true });
   await using _app = await openApp(`/${ENVIRONMENT_ID}/${parent.id}`);
   await expect.element(page.getByText(`Answer 0 for ${parent.id}.`)).toBeVisible();
-  act(() => useRightPanelStore.getState().openThread(parentRef, sideChat.id));
+  act(() => useRightPanelStore.getState().openThread(parentRef, sideChatRef));
   const pane = page.getByTestId("side-thread-pane");
   await userEvent.click(pane.getByTestId("composer-editor"));
   await insertText("unfinished notes");
@@ -2265,7 +2266,11 @@ it("attaches a desktop SnapShot to the chat in use, beside or over the main one"
       .getComposerDraft(threadRef)
       ?.images.map(({ name }) => name) ?? [];
 
-  act(() => useRightPanelStore.getState().openThread(parentRef, sideChat.id));
+  act(() =>
+    useRightPanelStore
+      .getState()
+      .openThread(parentRef, scopeThreadRef(parentRef.environmentId, sideChat.id)),
+  );
   const sideEditor = page.getByTestId("side-thread-pane").getByTestId("composer-editor");
   const mainEditor = page.getByTestId("composer-editor").first();
 
@@ -2279,7 +2284,11 @@ it("attaches a desktop SnapShot to the chat in use, beside or over the main one"
   read.resolve();
   await vi.waitFor(() => expect(acknowledgeSnapShot).toHaveBeenCalledOnce());
   expect(dispatchedCommands().map((command) => command.type)).not.toContain("thread.delete");
-  act(() => useRightPanelStore.getState().openThread(parentRef, sideChat.id));
+  act(() =>
+    useRightPanelStore
+      .getState()
+      .openThread(parentRef, scopeThreadRef(parentRef.environmentId, sideChat.id)),
+  );
 
   await userEvent.click(sideEditor);
   await takeSnapShot("side.png", "12345678-1234-1234-1234-123456789ad1");

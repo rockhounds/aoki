@@ -1,5 +1,4 @@
 import { RegistryContext } from "@effect/atom-react";
-import { scopeThreadRef } from "@aoki/client-runtime/environment";
 import { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import type { IssueTrackerKind } from "@aoki/contracts/issue";
@@ -25,6 +24,7 @@ import {
   ISSUES_PANEL_REF,
   PULL_REQUESTS_PANEL_REF,
   selectActiveRightPanelSurface,
+  threadSurfaceRef,
   useRightPanelStore,
 } from "../rightPanelStore";
 import { appAtomRegistry } from "../rpc/atomRegistry";
@@ -116,7 +116,7 @@ function readActiveCopyReferenceTarget(
     activeSurface?.kind === "thread" && panelEnvironmentId !== null
       ? (registry.get(
           environmentThreadShells.threadShellAtom(
-            scopeThreadRef(panelEnvironmentId, activeSurface.threadId),
+            threadSurfaceRef(panelEnvironmentId, activeSurface),
           ),
         )?.title ?? null)
       : null;
@@ -207,7 +207,7 @@ export function useActiveCopyReferenceTarget(
       : (fallbackEnvironmentId ?? null);
   const sideThreadRef =
     activeSurface?.kind === "thread" && panelEnvironmentId !== null
-      ? scopeThreadRef(panelEnvironmentId, activeSurface.threadId)
+      ? threadSurfaceRef(panelEnvironmentId, activeSurface)
       : null;
   const sideThreadShell = useQuietThreadShell(sideThreadRef);
 

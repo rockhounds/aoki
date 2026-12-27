@@ -195,7 +195,9 @@ export function revealSideChatCitation(
   }
   const parentRef = scopeThreadRef(citation.environmentId, parentThreadId);
   if (isThreadPoppedOut(parentRef)) return;
-  useRightPanelStore.getState().openThread(parentRef, citation.threadId);
+  useRightPanelStore
+    .getState()
+    .openThread(parentRef, scopeThreadRef(citation.environmentId, citation.threadId));
   if (routeThreadRef.threadId === parentThreadId) return;
   return router.navigate({
     to: "/$environmentId/$threadId",

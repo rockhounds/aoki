@@ -2,8 +2,12 @@ import { scopeThreadRef } from "@aoki/client-runtime/environment";
 import { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import { expect, it } from "vite-plus/test";
 
-import { selectActiveRightPanelSurface, useRightPanelStore } from "../rightPanelStore";
-import { selectThreadRightPanelState } from "../rightPanelStore";
+import {
+  selectActiveRightPanelSurface,
+  selectThreadRightPanelState,
+  threadSurfaceRef,
+  useRightPanelStore,
+} from "../rightPanelStore";
 import { openSideThread, resolveThreadOpenRoute } from "./sideChatPane";
 
 const environmentId = EnvironmentId.make("environment:test");
@@ -47,11 +51,25 @@ it("opens a side thread beside the thread the click was in, or in its place", ()
   expect(open({ threadRef: sideChatRef, panelRef: mainRef, intent: "alternate" })).toBe("main");
   expect(navigated).toEqual([sideChatRef]);
 
-  // No panel shows a thread beside itself, of another environment, or where there is none.
-  const elsewhere = scopeThreadRef(EnvironmentId.make("environment:other"), sideChatRef.threadId);
+  // No panel shows a thread beside itself, or where there is none.
   expect(open({ threadRef: mainRef, panelRef: mainRef, intent: "panel" })).toBe("main");
-  expect(open({ threadRef: elsewhere, panelRef: mainRef, intent: "panel" })).toBe("main");
   expect(open({ threadRef: sideChatRef, panelRef: null, intent: "panel" })).toBe("main");
-  expect(navigated).toEqual([sideChatRef, mainRef, elsewhere, sideChatRef]);
+  expect(navigated).toEqual([sideChatRef, mainRef, sideChatRef]);
   expect(surfaces()).toHaveLength(1);
+
+  // The same thread ids on another environment are other threads, with tabs of their own.
+  const elsewhere = EnvironmentId.make("environment:other");
+  for (const { threadId } of [sideChatRef, mainRef]) {
+    const threadRef = scopeThreadRef(elsewhere, threadId);
+    expect(open({ threadRef, panelRef: mainRef, intent: "primary" })).toBe("panel");
+  }
+  expect(
+    surfaces().map(
+      (surface) => surface.kind === "thread" && threadSurfaceRef(mainRef.environmentId, surface),
+    ),
+  ).toEqual([
+    sideChatRef,
+    scopeThreadRef(elsewhere, sideChatRef.threadId),
+    scopeThreadRef(elsewhere, mainRef.threadId),
+  ]);
 });

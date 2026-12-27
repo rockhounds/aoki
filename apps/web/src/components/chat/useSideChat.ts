@@ -125,7 +125,11 @@ export function useSideChat(input: {
         return false;
       }
       unconfirmedForks.clear(threadRef, commandId, turnKey);
-      openPanel(() => useRightPanelStore.getState().openThread(threadRef, targetThreadId));
+      openPanel(() =>
+        useRightPanelStore
+          .getState()
+          .openThread(threadRef, scopeThreadRef(threadRef.environmentId, targetThreadId)),
+      );
       return true;
     }
     // Stored before sending so a reload while the fork is in flight still resends it.
@@ -214,7 +218,11 @@ export function useSideChat(input: {
       if (modelSelection !== undefined) drafts.setModelSelection(targetRef, modelSelection);
       if (draft !== undefined) drafts.setPrompt(targetRef, draft);
     }
-    openPanel(() => useRightPanelStore.getState().openThread(threadRef, targetThreadId));
+    openPanel(() =>
+      useRightPanelStore
+        .getState()
+        .openThread(threadRef, scopeThreadRef(threadRef.environmentId, targetThreadId)),
+    );
     return true;
   };
   const begin = async (content: SideChatStart) => {

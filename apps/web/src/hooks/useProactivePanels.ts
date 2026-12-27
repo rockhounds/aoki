@@ -1,13 +1,14 @@
 import type { RunId } from "@aoki/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import type { ThreadLinkedPullRequest } from "@aoki/contracts/threadPullRequest";
-import { scopedThreadKey, scopeThreadRef } from "@aoki/client-runtime/environment";
+import { scopedThreadKey } from "@aoki/client-runtime/environment";
 import { sideThreadComposer, sideThreadKindOf } from "@aoki/client-runtime/side-thread";
 import { useEffect, useRef } from "react";
 import { useDiffPanelStore } from "../diffPanelStore";
 import {
   selectActiveRightPanelSurface,
   pullRequestSurface,
+  threadSurfaceRef,
   useRightPanelStore,
   withPullRequestUrlHost,
 } from "../rightPanelStore";
@@ -175,7 +176,7 @@ export function useProactivePanels(input: {
       });
       const activeChildRef =
         openSurface?.kind === "thread"
-          ? scopeThreadRef(threadRef.environmentId, openSurface.threadId)
+          ? threadSurfaceRef(threadRef.environmentId, openSurface)
           : null;
       const activeThreadKind =
         activeChildRef === null

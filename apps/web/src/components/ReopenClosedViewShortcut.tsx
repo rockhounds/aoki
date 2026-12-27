@@ -203,6 +203,8 @@ export function ReopenClosedViewShortcut() {
         sideChatExists:
           entry.kind !== "panel-tab" ||
           entry.surface.kind !== "thread" ||
+          // Another environment's threads are not this one's to vouch for.
+          entry.surface.environmentId !== undefined ||
           readThreadShell(scopeThreadRef(ref.environmentId, entry.surface.threadId)) !== null ||
           // The shell leaves idle subagents out, so one it does not list may still exist.
           appAtomRegistry.get(serverEnvironment.configValueAtom(ref.environmentId))

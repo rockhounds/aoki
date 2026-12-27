@@ -1,4 +1,4 @@
-import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@aoki/client-runtime/environment";
 import {
   resolveSideThreadOpenTarget,
   type SideThreadOpenIntent,
@@ -25,7 +25,8 @@ export function isInSideChatPane(target: EventTarget | null): boolean {
 /**
  * Opens an embedded side thread's tool diffs in its parent's diff panel and runs its shell commands
  * in the parent's terminal drawer, since the embedded view hides its own. Other panel actions reach
- * the parent through `hostRightPanel`; diff selection and the drawer are not panel state.
+ * the parent through `hostRightPanel`; diff selection and the drawer are not panel state. A thread
+ * of another environment runs no commands there and opens its diffs in its own main view.
  */
 export interface SideChatParentPanel {
   /** The thread whose panel shows the embedded one. */
@@ -55,14 +56,13 @@ export function resolveThreadOpenRoute(
     return threadRef;
   }
   // The caller goes to the parent itself.
-  openPanelInPlace(() => useRightPanelStore.getState().openThread(parentRef, threadRef.threadId));
+  openPanelInPlace(() => useRightPanelStore.getState().openThread(parentRef, threadRef));
   return parentRef;
 }
 
 /**
- * Whether `panelRef`'s right panel can show `threadRef` as a tab: a thread of the same environment
- * that is not the one the panel belongs to. A thread pop-out shows one conversation, so its panel
- * takes none.
+ * Whether `panelRef`'s right panel can show `threadRef` as a tab: any thread but the one the panel
+ * belongs to. A thread pop-out shows one conversation, so its panel takes none.
  */
 function canOpenThreadInPanel(
   threadRef: ScopedThreadRef,
@@ -70,11 +70,7 @@ function canOpenThreadInPanel(
 ): panelRef is ScopedThreadRef {
   if (panelRef === null) return false;
   const host = rightPanelHostRef(panelRef);
-  return (
-    host.environmentId === threadRef.environmentId &&
-    host.threadId !== threadRef.threadId &&
-    !isThreadPoppedOut(host)
-  );
+  return scopedThreadKey(host) !== scopedThreadKey(threadRef) && !isThreadPoppedOut(host);
 }
 
 /**
@@ -94,7 +90,7 @@ export function openSideThread(input: {
     panelAvailable: canOpenThreadInPanel(threadRef, panelRef),
   });
   if (target === "panel" && panelRef !== null) {
-    useRightPanelStore.getState().openThread(panelRef, threadRef.threadId);
+    useRightPanelStore.getState().openThread(panelRef, threadRef);
   } else {
     input.navigate(threadRef);
   }

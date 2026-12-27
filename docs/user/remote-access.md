@@ -73,6 +73,8 @@ The link and thread permissions both limit access. Below Full access, agents can
 
 Open a remote thread link to follow it read-only. Choose **Connect to interact** for files or actions.
 
+On web and desktop, a machine this client is connected to needs none of that: its threads open in the right panel like any other subagent, composer included. Files and diffs you open from there show in the thread's own main view, because they are on the other machine.
+
 ### Continue a thread on another machine
 
 Update both machines. Finish or stop subagents. On an idle thread choose **Continue on another machine** from the menu (long-press on mobile), select the destination and confirm. Choose **Add project and move** to clone a missing project.

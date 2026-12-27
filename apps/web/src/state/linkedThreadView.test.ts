@@ -53,51 +53,48 @@ describe("useConnectLinkedEnvironment", () => {
     {
       choice: "switches tabs",
       act: () => useRightPanelStore.getState().activateSurface(ref, "diff"),
-      navigations: 0,
+      active: "diff",
       isOpen: true,
     },
     {
       choice: "hides the panel",
       act: () => useRightPanelStore.getState().close(ref),
-      navigations: 0,
+      active: "diff",
       isOpen: false,
     },
-    { choice: "keeps the linked tab selected", navigations: 1, isOpen: true },
-  ])(
-    "respects the panel when the user $choice during pairing",
-    async ({ act, navigations, isOpen }) => {
-      const surface = linkedThreadSurface({
-        viaEnvironmentId: ref.environmentId,
-        environmentId: EnvironmentId.make("env-2"),
-        threadId: ThreadId.make("remote"),
-        label: "Remote",
-        title: null,
-      });
-      useRightPanelStore.setState({ byThreadKey: {}, threadPanelVisibilityByThreadKey: {} });
-      const store = useRightPanelStore.getState();
-      store.open(ref, "diff");
-      store.openLinkedThread(ref, surface);
-      const requested = Promise.withResolvers<void>();
-      const response = Promise.withResolvers<{ _tag: "Success" }>();
-      pairing.navigate.mockClear();
-      pairing.finish.mockImplementationOnce(() => {
-        requested.resolve();
-        return response.promise;
-      });
+    { choice: "keeps the linked tab selected", active: "thread:env-2:remote", isOpen: true },
+  ])("respects the panel when the user $choice during pairing", async ({ act, active, isOpen }) => {
+    const surface = linkedThreadSurface({
+      viaEnvironmentId: ref.environmentId,
+      environmentId: EnvironmentId.make("env-2"),
+      threadId: ThreadId.make("remote"),
+      label: "Remote",
+      title: null,
+    });
+    useRightPanelStore.setState({ byThreadKey: {}, threadPanelVisibilityByThreadKey: {} });
+    const store = useRightPanelStore.getState();
+    store.open(ref, "diff");
+    store.openLinkedThread(ref, surface);
+    const requested = Promise.withResolvers<void>();
+    const response = Promise.withResolvers<{ _tag: "Success" }>();
+    pairing.navigate.mockClear();
+    pairing.finish.mockImplementationOnce(() => {
+      requested.resolve();
+      return response.promise;
+    });
 
-      const result = useConnectLinkedEnvironment(ref, surface).connect();
-      await requested.promise;
-      act?.();
-      response.resolve({ _tag: "Success" });
+    const result = useConnectLinkedEnvironment(ref, surface).connect();
+    await requested.promise;
+    act?.();
+    response.resolve({ _tag: "Success" });
 
-      expect(await result).toEqual({ type: "connected" });
-      expect(pairing.navigate).toHaveBeenCalledTimes(navigations);
-      expect(
-        selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, ref),
-      ).toMatchObject({
-        activeSurfaceId: "diff",
-        isOpen,
-      });
-    },
-  );
+    expect(await result).toEqual({ type: "connected" });
+    expect(pairing.navigate).not.toHaveBeenCalled();
+    expect(
+      selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, ref),
+    ).toMatchObject({
+      activeSurfaceId: active,
+      isOpen,
+    });
+  });
 });

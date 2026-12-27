@@ -6,6 +6,7 @@ import { openPreviewSession } from "./components/preview/openPreviewSession";
 import {
   openPanelInPlace,
   rightPanelHostRef,
+  threadSurfaceRef,
   type RightPanelSurface,
   selectThreadRightPanelState,
   type ThreadRightPanelState,
@@ -169,7 +170,7 @@ function reopenPanelTab(
       panels.openIssue(ref, surface);
       break;
     case "thread":
-      panels.openThread(ref, surface.threadId);
+      panels.openThread(ref, threadSurfaceRef(ref.environmentId, surface));
       break;
     case "linked-thread":
       panels.openLinkedThread(ref, surface);

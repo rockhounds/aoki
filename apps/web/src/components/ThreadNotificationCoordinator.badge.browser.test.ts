@@ -811,7 +811,9 @@ it.each(["macOS notification", "toast"])(
       environmentId: EnvironmentId.make("one"),
       threadId: ThreadId.make("parent"),
     };
-    useRightPanelStore.getState().openThread(parentRef, ThreadId.make("side-chat"));
+    useRightPanelStore
+      .getState()
+      .openThread(parentRef, { ...parentRef, threadId: ThreadId.make("side-chat") });
     await using cleanup = new AsyncDisposableStack();
     cleanup.defer(() => useRightPanelStore.getState().removeThread(parentRef));
     state.inApp = true;

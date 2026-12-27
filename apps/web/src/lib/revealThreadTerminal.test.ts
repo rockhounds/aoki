@@ -92,7 +92,7 @@ it("closes a sheet panel that covers the drawer terminal it reveals", () => {
 
 it("leaves alone a panel that the thread's own window does not draw", () => {
   const panels = useRightPanelStore.getState();
-  panels.openThread(threadRef, ThreadId.make("side-chat"));
+  panels.openThread(threadRef, scopeThreadRef(threadRef.environmentId, ThreadId.make("side-chat")));
   panels.setMaximized(threadRef, true);
   const stored = panelState();
   const popout = { key: scopedThreadKey(threadRef), threadRef, window: {} } as ThreadPopout;

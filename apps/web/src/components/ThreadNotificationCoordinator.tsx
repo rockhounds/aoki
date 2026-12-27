@@ -34,7 +34,11 @@ import {
 } from "../hooks/useSettings";
 import { resolveThreadOpenRoute } from "../lib/sideChatPane";
 import { isWindowsPlatform, randomUUID } from "../lib/utils";
-import { selectActiveRightPanelSurface, useRightPanelStore } from "../rightPanelStore";
+import {
+  selectActiveRightPanelSurface,
+  threadSurfaceRef,
+  useRightPanelStore,
+} from "../rightPanelStore";
 import { environmentSummaries, environmentUnreachableAtom } from "../state/presentation";
 import { environmentShell } from "../state/shell";
 import { environmentThreadShells } from "../state/threads";
@@ -160,20 +164,22 @@ export function startThreadNotifications(
       threadId?: ThreadId;
     };
   /** The thread in the open tab of the route thread's panel. */
-  const activePanelThreadId = (byThreadKey = useRightPanelStore.getState().byThreadKey) => {
+  const activePanelThreadKey = (byThreadKey = useRightPanelStore.getState().byThreadKey) => {
     const { environmentId, threadId } = activeThread();
     if (environmentId === undefined || threadId === undefined) return null;
     const activeRef = { environmentId, threadId };
     if (isThreadPoppedOut(activeRef)) return null;
     const surface = selectActiveRightPanelSurface(byThreadKey, activeRef);
-    return surface?.kind === "thread" ? surface.threadId : null;
+    return surface?.kind === "thread" ? threadKey(threadSurfaceRef(environmentId, surface)) : null;
   };
   /** Whether the main window shows the thread: on its own route, or a side chat as the open panel tab. */
   const isOnScreen = (environmentId: EnvironmentId, thread: EnvironmentThreadShell) => {
     const active = activeThread();
-    if (active.environmentId !== environmentId || active.threadId === undefined) return false;
-    if (active.threadId === thread.id) return true;
-    return thread.lineage.sideChat === true && activePanelThreadId() === thread.id;
+    if (active.environmentId === environmentId && active.threadId === thread.id) return true;
+    return (
+      thread.lineage.sideChat === true &&
+      activePanelThreadKey() === threadKey({ environmentId, threadId: thread.id })
+    );
   };
   const visitedAtMs = (thread: EnvironmentThreadShell) =>
     thread.lastVisitedAt ? Date.parse(thread.lastVisitedAt) : Number.NEGATIVE_INFINITY;
@@ -258,9 +264,9 @@ export function startThreadNotifications(
     }
   };
   const closePanelThreadNotifications = () => {
-    const { environmentId } = activeThread();
-    const threadId = activePanelThreadId();
-    if (environmentId === undefined || threadId === null) return;
+    const key = activePanelThreadKey();
+    if (key === null) return;
+    const { environmentId, threadId } = parseThreadKey(key);
     closeThreadNotifications(environmentId, threadId);
   };
   const closeOpenedThreadNotifications = () => {
@@ -825,7 +831,7 @@ export function startThreadNotifications(
   const unsubscribeRoute = router.subscribe("onResolved", closeOpenedThreadNotifications);
   const unsubscribePanel = useRightPanelStore.subscribe((state, previous) => {
     if (state.byThreadKey === previous.byThreadKey) return;
-    if (activePanelThreadId() !== activePanelThreadId(previous.byThreadKey)) {
+    if (activePanelThreadKey() !== activePanelThreadKey(previous.byThreadKey)) {
       closePanelThreadNotifications();
     }
   });

@@ -39,6 +39,7 @@ vi.mock(import("../../state/entities"), async (importOriginal) => ({
 }));
 
 import { render } from "../../../test/render";
+import { selectActiveRightPanelSurface, useRightPanelStore } from "../../rightPanelStore";
 import { useThreadLifecycle } from "./useThreadLifecycle";
 
 const environmentId = EnvironmentId.make("environment:test");
@@ -47,6 +48,7 @@ function setup() {
   state.childThreadInputs = [];
   state.switchRef = async () => undefined;
   state.threadActions = {};
+  useRightPanelStore.setState(useRightPanelStore.getInitialState());
 }
 
 function threadInput(threadId: string, branch: string) {
@@ -93,9 +95,12 @@ it.each([
   );
   await screen.getByRole("button", { name: link, exact: true }).click();
   await vi.waitFor(() =>
-    expect(screen.router?.state.location.pathname).toBe(
-      `/${encodeURIComponent(childEnvironmentId)}/child`,
-    ),
+    expect(
+      selectActiveRightPanelSurface(
+        useRightPanelStore.getState().byThreadKey,
+        parent.activeThreadRef,
+      ),
+    ).toMatchObject({ kind: "thread", threadId: "child", environmentId: childEnvironmentId }),
   );
 });
 

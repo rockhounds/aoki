@@ -11,7 +11,6 @@ import type { DeviceServiceState } from "@aoki/contracts/device";
 import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import type { PreviewSessionSnapshot } from "@aoki/contracts/preview";
 import type { ServerSettings } from "@aoki/contracts/settings";
-import { scopeThreadRef } from "@aoki/client-runtime/environment";
 import { sideThreadComposer, sideThreadKindOf } from "@aoki/client-runtime/side-thread";
 import { readThreadShell } from "../../state/entities";
 import { scopedThreadKey } from "@aoki/client-runtime/environment";
@@ -28,6 +27,7 @@ import {
   selectThreadRightPanelState,
   type FileTabMode,
   type RightPanelSurface,
+  threadSurfaceRef,
   useRightPanelStore,
   withPullRequestUrlHost,
 } from "../../rightPanelStore";
@@ -261,7 +261,7 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
     }
     if (surface.kind === "thread") {
       const kind = sideThreadKindOf(
-        readThreadShell(scopeThreadRef(activeThreadRef.environmentId, surface.threadId)),
+        readThreadShell(threadSurfaceRef(activeThreadRef.environmentId, surface)),
       );
       // A thread with no composer, or one not known yet, takes focus as any other tab does.
       requestWorkspaceFocus(

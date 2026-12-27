@@ -1,7 +1,11 @@
-import { scopedThreadKey, scopeThreadRef } from "@aoki/client-runtime/environment";
+import { scopedThreadKey } from "@aoki/client-runtime/environment";
 import type { ScopedThreadRef } from "@aoki/contracts/environment";
 
-import { selectThreadRightPanelState, useRightPanelStore } from "../rightPanelStore";
+import {
+  selectThreadRightPanelState,
+  threadSurfaceRef,
+  useRightPanelStore,
+} from "../rightPanelStore";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
 import { isThreadPoppedOut } from "../threadPopoutStore";
 
@@ -164,7 +168,7 @@ export function restoreFocusOnThreadEnter(
     return (
       surface?.kind === "thread" &&
       surface.threadId === sideChatId &&
-      !isThreadPoppedOut(scopeThreadRef(threadRef.environmentId, surface.threadId))
+      !isThreadPoppedOut(threadSurfaceRef(threadRef.environmentId, surface))
     );
   };
   const remember = () => {

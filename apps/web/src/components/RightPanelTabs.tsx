@@ -7,7 +7,6 @@ import {
   preloadThreadPullRequestsPanel,
 } from "./chat/rightPanelSurfacePreload";
 import type { MessageResolver } from "../i18n/messages";
-import { scopeThreadRef } from "@aoki/client-runtime/environment";
 import {
   threadFollowsConnection,
   type EnvironmentThreadShell,
@@ -15,7 +14,7 @@ import {
 import * as Atom from "effect/reactivity/Atom";
 import { useProjects, useServerConfigs } from "~/state/entities";
 import { environmentThreadShells } from "~/state/threads";
-import type { EnvironmentId, ProjectId, ThreadId } from "@aoki/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
 import type { ContextMenuItem } from "@aoki/contracts/ipc";
 import type { IssueTrackerKind } from "@aoki/contracts/issue";
 import type { ResolvedKeybindingsConfig } from "@aoki/contracts/keybindings";
@@ -67,7 +66,12 @@ import {
 import { isElectron } from "~/env";
 import type { DesktopPreviewOverlay } from "~/previewStateStore";
 import { linkedThreadTitle } from "~/linkedThreadSurface";
-import { isPreviewFileSurface, type RightPanelSurface } from "~/rightPanelStore";
+import {
+  isPreviewFileSurface,
+  type RightPanelSurface,
+  type ThreadSurface,
+  threadSurfaceRef,
+} from "~/rightPanelStore";
 import { cn } from "~/lib/utils";
 import { issueStatePresentation } from "~/components/issue/issuePresentation";
 import { issueEnvironment } from "~/state/issues";
@@ -807,7 +811,7 @@ function SurfaceIcon({
     case "issue":
       return <IssueSurfaceIcon surface={surface} environmentId={environmentId} />;
     case "thread":
-      return <SideChatTabIcon environmentId={environmentId} threadId={surface.threadId} />;
+      return <SideChatTabIcon environmentId={environmentId} surface={surface} />;
     case "linked-thread":
       return <MessagesSquare className="size-3 shrink-0" />;
     case "workflow-run":
@@ -852,12 +856,12 @@ const selectSideChatTabTitle = (shell: EnvironmentThreadShell | null) =>
       : formatSubagentDisplayTitle(shell.title);
 
 // Static dots: a side chat or subagent tab can stay open for a whole run.
-function SideChatTabIcon(props: { environmentId: EnvironmentId | null; threadId: ThreadId }) {
+function SideChatTabIcon(props: { environmentId: EnvironmentId | null; surface: ThreadSurface }) {
   const shellAtom =
     props.environmentId === null
       ? NO_THREAD_SHELL
       : environmentThreadShells.quietThreadShellAtom(
-          scopeThreadRef(props.environmentId, props.threadId),
+          threadSurfaceRef(props.environmentId, props.surface),
         );
   const state = useAtomValue(shellAtom, sideChatTabState);
   const isSubagent = useAtomValue(shellAtom, selectIsSubagentTab);
@@ -1131,9 +1135,7 @@ function RightPanelTab(
   }, [groupTranslation, tabListRef]);
   const sideChatShellAtom =
     surface.kind === "thread" && props.environmentId !== null
-      ? environmentThreadShells.quietThreadShellAtom(
-          scopeThreadRef(props.environmentId, surface.threadId),
-        )
+      ? environmentThreadShells.quietThreadShellAtom(threadSurfaceRef(props.environmentId, surface))
       : NO_THREAD_SHELL;
   const sideChatTitle = useAtomValue(sideChatShellAtom, selectSideChatTabTitle);
   const title = sideChatTitle ?? props.title;

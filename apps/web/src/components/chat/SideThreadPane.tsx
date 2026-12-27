@@ -18,13 +18,15 @@ import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import { isOrchestrationV2WorkActive } from "@aoki/contracts/orchestrationV2";
 import { threadContextRecord } from "@aoki/shared/composerContextReferences";
 import { deriveSubagentElapsedMs } from "@aoki/shared/orchestrationTiming";
-import { T, useGT, useMessages } from "gt-react";
+import { useNavigate } from "@tanstack/react-router";
+import { T, useGT, useMessages, Var } from "gt-react";
 import { ArrowLeftIcon, ArrowUpRightIcon, SquareIcon, Trash2Icon, XIcon } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 
 import { useClosedViewStore } from "../../closedViewStore";
 import { useComposerDraftStore } from "../../composerDraftStore";
 import { ComposerHandleContext } from "../../composerHandleContext";
+import { useDiffPanelStore } from "../../diffPanelStore";
 import { useClientSettings } from "../../hooks/useSettings";
 import { releaseComposerDraftUploads } from "../../lib/composerDraftUploads";
 import type { SideChatParentPanel } from "../../lib/sideChatPane";
@@ -33,15 +35,18 @@ import {
   hostRightPanel,
   rightPanelHostRef,
   type ThreadSurface,
+  threadSurfaceRef,
   useRightPanelStore,
 } from "../../rightPanelStore";
 import { useQuietThreadProjection, useQuietThreadShell } from "../../state/entities";
+import { useEnvironmentLabel } from "../../state/environments";
 import { providersIgnoringCheckedAtAtom } from "../../state/server";
 import { orchestrationEnvironment } from "../../state/orchestration";
 import { useEnvironmentScope } from "../../state/session";
 import { useEnvironmentShellStatus } from "../../state/shell";
 import { threadEnvironment, useEnvironmentThread } from "../../state/threads";
 import {
+  buildThreadRouteParams,
   isThreadRouteSnapshotAuthoritative,
   resolveThreadRouteRenderState,
 } from "../../threadRoutes";
@@ -154,30 +159,53 @@ export default function SideThreadPane(props: {
   const { parentRef, surface } = props;
   const { threadId } = surface;
   const gt = useGT();
+  const navigate = useNavigate();
   const m = useMessages();
-  const threadRef = scopeThreadRef(parentRef.environmentId, threadId);
+  const threadRef = threadSurfaceRef(parentRef.environmentId, surface);
+  const { environmentId } = threadRef;
+  const onParentEnvironment = environmentId === parentRef.environmentId;
+  const environmentLabel = useEnvironmentLabel(environmentId);
   const poppedOut = useThreadPopout(threadRef) !== undefined;
+  const showInMainView = useEffectEvent(
+    () =>
+      void navigate({
+        to: "/$environmentId/$threadId",
+        params: buildThreadRouteParams(threadRef),
+      }),
+  );
   // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- registers the parent panel as host in the panel store, and closes this side chat's find with its pane
   useEffect(() => {
     // A popped-out thread is not shown here, so its panel actions stay its own.
     if (poppedOut) return;
-    const ref = scopeThreadRef(parentRef.environmentId, threadId);
-    const unhost = hostRightPanel(ref, parentRef);
+    const ref = scopeThreadRef(environmentId, threadId);
+    const key = scopedThreadKey(ref);
+    // The parent's panel reads files, diffs and browser tabs from the parent's environment, so what
+    // a thread of another one opens goes to its own panel, which only the main view shows. A link
+    // still being looked up marks an action, and an agent opens tabs; neither opened one here.
+    const unhost = onParentEnvironment
+      ? hostRightPanel(ref, parentRef)
+      : useRightPanelStore.subscribe((state, previous) => {
+          if (
+            state.byThreadKey[key] !== previous.byThreadKey[key] &&
+            state.userActionRevisionByThreadKey[key] !== previous.userActionRevisionByThreadKey[key]
+          )
+            showInMainView();
+        });
     return () => {
       unhost();
       // Crossing the sheet breakpoint remounts the pane in the same commit, which re-hosts it.
       queueMicrotask(() => {
-        if (rightPanelHostRef(ref) === ref) closeThreadFindIn(scopedThreadKey(ref));
+        if (rightPanelHostRef(ref) === ref) closeThreadFindIn(key);
       });
     };
-  }, [parentRef, poppedOut, threadId]);
+  }, [environmentId, onParentEnvironment, parentRef, poppedOut, threadId]);
   const shell = useQuietThreadShell(threadRef);
   const bootstrapComplete = isThreadRouteSnapshotAuthoritative(
-    useEnvironmentShellStatus(parentRef.environmentId),
+    useEnvironmentShellStatus(environmentId),
   );
   // The shell can leave an idle subagent out, so its own detail says whether it still exists.
   const unlistedDetail = useEnvironmentThread(
-    shell === null ? parentRef.environmentId : null,
+    shell === null ? environmentId : null,
     shell === null ? threadId : null,
   );
   useOpenThreadFamily(threadRef, bootstrapComplete && shell === null);
@@ -194,14 +222,14 @@ export default function SideThreadPane(props: {
     unlistedDetail.error,
   );
   const projection = useQuietThreadProjection(threadRef)?.projection;
-  const providers = useAtomValue(providersIgnoringCheckedAtAtom(parentRef.environmentId));
+  const providers = useAtomValue(providersIgnoringCheckedAtAtom(environmentId));
   const thread = shell ?? projection?.thread ?? null;
   // `EnvironmentThreadShell` omits `creationSource`; read the underlying wire shell or projection thread.
   const threadMeta = shell?.source ?? projection?.thread ?? null;
   const ownerParentId = thread?.lineage.parentThreadId ?? null;
   const ownerParentRef =
     ownerParentId !== null && ownerParentId !== threadId
-      ? scopeThreadRef(parentRef.environmentId, ownerParentId)
+      ? scopeThreadRef(environmentId, ownerParentId)
       : parentRef;
   const ownerParentProjection = useQuietThreadProjection(ownerParentRef)?.projection;
   // A tab opens for side chats and subagents only, so an unloaded one is still one of them.
@@ -213,9 +241,9 @@ export default function SideThreadPane(props: {
   const isSideChat = kind === "side-chat";
   // A focused pane stays focusable when its chat comes back, or focus would drop to the page then.
   const [paneFocused, setPaneFocused] = useState(false);
-  const canOperate = useEnvironmentScope(parentRef.environmentId, AuthOrchestrationOperateScope);
+  const canOperate = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
   const canOperateWorkflow = useAtomValue(
-    orchestrationEnvironment.stopWorkflow.permissionAtom(parentRef.environmentId),
+    orchestrationEnvironment.stopWorkflow.permissionAtom(environmentId),
   );
   const deleteThread = useAtomCommand(threadEnvironment.delete, { reportFailure: false });
   const interruptTurn = useAtomCommand(threadEnvironment.interruptTurn, { reportFailure: false });
@@ -254,7 +282,7 @@ export default function SideThreadPane(props: {
     }
     setDeleting(true);
     const result = await deleteThread({
-      environmentId: parentRef.environmentId,
+      environmentId,
       input: { threadId },
     });
     setDeleting(false);
@@ -315,10 +343,10 @@ export default function SideThreadPane(props: {
     const result =
       stopTarget.kind === "workflow"
         ? await stopWorkflowCommand({
-            environmentId: parentRef.environmentId,
+            environmentId,
             input: stopTarget.input,
           })
-        : await interruptTurn({ environmentId: parentRef.environmentId, input: stopTarget.input });
+        : await interruptTurn({ environmentId, input: stopTarget.input });
     setStopping(false);
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
       toastManager.add({
@@ -348,6 +376,16 @@ export default function SideThreadPane(props: {
         });
   const showSubagentElapsed =
     subagentTiming !== null && deriveSubagentElapsedMs(subagentTiming, 0) !== null;
+
+  const parentPanel: SideChatParentPanel = onParentEnvironment
+    ? props.parentPanel
+    : {
+        ...props.parentPanel,
+        openToolDiff: (target) => {
+          useDiffPanelStore.getState().selectToolCall(threadRef, target);
+          useRightPanelStore.getState().open(threadRef, "diff");
+        },
+      };
 
   const title =
     thread === null
@@ -429,6 +467,13 @@ export default function SideThreadPane(props: {
           }
           trailing={
             <>
+              {onParentEnvironment || environmentLabel === null ? null : (
+                <span className="shrink-0 text-2xs text-muted-foreground">
+                  <T>
+                    on <Var>{environmentLabel}</Var>
+                  </T>
+                </span>
+              )}
               {subagentStatus !== null ? (
                 <span className="flex shrink-0 items-center gap-1 text-2xs tabular-nums text-muted-foreground">
                   <span
@@ -509,10 +554,10 @@ export default function SideThreadPane(props: {
           <ComposerHandleContext value={null}>
             <div ref={keepFocusInPane} className="contents">
               <ChatView
-                environmentId={parentRef.environmentId}
+                environmentId={environmentId}
                 threadId={threadId}
                 routeKind="server"
-                embedded={props.parentPanel}
+                embedded={parentPanel}
               />
             </div>
           </ComposerHandleContext>
