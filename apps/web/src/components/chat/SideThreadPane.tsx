@@ -247,7 +247,10 @@ export default function SideThreadPane(props: {
   const isSideChat = kind === "side-chat";
   // A focused pane stays focusable when its chat comes back, or focus would drop to the page then.
   const [paneFocused, setPaneFocused] = useState(false);
-  const canOperate = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
+  const canOperate = useEnvironmentScope(
+    ownChat ? environmentId : null,
+    AuthOrchestrationOperateScope,
+  );
   const canOperateWorkflow = useAtomValue(
     orchestrationEnvironment.stopWorkflow.permissionAtom(environmentId),
   );
@@ -340,7 +343,7 @@ export default function SideThreadPane(props: {
         childThread: threadMeta,
         active: subagentRunning,
         canOperate,
-        canOperateWorkflow,
+        canOperateWorkflow: ownChat && canOperateWorkflow,
       });
 
   const stopSubagent = async () => {
