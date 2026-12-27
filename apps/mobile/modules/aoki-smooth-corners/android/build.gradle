@@ -1,0 +1,21 @@
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+group = 'io.github.rockhounds.aoki.smoothcorners'
+version = '0.0.0'
+
+android {
+  namespace 'expo.modules.aokismoothcorners'
+  compileSdk rootProject.ext.compileSdkVersion
+
+  defaultConfig {
+    minSdkVersion rootProject.ext.minSdkVersion
+    targetSdkVersion rootProject.ext.targetSdkVersion
+  }
+}
+
+dependencies {
+  // The app has it, at the version that Expo UI asks for.
+  compileOnly 'androidx.compose.ui:ui-graphics-android:1.12.1'
+  testImplementation 'junit:junit:4.13.2'
+}
