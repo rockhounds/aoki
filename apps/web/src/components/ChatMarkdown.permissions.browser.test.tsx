@@ -29,13 +29,15 @@ vi.mock(import("../state/use-atom-query-runner"), async (original) => ({
   useAtomQueryRunner: (() => state.search) as never,
 }));
 vi.mock(import("../state/use-atom-command"), async (original) => {
-  const { threadEnvironment } = await import("../state/threads");
+  // Not awaited: that module loads this one.
+  let commands: (typeof import("../state/threads"))["threadEnvironment"] | undefined;
+  void import("../state/threads").then((threads) => (commands = threads.threadEnvironment));
   return {
     ...(await original()),
     useAtomCommand: ((command: unknown) =>
-      command === threadEnvironment.linkPullRequest
+      command === commands?.linkPullRequest
         ? state.link
-        : command === threadEnvironment.unlinkPullRequest
+        : command === commands?.unlinkPullRequest
           ? state.unlink
           : state.openEditor) as never,
   };

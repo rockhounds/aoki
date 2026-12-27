@@ -13,7 +13,7 @@ import {
 } from "@aoki/client-runtime/state/shell";
 import * as Atom from "effect/reactivity/Atom";
 import { useProjects, useServerConfigs } from "~/state/entities";
-import { environmentThreadShells } from "~/state/threads";
+import { environmentThreadShells, sideThreadSummaryAtom } from "~/state/threads";
 import type { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
 import type { ContextMenuItem } from "@aoki/contracts/ipc";
 import type { IssueTrackerKind } from "@aoki/contracts/issue";
@@ -65,7 +65,6 @@ import {
 
 import { isElectron } from "~/env";
 import type { DesktopPreviewOverlay } from "~/previewStateStore";
-import { linkedThreadTitle } from "~/linkedThreadSurface";
 import {
   isPreviewFileSurface,
   type RightPanelSurface,
@@ -159,9 +158,7 @@ export interface RightPanelTabsProps {
   onCloseSurface: (surface: RightPanelSurface) => void;
   onCloseSelectedSurfaces: (surfaces: readonly RightPanelSurface[]) => void;
   /** Moves a subagent, side chat or linked thread tab to the main screen. */
-  onOpenInMainView?: (
-    surface: Extract<RightPanelSurface, { kind: "thread" | "linked-thread" }>,
-  ) => void;
+  onOpenInMainView?: (surface: ThreadSurface) => void;
   onCloseOtherSurfaces: (surface: RightPanelSurface) => void;
   onCloseSurfacesToRight: (surface: RightPanelSurface) => void;
   onCloseAllSurfaces: () => void;
@@ -698,11 +695,11 @@ function surfaceTitle(
       return surface.title ?? surface.target?.name ?? resolve(msg("Device"));
     case "thread":
       // Until the thread's own title loads.
-      return resolve(msg("Thread"));
+      return surface.linkedLabel === undefined
+        ? resolve(msg("Thread"))
+        : resolve(msg`Thread on ${{ label: surface.linkedLabel }}`);
     case "workflow-run":
       return surface.title;
-    case "linked-thread":
-      return linkedThreadTitle(surface, resolve(msg`Thread on ${{ label: surface.label }}`));
     case "preview": {
       const snapshot = surface.resourceId ? sessions[surface.resourceId] : null;
       if (!snapshot || snapshot.navStatus._tag === "Idle") return resolve(msg("Browser"));
@@ -812,8 +809,6 @@ function SurfaceIcon({
       return <IssueSurfaceIcon surface={surface} environmentId={environmentId} />;
     case "thread":
       return <SideChatTabIcon environmentId={environmentId} surface={surface} />;
-    case "linked-thread":
-      return <MessagesSquare className="size-3 shrink-0" />;
     case "workflow-run":
       return <WorkflowIcon className="size-3 shrink-0" />;
     case "device":
@@ -848,7 +843,7 @@ function sideChatTabState(shell: EnvironmentThreadShell | null) {
 const NO_THREAD_SHELL = Atom.make<EnvironmentThreadShell | null>(null);
 const selectIsSubagentTab = (shell: EnvironmentThreadShell | null) =>
   shell !== null && shell.lineage.sideChat !== true;
-const selectSideChatTabTitle = (shell: EnvironmentThreadShell | null) =>
+const selectSideChatTabTitle = (shell: Pick<EnvironmentThreadShell, "title" | "lineage"> | null) =>
   shell === null
     ? null
     : shell.lineage.sideChat === true
@@ -1137,7 +1132,12 @@ function RightPanelTab(
     surface.kind === "thread" && props.environmentId !== null
       ? environmentThreadShells.quietThreadShellAtom(threadSurfaceRef(props.environmentId, surface))
       : NO_THREAD_SHELL;
-  const sideChatTitle = useAtomValue(sideChatShellAtom, selectSideChatTabTitle);
+  const sideChatTitle = useAtomValue(
+    surface.kind === "thread" && props.environmentId !== null
+      ? sideThreadSummaryAtom(props.environmentId, surface)
+      : NO_THREAD_SHELL,
+    selectSideChatTabTitle,
+  );
   const title = sideChatTitle ?? props.title;
   const sideChatState = useAtomValue(sideChatShellAtom, sideChatTabState);
   const subagentsTabState =
@@ -1539,7 +1539,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
     if (surfaceIndex < 0) return;
 
     const items: ContextMenuItem<TabContextMenuAction>[] = [];
-    if ((surface.kind === "thread" || surface.kind === "linked-thread") && props.onOpenInMainView) {
+    if (surface.kind === "thread" && props.onOpenInMainView) {
       items.push({ id: "open-in-main-view", label: gt`Open in main view` });
     }
     if (isPreviewFileSurface(surface) && props.onKeepFile) {
@@ -1598,7 +1598,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
     );
     switch (action) {
       case "open-in-main-view":
-        if (surface.kind === "thread" || surface.kind === "linked-thread") {
+        if (surface.kind === "thread") {
           props.onOpenInMainView?.(surface);
         }
         break;

@@ -91,6 +91,16 @@ export function buildThreadRouteParams(ref: ScopedThreadRef): {
   };
 }
 
+/** Params of the main-screen route of a thread read through `viaEnvironmentId`. */
+export const buildLinkedThreadRouteParams = (
+  viaEnvironmentId: EnvironmentId,
+  ref: ScopedThreadRef,
+) => ({
+  viaEnvironmentId,
+  linkedEnvironmentId: ref.environmentId,
+  linkedThreadId: ref.threadId,
+});
+
 /** The router keeps reserved characters encoded in location.pathname. */
 export function isThreadRoutePathname(pathname: string, ref: ScopedThreadRef): boolean {
   const parts = pathname.replace(/\/$/, "").split("/");

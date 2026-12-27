@@ -378,7 +378,7 @@ function RemoteSubagentRow(props: {
     title: childTitle ?? titles.data?.[childRef.threadId] ?? props.agent.title ?? gt`Subagent`,
     isSubagent: true,
   });
-  const opener = useLinkedThreadOpener(props.parentRef, remoteChild, title);
+  const opener = useLinkedThreadOpener(props.parentRef, remoteChild);
   const trigger = useSideThreadTrigger();
   return (
     <li className="group relative flex h-8 items-center rounded-lg">
@@ -470,7 +470,7 @@ function DelegatedFromRow(props: {
   const [opening, setOpening] = useState(false);
   const label = environmentLabel ?? props.fallbackLabel;
   const title = parentTitle ?? delegatedFrom.title;
-  const opener = useLinkedThreadOpener(props.childRef, { ...parentRef, label: label ?? "" }, title);
+  const opener = useLinkedThreadOpener(props.childRef, { ...parentRef, label: label ?? "" });
   // The parent may have been deleted there since delegation, and the shell can't
   // tell a deleted parent from one this client never loaded, so ask its environment.
   const openParent = async () => {

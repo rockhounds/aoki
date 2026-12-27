@@ -1,18 +1,16 @@
-import { scopeThreadRef } from "@aoki/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@aoki/client-runtime/environment";
 import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import { Navigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 
 import { isElectron } from "~/env";
 import { textDirection } from "~/textDirection";
-import { linkedThreadSurface } from "../../linkedThreadSurface";
 import { useEnvironmentConnected, useEnvironmentLabel } from "../../state/environments";
 import { useLinkedEnvironments } from "../../state/peerLinks";
-import { buildThreadRouteParams } from "../../threadRoutes";
 import { SidebarInset } from "../ui/sidebar";
 import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "../WorkspaceBreadcrumb";
 import { WorkspacePageHeader } from "../WorkspacePageHeader";
-import { LinkedThread } from "./LinkedThreadPane";
+import { LinkedThread } from "./LinkedThread";
 
 /**
  * A linked environment's thread on the main screen, read through `viaEnvironmentId`. Once this
@@ -33,28 +31,16 @@ export function LinkedThreadPage(props: {
     environmentId,
   );
   if (connected) {
-    return (
-      <Navigate
-        to="/$environmentId/$threadId"
-        params={buildThreadRouteParams(scopeThreadRef(environmentId, threadId))}
-        replace
-      />
-    );
+    return <Navigate to="/$environmentId/$threadId" params={{ environmentId, threadId }} replace />;
   }
-  const surface = linkedThreadSurface({
-    viaEnvironmentId,
-    environmentId,
-    threadId,
-    label: ownLabel ?? linkedLabel ?? gt`a linked environment`,
-    title: null,
-  });
+  const threadRef = scopeThreadRef(environmentId, threadId);
   return (
     <SidebarInset className="h-dvh min-h-0 overflow-hidden overscroll-y-none">
       <LinkedThread
-        key={surface.id}
-        panelRef={null}
-        surface={surface}
-        visible
+        key={scopedThreadKey(threadRef)}
+        viaEnvironmentId={viaEnvironmentId}
+        threadRef={threadRef}
+        label={ownLabel ?? linkedLabel ?? gt`a linked environment`}
         autoConnect={props.autoConnect === true}
         renderHeader={(title) => (
           <WorkspacePageHeader electron={isElectron} className="relative bg-background">

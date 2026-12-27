@@ -2,7 +2,6 @@ import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentThreadShell } from "@aoki/client-runtime/state/models";
 import type { EnvironmentId } from "@aoki/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@aoki/contracts/environment";
-import { useNavigate } from "@tanstack/react-router";
 import * as Atom from "effect/reactivity/Atom";
 import { useGT, useMessages } from "gt-react";
 import { MessagesSquareIcon } from "lucide-react";
@@ -20,7 +19,8 @@ import { useThreadRefs } from "../../state/entities";
 import { readPreparedConnection } from "../../state/session";
 import { useEnvironmentConnected, useEnvironmentSaved } from "../../state/environments";
 import { useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";
-import { openLinkedThreadRead } from "../../lib/sideChatPane";
+import { useOpenThreadPage } from "../../hooks/useOpenThreadPage";
+import { openSideThread } from "../../lib/sideChatPane";
 import { useLinkedEnvironmentLabel } from "../../state/peerLinks";
 import { orchestrationEnvironment } from "../../state/orchestration";
 import { useEnvironmentQuery } from "../../state/query";
@@ -61,7 +61,7 @@ export function MarkdownThreadLink(props: {
 }) {
   const gt = useGT();
   const messages = useMessages();
-  const navigate = useNavigate();
+  const openThreadPage = useOpenThreadPage();
   const trigger = useSideThreadTrigger();
   const panelRef = props.threadRef ?? null;
   const candidates = threadLinkCandidates(props.link, props.environmentId);
@@ -111,8 +111,7 @@ export function MarkdownThreadLink(props: {
   const remote = useThreadLinkShellSummary(remoteRef);
   const resolved = target ?? (remoteRef && remote ? { ref: remoteRef, metadata: remote } : null);
   if (linked && linkedLabel !== undefined) {
-    const knownTitle = props.label ?? written?.title ?? null;
-    const title = knownTitle ?? gt`Thread on ${{ label: linkedLabel }}`;
+    const title = props.label ?? written?.title ?? gt`Thread on ${{ label: linkedLabel }}`;
     return (
       <SharedTooltipTrigger
         render={
@@ -123,16 +122,12 @@ export function MarkdownThreadLink(props: {
                 type="button"
                 {...trigger(
                   (intent) =>
-                    openLinkedThreadRead({
+                    openSideThread({
+                      threadRef: writtenRef,
                       panelRef,
-                      target: {
-                        viaEnvironmentId: props.environmentId,
-                        ...writtenRef,
-                        label: linkedLabel,
-                        title: knownTitle,
-                      },
+                      linkedLabel,
                       intent,
-                      navigate,
+                      navigate: (ref) => openThreadPage(ref, props.environmentId),
                     }),
                   // Outside a thread there is no panel to read it in.
                   { panel: panelRef !== null },

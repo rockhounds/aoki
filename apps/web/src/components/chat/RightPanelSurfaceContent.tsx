@@ -12,7 +12,6 @@ import type {
 } from "@aoki/contracts/threadPullRequest";
 import { scopedThreadKey } from "@aoki/client-runtime/environment";
 import { lazy, Suspense, useState } from "react";
-import { LinkedThreadPane } from "./LinkedThreadPane";
 import SideThreadPane from "./SideThreadPane";
 import { ThreadSubagentsPanel } from "./ThreadSubagentsPanel";
 import type { ComposerImageAttachment, DraftId } from "../../composerDraftStore";
@@ -106,7 +105,7 @@ interface RightPanelSurfaceContentProps {
   readonly sideChatParentPanel: SideChatParentPanel;
   readonly onBackToSubagents?: (() => void) | undefined;
   readonly onOpenInMainView?:
-    | ((surface: Extract<RightPanelSurface, { kind: "thread" | "linked-thread" }>) => void)
+    | ((surface: Extract<RightPanelSurface, { kind: "thread" }>) => void)
     | undefined;
 }
 
@@ -422,20 +421,6 @@ function SelectedSurface(props: RightPanelSurfaceContentProps) {
           onOpenInMainView={
             props.onOpenInMainView ? () => props.onOpenInMainView?.(surface) : undefined
           }
-        />
-      );
-    case "linked-thread":
-      return (
-        <LinkedThreadPane
-          key={surface.id}
-          panelRef={threadRef}
-          surface={surface}
-          visible={visible && props.activeSurfaceId === surface.id}
-          onBackToSubagents={props.onBackToSubagents}
-          onOpenInMainView={
-            props.onOpenInMainView ? () => props.onOpenInMainView?.(surface) : undefined
-          }
-          onClose={() => onCloseSurface(surface)}
         />
       );
     case "device":

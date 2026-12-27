@@ -1,5 +1,4 @@
 import { thrownErrorMessage } from "@aoki/client-runtime/errors";
-import { scopeThreadRef } from "@aoki/client-runtime/environment";
 import { formatFilePathForClipboard } from "@aoki/client-runtime/media-actions";
 import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
 import {
@@ -23,7 +22,6 @@ import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import type { DiffPanelSelection } from "../diffPanelStore";
 import { type ClipboardTarget, writeTextToClipboard } from "../hooks/useCopyToClipboard";
 import type { MessageResolver } from "../i18n/messages";
-import { linkedThreadTitle } from "../linkedThreadSurface";
 import { type RightPanelSurface, threadSurfaceRef } from "../rightPanelStore";
 
 const COPY_FEEDBACK_TOAST_TIMEOUT_MS = 2_500;
@@ -307,19 +305,16 @@ export function resolveActiveReferenceCopyTarget(
         if (input.panelEnvironmentId) {
           const ref = threadSurfaceRef(input.panelEnvironmentId, activeSurface);
           return threadCopyTarget(
-            threadChipCopyTarget(ref, input.sideThreadTitle ?? "", input.hostedAppUrl, resolve),
+            threadChipCopyTarget(
+              ref,
+              input.sideThreadTitle ?? activeSurface.linkedLabel ?? "",
+              input.hostedAppUrl,
+              resolve,
+            ),
             resolve,
           );
         }
         break;
-      }
-      case "linked-thread": {
-        const ref = scopeThreadRef(activeSurface.environmentId, activeSurface.threadId);
-        const title = linkedThreadTitle(activeSurface, activeSurface.label);
-        return threadCopyTarget(
-          threadChipCopyTarget(ref, title, input.hostedAppUrl, resolve),
-          resolve,
-        );
       }
       case "pull-requests":
       case "subagents":

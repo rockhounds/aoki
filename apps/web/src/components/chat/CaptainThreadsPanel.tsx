@@ -190,7 +190,6 @@ function RowPullRequest({
 /** A row's click: its request in the chat when it has one, else its thread beside the chat. */
 function CaptainThreadButton(props: {
   readonly row: ThreadSubagentOverviewRow;
-  readonly title: string;
   readonly captainRef: ScopedThreadRef;
   readonly onShowRequest: (() => void) | undefined;
   readonly onOpen: (threadId: ThreadId, intent: SideThreadOpenIntent) => void;
@@ -204,7 +203,6 @@ function CaptainThreadButton(props: {
   const remote = useLinkedThreadOpener(
     props.captainRef,
     childThreadId === null ? (row.rawSubagent ?? row.subagent)?.remoteChild : undefined,
-    props.title,
   );
   const openThread =
     childThreadId !== null
@@ -494,7 +492,6 @@ export function CaptainThreadsPanel({ threadRef }: { readonly threadRef: ScopedT
                     <li key={row.key} className="relative">
                       <CaptainThreadButton
                         row={row}
-                        title={title}
                         captainRef={threadRef}
                         onShowRequest={request && (() => showRequest(request))}
                         onOpen={open}

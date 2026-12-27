@@ -385,7 +385,7 @@ function RemoteSubagentRow(props: {
       nonEmptyTitle(subagent.title) ??
       gt`Subagent`,
   );
-  const opener = useLinkedThreadOpener(ctx.threadRef, remoteChild, title);
+  const opener = useLinkedThreadOpener(ctx.threadRef, remoteChild);
   const provider = ctx.providersByEnvironment
     .get(remoteChild.environmentId)
     ?.find((entry) => entry.instanceId === subagent.providerInstanceId);

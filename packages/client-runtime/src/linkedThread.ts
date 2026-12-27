@@ -10,6 +10,7 @@ import * as Deferred from "effect/Deferred";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import * as Option from "effect/Option";
 import * as Queue from "effect/Queue";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
@@ -26,6 +27,10 @@ import {
   nextEarlierHistoryContinuationBudget,
   type EarlierHistoryContinuationBudget,
 } from "./state/threadHistoryMerge.ts";
+import {
+  EMPTY_ENVIRONMENT_THREAD_STATE,
+  type EnvironmentThreadState,
+} from "./state/threadState.ts";
 import {
   applyThreadHistoryPage,
   applyThreadStreamItem,
@@ -273,6 +278,20 @@ export interface LinkedThreadView {
   /** Loads the turns before the ones shown. Does nothing while a page loads or none is left. */
   readonly loadEarlier: () => void;
 }
+
+/**
+ * The view as the state of a thread this client loads itself, for what draws either. Older turns
+ * and failures stay with the view, whose loading differs.
+ */
+export const linkedThreadState = (view: LinkedThreadView | null): EnvironmentThreadState =>
+  view === null || view.thread.projection === null
+    ? EMPTY_ENVIRONMENT_THREAD_STATE
+    : {
+        ...EMPTY_ENVIRONMENT_THREAD_STATE,
+        data: Option.some(view.thread.projection),
+        status: "live",
+        sequence: view.thread.sequence,
+      };
 
 /**
  * What a view keeps once its stream shows `next`. A stream that was opened again has read nothing

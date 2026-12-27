@@ -39,11 +39,23 @@ const NO_TURN_DIFFS: ReadonlyArray<never> = [];
 const NO_OPTIMISTIC_MESSAGES: ReadonlyArray<never> = [];
 const ignore = () => {};
 
+/** What a timeline gets where none of its actions may reach the thread's environment. */
+export const READ_ONLY_TIMELINE = {
+  turnDiffSummaries: NO_TURN_DIFFS,
+  onOpenThread: ignore,
+  supportsConversationRollback: false,
+  onRevertToTurnCount: ignore,
+  isRevertingCheckpoint: false,
+  activeThreadEnvironmentId: NO_ENVIRONMENT_ID,
+  markdownCwd: undefined,
+  timestampFormat: "locale",
+  workspaceRoot: undefined,
+} as const;
+
 /**
  * A thread's own timeline, built from its projection alone and read-only: every action that would
  * reach the thread's environment (fork, revert, reply, diffs, files, other threads, shell,
- * approvals) is left out, so its control does not render. The guest page and a linked
- * environment's thread both show a thread this way.
+ * approvals) is left out, so its control does not render. The guest page shows a thread this way.
  */
 export function ReadOnlyThreadTimeline(props: {
   /** Keys the list. It holds no ":" so the timeline finds no environment thread behind it. */
@@ -128,25 +140,17 @@ export function ReadOnlyThreadTimeline(props: {
             activeTurnStartedAt={workStartedAt}
             latestRun={activityRun}
             runningRunId={runningRunId}
-            turnDiffSummaries={NO_TURN_DIFFS}
+            {...READ_ONLY_TIMELINE}
             runs={projection.runs}
             workflowAgents={deriveWorkflowAgentCounts(projection.subagents)}
             routeThreadKey={threadKey}
-            onOpenThread={ignore}
-            supportsConversationRollback={false}
-            onRevertToTurnCount={ignore}
-            isRevertingCheckpoint={false}
             onImageExpand={props.onImageExpand}
             onFileOpen={props.onFileOpen}
             onFileDownload={props.onFileOpen}
             renderHtmlRender={props.renderHtmlRender}
             turnItemSource={props.turnItemSource}
             historyControls={props.historyControls}
-            activeThreadEnvironmentId={NO_ENVIRONMENT_ID}
-            markdownCwd={undefined}
             resolvedTheme={resolvedTheme}
-            timestampFormat="locale"
-            workspaceRoot={undefined}
             anchorMessageId={null}
             onAnchorReady={ignore}
             onAnchorSizeChanged={ignore}

@@ -7,7 +7,6 @@ import * as Schema from "effect/Schema";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import { decodeLinkedThreadSurface } from "./linkedThreadSurface";
 import { createMemoryStorage, resolveStorage } from "./lib/storage";
 import { randomUUID } from "./lib/utils";
 import { decodeThreadSurface, type RightPanelSurface } from "./rightPanelStore";
@@ -86,11 +85,6 @@ const isClosedViewEntry = (entry: unknown): entry is ClosedViewEntry => {
       );
     case "thread":
       return decodeThreadSurface(surface)?.id === surface.id;
-    case "linked-thread":
-      return (
-        (surface.title === null || typeof surface.title === "string") &&
-        decodeLinkedThreadSurface(surface)?.id === surface.id
-      );
     case "pull-request":
       return (
         typeof surface.projectId === "string" &&
@@ -122,10 +116,11 @@ const isClosedViewEntry = (entry: unknown): entry is ClosedViewEntry => {
   }
 };
 
-/** A closed side chat tab saved before its surface became `thread`. */
-const renamedSideChatTab = (entry: unknown): unknown => {
+/** A closed tab saved before its surface became `thread`. */
+const renamedThreadTab = (entry: unknown): unknown => {
   const view = entry as { kind?: unknown; surface?: { kind?: unknown } | null } | null;
-  if (view?.kind !== "panel-tab" || view.surface?.kind !== "side-chat") return entry;
+  const kind = view?.kind === "panel-tab" ? view.surface?.kind : null;
+  if (!view?.surface || (kind !== "side-chat" && kind !== "linked-thread")) return entry;
   return { ...view, surface: decodeThreadSurface(view.surface) };
 };
 
@@ -173,7 +168,7 @@ export const useClosedViewStore = create<ClosedViewStoreState>()(
           ?.entries;
         return {
           entries: Array.isArray(entries)
-            ? entries.map(renamedSideChatTab).filter(isClosedViewEntry).filter(isPersistentView)
+            ? entries.map(renamedThreadTab).filter(isClosedViewEntry).filter(isPersistentView)
             : [],
         };
       },

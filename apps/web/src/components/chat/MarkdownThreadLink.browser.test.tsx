@@ -10,7 +10,6 @@ import { expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../test/render";
 import { isMacPlatform } from "../../lib/utils";
-import { linkedThreadSurface } from "../../linkedThreadSurface";
 import { selectThreadRightPanelState, useRightPanelStore } from "../../rightPanelStore";
 import { MarkdownThreadLink } from "./MarkdownThreadLink";
 
@@ -271,12 +270,12 @@ it.for([{ name: "a machine only this environment links to", linkedId: "linked-vm
     );
     const chip = screen.getByRole("button", { name: "Thread, Thread on fs-17" });
     await chip.click();
-    const surface = linkedThreadSurface({
-      viaEnvironmentId: environmentId,
+    const surface = {
+      id: `thread:${linkedId}:there`,
+      kind: "thread",
       ...link,
-      label: "fs-17",
-      title: null,
-    });
+      linkedLabel: "fs-17",
+    };
     expect(panel()).toMatchObject({
       isOpen: true,
       activeSurfaceId: surface.id,

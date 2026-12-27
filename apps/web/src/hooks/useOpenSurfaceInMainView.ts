@@ -1,29 +1,21 @@
 import type { ScopedThreadRef } from "@aoki/contracts/environment";
-import { useNavigate } from "@tanstack/react-router";
 
-import { type LinkedThreadSurface, linkedThreadRouteParams } from "../linkedThreadSurface";
 import { type ThreadSurface, threadSurfaceRef, useRightPanelStore } from "../rightPanelStore";
-import { buildThreadRouteParams } from "../threadRoutes";
+import { useOpenThreadPage } from "./useOpenThreadPage";
 
 /**
  * Moves a side thread's tab from `panelRef`'s panel to the main screen. The tab closes, without
  * the cleanup Close does, so the way back does not show the thread beside itself.
  */
 export function useOpenSurfaceInMainView(panelRef: ScopedThreadRef | null) {
-  const navigate = useNavigate();
-  return (surface: ThreadSurface | LinkedThreadSurface) => {
+  const openThreadPage = useOpenThreadPage();
+  return (surface: ThreadSurface) => {
     if (panelRef === null) return;
+    const { environmentId } = panelRef;
     useRightPanelStore.getState().closeSurface(panelRef, surface.id);
-    if (surface.kind === "linked-thread") {
-      void navigate({
-        to: "/linked/$viaEnvironmentId/$linkedEnvironmentId/$linkedThreadId",
-        params: linkedThreadRouteParams(surface),
-      });
-      return;
-    }
-    void navigate({
-      to: "/$environmentId/$threadId",
-      params: buildThreadRouteParams(threadSurfaceRef(panelRef.environmentId, surface)),
-    });
+    openThreadPage(
+      threadSurfaceRef(environmentId, surface),
+      surface.linkedLabel === undefined ? undefined : environmentId,
+    );
   };
 }

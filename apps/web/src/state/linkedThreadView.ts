@@ -1,32 +1,30 @@
-import { useAtom, useAtomSet, useAtomSubscribe, useAtomValue } from "@effect/atom-react";
+import { useAtom, useAtomRefresh, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { scopedThreadKey, scopeThreadRef } from "@aoki/client-runtime/environment";
 import type { SideThreadOpenIntent } from "@aoki/client-runtime/side-thread";
 import {
   connectLinkedEnvironment,
+  isLinkedThreadWorking,
   type LinkedThreadOpen,
   resolveLinkedThreadOpen,
 } from "@aoki/client-runtime/linked-thread";
 import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@aoki/contracts/environment";
-import { useNavigate, useRouter } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
+import * as Cause from "effect/Cause";
+import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
+import { useEffect, useRef } from "react";
 
 import type { TurnItemSource } from "../components/chat/timelineRowContext";
-import {
-  selectActiveRightPanelSurface,
-  selectThreadRightPanelState,
-  useRightPanelStore,
-} from "../rightPanelStore";
 import { connectPairing, reachesEnvironment } from "../connection/onboarding";
-import { openLinkedThreadRead, openSideThread } from "../lib/sideChatPane";
-import type { LinkedThreadSurface } from "../linkedThreadSurface";
+import { useOpenThreadPage } from "../hooks/useOpenThreadPage";
+import { openSideThread } from "../lib/sideChatPane";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { executeAtomQuery } from "@aoki/client-runtime/state/runtime";
-import { buildThreadRouteParams } from "../threadRoutes";
 import { readEnvironment, useEnvironmentConnected, useEnvironmentLabel } from "./environments";
 import { peerLinkEnvironment, useLinkedEnvironments } from "./peerLinks";
-import { useEnvironmentQuery } from "./query";
+import { threadReadThroughAtom } from "./threads";
 import { useAtomCommand } from "./use-atom-command";
 
 /**
@@ -66,12 +64,11 @@ export function useLinkedThreadOpener(
         readonly label: string;
       }
     | undefined,
-  title: string | null,
 ): {
   readonly mode: Exclude<LinkedThreadOpen, "unavailable">;
   readonly open: (intent: SideThreadOpenIntent) => void;
 } | null {
-  const navigate = useNavigate();
+  const openThreadPage = useOpenThreadPage();
   const viaEnvironmentId = panelRef.environmentId;
   const ownLabel = useEnvironmentLabel(thread?.environmentId ?? null);
   const mode = useLinkedThreadOpen(viaEnvironmentId, thread?.environmentId ?? null);
@@ -79,30 +76,12 @@ export function useLinkedThreadOpener(
   return {
     mode,
     open: (intent) => {
-      if (mode === "linked") {
-        openLinkedThreadRead({
-          panelRef,
-          target: {
-            viaEnvironmentId,
-            environmentId: thread.environmentId,
-            threadId: thread.threadId,
-            label: ownLabel ?? thread.label,
-            title,
-          },
-          intent,
-          navigate,
-        });
-        return;
-      }
       openSideThread({
         threadRef: scopeThreadRef(thread.environmentId, thread.threadId),
         panelRef,
+        linkedLabel: mode === "linked" ? (ownLabel ?? thread.label) : undefined,
         intent,
-        navigate: (ref) =>
-          void navigate({
-            to: "/$environmentId/$threadId",
-            params: buildThreadRouteParams(ref),
-          }),
+        navigate: (ref) => openThreadPage(ref, mode === "linked" ? viaEnvironmentId : undefined),
       });
     },
   };
@@ -139,82 +118,48 @@ export async function readLinkedThreadOpen(
   });
 }
 
-type TabKey = readonly [
-  /** Null on the main screen, where no tab shows the title. */
-  panelEnvironmentId: EnvironmentId | null,
-  panelThreadId: ThreadId | null,
-  surfaceId: string,
-  viaEnvironmentId: EnvironmentId,
-  environmentId: EnvironmentId,
-  threadId: ThreadId,
-];
-
-const targetOf = (
-  surface: Pick<LinkedThreadSurface, "viaEnvironmentId" | "environmentId" | "threadId">,
-) => ({
-  environmentId: surface.viaEnvironmentId,
-  input: { environmentId: surface.environmentId, threadId: surface.threadId },
-});
+const streamFailure = <E>(result: AsyncResult.AsyncResult<unknown, E>): E | null =>
+  AsyncResult.isFailure(result) ? Option.getOrNull(Cause.findErrorOption(result.cause)) : null;
 
 /**
- * One tab's stream, and the write that keeps the tab's title to the thread's own. An atom read
- * runs during render, where React warns about updating the tab bar, so the write stays out of it.
+ * Loads `threadRef` through `viaEnvironmentId`, which links to its environment, for as long as the
+ * caller shows it: whatever draws a thread then draws this one. `ready` is false until it does.
  */
-const tabView = Atom.family((key: string) => {
-  const [panelEnvironmentId, panelThreadId, surfaceId, viaEnvironmentId, environmentId, threadId] =
-    JSON.parse(key) as TabKey;
-  const panelRef =
-    panelEnvironmentId === null || panelThreadId === null
-      ? null
-      : scopeThreadRef(panelEnvironmentId, panelThreadId);
-  const view = peerLinkEnvironment.threadView(
-    targetOf({ viaEnvironmentId, environmentId, threadId }),
+export function useThreadReadThrough(viaEnvironmentId: EnvironmentId, threadRef: ScopedThreadRef) {
+  const { environmentId, threadId } = threadRef;
+  const target = { environmentId: viaEnvironmentId, input: { environmentId, threadId } };
+  const [through, setThrough] = useAtom(threadReadThroughAtom(threadRef));
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- points the thread's shared state at the linking environment while this view is mounted
+  useEffect(() => {
+    if (through === null) setThrough(viaEnvironmentId);
+  }, [through, setThrough, viaEnvironmentId]);
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- gives the thread's shared state back to its own environment on unmount
+  useEffect(() => () => setThrough(null), [setThrough]);
+  const stream = peerLinkEnvironment.threadView(target);
+  const failure = useAtomValue(stream, streamFailure);
+  const answered = useAtomValue(stream, AsyncResult.isSuccess);
+  const lastView = peerLinkEnvironment.lastThreadView(target);
+  const viewError = useAtomValue(lastView, (view) => view?.error ?? null);
+  const error = failure ?? viewError;
+  const showsWork = useAtomValue(lastView, (view) =>
+    isLinkedThreadWorking(view?.thread.projection ?? null, null),
   );
   return {
-    view,
-    syncTitle(live: Atom.Type<typeof view>) {
-      const title = AsyncResult.getOrElse(live, () => null)?.thread.projection?.thread.title;
-      if (title && panelRef !== null) {
-        useRightPanelStore.getState().setLinkedThreadTitle(panelRef, surfaceId, title);
-      }
-    },
-  };
-});
-
-const inactiveView = Atom.make(AsyncResult.initial<never, never>(false));
-
-/**
- * The thread of `surface`, streamed through the environment that links to it, for the tab in
- * `panelRef`'s panel or, with null, the main screen. The stream runs only while `visible`; what
- * it last showed stays.
- */
-export function useLinkedThreadView(
-  panelRef: ScopedThreadRef | null,
-  surface: Pick<LinkedThreadSurface, "id" | "viaEnvironmentId" | "environmentId" | "threadId">,
-  visible: boolean,
-) {
-  const key: TabKey = [
-    panelRef?.environmentId ?? null,
-    panelRef?.threadId ?? null,
-    surface.id,
-    surface.viaEnvironmentId,
-    surface.environmentId,
-    surface.threadId,
-  ];
-  const tab = tabView(JSON.stringify(key));
-  const live = useEnvironmentQuery(visible ? tab.view : null);
-  useAtomSubscribe(visible && panelRef !== null ? tab.view : inactiveView, tab.syncTitle, {
-    immediate: true,
-  });
-  const view = useAtomValue(peerLinkEnvironment.lastThreadView(targetOf(surface)));
-  return {
-    view,
-    /** `view` is what was kept: this stream has not answered yet. */
-    syncing: !live.isSuccess && live.failure === null,
+    ready: useAtomValue(lastView, (view) => through !== null && view?.thread.projection != null),
+    working: showsWork && error === null,
+    title: useAtomValue(lastView, (view) => view?.thread.projection?.thread.title ?? null),
+    hasEarlier: useAtomValue(
+      lastView,
+      (view) => view != null && view.thread.historyCursor !== null,
+    ),
+    history: useAtomValue(lastView, (view) => view?.history ?? null),
+    loadEarlier: useAtomValue(lastView, (view) => view?.loadEarlier ?? null),
+    /** What shows is what was kept: this stream has not answered yet. */
+    syncing: !answered && failure === null,
     /** Why the stream is not running: it ended, or it waits to ask again. */
-    error: live.failure ?? view?.error ?? null,
+    error,
     /** Asks again now. */
-    retry: live.refresh,
+    retry: useAtomRefresh(stream),
   };
 }
 
@@ -244,30 +189,32 @@ const linkedEnvironmentConnectAtom = Atom.family((key: string) =>
 );
 
 /**
- * Connects this client to the environment `surface`'s thread lives in. One step when the linking
- * environment can get a pairing for this client: the thread then opens there, in place of the
- * read-only view. Otherwise the add-environment dialog opens for that machine. `panelRef` is the
- * thread whose panel shows the read, or null on the main screen.
+ * Connects this client to the environment a thread read through `viaEnvironmentId` lives in. One
+ * step when that one can get a pairing for this client: the view then loads the thread itself.
+ * Otherwise the add-environment dialog opens for that machine.
  */
 export function useConnectLinkedEnvironment(
-  panelRef: ScopedThreadRef | null,
-  surface: LinkedThreadSurface,
+  viaEnvironmentId: EnvironmentId,
+  threadRef: ScopedThreadRef,
+  label: string,
 ) {
+  const { environmentId } = threadRef;
   const navigate = useNavigate();
-  const router = useRouter();
   const setPrefill = useAtomSet(addEnvironmentPrefillAtom);
-  const mayPair = useAtomValue(
-    peerLinkEnvironment.pairClient.permissionAtom(surface.viaEnvironmentId),
-  );
+  const mayPair = useAtomValue(peerLinkEnvironment.pairClient.permissionAtom(viaEnvironmentId));
   const quiet = { reportFailure: false, reportDefect: false } as const;
   const requestPairing = useAtomCommand(peerLinkEnvironment.pairClient, quiet);
   const reaches = useAtomCommand(reachesEnvironment, quiet);
   const pair = useAtomCommand(connectPairing, quiet);
-  const [state, setState] = useAtom(
-    linkedEnvironmentConnectAtom(
-      `${panelRef === null ? "main" : scopedThreadKey(panelRef)}:${surface.id}`,
-    ),
-  );
+  const [state, setState] = useAtom(linkedEnvironmentConnectAtom(scopedThreadKey(threadRef)));
+  const shown = useRef(false);
+  // oxlint-disable-next-line aoki/no-unreasoned-state-sync -- tells a pairing still in flight whether the view it was asked from is still there
+  useEffect(() => {
+    shown.current = true;
+    return () => {
+      shown.current = false;
+    };
+  }, []);
   const addWithCode = (prefill: AddEnvironmentPrefill) => {
     setPrefill(prefill);
     void navigate({ to: "/settings/connections" });
@@ -275,77 +222,42 @@ export function useConnectLinkedEnvironment(
   /** `unasked` leaves a pairing code to the notice's button instead of opening Settings. */
   const connect = async (options?: { readonly unasked?: boolean }) => {
     setState({ phase: "connecting" });
-    const startedOn = router.state.location.href;
-    let tabClosed = false;
-    // A tab can close and reopen with the same ID while pairing is in flight.
-    const stopWatchingTab =
-      panelRef === null
-        ? undefined
-        : useRightPanelStore.subscribe((state) => {
-            const { surfaces } = selectThreadRightPanelState(state.byThreadKey, panelRef);
-            if (!surfaces.some((tab) => tab.id === surface.id)) tabClosed = true;
-          });
-    // Pairing takes a moment; a user who has gone elsewhere since is not moved again.
-    const stayed = () =>
-      !tabClosed &&
-      router.state.location.href === startedOn &&
-      (panelRef === null ||
-        selectActiveRightPanelSurface(useRightPanelStore.getState().byThreadKey, panelRef)?.id ===
-          surface.id);
     const outcome = await connectLinkedEnvironment({
-      label: surface.label,
+      label,
       requestPairing: async () => {
         // Without it the linking environment refuses; the user can still pair by hand.
         if (!mayPair) return null;
         const result = await requestPairing({
-          environmentId: surface.viaEnvironmentId,
-          input: { environmentId: surface.environmentId },
+          environmentId: viaEnvironmentId,
+          input: { environmentId },
         });
         return result._tag === "Success" ? result.value : null;
       },
       reaches: async (host) => {
-        const result = await reaches({ host, environmentId: surface.environmentId });
+        const result = await reaches({ host, environmentId });
         return result._tag === "Success" && result.value;
       },
       pair: async ({ host, pairingCode }) => {
         const result = await pair({
           host,
           pairingCode,
-          expectedEnvironmentId: surface.environmentId,
+          expectedEnvironmentId: environmentId,
         });
         return result._tag === "Success";
       },
-    }).finally(stopWatchingTab);
+    });
     if (outcome.type === "unreachable") {
       setState({ phase: "unreachable", label: outcome.label });
       return outcome;
     }
     if (outcome.type === "connected") {
       setState({ phase: "idle" });
-      if (tabClosed) return outcome;
-      const showThread = stayed();
-      const threadRef = scopeThreadRef(surface.environmentId, surface.threadId);
-      if (panelRef !== null) {
-        // The thread's own tab takes the read-only one's place.
-        useRightPanelStore.getState().closeSurface(panelRef, surface.id);
-        if (showThread) useRightPanelStore.getState().openThread(panelRef, threadRef);
-      } else if (showThread) {
-        void navigate({
-          to: "/$environmentId/$threadId",
-          params: buildThreadRouteParams(threadRef),
-          // The read-only page has nothing left to go back to.
-          replace: true,
-        });
-      }
       return outcome;
     }
-    const prefill = {
-      environmentId: surface.environmentId,
-      label: outcome.label,
-      host: outcome.host,
-    };
+    const prefill = { environmentId, label: outcome.label, host: outcome.host };
     setState({ phase: "manual", prefill });
-    if (stayed() && options?.unasked !== true) addWithCode(prefill);
+    // A user who has gone elsewhere since is not taken to Settings.
+    if (shown.current && options?.unasked !== true) addWithCode(prefill);
     return outcome;
   };
   return { state, connect, addWithCode };
@@ -353,11 +265,12 @@ export function useConnectLinkedEnvironment(
 
 /** Where a linked thread's expanded rows read an item in full: through the linking environment. */
 export const linkedThreadItemSource = (
-  target: Pick<LinkedThreadSurface, "viaEnvironmentId" | "environmentId">,
+  viaEnvironmentId: EnvironmentId,
+  environmentId: EnvironmentId,
 ): TurnItemSource => ({
   detail: (input) =>
     peerLinkEnvironment.threadItem({
-      environmentId: target.viaEnvironmentId,
-      input: { environmentId: target.environmentId, ...input },
+      environmentId: viaEnvironmentId,
+      input: { environmentId, ...input },
     }),
 });

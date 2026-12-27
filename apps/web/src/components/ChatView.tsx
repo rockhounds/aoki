@@ -190,6 +190,8 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type ComponentProps,
+  type ReactNode,
 } from "react";
 import { BackgroundThreadContext, HiddenThreadContext } from "./chat/backgroundThread";
 import { useLocation, useNavigate } from "@tanstack/react-router";
@@ -561,6 +563,8 @@ type ChatViewProps =
       forceExpandedMobileComposer?: boolean;
       /** A side chat in its parent's right panel; the parent keeps the keyboard and workspace UI. */
       embedded?: SideChatParentPanel;
+      /** Set while the thread is loaded through another environment, for reading only. */
+      readThrough?: ChatReadThrough;
       routeKind: "server";
       draftId?: never;
     }
@@ -571,9 +575,36 @@ type ChatViewProps =
       reserveTitleBarControlInset?: boolean;
       forceExpandedMobileComposer?: boolean;
       embedded?: never;
+      readThrough?: never;
       routeKind: "draft";
       draftId: DraftId;
     };
+
+interface ChatReadThrough {
+  /** Stands where the composer would. */
+  readonly bar: ReactNode;
+  readonly notice: ReactNode;
+  /** What the timeline takes instead of anything that would ask the thread's environment. */
+  readonly timeline: Partial<ComponentProps<typeof ThreadTimeline>>;
+}
+
+/** Actions that need the thread's environment, or the composer. */
+const NO_THREAD_ACTIONS = {
+  rowsHoldText: true,
+  // An environment that is only offline still leaves its permissions and requests behind.
+  canOperateThread: false,
+  pendingApprovals: [],
+  retryableWorkspacePreparationRunIds: new Set(),
+  onCiteAssistantText: undefined,
+  onReplyToResponse: undefined,
+  onOpenToolDiff: undefined,
+  onForkFromRun: undefined,
+  onUseArtifactTemplate: undefined,
+  onSendAppMessage: undefined,
+  parentThreadLink: null,
+  workflowOpening: null,
+  footer: null,
+} satisfies Partial<ComponentProps<typeof ThreadTimeline>>;
 
 const DismissedFallbackWindowSchema = Schema.NullOr(Schema.String);
 
@@ -656,6 +687,7 @@ export default function ChatView(props: ChatViewProps) {
     reserveTitleBarControlInset = true,
     forceExpandedMobileComposer = false,
     embedded: parentPanel,
+    readThrough,
   } = props;
   const embedded = parentPanel !== undefined;
   const view = useOwnerWindow();
@@ -2200,8 +2232,8 @@ export default function ChatView(props: ChatViewProps) {
     (activeProject?.trackedFolders?.length ?? 0) > 0 ||
     turnDiffSummaries.some((summary) => summary.repositories !== undefined);
   // Provider-native subagents cannot take messages; approvals and questions go to the top-level parent.
-  const showProviderSubagentBar = isProviderSubagent;
-  const composerMounted = !showProviderSubagentBar;
+  const showProviderSubagentBar = isProviderSubagent && readThrough === undefined;
+  const composerMounted = !showProviderSubagentBar && readThrough === undefined;
   const providerSubagentModels = selectedProviderEntry?.models ?? EMPTY_PROVIDER_MODELS;
   // Providers can report dated model ids or aliases.
   const providerSubagentModelSlug = selectedProviderEntry
@@ -4628,6 +4660,7 @@ export default function ChatView(props: ChatViewProps) {
                   {...(threadHistoryControls === undefined
                     ? {}
                     : { historyControls: threadHistoryControls })}
+                  {...(readThrough ? { ...NO_THREAD_ACTIONS, ...readThrough.timeline } : {})}
                 />
               </ThreadWorkspaceMutationIdProvider>
 
@@ -4701,17 +4734,19 @@ export default function ChatView(props: ChatViewProps) {
                       />
                     ) : (
                       <ChildThreadApprovals
-                        threadRef={activeThreadRef}
+                        threadRef={readThrough ? null : activeThreadRef}
                         onOpenThread={onOpenRelatedThreadStable}
                       />
                     )}
                     <div className="relative">
+                      {readThrough?.notice}
                       <ComposerSurface.Shell contextRow={showComposerContextStrip}>
                         <ComposerSurface.Host
                           inert={queuedRunEdit.isSaving}
                           aria-busy={queuedRunEdit.isSaving}
                         >
                           <div className="relative z-10">
+                            {readThrough?.bar}
                             {showProviderSubagentBar ? (
                               <ProviderSubagentBar
                                 provider={selectedProviderEntry ?? null}

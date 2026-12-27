@@ -2,6 +2,7 @@ import {
   createCaptainRequestAtoms,
   createRunningCaptainAtom,
 } from "@aoki/client-runtime/state/captain";
+import { linkedThreadState } from "@aoki/client-runtime/linked-thread";
 import { createChildThreadApprovalsAtom } from "@aoki/client-runtime/state/thread-requests";
 import { useAtomValue } from "@effect/atom-react";
 import { scopedThreadKey } from "@aoki/client-runtime/environment";
@@ -9,7 +10,7 @@ import {
   type EnvironmentCatalogState,
   enabledEnvironmentIds,
 } from "@aoki/client-runtime/state/connections";
-import { arrayElementsEqual } from "@aoki/client-runtime/state/entities";
+import { arrayElementsEqual, parseThreadKey, threadKey } from "@aoki/client-runtime/state/entities";
 import {
   createEnvironmentThreadDetailAtoms,
   createEnvironmentThreadShellAtoms,
@@ -35,9 +36,11 @@ import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import * as Stream from "effect/Stream";
 
 import { environmentCatalog } from "../connection/catalog";
+import type { ThreadSurface } from "../rightPanelStore";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { isDesktopLocalConnectionTarget } from "../connection/desktopLocal";
 import { connectionAtomRuntime } from "../connection/runtime";
+import { peerLinkEnvironment } from "./peerLinks";
 import { serverEnvironment } from "./server";
 import { environmentShell } from "./shell";
 import { environmentPresentations } from "./presentation";
@@ -90,9 +93,36 @@ export const threadEnvironment = {
   pin: triage("pin", threadCommands.pin),
 };
 const environmentThreads = createEnvironmentThreadStateAtoms(connectionAtomRuntime);
-export const environmentThreadStateAtom = environmentThreads.stateAtom;
+
+/** The environment a thread is read through while a view shows it without connecting to its own. */
+const readThroughFamily = Atom.family((key: string) =>
+  Atom.make<EnvironmentId | null>(null).pipe(
+    Atom.setIdleTTL(0),
+    Atom.withLabel(`web-thread-read-through:${key}`),
+  ),
+);
+
+export const threadReadThroughAtom = (ref: ScopedThreadRef) => readThroughFamily(threadKey(ref));
+
+const threadStateAtom = Atom.family((key: string) => {
+  const { environmentId, threadId } = parseThreadKey(key);
+  const own = environmentThreads.stateAtom(environmentId, threadId);
+  return Atom.readable(
+    (get) => {
+      const via = get(readThroughFamily(key));
+      if (via === null) return get(own);
+      const target = { environmentId: via, input: { environmentId, threadId } };
+      return AsyncResult.success(
+        linkedThreadState(get(peerLinkEnvironment.lastThreadView(target))),
+      );
+    },
+    (refresh) => refresh(own),
+  ).pipe(Atom.setIdleTTL(0), Atom.withLabel(`web-environment-thread:${key}`));
+});
+export const environmentThreadStateAtom = (environmentId: EnvironmentId, threadId: ThreadId) =>
+  threadStateAtom(threadKey({ environmentId, threadId }));
 export const environmentThreadDetails = createEnvironmentThreadDetailAtoms(
-  environmentThreads.stateAtom,
+  environmentThreadStateAtom,
 );
 
 // The host can finish a message's run before its dispatch reply arrives. An ended run proves the
@@ -153,6 +183,31 @@ export const runningCaptainAtom = createRunningCaptainAtom({
   threadShellAtom: environmentThreadShells.quietThreadShellAtom,
 });
 
+/**
+ * Title and lineage for a side thread's tab, without loading the thread: its shell, or for one
+ * read through `via` what that read last showed.
+ */
+const sideThreadSummaryFamily = Atom.family((key: string) => {
+  const [input, via] = JSON.parse(key) as [ScopedThreadRef, EnvironmentId | null];
+  const shell = environmentThreadShells.quietThreadShellAtom(input);
+  return Atom.make((get): Pick<EnvironmentThreadShell, "title" | "lineage"> | null => {
+    const listed = get(shell);
+    if (listed !== null || via === null) return listed;
+    const view = get(peerLinkEnvironment.lastThreadView({ environmentId: via, input }));
+    return view?.thread.projection?.thread ?? null;
+  }).pipe(Atom.setIdleTTL(0), Atom.withLabel(`web-side-thread-summary:${key}`));
+});
+export const sideThreadSummaryAtom = (
+  panelEnvironmentId: EnvironmentId,
+  { threadId, environmentId = panelEnvironmentId, linkedLabel }: ThreadSurface,
+) =>
+  sideThreadSummaryFamily(
+    JSON.stringify([
+      { environmentId, threadId },
+      linkedLabel === undefined ? null : panelEnvironmentId,
+    ]),
+  );
+
 const EMPTY_THREAD_STATE_ATOM = Atom.make(AsyncResult.success(EMPTY_ENVIRONMENT_THREAD_STATE)).pipe(
   Atom.withLabel("web-environment-thread:empty"),
 );
@@ -163,7 +218,7 @@ export function useEnvironmentThread(
 ): EnvironmentThreadState {
   const result = useAtomValue(
     environmentId !== null && threadId !== null
-      ? environmentThreads.stateAtom(environmentId, threadId)
+      ? environmentThreadStateAtom(environmentId, threadId)
       : EMPTY_THREAD_STATE_ATOM,
   );
   const state = AsyncResult.getOrElse(result, () => EMPTY_ENVIRONMENT_THREAD_STATE);

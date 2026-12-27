@@ -39,7 +39,7 @@ import {
   useRightPanelStore,
 } from "../../rightPanelStore";
 import { useQuietThreadProjection, useQuietThreadShell } from "../../state/entities";
-import { useEnvironmentLabel } from "../../state/environments";
+import { useEnvironmentConnected, useEnvironmentLabel } from "../../state/environments";
 import { providersIgnoringCheckedAtAtom } from "../../state/server";
 import { orchestrationEnvironment } from "../../state/orchestration";
 import { useEnvironmentScope } from "../../state/session";
@@ -61,6 +61,7 @@ import { Spinner } from "../ui/spinner";
 import { toastManager } from "../ui/toast";
 import { AgentElapsed } from "./AgentElapsed";
 import { BackgroundThreadContext } from "./backgroundThread";
+import { LinkedThread } from "./LinkedThread";
 import { ThreadRelationshipIcon, threadRelationshipStatusLabel } from "./ThreadRelationshipIcon";
 import { closeThreadFindIn } from "./threadFindStore";
 import {
@@ -70,7 +71,7 @@ import {
 } from "./threadSubagentsPanel.logic";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
-export function SubagentPaneHeader(props: {
+function SubagentPaneHeader(props: {
   readonly title: string;
   readonly leading?: ReactNode;
   readonly trailing?: ReactNode;
@@ -164,7 +165,12 @@ export default function SideThreadPane(props: {
   const threadRef = threadSurfaceRef(parentRef.environmentId, surface);
   const { environmentId } = threadRef;
   const onParentEnvironment = environmentId === parentRef.environmentId;
-  const environmentLabel = useEnvironmentLabel(environmentId);
+  const { linkedLabel } = surface;
+  const environmentLabel = useEnvironmentLabel(environmentId) ?? linkedLabel ?? null;
+  // Once connected, the pane stays the thread's own chat through a dropped connection.
+  const connected = useEnvironmentConnected(environmentId);
+  const [ownChat, setOwnChat] = useState(linkedLabel === undefined || connected);
+  if (connected && !ownChat) setOwnChat(true);
   const poppedOut = useThreadPopout(threadRef) !== undefined;
   const showInMainView = useEffectEvent(
     () =>
@@ -456,7 +462,7 @@ export default function SideThreadPane(props: {
         <SubagentPaneHeader
           title={title}
           onBackToSubagents={props.onBackToSubagents}
-          onOpenInMainView={thread !== null ? props.onOpenInMainView : undefined}
+          onOpenInMainView={thread !== null || !ownChat ? props.onOpenInMainView : undefined}
           onClose={props.onClose}
           leading={
             <ThreadRelationshipIcon
@@ -534,7 +540,14 @@ export default function SideThreadPane(props: {
           }
         />
       )}
-      {renderState === "missing" ? (
+      {!ownChat && environmentLabel !== null ? (
+        <LinkedThread
+          viaEnvironmentId={parentRef.environmentId}
+          threadRef={threadRef}
+          label={environmentLabel}
+          parentPanel={parentPanel}
+        />
+      ) : renderState === "missing" ? (
         <p className="p-3 text-xs text-muted-foreground">
           {isSideChat ? (
             <T>This side chat was deleted.</T>

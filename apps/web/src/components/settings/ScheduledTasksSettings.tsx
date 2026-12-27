@@ -117,8 +117,7 @@ import {
   useQuietThreadShellSelector,
   useThreadModelSelection,
 } from "../../state/entities";
-import { buildThreadRouteParams } from "../../threadRoutes";
-import { linkedThreadRouteParams } from "../../linkedThreadSurface";
+import { buildLinkedThreadRouteParams, buildThreadRouteParams } from "../../threadRoutes";
 import { useLinkedThreadOpen } from "../../state/linkedThreadView";
 import { useThreadTitle } from "../../state/threadTitles";
 import { threadReferenceRef } from "@aoki/client-runtime/thread-origin";
@@ -1172,7 +1171,7 @@ function ScheduledTaskThreadLink({
   ) : (
     <Link
       to="/linked/$viaEnvironmentId/$linkedEnvironmentId/$linkedThreadId"
-      params={linkedThreadRouteParams({ viaEnvironmentId: environmentId, ...ref })}
+      params={buildLinkedThreadRouteParams(environmentId, ref)}
       {...linkProps}
     >
       {title}

@@ -471,45 +471,43 @@ describe("rightPanelStore", () => {
     );
   });
 
-  it("keeps saved linked threads it can show and drops surfaces it cannot", () => {
+  it("reads saved linked thread tabs as thread tabs and drops surfaces it cannot show", () => {
     const linked = {
-      id: "linked-thread:stale-id",
+      id: "linked-thread:env-1:env-b:there",
       kind: "linked-thread",
       viaEnvironmentId: "env-1",
       environmentId: "env-b",
       threadId: "there",
       label: "fs-17",
+      title: "Remote thread",
     };
     const migrated = migratePersistedRightPanelState({
       byThreadKey: {
         "env-1:thread-A": {
           isOpen: true,
-          activeSurfaceId: "linked-thread:stale-id",
+          activeSurfaceId: linked.id,
           surfaces: [
+            { id: "diff", kind: "diff" },
             linked,
             { ...linked, id: "linked-thread:no-thread", threadId: undefined },
             { id: "hologram:1", kind: "hologram" },
             null,
-            { id: "diff", kind: "diff" },
           ],
         },
       },
     });
     expect(selectThreadRightPanelState(migrated.byThreadKey, refA)).toEqual({
       isOpen: true,
-      // The saved id no longer names a surface, so the first one left is shown.
-      activeSurfaceId: "linked-thread:env-1:env-b:there",
+      activeSurfaceId: "thread:env-b:there",
       surfaces: [
+        { id: "diff", kind: "diff" },
         {
-          id: "linked-thread:env-1:env-b:there",
-          kind: "linked-thread",
-          viaEnvironmentId: "env-1",
+          id: "thread:env-b:there",
+          kind: "thread",
           environmentId: "env-b",
           threadId: "there",
-          label: "fs-17",
-          title: null,
+          linkedLabel: "fs-17",
         },
-        { id: "diff", kind: "diff" },
       ],
     });
   });

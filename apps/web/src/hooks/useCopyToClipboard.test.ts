@@ -290,20 +290,19 @@ describe("resolveActiveReferenceCopyTarget", () => {
     expect(
       resolveActiveReferenceCopyTarget({
         activeSurface: {
-          id: "linked-thread:env-1:env-2:remote-1",
-          kind: "linked-thread",
-          viaEnvironmentId: envId,
+          id: "thread:env-2:remote-1",
+          kind: "thread",
           environmentId: EnvironmentId.make("env-2"),
           threadId: ThreadId.make("remote-1"),
-          label: "Remote box",
-          title: "Remote thread",
+          linkedLabel: "Remote box",
         },
+        panelEnvironmentId: envId,
         thread,
       }),
     ).toMatchObject({
       kind: "thread",
       value: "https://app.t3.codes/threads/env-2/remote-1",
-      description: "Remote thread",
+      description: "Remote box",
       successTitle: "Thread copied",
     });
   });

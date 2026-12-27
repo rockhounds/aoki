@@ -26,8 +26,7 @@ import {
   threadHandoffEnvironment,
 } from "~/state/threadHandoff";
 import { useAtomCommand } from "~/state/use-atom-command";
-import { linkedThreadRouteParams } from "../../linkedThreadSurface";
-import { buildThreadRouteParams } from "../../threadRoutes";
+import { buildLinkedThreadRouteParams, buildThreadRouteParams } from "../../threadRoutes";
 import { Button } from "../ui/button";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import type { ComposerBannerStackItem } from "./ComposerBannerStack";
@@ -69,7 +68,7 @@ export function ThreadHandoffFollower({
   ) : (
     <Navigate
       to="/linked/$viaEnvironmentId/$linkedEnvironmentId/$linkedThreadId"
-      params={linkedThreadRouteParams({ viaEnvironmentId: shell.environmentId, ...there })}
+      params={buildLinkedThreadRouteParams(shell.environmentId, there)}
       search={{ connect: true }}
       replace
     />
@@ -203,10 +202,7 @@ export function useThreadHandoffBannerItem(
                   })
                 : navigate({
                     to: "/linked/$viaEnvironmentId/$linkedEnvironmentId/$linkedThreadId",
-                    params: linkedThreadRouteParams({
-                      viaEnvironmentId: shell.environmentId,
-                      ...there,
-                    }),
+                    params: buildLinkedThreadRouteParams(shell.environmentId, there),
                   }))
             }
           >

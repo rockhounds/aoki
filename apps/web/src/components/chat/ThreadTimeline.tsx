@@ -12,6 +12,7 @@ import type { TimelineEntriesInput, TimelineEntry } from "../../session-logic";
 import {
   useThreadCatchingUp,
   useThreadNodes,
+  useThreadVisibleTurnItems,
   useTimelineVisibleTurnItems,
 } from "../../state/entities";
 import {
@@ -43,6 +44,7 @@ export function ThreadTimeline({
   captainWorking,
   captainCounts,
   onShowCaptainActivity,
+  rowsHoldText = false,
   ...timelineProps
 }: Omit<ComponentProps<typeof MessagesTimeline>, "timelineEntries"> & {
   /** Null until the thread's detail may load; see resolveThreadDetailRef. */
@@ -59,9 +61,13 @@ export function ThreadTimeline({
   captainWorking: boolean;
   captainCounts: CaptainCounts;
   onShowCaptainActivity: () => void;
+  /** The rows cannot read the thread, so streamed text comes with the entries. */
+  rowsHoldText?: boolean;
 }) {
   const m = useMessages();
-  const allTurnItems = useTimelineVisibleTurnItems(threadDetailRef);
+  const quietTurnItems = useTimelineVisibleTurnItems(rowsHoldText ? null : threadDetailRef);
+  const liveTurnItems = useThreadVisibleTurnItems(rowsHoldText ? threadDetailRef : null);
+  const allTurnItems = rowsHoldText ? liveTurnItems : quietTurnItems;
   const visibleTurnItems = selectCaptainConversation(allTurnItems, captain);
   const status =
     captain === null || detailLoading

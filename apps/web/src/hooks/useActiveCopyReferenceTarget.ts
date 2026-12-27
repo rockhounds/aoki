@@ -1,9 +1,10 @@
-import { RegistryContext } from "@effect/atom-react";
+import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import { EnvironmentId, ProjectId } from "@aoki/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import type { IssueTrackerKind } from "@aoki/contracts/issue";
 import type { ThreadPullRequestLink } from "@aoki/contracts/threadPullRequest";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { type M, mSource, useMessages } from "gt-react";
 import { useContext } from "react";
@@ -24,19 +25,20 @@ import {
   ISSUES_PANEL_REF,
   PULL_REQUESTS_PANEL_REF,
   selectActiveRightPanelSurface,
-  threadSurfaceRef,
   useRightPanelStore,
 } from "../rightPanelStore";
 import { appAtomRegistry } from "../rpc/atomRegistry";
-import { useQuietThreadShell, useServerConfigs } from "../state/entities";
+import { useServerConfigs } from "../state/entities";
 import { issueEnvironment } from "../state/issues";
 import { useEnvironmentQuery } from "../state/query";
 import { environmentServerConfigsAtom } from "../state/server";
-import { environmentThreadShells } from "../state/threads";
+import { sideThreadSummaryAtom } from "../state/threads";
 import {
   readOpenPanelPullRequestUrl,
   useOpenPanelPullRequestUrl,
 } from "./useOpenPanelPullRequestUrl";
+
+const NO_SIDE_THREAD = Atom.make(null);
 
 export interface UseActiveCopyReferenceTargetInput {
   /** Thread or page sentinel ref owning the right panel, or null when no right panel is rendered. */
@@ -114,11 +116,7 @@ function readActiveCopyReferenceTarget(
 
   const sideThreadTitle =
     activeSurface?.kind === "thread" && panelEnvironmentId !== null
-      ? (registry.get(
-          environmentThreadShells.threadShellAtom(
-            threadSurfaceRef(panelEnvironmentId, activeSurface),
-          ),
-        )?.title ?? null)
+      ? (registry.get(sideThreadSummaryAtom(panelEnvironmentId, activeSurface))?.title ?? null)
       : null;
 
   const openPanelIssueUrl = (() => {
@@ -205,11 +203,12 @@ export function useActiveCopyReferenceTarget(
     panelRef && !isSentinelPanelEnvironmentId(panelRef.environmentId)
       ? panelRef.environmentId
       : (fallbackEnvironmentId ?? null);
-  const sideThreadRef =
+  const sideThreadTitle = useAtomValue(
     activeSurface?.kind === "thread" && panelEnvironmentId !== null
-      ? threadSurfaceRef(panelEnvironmentId, activeSurface)
-      : null;
-  const sideThreadShell = useQuietThreadShell(sideThreadRef);
+      ? sideThreadSummaryAtom(panelEnvironmentId, activeSurface)
+      : NO_SIDE_THREAD,
+    (thread) => thread?.title ?? null,
+  );
 
   const issueEnvironmentId =
     activeSurface?.kind === "issue"
@@ -257,7 +256,7 @@ export function useActiveCopyReferenceTarget(
       issueUrl: openPanelIssueUrl,
       workspaceRoot,
       diffSelection,
-      sideThreadTitle: sideThreadShell?.title ?? null,
+      sideThreadTitle,
       panelEnvironmentId,
       thread,
       hostedAppUrl: configuredHostedAppUrl(),

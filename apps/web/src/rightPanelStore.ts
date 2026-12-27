@@ -10,13 +10,7 @@ import { persist } from "zustand/middleware";
 
 import { useClosedViewStore } from "./closedViewStore";
 import { createTabMergedStorage } from "./lib/storage";
-import type { LinkedThreadTarget } from "@aoki/client-runtime/linked-thread";
 import { sourceControlClients } from "@aoki/client-runtime/source-control-clients";
-import {
-  decodeLinkedThreadSurface,
-  linkedThreadSurface,
-  type LinkedThreadSurface,
-} from "./linkedThreadSurface";
 import type { ThreadPanelPresentation } from "./rightPanelLayout";
 import type { ChatFileAttachment } from "./types";
 
@@ -32,7 +26,6 @@ const RIGHT_PANEL_KINDS = [
   "subagents",
   "issue",
   "thread",
-  "linked-thread",
   "workflow-run",
 ] as const;
 export type RightPanelKind = (typeof RIGHT_PANEL_KINDS)[number];
@@ -114,8 +107,6 @@ export type RightPanelSurface =
    * own lineage, so the surface only names it.
    */
   | ThreadSurface
-  /** A linked environment's thread, read through `viaEnvironmentId`; it has no thread here. */
-  | LinkedThreadSurface
   /** A run opened on the Workflows page, titled as the run is for its tab. */
   | {
       id: `workflow-run:${string}`;
@@ -131,9 +122,18 @@ export type ThreadSurface = {
   threadId: ThreadId;
   /** Set when the thread is on another environment than the panel's. */
   environmentId?: EnvironmentId;
+  /**
+   * What the panel's environment calls that one, set when the tab opened without a connection to
+   * it: the thread is then read through the panel's environment until this client connects.
+   */
+  linkedLabel?: string;
 };
 
-const threadSurface = (threadId: ThreadId, environmentId?: EnvironmentId): ThreadSurface =>
+const threadSurface = (
+  threadId: ThreadId,
+  environmentId?: EnvironmentId,
+  linkedLabel?: string,
+): ThreadSurface =>
   environmentId === undefined
     ? { id: `thread:${threadId}`, kind: "thread", threadId }
     : {
@@ -141,6 +141,7 @@ const threadSurface = (threadId: ThreadId, environmentId?: EnvironmentId): Threa
         kind: "thread",
         threadId,
         environmentId,
+        ...(linkedLabel === undefined ? {} : { linkedLabel }),
       };
 
 /** The thread a tab in a panel of `panelEnvironmentId` shows. */
@@ -150,21 +151,23 @@ export const threadSurfaceRef = (
 ): ScopedThreadRef => scopeThreadRef(surface.environmentId ?? panelEnvironmentId, surface.threadId);
 
 /**
- * A saved thread surface with its id rebuilt, or null when it names no thread. Builds before
- * subagents opened here saved it as `side-chat`.
+ * A saved thread surface with its id rebuilt, or null when it names no thread. Older builds saved
+ * some as `side-chat`, and those read through the panel's environment as `linked-thread`.
  */
 export function decodeThreadSurface(surface: object): ThreadSurface | null {
-  const { kind, threadId, environmentId } = surface as Record<string, unknown>;
-  if ((kind !== "thread" && kind !== "side-chat") || typeof threadId !== "string") return null;
+  const { kind, threadId, environmentId, label, linkedLabel } = surface as Record<string, unknown>;
+  if (kind !== "thread" && kind !== "side-chat" && kind !== "linked-thread") return null;
+  if (typeof threadId !== "string") return null;
   if (threadId === "" || environmentId === "") return null;
   return threadSurface(
     ThreadId.make(threadId),
     typeof environmentId === "string" ? EnvironmentId.make(environmentId) : undefined,
+    [linkedLabel, label].find((name) => typeof name === "string"),
   );
 }
 
 const RIGHT_PANEL_STORAGE_KEY = "aoki:right-panel-state:v2";
-const RIGHT_PANEL_STORAGE_VERSION = 17;
+const RIGHT_PANEL_STORAGE_VERSION = 18;
 
 export const PULL_REQUESTS_PANEL_REF = scopeThreadRef(
   EnvironmentId.make("pull-requests-panel"),
@@ -234,14 +237,14 @@ interface RightPanelStoreState {
     ref: ScopedThreadRef,
     kind: Exclude<
       RightPanelKind,
-      "file" | "terminal" | "pull-request" | "issue" | "thread" | "linked-thread" | "workflow-run"
+      "file" | "terminal" | "pull-request" | "issue" | "thread" | "workflow-run"
     >,
   ) => void;
-  /** Opens a side chat or subagent as a tab in `ref`'s panel; `ref` itself has no tab. */
-  openThread: (ref: ScopedThreadRef, threadRef: ScopedThreadRef) => void;
-  openLinkedThread: (ref: ScopedThreadRef, target: LinkedThreadTarget) => void;
-  /** Records the title the linked environment gave, so the tab and a reopened one show it. */
-  setLinkedThreadTitle: (ref: ScopedThreadRef, surfaceId: string, title: string) => void;
+  /**
+   * Opens a side chat or subagent as a tab in `ref`'s panel; `ref` itself has no tab. For
+   * `linkedLabel` see `ThreadSurface`.
+   */
+  openThread: (ref: ScopedThreadRef, threadRef: ScopedThreadRef, linkedLabel?: string) => void;
   openDevice: (ref: ScopedThreadRef, target: DeviceTabTarget, automatic?: boolean) => void;
   /** Drops a powered-off device's tab from every thread, so an agent can still open it again. */
   closeStoppedDevice: (
@@ -364,14 +367,7 @@ const DEFAULT_THREAD_PANEL_VISIBILITY: ThreadPanelVisibility = {
 const singletonSurface = (
   kind: Exclude<
     RightPanelKind,
-    | "file"
-    | "preview"
-    | "terminal"
-    | "pull-request"
-    | "issue"
-    | "thread"
-    | "linked-thread"
-    | "workflow-run"
+    "file" | "preview" | "terminal" | "pull-request" | "issue" | "thread" | "workflow-run"
   >,
 ): RightPanelSurface => {
   switch (kind) {
@@ -869,16 +865,14 @@ export function migratePersistedRightPanelState(persistedState: unknown): {
                 ? validThreadState.surfaces.flatMap<RightPanelSurface>((surface) => {
                     if (!surface || typeof surface !== "object") return [];
                     const kind = (surface as { kind?: string }).kind;
-                    if (kind === "thread" || kind === "side-chat") {
+                    if (kind === "thread" || kind === "side-chat" || kind === "linked-thread") {
                       const decoded = decodeThreadSurface(surface);
-                      return decoded === null ? [] : [decoded];
+                      if (decoded === null) return [];
+                      renamedSurfaceIds.set(surface.id, decoded.id);
+                      return [decoded];
                     }
                     // Also drops kinds this build does not know, such as one a newer build saved.
                     if (!(RIGHT_PANEL_KINDS as ReadonlyArray<unknown>).includes(kind)) return [];
-                    if (surface.kind === "linked-thread") {
-                      const decoded = decodeLinkedThreadSurface(surface);
-                      return decoded === null ? [] : [decoded];
-                    }
                     if (
                       (surface.kind === "file" || surface.kind === "files") &&
                       "folderTrail" in surface &&
@@ -1011,10 +1005,7 @@ export function migratePersistedRightPanelState(persistedState: unknown): {
                 return kept;
               });
               const rawActiveSurfaceId =
-                typeof savedActiveSurfaceId === "string" &&
-                savedActiveSurfaceId.startsWith("side-chat:")
-                  ? `thread:${savedActiveSurfaceId.slice("side-chat:".length)}`
-                  : (renamedSurfaceIds.get(savedActiveSurfaceId) ?? savedActiveSurfaceId);
+                renamedSurfaceIds.get(savedActiveSurfaceId) ?? savedActiveSurfaceId;
               const persistedActiveSurfaceId = surfaces.some(
                 (surface) => surface.id === rawActiveSurfaceId,
               )
@@ -1234,46 +1225,24 @@ export const useRightPanelStore = create<RightPanelStoreState>()(
             );
           }),
         ),
-      openThread: (ref, { environmentId, threadId }) =>
+      openThread: (ref, { environmentId, threadId }, linkedLabel) =>
         set((state) => {
           const host = rightPanelHostRef(ref);
           const elsewhere = host.environmentId !== environmentId;
           if (!elsewhere && host.threadId === threadId) return state;
-          return userAction(state, scopedThreadKey(ref), (current) =>
-            upsertSurface(current, threadSurface(threadId, elsewhere ? environmentId : undefined)),
+          const surface = threadSurface(
+            threadId,
+            elsewhere ? environmentId : undefined,
+            linkedLabel,
           );
-        }),
-      openLinkedThread: (ref, target) =>
-        set((state) =>
-          userAction(state, scopedThreadKey(ref), (current) => {
-            const surface = linkedThreadSurface(target);
+          return userAction(state, scopedThreadKey(ref), (current) => {
             const next = upsertSurface(current, surface);
             return {
               ...next,
-              // A later click may know the title or label an earlier one did not.
-              surfaces: next.surfaces.map((entry) =>
-                entry.id === surface.id && entry.kind === "linked-thread"
-                  ? { ...surface, title: surface.title ?? entry.title }
-                  : entry,
-              ),
+              // This click may reach the thread another way than the one that opened the tab.
+              surfaces: next.surfaces.map((entry) => (entry.id === surface.id ? surface : entry)),
             };
-          }),
-        ),
-      setLinkedThreadTitle: (ref, surfaceId, title) =>
-        set((state) => {
-          const threadKey = scopedThreadKey(rightPanelHostRef(ref));
-          const existing = state.byThreadKey[threadKey]?.surfaces.find(
-            (surface) => surface.id === surfaceId,
-          );
-          if (existing?.kind !== "linked-thread" || existing.title === title) return state;
-          return automaticUpdate(state, threadKey, (current) => ({
-            ...current,
-            surfaces: current.surfaces.map((surface) =>
-              surface.id === surfaceId && surface.kind === "linked-thread"
-                ? { ...surface, title }
-                : surface,
-            ),
-          }));
+          });
         }),
       closeStoppedDevice: (environmentId, device) => {
         const closing = new Set([deviceSurfaceId(device)]);
@@ -1929,7 +1898,7 @@ useRightPanelStore.subscribe(() => {
 });
 
 function isConversationSurface(surface: RightPanelSurface) {
-  return surface.kind === "thread" || surface.kind === "linked-thread";
+  return surface.kind === "thread";
 }
 
 /**

@@ -170,10 +170,7 @@ function reopenPanelTab(
       panels.openIssue(ref, surface);
       break;
     case "thread":
-      panels.openThread(ref, threadSurfaceRef(ref.environmentId, surface));
-      break;
-    case "linked-thread":
-      panels.openLinkedThread(ref, surface);
+      panels.openThread(ref, threadSurfaceRef(ref.environmentId, surface), surface.linkedLabel);
       break;
     case "workflow-run":
       return false;
