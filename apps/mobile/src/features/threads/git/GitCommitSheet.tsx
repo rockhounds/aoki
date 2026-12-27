@@ -194,6 +194,7 @@ export function GitCommitSheet(props: GitCommitSheetProps) {
 
   return (
     <FitSheet
+      avoidsKeyboard
       header={
         <SheetHeader
           title={gt`Commit changes`}

@@ -669,7 +669,11 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     draftMessage.length === 0 ? (props.promptSuggestion?.text ?? null) : null;
   const editorPlaceholder = offeredPromptSuggestion ?? props.placeholder;
   const editorPlaceholderHint = offeredPromptSuggestion === null ? undefined : gt`Space to use`;
-  const { usesLargeControls, paddingVertical: surfacePaddingVertical } = useComposerChrome();
+  const {
+    usesLargeControls,
+    borderRadius: surfaceRadius,
+    paddingVertical: surfacePaddingVertical,
+  } = useComposerChrome();
   const showsCommandMenu =
     !isEditorLocked &&
     composerMenu.trigger !== null &&
@@ -1113,7 +1117,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
         <ComposerSurface
           animateLayout={false}
           style={{
-            borderRadius: usesLargeControls ? 31 : 27,
+            borderRadius: surfaceRadius,
             borderCurve: "circular",
             overflow: "hidden",
             paddingVertical: surfacePaddingVertical,

@@ -13,7 +13,9 @@ import android.text.format.DateFormat
 import android.view.WindowManager
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import com.facebook.react.bridge.ReactContext
 import expo.modules.kotlin.Promise
 import expo.modules.kotlin.functions.Coroutine
@@ -32,6 +34,7 @@ import okhttp3.OkHttpClient
 class AokiNativeControlsModule : Module() {
   private var filePreviewPromise: Promise? = null
   private var idleFrameSignals: IdleFrameSignals? = null
+  private var navigationBarStyle: NavigationBarStyle? = null
 
   // Expo keeps its fetch client private. Found by type, because release builds rename the field.
   private fun fetchClient(): OkHttpClient? {
@@ -48,7 +51,13 @@ class AokiNativeControlsModule : Module() {
 
     AsyncFunction("setApplicationNightMode", ::setApplicationNightMode)
 
-    AsyncFunction("setNavigationBarStyle", ::setNavigationBarStyle).runOnQueue(Queues.MAIN)
+    AsyncFunction("setNavigationBarStyle") { light: Boolean, backgroundColor: Int? ->
+      navigationBarStyle = NavigationBarStyle(light, backgroundColor)
+      applyNavigationBarStyle()
+    }.runOnQueue(Queues.MAIN)
+
+    // Behind the lock screen there is no activity yet when the app sets the style.
+    OnActivityEntersForeground { applyNavigationBarStyle() }
 
     Function("is24HourFormat") {
       val context = appContext.reactContext ?: error("The app is not active.")
@@ -175,11 +184,12 @@ class AokiNativeControlsModule : Module() {
 
   // React Native sets this once, at launch, from the system theme rather than the app's.
   @Suppress("DEPRECATION")
-  private fun setNavigationBarStyle(light: Boolean, backgroundColor: Int?) {
+  private fun applyNavigationBarStyle() {
+    val style = navigationBarStyle ?: return
     val window = appContext.currentActivity?.window ?: return
     WindowCompat.setDecorFitsSystemWindows(window, false)
-    if (backgroundColor != null) {
-      window.decorView.setBackgroundColor(backgroundColor)
+    if (style.backgroundColor != null) {
+      window.decorView.setBackgroundColor(style.backgroundColor)
     }
     window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION)
     window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
@@ -188,11 +198,16 @@ class AokiNativeControlsModule : Module() {
     } else {
       Color.BLACK
     }
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-      window.isNavigationBarContrastEnforced = false
-    }
-    val controller = WindowCompat.getInsetsController(window, window.decorView)
-    controller.isAppearanceLightNavigationBars = light
+    WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars =
+      style.light
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+    // Android's own backdrop keeps the three buttons legible. Behind a gesture handle it only
+    // cuts off the app's surfaces and shadows. Samsung's taskbar reports its handle as tappable
+    // too, so only the height tells them apart.
+    val tappable = ViewCompat.getRootWindowInsets(window.decorView)
+      ?.getInsets(WindowInsetsCompat.Type.tappableElement()) ?: return
+    val density = window.decorView.resources.displayMetrics.density
+    window.isNavigationBarContrastEnforced = tappable.bottom > MAX_GESTURE_HANDLE_DP * density
   }
 
   private fun compressText(text: String): ByteArray {
@@ -224,6 +239,10 @@ class AokiNativeControlsModule : Module() {
   }
 }
 
+private class NavigationBarStyle(val light: Boolean, val backgroundColor: Int?)
+
+// Handles are at most 24dp tall and buttons 48dp.
+private const val MAX_GESTURE_HANDLE_DP = 32
 private const val EXTRA_LAUNCH_INTENT_CONSUMED = "io.github.rockhounds.aoki.LAUNCH_INTENT_CONSUMED"
 
 internal fun isConsumableLaunchIntent(

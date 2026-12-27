@@ -60,7 +60,7 @@ export function Sheet(props: SheetProps) {
                   : { onBack: close })}
               />
             )}
-            <ScreenContent avoidsKeyboard={confirm !== undefined || page?.confirm !== undefined}>
+            <ScreenContent avoidsKeyboard>
               <SheetOpenContext value={isOpen}>
                 {/* Stays mounted under a page, so the form keeps its scroll position. */}
                 <View collapsable={false} className={page ? "hidden" : "flex-1"}>

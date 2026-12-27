@@ -27,6 +27,7 @@ import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/
 import { Button } from "../../components/ui/Button";
 import * as Dialog from "../../components/ui/Dialog";
 import { EmptyState } from "../../components/ui/EmptyState";
+import { KeyboardPaddedBody } from "../../components/ui/KeyboardPaddedBody";
 import { ScreenScrollView } from "../../components/ui/ScreenScrollView";
 import { cn } from "../../lib/cn";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
@@ -446,7 +447,9 @@ export function WorkflowRunRouteScreen({ route }: StaticScreenProps<WorkflowRunP
           detail={unlisted.error ?? gt`It may be older than the runs this server still lists.`}
         />
       ) : (
-        <RunBody key={node.run.runId} environmentId={environmentId} node={node} />
+        <KeyboardPaddedBody>
+          <RunBody key={node.run.runId} environmentId={environmentId} node={node} />
+        </KeyboardPaddedBody>
       )}
     </View>
   );

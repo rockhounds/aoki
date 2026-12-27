@@ -736,6 +736,8 @@ function ThreadGroupRail(props: {
       pointerEvents="none"
       importantForAccessibility="no-hide-descendants"
       accessibilityElementsHidden
+      // Android fades each line on its own otherwise, which darkens them where they overlap.
+      needsOffscreenAlphaCompositing
       className={props.sidebarPane ? undefined : THREAD_LIST_GROUP_INSETS.railClassName}
       style={{
         position: "absolute",
@@ -747,27 +749,25 @@ function ThreadGroupRail(props: {
         opacity: props.active ? opacity.active : opacity.idle,
       }}
     >
-      {props.end ? null : (
-        <View
-          className={color}
-          style={{
-            position: "absolute",
-            left: 0,
-            top: "50%",
-            marginTop: -GROUP_RAIL_RADIUS,
-            bottom: 0,
-            borderLeftWidth: 1,
-          }}
-        />
-      )}
       <View
         className={color}
         style={{
           position: "absolute",
           left: 0,
           top: 0,
+          bottom: props.end ? "50%" : 0,
+          marginBottom: props.end ? GROUP_RAIL_RADIUS : 0,
+          borderLeftWidth: 1,
+        }}
+      />
+      <View
+        className={color}
+        style={{
+          position: "absolute",
+          left: 0,
+          bottom: "50%",
           width: GROUP_RAIL_ELBOW_WIDTH,
-          height: "50%",
+          height: GROUP_RAIL_RADIUS + 1,
           borderLeftWidth: 1,
           borderBottomWidth: 1,
           borderBottomLeftRadius: GROUP_RAIL_RADIUS,
@@ -1639,7 +1639,8 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
 
   const swipeContainerStyle =
     grouped && rowAppearance.swipeContainerStyle
-      ? { ...rowAppearance.swipeContainerStyle, marginVertical: 0 }
+      ? // The row's round ends would cut the group's line at every row.
+        { ...rowAppearance.swipeContainerStyle, marginVertical: 0, borderRadius: 0 }
       : rowAppearance.swipeContainerStyle;
 
   const captainNeeds = useAtomValue(
@@ -2804,7 +2805,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
         accessibilityState={selectionMode ? { checked: multiSelected } : { selected }}
         {...accessibility}
         {...rowPress(close)}
-        style={cardStyle}
+        style={grouped ? [cardStyle, { overflow: "visible" }] : cardStyle}
       >
         {grouped ? (
           <ThreadGroupRail

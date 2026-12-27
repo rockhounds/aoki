@@ -8,13 +8,16 @@ export const THREAD_LIST_ROW_CONTENT_CLASS_NAME = "px-3 py-2.5";
 export const THREAD_LIST_FOLDER_ROW_CONTENT_CLASS_NAME = "pl-[37px] pr-3";
 export const THREAD_LIST_SIDEBAR_FOLDER_ROW_CONTENT_CLASS_NAME = "pl-[30px] pr-3";
 export const THREAD_LIST_ROW_DIVIDERS = false;
+/** Half a row's 48pt height. Anything less leaves a flat piece in the middle of its round ends. */
+const ROW_RADIUS = 24;
+
 export const THREAD_LIST_SIDEBAR_ROW_STYLE = {
-  borderRadius: 20,
+  borderRadius: ROW_RADIUS,
   paddingHorizontal: 12,
   paddingVertical: 10,
 } satisfies ViewStyle;
 export const THREAD_LIST_SIDEBAR_ROW_CONTAINER_STYLE = {
-  borderRadius: 20,
+  borderRadius: ROW_RADIUS,
   overflow: "hidden",
   marginHorizontal: 8,
   marginVertical: 2,

@@ -6,6 +6,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,6 +37,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -41,13 +46,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.ViewCompositionStrategy
@@ -57,6 +67,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
@@ -65,6 +76,7 @@ import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import expo.modules.kotlin.viewevent.EventDispatcher
 import expo.modules.kotlin.views.ExpoView
+import kotlinx.coroutines.flow.map
 
 class AokiWorkspaceNavigationModule : Module() {
   override fun definition() = ModuleDefinition {
@@ -245,30 +257,47 @@ class AokiWorkspaceNavigationView(
         modifier = Modifier.fillMaxSize().selectableGroup(),
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        tabs.forEach { tab ->
+        tabs.forEachIndexed { index, tab ->
           val selected = selectedTab == tab
           val tint = Color(if (selected) selectedColor else unselectedColor)
+          // A circle narrower than its tab leans to the bar's nearer end, so that the first and
+          // the last one share their centers with the round ends.
+          val lean = if (tabs.size > 1) 2f * index / (tabs.size - 1) - 1 else 0f
+          // The whole tab takes the touch, but its ripple is a larger circle around the same center.
+          val touches = remember(tab) { MutableInteractionSource() }
+          var rippleOffset by remember(tab) { mutableStateOf(Offset.Zero) }
+          val rippleTouches = remember(tab) { ShiftedInteractionSource(touches) { rippleOffset } }
           Box(
             modifier = Modifier
               .weight(1f)
               .fillMaxHeight()
-              .clip(CircleShape)
               .selectable(
                 selected = selected,
+                interactionSource = touches,
+                indication = null,
                 role = Role.Tab,
                 onClick = { onTabSelected(mapOf("tab" to tab)) },
               )
-              .semantics { contentDescription = expandedTabTitle(tab) }
-              .padding(4.dp)
-              .background(if (selected) Color(indicatorColor) else Color.Transparent, CircleShape),
-            contentAlignment = Alignment.Center,
+              .semantics { contentDescription = expandedTabTitle(tab) },
+            contentAlignment = BiasAlignment(lean, 0f),
           ) {
-            Icon(
-              tabIconPainter(tab),
-              contentDescription = null,
-              modifier = Modifier.size((24 * textScale).dp),
-              tint = tint,
-            )
+            Box(
+              modifier = Modifier
+                .tabShapeSize()
+                .onPlaced { rippleOffset = it.positionInParent() }
+                .clip(CircleShape)
+                .indication(rippleTouches, ripple())
+                .padding(4.dp)
+                .background(if (selected) Color(indicatorColor) else Color.Transparent, CircleShape),
+              contentAlignment = Alignment.Center,
+            ) {
+              Icon(
+                tabIconPainter(tab),
+                contentDescription = null,
+                modifier = Modifier.size((24 * textScale).dp),
+                tint = tint,
+              )
+            }
           }
         }
       }
@@ -465,9 +494,40 @@ class AokiWorkspaceNavigationView(
     val ICON_SIZE = 24.dp
     val RAIL_SHADOW = 6.dp
     const val DISABLED_ALPHA = 0.4f
+    const val MIN_PILL_RATIO = 1.25f
+
+    /** A pill, or a circle where the tab is so narrow that a pill would look like a squashed one. */
+    fun Modifier.tabShapeSize() = layout { measurable, constraints ->
+      val height = minOf(constraints.maxWidth, constraints.maxHeight)
+      val width = if (constraints.maxWidth < height * MIN_PILL_RATIO) height else constraints.maxWidth
+      val placeable = measurable.measure(Constraints.fixed(width, height))
+      layout(width, height) { placeable.place(0, 0) }
+    }
 
     // Labels fade in over the second half of the widening, once there is room for them, and
     // fade out over the first half of the narrowing, before the surface clips them.
     fun labelAlpha(fraction: Float) = ((fraction - 0.5f) / 0.5f).coerceIn(0f, 1f)
+  }
+}
+
+/** Touches of an area, positioned for a smaller shape inside it. */
+private class ShiftedInteractionSource(
+  source: InteractionSource,
+  private val offset: () -> Offset,
+) : InteractionSource {
+  private val presses = mutableMapOf<PressInteraction.Press, PressInteraction.Press>()
+
+  override val interactions = source.interactions.map { interaction ->
+    when (interaction) {
+      is PressInteraction.Press ->
+        PressInteraction.Press(interaction.pressPosition - offset()).also {
+          presses[interaction] = it
+        }
+      is PressInteraction.Release ->
+        presses.remove(interaction.press)?.let { PressInteraction.Release(it) } ?: interaction
+      is PressInteraction.Cancel ->
+        presses.remove(interaction.press)?.let { PressInteraction.Cancel(it) } ?: interaction
+      else -> interaction
+    }
   }
 }

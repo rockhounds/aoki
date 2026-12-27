@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
-import { Platform, Pressable, View } from "react-native";
+import { Platform, Pressable, StyleSheet, View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 
 import { cn } from "../../lib/cn";
@@ -21,6 +21,8 @@ function HoverableRowPressable({
   readonly interactionOpacity?: number;
 }) {
   const { hovered, hoverGesture } = useHoverGesture(props.disabled ?? false);
+  const borderRadius =
+    typeof props.style === "function" ? undefined : StyleSheet.flatten(props.style)?.borderRadius;
   return (
     <GestureDetector gesture={hoverGesture}>
       <Pressable {...props} className={cn("relative overflow-hidden", className)}>
@@ -29,7 +31,7 @@ function HoverableRowPressable({
             <View
               pointerEvents="none"
               className={cn("absolute inset-0", interactionClassName)}
-              style={{ opacity: props.disabled || !hovered ? 0 : interactionOpacity }}
+              style={{ borderRadius, opacity: props.disabled || !hovered ? 0 : interactionOpacity }}
             />
             {children}
           </>
