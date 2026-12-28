@@ -29,6 +29,7 @@ import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 
 import * as ServerConfig from "../config.ts";
+import { expandHomePath } from "../os-jank.ts";
 import * as GitWorkflow from "../git/GitWorkflowService.ts";
 import * as CommandReceiptStore from "../orchestration-v2/CommandReceiptStore.ts";
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
@@ -190,6 +191,9 @@ export class ManagedProjectFolders extends Context.Service<
       readonly name: string;
       /** Create in the chosen projects folder. Older clients expect `namedProjectsRoot`. */
       readonly useProjectsFolder?: boolean;
+      /** Absolute or `~/`, and made when missing. Without it `useProjectsFolder` decides. */
+      readonly parentDirectory?: string;
+      readonly initializeGit?: boolean;
       readonly scripts?: readonly ProjectScript[];
     }) => Effect.Effect<
       {
@@ -213,67 +217,7 @@ const folderWords = (text: string) =>
     .slice(0, 48)
     .replace(/-+$/, "");
 
-const ICON_BACKGROUNDS = [
-  "#dc2626",
-  "#ea580c",
-  "#d97706",
-  "#16a34a",
-  "#059669",
-  "#0d9488",
-  "#0891b2",
-  "#0284c7",
-  "#2563eb",
-  "#4f46e5",
-  "#7c3aed",
-  "#9333ea",
-  "#c026d3",
-  "#db2777",
-  "#e11d48",
-] as const;
-
 const MAX_NAMED_FOLDER_ATTEMPTS = 100;
-
-function escapeXml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-// ProjectFaviconResolver finds assets/icon.svg on every clone.
-function namedProjectIconSvg(name: string): string {
-  const words = name.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const initials =
-    words
-      .slice(0, 2)
-      .map((word) => Array.from(word)[0] ?? "")
-      .join("")
-      .toUpperCase() ||
-    Array.from(name.trim())[0] ||
-    "?";
-  let hash = 0;
-  for (const char of name) hash = (hash * 31 + (char.codePointAt(0) ?? 0)) >>> 0;
-  const background = ICON_BACKGROUNDS[hash % ICON_BACKGROUNDS.length];
-  return [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">`,
-    `  <rect width="64" height="64" rx="14" fill="${background}"/>`,
-    `  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="${initials.length > 1 ? 26 : 32}" font-weight="600" fill="#ffffff">${escapeXml(initials)}</text>`,
-    `</svg>`,
-    "",
-  ].join("\n");
-}
-
-function namedProjectReadme(name: string): string {
-  return [
-    `<img src="assets/icon.svg" width="64" height="64" alt="">`,
-    "",
-    `# ${name}`,
-    "",
-    "Created in [Aoki](https://t3.codes).",
-    "",
-  ].join("\n");
-}
 
 function describeCommitFailure(stderr: string): string {
   if (/identity unknown|tell me who you are|no (name|email) was given/i.test(stderr)) {
@@ -560,9 +504,21 @@ const make = Effect.gen(function* () {
 
   const namedProjectsRoot = path.resolve(config.baseDir, "projects");
 
+  const resolveParentDirectory = Effect.fnUntraced(function* (parentDirectory: string) {
+    const expanded = yield* expandHomePath(parentDirectory).pipe(
+      Effect.provideService(Path.Path, path),
+    );
+    if (path.isAbsolute(expanded)) return path.resolve(expanded);
+    return yield* new NamedProjectFolderError({
+      folder: parentDirectory,
+      cause: "The parent folder is not an absolute path.",
+    });
+  });
+
   const claimNamedFolder = Effect.fn("ManagedProjectFolders.claimNamedFolder")(function* (
     name: string,
     useProjectsFolder: boolean,
+    parentDirectory: string | undefined,
   ) {
     const setting = useProjectsFolder
       ? (yield* serverSettings.getSettings.pipe(
@@ -571,16 +527,19 @@ const make = Effect.gen(function* () {
           ),
         )).addProjectBaseDirectory
       : "";
-    const root = resolveNamedProjectsRoot(
-      setting,
-      namedProjectsRoot,
-      path,
-      yield* HostProcess.HomeDirectory,
-    );
+    const root =
+      parentDirectory === undefined
+        ? resolveNamedProjectsRoot(
+            setting,
+            namedProjectsRoot,
+            path,
+            yield* HostProcess.HomeDirectory,
+          )
+        : yield* resolveParentDirectory(parentDirectory);
     if (root === null) {
       return yield* new NamedProjectsRootError({ folder: setting, reason: "invalid" });
     }
-    const custom = root !== namedProjectsRoot;
+    const custom = parentDirectory === undefined && root !== namedProjectsRoot;
     if (custom) {
       // A missing folder is often an unplugged drive or another machine's path, so never create it.
       const info = yield* fileSystem
@@ -629,9 +588,8 @@ const make = Effect.gen(function* () {
     });
   });
 
-  const scaffoldRepository = Effect.fn("ManagedProjectFolders.scaffoldRepository")(function* (
+  const initializeRepository = Effect.fn("ManagedProjectFolders.initializeRepository")(function* (
     cwd: string,
-    name: string,
   ) {
     const branch =
       (yield* git
@@ -643,25 +601,12 @@ const make = Effect.gen(function* () {
       args: ["init", `--initial-branch=${branch}`],
       timeoutMs: 10_000,
     });
-    yield* fileSystem.writeFileString(path.join(cwd, "README.md"), namedProjectReadme(name));
-    yield* fileSystem.makeDirectory(path.join(cwd, "assets"));
-    yield* fileSystem.writeFileString(
-      path.join(cwd, "assets", "icon.svg"),
-      namedProjectIconSvg(name),
-    );
-    // Force explicit filenames so global ignore rules cannot drop them, and keep
-    // core.safecrlf=true from refusing the LF files under CRLF conversion.
-    yield* git.execute({
-      operation: "ManagedProjectFolders.add",
-      cwd,
-      args: ["-c", "core.safecrlf=false", "add", "--force", "--", "README.md", "assets/icon.svg"],
-      timeoutMs: 10_000,
-    });
+    // Worktrees and publishing both need a commit to start from.
     return yield* git
       .execute({
         operation: "ManagedProjectFolders.commit",
         cwd,
-        args: ["commit", "--message", "Initial commit"],
+        args: ["commit", "--allow-empty", "--message", "Initial commit"],
         allowNonZeroExit: true,
         timeoutMs: 30_000,
       })
@@ -676,14 +621,22 @@ const make = Effect.gen(function* () {
   const createNamedProject: ManagedProjectFolders["Service"]["createNamedProject"] = Effect.fn(
     "ManagedProjectFolders.createNamedProject",
   )(function* (input) {
-    const workspaceRoot = yield* claimNamedFolder(input.name, input.useProjectsFolder === true);
+    const workspaceRoot = yield* claimNamedFolder(
+      input.name,
+      input.useProjectsFolder === true,
+      input.parentDirectory,
+    );
     const removeFolder = fileSystem
       .remove(workspaceRoot, { recursive: true })
       .pipe(Effect.ignoreCause);
     const prepared = yield* Effect.all([
-      scaffoldRepository(workspaceRoot, input.name).pipe(
-        Effect.mapError((cause) => new NamedProjectFolderError({ folder: workspaceRoot, cause })),
-      ),
+      input.initializeGit === true
+        ? initializeRepository(workspaceRoot).pipe(
+            Effect.mapError(
+              (cause) => new NamedProjectFolderError({ folder: workspaceRoot, cause }),
+            ),
+          )
+        : Effect.undefined,
       random
         .uuidV4()
         .pipe(Effect.mapError((cause) => new NamedProjectCreateError({ workspaceRoot, cause }))),

@@ -2215,7 +2215,7 @@ export function ThreadsSettingsPanel() {
           serverScoped
           settingKeys={["addProjectBaseDirectory"]}
           {...setting("add-project-starts-in")}
-          description={gt`New projects and clones go in this folder, and Add project opens it. Choose a folder that exists.`}
+          description={gt`Your own folder for new projects and clones. Leave empty to use "~/".`}
           resetAction={
             settings.addProjectBaseDirectory !==
             DEFAULT_UNIFIED_SETTINGS.addProjectBaseDirectory ? (
@@ -2237,7 +2237,7 @@ export function ThreadsSettingsPanel() {
               value={mixedAddProjectBaseDirectory ? "" : settings.addProjectBaseDirectory}
               onCommit={(next) => updateSettings({ addProjectBaseDirectory: next })}
               normalizeDraft={resolvePastedPath}
-              placeholder={mixedAddProjectBaseDirectory ? gt`Mixed` : gt`Default`}
+              placeholder={mixedAddProjectBaseDirectory ? gt`Mixed` : "~/"}
               spellCheck={false}
               aria-label={gt`Projects folder`}
             />

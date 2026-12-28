@@ -79,7 +79,7 @@ test(
     await browser.locator("html[data-scenario-lookup=pending]").waitFor();
     await palette.getByRole("combobox").fill("");
     await browser.keyboard.press("Backspace");
-    const sources = screen.getByText("Git URL", { exact: true });
+    const sources = screen.getByText("Browse folders", { exact: true });
     await sources.waitFor();
 
     await browser.evaluate(async () => {

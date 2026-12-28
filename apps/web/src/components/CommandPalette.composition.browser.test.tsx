@@ -28,6 +28,10 @@ const scopes = vi.hoisted(() => ({
   isBrowsePending: false,
   lookupRepository: vi.fn(),
   hasRemote: false,
+  newProjectsRoot: "/workspace/",
+  lastProjectLocation: "managed",
+  updateSettings: vi.fn(),
+  startClone: vi.fn(),
   projects: [] as EnvironmentProject[],
   remoteProviders: [] as ServerProvider[],
   browse: vi.fn().mockResolvedValue({ _tag: "Success", value: { entries: [] } }),
@@ -47,6 +51,13 @@ const setup = (deniedScope?: string, sourceControl?: unknown, isBrowsePending = 
   scopes.denied = deniedScope;
   scopes.sourceControl = sourceControl;
   scopes.hasRemote = false;
+  scopes.newProjectsRoot = "/workspace/";
+  scopes.lastProjectLocation = "managed";
+  scopes.updateSettings.mockClear();
+  scopes.startClone.mockReset().mockResolvedValue({
+    _tag: "Success",
+    value: { projectId: "project-cloned" },
+  });
   scopes.projects = [];
   scopes.remoteProviders = [];
   scopes.browse.mockClear();
@@ -79,7 +90,7 @@ vi.mock("../hooks/useEnvironmentTheme", () => ({ useEnvironmentThemeDefinitions:
 vi.mock("../hooks/useSettings", async (original) => ({
   ...(await original<typeof import("../hooks/useSettings")>()),
   useClientSettings: () => DEFAULT_CLIENT_SETTINGS,
-  useUpdateEnvironmentSettings: () => () => undefined,
+  useUpdateEnvironmentSettings: () => scopes.updateSettings,
 }));
 vi.mock("../hooks/useScratchProject", () => ({
   useScratchProject: () => ({
@@ -107,7 +118,9 @@ vi.mock("../state/use-atom-command", () => ({
         ? scopes.addProject
         : command === projectEnvironment.moveThreadWorkspace
           ? scopes.moveWorkspace
-          : async () => ({ _tag: "Success", value: { projectId: "project-cloned" } }),
+          : command === sourceControlEnvironment.startProjectClone
+            ? scopes.startClone
+            : async () => ({ _tag: "Success", value: { projectId: "project-cloned" } }),
 }));
 vi.mock("../state/use-atom-query-runner", () => ({
   // Doubles as the add-project folder scan, which finds nothing to track.
@@ -124,9 +137,16 @@ vi.mock("../state/environments", async (original) => ({
         connection: { phase: "connected" },
         entry: { target: { _tag: "PrimaryConnectionTarget" } },
         serverConfig: {
-          environment: { platform: { os: "linux" }, capabilities: { projectCloneTracking: true } },
-          settings: { addProjectBaseDirectory: "/workspace/" },
-          newProjectsRoot: "/workspace/",
+          environment: {
+            platform: { os: "linux" },
+            capabilities: { projectCloneTracking: true, projectCreateLocation: true },
+          },
+          settings: {
+            addProjectBaseDirectory: "/workspace/",
+            lastProjectLocation: scopes.lastProjectLocation,
+          },
+          newProjectsRoot: scopes.newProjectsRoot,
+          homeDirectory: "/home/me",
           providers: [],
         },
       },
@@ -198,7 +218,13 @@ vi.mock("../state/query", async (original) => ({
         ? { parentPath: "/remote", entries: [{ name: "app", fullPath: "/remote/app" }] }
         : scopes.hasRemote && atom === remoteBrowse("/remote/app/")
           ? { parentPath: "/remote/app", entries: [] }
-          : scopes.sourceControl;
+          : atom ===
+              filesystemEnvironment.browse({
+                environmentId: EnvironmentId.make("local"),
+                input: { partialPath: "/workspace/" },
+              })
+            ? { parentPath: "/workspace", entries: [{ name: "demo", fullPath: "/workspace/demo" }] }
+            : scopes.sourceControl;
     return { data, isLoading: false, isPending: scopes.isBrowsePending };
   },
 }));
@@ -206,9 +232,8 @@ vi.mock("./settings/useAvailableSettingsSearchItems", () => ({
   useAvailableSettingsSearchItems: () => [],
 }));
 
-async function submitProjectAdd(source: string, input: string, draftId?: DraftId) {
+async function submitProjectAdd(input: string, draftId?: DraftId) {
   await act(() => openCommandPalette({ open: "add-project", ...(draftId && { draftId }) }));
-  await page.getByText(source, { exact: true }).click();
   await page.getByRole("combobox").fill(input);
   await userEvent.keyboard("{Enter}");
 }
@@ -236,7 +261,7 @@ it("rejects a picked POSIX folder whose name ends in a space instead of adding i
   await using _screen = await render(<CommandPalette>{null}</CommandPalette>);
   using toast = vi.spyOn(toastManager, "add");
   await act(() => openCommandPalette({ open: "add-project" }));
-  await page.getByText("Local folder", { exact: true }).click();
+  await page.getByText("Browse folders", { exact: true }).click();
   await act(() =>
     (page.getByRole("button", { name: /Open in/ }).element() as HTMLButtonElement).click(),
   );
@@ -275,7 +300,7 @@ it.each([
   });
   await using _screen = await render(<CommandPalette>{null}</CommandPalette>);
   const [first, ...rest] = row.submits;
-  await submitProjectAdd("Local folder", `/workspace/${first}`);
+  await submitProjectAdd(`/workspace/${first}`);
   for (const name of rest) {
     await page.getByRole("combobox").fill(`/workspace/${name}`);
     await userEvent.keyboard("{Enter}");
@@ -350,4 +375,55 @@ it("starts a grouped project's thread on the checkout whose machine has a usable
 
   await vi.waitFor(() => expect(scopes.openDraft).toHaveBeenCalledOnce());
   expect(scopes.openDraft).toHaveBeenCalledWith(scopeProjectRef(usable.environmentId, usable.id));
+});
+
+const optionNames = () =>
+  page
+    .getByRole("option")
+    .elements()
+    .map((option) => option.textContent);
+
+it("offers both locations for a typed name, imports what exists, and remembers the choice", async () => {
+  setup();
+  scopes.newProjectsRoot = "/home/me/data/projects";
+  await using _screen = await render(<CommandPalette>{null}</CommandPalette>);
+  await act(() => openCommandPalette({ open: "add-project" }));
+  await page.getByRole("combobox").fill("demo");
+  await vi.waitFor(() =>
+    expect(optionNames().slice(0, 2)).toEqual([
+      "Create demo in ~/data/projects/",
+      "Import demo from /workspace/",
+    ]),
+  );
+
+  await page.getByRole("combobox").fill("My App");
+  await page.getByRole("option", { name: "Create my-app in /workspace/" }).click();
+  await vi.waitFor(() =>
+    expect(scopes.createNewProject).toHaveBeenCalledWith({
+      environmentId,
+      input: { name: "My App", initializeGit: false, parentDirectory: "/workspace/" },
+    }),
+  );
+  await vi.waitFor(() =>
+    expect(scopes.updateSettings).toHaveBeenCalledWith({ lastProjectLocation: "custom" }),
+  );
+});
+
+it("clones a typed repository into the location last chosen when Enter is pressed", async () => {
+  setup();
+  scopes.newProjectsRoot = "/home/me/data/projects";
+  scopes.lastProjectLocation = "custom";
+  await using _screen = await render(<CommandPalette>{null}</CommandPalette>);
+  await submitProjectAdd("example/omni");
+  await vi.waitFor(() =>
+    expect(scopes.startClone).toHaveBeenCalledWith(
+      expect.objectContaining({
+        input: expect.objectContaining({
+          remoteUrl: "https://github.com/example/omni.git",
+          destinationPath: "/workspace/omni",
+        }),
+      }),
+    ),
+  );
+  expect(scopes.updateSettings).not.toHaveBeenCalled();
 });

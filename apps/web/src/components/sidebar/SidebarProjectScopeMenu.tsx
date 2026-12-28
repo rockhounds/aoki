@@ -30,7 +30,7 @@ import { useVirtualizedCombobox, VirtualizedComboboxList } from "../VirtualizedC
 import { Button } from "../ui/button";
 import {
   Combobox,
-  ComboboxEmpty,
+  ComboboxEmptyMessage,
   ComboboxItem,
   ComboboxPopup,
   ComboboxSearchInput,
@@ -142,7 +142,6 @@ export function SidebarProjectScopeMenu({
   // Keeping string keys available while closed lets Base UI track selectedIndex before open
   // without allocating row maps or search sets.
   const baseKeys: readonly string[] = [
-    ADD_PROJECT_SCOPE_ITEM_VALUE,
     ALL_PROJECTS_SCOPE_VALUE,
     ...scopeGroups.map((project) => project.projectKey),
   ];
@@ -151,7 +150,10 @@ export function SidebarProjectScopeMenu({
     : EMPTY_PROJECT_GROUP_MAP;
 
   // Pinning from a row keeps rows in place while the menu is open.
-  const orderedKeys = useOrderWhileOpen(baseKeys, identityKey, hasPopupContent);
+  const orderedKeys = [
+    ...useOrderWhileOpen(baseKeys, identityKey, hasPopupContent),
+    ADD_PROJECT_SCOPE_ITEM_VALUE,
+  ];
 
   const projectScopeKeySet: ReadonlySet<string> = hasPopupContent
     ? new Set(projectScopeKeys)
@@ -171,9 +173,8 @@ export function SidebarProjectScopeMenu({
     !hasPopupContent || normalizedQuery.length === 0
       ? orderedKeys
       : orderedKeys.filter((key) => {
-          if (key === ALL_PROJECTS_SCOPE_VALUE || key === ADD_PROJECT_SCOPE_ITEM_VALUE) {
-            return false;
-          }
+          if (key === ADD_PROJECT_SCOPE_ITEM_VALUE) return true;
+          if (key === ALL_PROJECTS_SCOPE_VALUE) return false;
           const project = projectGroupByScopeKey.get(key);
           return (
             project !== undefined &&
@@ -369,11 +370,14 @@ export function SidebarProjectScopeMenu({
             });
           }}
         />
-        <ComboboxEmpty>
-          <T>No matching projects.</T>
-        </ComboboxEmpty>
+        {filteredKeys.length === 1 ? (
+          <ComboboxEmptyMessage>
+            <T>No matching projects.</T>
+          </ComboboxEmptyMessage>
+        ) : null}
         <VirtualizedComboboxList
           items={filteredKeys}
+          footerItem={ADD_PROJECT_SCOPE_ITEM_VALUE}
           controller={combobox}
           extraData={listExtraData}
           initialSelectedIndex={initialSelectedIndex}

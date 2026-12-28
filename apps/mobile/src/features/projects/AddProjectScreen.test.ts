@@ -6,7 +6,12 @@ import * as NodeModule from "node:module";
 import type { EnvironmentConnectionPhase } from "@aoki/client-runtime/connection";
 import { workspaceDetailRouter } from "../layout/workspace/workspace-detail-selection";
 import type { NavigationState } from "@react-navigation/native";
-import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aoki/contracts/auth";
+import {
+  AuthFilesystemReadScope,
+  AuthOrchestrationOperateScope,
+  AuthSettingsWriteScope,
+  AuthSourceControlWriteScope,
+} from "@aoki/contracts/auth";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { act, createElement, isValidElement, type ReactNode } from "react";
@@ -26,14 +31,16 @@ const state = vi.hoisted(() => ({
   }[],
   cloneDestinations: [] as string[],
   createResult: null as Promise<unknown> | null,
-  createNewResult: null as Promise<unknown> | null,
+  createNew: vi.fn(),
+  customEntries: [] as { name: string; fullPath: string }[],
   startCloneResult: null as Promise<unknown> | null,
   lookupRepository: vi.fn(),
   connectionStates: {} as Record<string, EnvironmentConnectionPhase>,
-  newProjectsRoot: null as string | null,
+  newProjectsRoot: undefined as string | undefined,
   waitForProject: vi.fn(),
   dispatch: vi.fn(),
   alert: vi.fn(),
+  updateSettings: vi.fn(),
   navigationState: undefined as NavigationState | undefined,
   environments: [{ environmentId: "environment", environmentLabel: "Environment" }],
 }));
@@ -116,7 +123,8 @@ vi.mock("../../state/entities", () => ({
       [
         "environment",
         {
-          environment: { platform: { os: "linux" }, capabilities: {} },
+          environment: { platform: { os: "linux" }, capabilities: { projectCreateLocation: true } },
+          homeDirectory: "/home/tester",
           newProjectsRoot: state.newProjectsRoot,
           settings: { addProjectBaseDirectory: state.baseDirectory },
         },
@@ -154,11 +162,21 @@ vi.mock("../../state/use-atom-query-runner", () => ({
               : undefined,
           ),
 }));
-vi.mock("../../state/query", () => ({ useEnvironmentQuery: () => ({ data: null }) }));
+vi.mock("../../state/query", () => ({
+  useEnvironmentQuery: (query: { partialPath?: string } | null) => ({
+    data: query?.partialPath === "/work/" ? { entries: state.customEntries } : null,
+    isPending: false,
+  }),
+}));
 vi.mock("../../state/presentation", () => ({
   useEnvironmentConnection: () => ({ isReady: true, connection: null }),
 }));
-vi.mock("../../state/filesystem", () => ({ filesystemEnvironment: {} }));
+vi.mock("../../state/filesystem", () => ({
+  filesystemEnvironment: { browse: ({ input }: { input: unknown }) => input },
+}));
+vi.mock("../../state/server", () => ({
+  serverEnvironment: { updateSettings: state.updateSettings },
+}));
 vi.mock("../../state/sourceControl", () => ({
   sourceControlEnvironment: {
     discovery: (input: unknown) => input,
@@ -172,7 +190,7 @@ vi.mock("../../state/sourceControl", () => ({
 }));
 vi.mock("../../state/projects", () => ({
   projectEnvironment: {
-    createNew: () => state.createNewResult,
+    createNew: state.createNew,
     create: ({ input }: { input: { workspaceRoot: string } }) => {
       if (!state.scopes.has(AuthOrchestrationOperateScope)) {
         return Promise.resolve(
@@ -189,6 +207,7 @@ vi.mock("../../state/use-composer-drafts", () => ({
   waitForComposerDraftsLoaded: async () => {},
   createNewTaskDraft: () => "prompt-draft",
   setComposerDraftText: () => {},
+  updateComposerDraftSettings: () => {},
 }));
 
 import {
@@ -300,7 +319,6 @@ function mountProjectFlow(
       "AddProject",
       "AddProjectRepository",
       "AddProjectLocal",
-      "AddProjectNew",
       "AddProjectDestination",
     ],
     routeParamList: {},
@@ -365,12 +383,12 @@ describe("add project source environment", () => {
       for (const phase of ["available", "offline", "error"] as const) {
         state.connectionStates = { environment: phase };
         await act(() => root.render(createElement(SourceObserver)));
-        expect(findAction(screen, "Local folder")).toBeNull();
+        expect(findAction(screen, "Browse folders")).toBeNull();
         expect(state.dispatch).not.toHaveBeenCalled();
       }
       state.connectionStates = {};
       await act(() => root.render(createElement(SourceObserver)));
-      const reconnectedLocal = findAction(screen, "Local folder");
+      const reconnectedLocal = findAction(screen, "Browse folders");
       if (!reconnectedLocal) throw new Error("Reconnected local folder action missing");
       reconnectedLocal();
       expect(state.dispatch).toHaveBeenLastCalledWith({
@@ -379,11 +397,11 @@ describe("add project source environment", () => {
       });
       state.connectionStates = { environment: "offline" };
       await act(() => root.render(createElement(SourceObserver)));
-      expect(findAction(screen, "Local folder")).toBeNull();
+      expect(findAction(screen, "Browse folders")).toBeNull();
       const select = findAction(screen, "Another environment");
       if (!select) throw new Error("Connected environment selection missing");
       await act(() => select());
-      const local = findAction(screen, "Local folder");
+      const local = findAction(screen, "Browse folders");
       if (!local) throw new Error("Manually selected local folder action missing");
       local();
       expect(state.dispatch).toHaveBeenLastCalledWith({
@@ -415,14 +433,14 @@ describe("add project source environment", () => {
     }
     try {
       await act(() => root.render(createElement(SourceObserver)));
-      expect(findAction(screen, "Local folder")).toBeNull();
+      expect(findAction(screen, "Browse folders")).toBeNull();
       expect(navigation.getState().routes.at(-1)?.name).toBe("AddProject");
       const select = findAction(screen, "Another environment");
       if (!select) throw new Error("Connected environment selection missing");
       await act(() => select());
       state.connectionStates = {};
       await act(() => root.render(createElement(SourceObserver)));
-      const local = findAction(screen, "Local folder");
+      const local = findAction(screen, "Browse folders");
       if (!local) throw new Error("Local folder action missing");
       local();
       expect(navigation.getState().routes.at(-1)).toMatchObject({
@@ -487,4 +505,71 @@ describe("local project navigation", () => {
       expect(navigation.getState().routes).toEqual([navigation.home]);
     },
   );
+});
+
+describe("naming a new project", () => {
+  type Row = { action: string; name: string; location: string; onPress: () => void };
+  function findRows(node: ReactNode): Row[] {
+    if (Array.isArray(node)) return node.flatMap(findRows);
+    if (!isValidElement<Partial<Row> & { children?: ReactNode }>(node)) return [];
+    return node.props.action ? [node.props as Row] : findRows(node.props.children);
+  }
+  function findInput(node: ReactNode): ((text: string) => void) | undefined {
+    if (Array.isArray(node)) return node.map(findInput).find(Boolean);
+    if (!isValidElement<{ onChangeText?: (text: string) => void; children?: ReactNode }>(node)) {
+      return undefined;
+    }
+    return node.props.onChangeText ?? findInput(node.props.children);
+  }
+
+  it("offers both locations, imports what exists, and remembers the one chosen", async () => {
+    state.scopes = new Set([
+      AuthOrchestrationOperateScope,
+      AuthFilesystemReadScope,
+      AuthSettingsWriteScope,
+    ]);
+    state.baseDirectory = "/work";
+    state.newProjectsRoot = "/home/tester/data/projects";
+    state.customEntries = [{ name: "demo", fullPath: "/work/demo" }];
+    state.createNew.mockResolvedValue(AsyncResult.failure(Cause.fail(new Error("stop"))));
+    let screen: ReactNode;
+    function Observer() {
+      screen = AddProjectSourceScreen({ environmentId: "environment" });
+      return null;
+    }
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const root = createRoot(document.createElement("div"));
+    mountedRoots.push(root);
+    await act(() => root.render(createElement(Observer)));
+    const rowsFor = async (text: string) => {
+      await act(() => findInput(screen)!(text));
+      return findRows(screen);
+    };
+    const summary = (rows: Row[]) =>
+      rows.map(({ action, name, location }) => `${action} ${name} ${location}`);
+
+    expect(summary(await rowsFor("demo"))).toEqual([
+      "create demo ~/data/projects/",
+      "import demo /work/",
+    ]);
+    const rows = await rowsFor("My App");
+    expect(summary(rows)).toEqual(["create my-app ~/data/projects/", "create my-app /work/"]);
+
+    await act(async () => rows[1]!.onPress());
+    expect(state.createNew).toHaveBeenLastCalledWith({
+      environmentId: "environment",
+      input: { name: "My App", parentDirectory: "/work/", initializeGit: false },
+    });
+    expect(state.updateSettings).not.toHaveBeenCalled();
+
+    state.waitForProject.mockResolvedValue(null);
+    state.createNew.mockResolvedValue(
+      AsyncResult.success({ projectId: "project", workspaceRoot: "/work/my-app" }),
+    );
+    await act(async () => findRows(screen)[1]!.onPress());
+    expect(state.updateSettings).toHaveBeenCalledWith({
+      environmentId: "environment",
+      input: { patch: { lastProjectLocation: "custom" } },
+    });
+  });
 });

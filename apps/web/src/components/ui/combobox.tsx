@@ -292,6 +292,15 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   );
 }
 
+/** `ComboboxEmpty` for a list that always keeps an item, such as an "Add" row. */
+function ComboboxEmptyMessage({ children }: { children: React.ReactNode }) {
+  return (
+    <div role="status" className="p-2 text-center text-base text-muted-foreground sm:text-sm">
+      {children}
+    </div>
+  );
+}
+
 function ComboboxList({
   className,
   scrollAreaClassName,
@@ -378,6 +387,7 @@ export {
   ComboboxPopup,
   ComboboxItem,
   ComboboxEmpty,
+  ComboboxEmptyMessage,
   ComboboxList,
   ComboboxListVirtualized,
   ComboboxClear,

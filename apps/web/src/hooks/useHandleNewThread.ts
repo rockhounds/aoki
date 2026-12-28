@@ -28,14 +28,8 @@ import {
   selectProjectGroupingSettings,
   type ProjectGroupingSettings,
 } from "@aoki/client-runtime/state/project-grouping";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@aoki/shared/projectSettings";
-import {
-  readProjects,
-  readThreadShell,
-  readThreadShells,
-  useProjects,
-  useQuietThreadShell,
-} from "../state/entities";
+import { resolveProjectSettings } from "@aoki/shared/projectSettings";
+import { readProjects, readThreadShell, useProjects, useQuietThreadShell } from "../state/entities";
 import {
   draftModelSelectionApplies,
   hasExplicitComposerModelSelection,
@@ -57,7 +51,6 @@ import * as Schema from "effect/Schema";
 import { useAtomValue } from "@effect/atom-react";
 import { defaultProjectFallbackReadyAtom } from "../state/projects";
 import { useThreadRouteTarget } from "./useThreadRouteTarget";
-import { readUnloadedThreadCount } from "../state/olderSettledShelf";
 import { resolveProjectDefaultProviderModelSelection } from "../providerInstances";
 import { resolveNewThreadModelSelection } from "@aoki/shared/usageLimits";
 
@@ -236,27 +229,8 @@ export function createNewThreadHandler(router: AnyRouter) {
         destinationDraftId,
       });
     const envModeFor = (projectFile: AokiProjectFile | null): DraftThreadEnvMode =>
-      resolveNewThreadEnvMode({
-        projectId: projectRef.projectId,
-        projectSettings: resolveProjectSettings(
-          targetServerSettings,
-          project?.id ?? null,
-          project,
-          projectFile,
-        ),
-        workspaceRoot: project?.workspaceRoot ?? null,
-        newProjectsRoot: environmentServerConfigs.get(projectRef.environmentId)?.newProjectsRoot,
-        projectHasThreads:
-          readThreadShells().some(
-            (thread) =>
-              thread.environmentId === projectRef.environmentId &&
-              thread.projectId === projectRef.projectId,
-          ) ||
-          readUnloadedThreadCount(
-            [{ environmentId: projectRef.environmentId, id: projectRef.projectId }],
-            [],
-          ) > 0,
-      });
+      resolveProjectSettings(targetServerSettings, project?.id ?? null, project, projectFile)
+        .settings.defaultThreadEnvMode;
     const startFromOriginFor = (envMode: DraftThreadEnvMode) =>
       resolveNewDraftStartFromOrigin({
         envMode,

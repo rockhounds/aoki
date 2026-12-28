@@ -108,7 +108,6 @@ vi.mock("../../state/launch-fresh", () => ({
   useLaunchFresh: (waits = true) => !waits || mocks.launchFresh(),
 }));
 vi.mock("../../state/peerLinks", () => ({ useLinkedEnvironments: () => new Map() }));
-vi.mock("../../state/project-has-threads", () => ({ useProjectHasThreads: () => false }));
 vi.mock("../../state/workspace", () => ({
   useConnectionsReady: () => true,
   useWorkspaceEnvironments: () => [],

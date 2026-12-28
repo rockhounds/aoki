@@ -8,7 +8,6 @@ import {
   buildThreadActionItems,
   filterCommandPaletteGroups,
   reduceCommandPaletteUiState,
-  resolveAddProjectEntry,
   createCommandPaletteSearchState,
   reduceCommandPaletteSearchState,
   type CommandPaletteUiState,
@@ -31,20 +30,6 @@ describe("reduceCommandPaletteUiState", () => {
       mode: "command",
       openIntent: { kind: "add-project" },
       session: 3,
-    });
-  });
-});
-
-describe("resolveAddProjectEntry", () => {
-  const local = EnvironmentId.make("local");
-  const remote = EnvironmentId.make("remote");
-
-  it("asks for an environment when there is a choice or no connected default", () => {
-    expect(
-      resolveAddProjectEntry([{ environmentId: local }, { environmentId: remote }], local),
-    ).toEqual({ kind: "choose-environment" });
-    expect(resolveAddProjectEntry([{ environmentId: local }], null)).toEqual({
-      kind: "choose-environment",
     });
   });
 });

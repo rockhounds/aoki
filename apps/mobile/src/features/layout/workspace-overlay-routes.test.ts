@@ -8,7 +8,7 @@ const routes = [
   { key: "home", name: "Home" },
   { key: "project", name: "NewTaskProject" },
   { key: "add", name: "AddProject" },
-  { key: "new", name: "AddProjectNew" },
+  { key: "new", name: "AddProjectLocal" },
   { key: "sheet", name: "ThreadSettingsSheet" },
 ];
 
@@ -38,7 +38,7 @@ describe("opening a workspace tab over the new-chat flow", () => {
       "Home",
       "NewTaskProject",
       "AddProject",
-      "AddProjectNew",
+      "AddProjectLocal",
       "ThreadSettingsSheet",
     ]);
   });

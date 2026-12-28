@@ -1,23 +1,22 @@
 import type { ScopedProjectRef } from "@aoki/contracts/environment";
 import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
 import type { AokiProjectFile } from "@aoki/contracts/aokiProjectFile";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@aoki/shared/projectSettings";
+import { resolveProjectSettings } from "@aoki/shared/projectSettings";
 
 import type { DraftSessionState } from "../composerDraftStore";
-import { readProject, readThreadShells } from "../state/entities";
+import { readProject } from "../state/entities";
 import { readEnvironment } from "../state/environments";
-import { readUnloadedThreadCount } from "../state/olderSettledShelf";
 import { resolveNewDraftStartFromOrigin } from "./chatThreadActions";
 import { peekAokiProjectFile, readAokiProjectFile } from "./aokiProjectFileDefaults";
 
 function readWorkspaceContext(projectRef: ScopedProjectRef) {
   const project = readProject(projectRef);
   const serverConfig = readEnvironment(projectRef.environmentId)?.serverConfig;
-  return { project, serverConfig, settings: serverConfig?.settings ?? DEFAULT_SERVER_SETTINGS };
+  return { project, settings: serverConfig?.settings ?? DEFAULT_SERVER_SETTINGS };
 }
 
 async function newThreadWorkspace(projectRef: ScopedProjectRef, signal: AbortSignal) {
-  let { project, serverConfig, settings } = readWorkspaceContext(projectRef);
+  let { project, settings } = readWorkspaceContext(projectRef);
   let projectFile: AokiProjectFile | null = null;
   const workspaceRoot = project?.workspaceRoot;
   if (
@@ -29,7 +28,7 @@ async function newThreadWorkspace(projectRef: ScopedProjectRef, signal: AbortSig
     if (cached === undefined) {
       // A paired project can appear before its connection summary reports connected.
       projectFile = await readAokiProjectFile(projectRef.environmentId, workspaceRoot, signal);
-      ({ project, serverConfig, settings } = readWorkspaceContext(projectRef));
+      ({ project, settings } = readWorkspaceContext(projectRef));
     } else {
       projectFile = cached;
     }
@@ -40,22 +39,7 @@ async function newThreadWorkspace(projectRef: ScopedProjectRef, signal: AbortSig
     project,
     projectFile,
   );
-  const envMode = resolveNewThreadEnvMode({
-    projectId: projectRef.projectId,
-    projectSettings,
-    workspaceRoot: project?.workspaceRoot ?? null,
-    newProjectsRoot: serverConfig?.newProjectsRoot,
-    projectHasThreads:
-      readThreadShells().some(
-        (thread) =>
-          thread.environmentId === projectRef.environmentId &&
-          thread.projectId === projectRef.projectId,
-      ) ||
-      readUnloadedThreadCount(
-        [{ environmentId: projectRef.environmentId, id: projectRef.projectId }],
-        [],
-      ) > 0,
-  });
+  const envMode = projectSettings.settings.defaultThreadEnvMode;
   return {
     envMode,
     startFromOrigin: resolveNewDraftStartFromOrigin({

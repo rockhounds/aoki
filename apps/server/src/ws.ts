@@ -4707,7 +4707,7 @@ const layerWsRpc = (
             ),
           [WS_METHODS.projectsCreateNew]: (input) =>
             managedFolders
-              .createNamedProject(input)
+              .createNamedProject({ ...input, initializeGit: input.initializeGit ?? true })
               .pipe(
                 Effect.mapError(
                   (cause) =>

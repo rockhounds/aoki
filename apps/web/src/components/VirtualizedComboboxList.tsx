@@ -75,7 +75,8 @@ function resolvePinnedIndex(items: readonly string[], highlight: HighlightSnapsh
 }
 
 function scrollVirtualizedComboboxIndexIntoView(list: LegendListRef | null, index: number) {
-  if (!list || index < 0) return;
+  // A footer item sits below the scrolling rows, so it is always in view.
+  if (!list || index < 0 || index >= list.getState().data.length) return;
   if (index === 0) {
     void list.scrollToOffset({ offset: 0, animated: false });
     return;
@@ -129,6 +130,8 @@ export interface VirtualizedComboboxListProps {
   readonly controller: VirtualizedComboboxController;
   readonly getItemType?: ((item: string, index: number) => string) | undefined;
   readonly renderItem: (item: string, index: number) => ReactNode;
+  /** The last of `items`, kept in view below the scrolling rows. */
+  readonly footerItem?: string;
   readonly extraData?: unknown;
   /** Estimated row height in px used for first-frame sizing before measurement. */
   readonly estimatedItemSize?: number;
@@ -151,7 +154,8 @@ export function VirtualizedComboboxList(props: VirtualizedComboboxListProps) {
 }
 
 function VirtualizedComboboxListInner({
-  items,
+  items: allItems,
+  footerItem,
   controller,
   getItemType,
   renderItem,
@@ -163,6 +167,7 @@ function VirtualizedComboboxListInner({
   "aria-label": ariaLabel,
 }: VirtualizedComboboxListProps) {
   const { listRef } = controller;
+  const items = footerItem === undefined ? allItems : allItems.slice(0, -1);
   const highlight = useSyncExternalStore(
     controller.subscribeHighlight,
     controller.getHighlightSnapshot,
@@ -236,43 +241,51 @@ function VirtualizedComboboxListInner({
   const combinedExtraData = { extraData, items };
 
   return (
-    <div
-      className="relative flex min-h-0 w-full flex-initial flex-col overflow-hidden"
-      style={{ height: layoutState.height ?? estimatedHeight }}
+    <ComboboxListVirtualized
+      flush
+      aria-multiselectable={ariaMultiselectable}
+      aria-label={ariaLabel}
+      className="relative flex h-auto min-h-0 flex-initial flex-col overflow-hidden"
     >
-      <ComboboxListVirtualized
-        flush
-        aria-multiselectable={ariaMultiselectable}
-        aria-label={ariaLabel}
-        className="flex min-h-0 flex-1 flex-col"
-      >
-        <LegendList<string>
-          ref={scrollRef}
-          data={items}
-          {...(initialScrollIndex ? { initialScrollIndex } : { initialScrollOffset: 0 })}
-          keyExtractor={identityKey}
-          {...(getItemType ? { getItemType } : {})}
-          {...(pinnedIndex >= 0 ? { alwaysRender: { indices: [pinnedIndex] } } : {})}
-          extraData={combinedExtraData}
-          renderItem={({ item, index }) => renderItem(item, index)}
-          estimatedItemSize={estimatedItemSize}
-          drawDistance={DEFAULT_DRAW_DISTANCE}
-          recycleItems={false}
-          onScroll={updateMetrics}
-          onLayout={updateMetrics}
-          onReady={updateMetrics}
-          style={LIST_STYLE}
-          contentContainerClassName={layoutState.overflows ? "ps-1 pe-0" : "px-1"}
-          className={cn(
-            "min-h-0 h-full overflow-x-hidden overscroll-y-contain [&::-webkit-scrollbar-track]:my-1",
-            layoutState.overflows && "scrollbar-gutter-stable",
-            getVirtualizedScrollFadeClassName({
-              top: layoutState.topFade,
-              bottom: layoutState.bottomFade,
-            }),
-          )}
-        />
-      </ComboboxListVirtualized>
-    </div>
+      {items.length > 0 ? (
+        <div
+          role="presentation"
+          className="flex min-h-0 flex-initial flex-col"
+          style={{ height: layoutState.height ?? estimatedHeight }}
+        >
+          <LegendList<string>
+            ref={scrollRef}
+            data={items}
+            {...(initialScrollIndex ? { initialScrollIndex } : { initialScrollOffset: 0 })}
+            keyExtractor={identityKey}
+            {...(getItemType ? { getItemType } : {})}
+            {...(pinnedIndex >= 0 ? { alwaysRender: { indices: [pinnedIndex] } } : {})}
+            extraData={combinedExtraData}
+            renderItem={({ item, index }) => renderItem(item, index)}
+            estimatedItemSize={estimatedItemSize}
+            drawDistance={DEFAULT_DRAW_DISTANCE}
+            recycleItems={false}
+            onScroll={updateMetrics}
+            onLayout={updateMetrics}
+            onReady={updateMetrics}
+            style={LIST_STYLE}
+            contentContainerClassName={layoutState.overflows ? "ps-1 pe-0" : "px-1"}
+            className={cn(
+              "min-h-0 h-full overflow-x-hidden overscroll-y-contain [&::-webkit-scrollbar-track]:my-1",
+              layoutState.overflows && "scrollbar-gutter-stable",
+              getVirtualizedScrollFadeClassName({
+                top: layoutState.topFade,
+                bottom: layoutState.bottomFade,
+              }),
+            )}
+          />
+        </div>
+      ) : null}
+      {footerItem !== undefined ? (
+        <div role="presentation" className="shrink-0 border-t p-1">
+          {renderItem(footerItem, items.length)}
+        </div>
+      ) : null}
+    </ComboboxListVirtualized>
   );
 }

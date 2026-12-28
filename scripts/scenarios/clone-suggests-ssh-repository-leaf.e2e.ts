@@ -13,9 +13,8 @@ test(
     await browser.keyboard.press("Control+k");
     await palette.getByRole("combobox").fill("> Add project");
     await palette.getByText("Add project", { exact: true }).tap();
-    await palette.getByRole("option", /^Git URL/).tap();
     await palette.getByRole("combobox").fill("git@host.example:team?region=us/repo.git");
-    await screen.getByRole("button", "Continue (Enter)").tap();
+    await palette.getByRole("option", "Choose another folder…").tap();
     await screen.getByRole("button", /^(?:Create & )?Clone \(/).waitFor();
     const destination = palette.getByRole("combobox");
     await app.screenshot("ssh-clone-destination");

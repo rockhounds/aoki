@@ -3,10 +3,9 @@ import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 import { scopeProjectRef, scopeThreadRef } from "@aoki/client-runtime/environment";
 import {
   canCreateProjectInEnvironment,
-  getAddProjectInitialQuery,
-  getCloneDestinationPath,
   getCloneDirectoryName,
-  getCloneDirectoryPath,
+  getProjectLocationCloneDestination,
+  resolveProjectLocations,
 } from "@aoki/client-runtime/operations/projects";
 import {
   findPromptLinkProjects,
@@ -221,8 +220,8 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
           : undefined;
     const environmentId = environment?.environmentId ?? null;
     const serverConfig = environment?.serverConfig ?? null;
-    const newProjectsRoot = serverConfig?.newProjectsRoot ?? null;
-    if (environmentId === null || serverConfig === null || newProjectsRoot === null) {
+    const location = resolveProjectLocations(serverConfig)[0];
+    if (environmentId === null || serverConfig === null || location === undefined) {
       setState({
         status: "failed",
         message: gt`This machine cannot clone from a link. Update Aoki on it, or clone the repository from the command palette.`,
@@ -231,7 +230,6 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
     }
     setState({ status: "opening" });
     const remoteUrl = repository.url;
-    const settings = serverConfig.settings;
     const result = await startProjectClone({
       environmentId,
       input: {
@@ -239,12 +237,7 @@ export function NewThreadLinkView({ link }: { readonly link: NewThreadLink }) {
         title: getCloneDirectoryName(remoteUrl),
         createdAt: new Date().toISOString(),
         remoteUrl,
-        destinationPath: getCloneDestinationPath(
-          settings.ghqCloneLayout
-            ? getAddProjectInitialQuery(settings.addProjectBaseDirectory)
-            : newProjectsRoot,
-          getCloneDirectoryPath(remoteUrl, settings.ghqCloneLayout === true),
-        ),
+        destinationPath: getProjectLocationCloneDestination(location, serverConfig, remoteUrl),
       },
     });
     if (result._tag === "Failure") {

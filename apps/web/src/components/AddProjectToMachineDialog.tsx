@@ -3,9 +3,8 @@ import { thrownErrorMessage } from "@aoki/client-runtime/errors";
 import { useParams } from "@tanstack/react-router";
 import { scopeProjectRef } from "@aoki/client-runtime/environment";
 import {
-  getAddProjectInitialQuery,
-  getCloneDestinationPath,
-  getCloneDirectoryPath,
+  getProjectLocationCloneDestination,
+  resolveProjectLocations,
   projectPathWhitespaceMessage,
   projectSubdirectory,
 } from "@aoki/client-runtime/operations/projects";
@@ -140,13 +139,11 @@ function AddProjectToMachineDialog({ request }: { request: AddProjectToMachineRe
     (protocol === "ssh" ? sshUrl : protocol === "https" ? httpsUrl : null) ?? sourceUrl;
 
   const targetEnvironment = environments.find((env) => env.environmentId === target?.environmentId);
-  const defaultPath = getCloneDestinationPath(
-    getAddProjectInitialQuery(targetEnvironment?.serverConfig?.settings.addProjectBaseDirectory),
-    getCloneDirectoryPath(
-      sourceUrl,
-      targetEnvironment?.serverConfig?.settings.ghqCloneLayout === true,
-    ),
-  );
+  const targetConfig = targetEnvironment?.serverConfig;
+  const defaultLocation = resolveProjectLocations(targetConfig)[0];
+  const defaultPath = defaultLocation
+    ? getProjectLocationCloneDestination(defaultLocation, targetConfig, sourceUrl)
+    : "";
   const [pathOverride, setPathOverride] = useState<string | null>(null);
   const destinationPath = pathOverride ?? defaultPath;
 

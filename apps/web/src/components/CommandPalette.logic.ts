@@ -199,21 +199,6 @@ export function reduceCommandPaletteUiState(
   }
 }
 
-/** Where "Add project" starts, given the environments that can take a new project. */
-export type AddProjectEntry =
-  | { readonly kind: "connect-environment" }
-  | { readonly kind: "choose-environment" }
-  | { readonly kind: "choose-source"; readonly environmentId: EnvironmentId };
-
-export function resolveAddProjectEntry(
-  options: ReadonlyArray<Pick<AddProjectEnvironmentOption, "environmentId">>,
-  defaultEnvironmentId: EnvironmentId | null,
-): AddProjectEntry {
-  if (options.length === 0) return { kind: "connect-environment" };
-  if (options.length > 1 || defaultEnvironmentId === null) return { kind: "choose-environment" };
-  return { kind: "choose-source", environmentId: defaultEnvironmentId };
-}
-
 export interface CommandPaletteThreadContentMatch {
   readonly source: "user" | "assistant";
   readonly snippet: string;

@@ -7,7 +7,11 @@ import {
 import type { EnvironmentProject } from "@aoki/client-runtime/state/shell";
 
 import { carryFanoutSelections } from "../components/chat/useDraftEnvironmentRouting";
-import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
+import {
+  type DraftId,
+  type DraftThreadEnvMode,
+  useComposerDraftStore,
+} from "../composerDraftStore";
 import { draftHasUnsentWork } from "./draftHasUnsentWork";
 import { getClientSettings } from "../hooks/useSettings";
 import { trackPendingWorkspaceDefault } from "./draftWorkspaceDefaults";
@@ -19,7 +23,12 @@ import { seedDraftModelSelection } from "./seedDraftModelSelection";
  * `project`. For an empty draft with none of these, the caller should open the project's own
  * draft to avoid replacing it and stranding browser tabs on it.
  */
-export function moveDraftToProject(draftId: DraftId, project: EnvironmentProject): boolean {
+export function moveDraftToProject(
+  draftId: DraftId,
+  project: EnvironmentProject,
+  /** Replaces the project's default workspace; a workspace the user chose still carries over. */
+  envMode?: DraftThreadEnvMode,
+): boolean {
   const store = useComposerDraftStore.getState();
   const session = store.getDraftSession(draftId);
   const draft = store.getComposerDraft(draftId);
@@ -49,10 +58,11 @@ export function moveDraftToProject(draftId: DraftId, project: EnvironmentProject
       draftId,
       projectRef,
       current,
-      retargetDraftWorkspace(session, projectRef, AbortSignal.timeout(5_000)).then((workspace) => ({
-        ...current,
-        ...workspace,
-      })),
+      envMode !== undefined && !session.workspaceExplicit && session.worktreePath === null
+        ? Promise.resolve({ ...current, envMode })
+        : retargetDraftWorkspace(session, projectRef, AbortSignal.timeout(5_000)).then(
+            (workspace) => ({ ...current, ...workspace }),
+          ),
     );
   }
   seedDraftModelSelection(draftId, projectRef);

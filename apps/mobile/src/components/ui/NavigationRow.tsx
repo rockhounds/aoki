@@ -19,7 +19,7 @@ export function NavigationRow({
   className,
   ...props
 }: Omit<ComponentProps<typeof Pressable>, "children"> & {
-  readonly title: string;
+  readonly title: ReactNode;
   readonly titleClassName?: string;
   readonly subtitle?: string | null;
   readonly subtitleNumberOfLines?: ComponentProps<typeof AppText>["numberOfLines"];
@@ -33,7 +33,9 @@ export function NavigationRow({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={[title, subtitle, detail].filter(Boolean).join(", ")}
+      accessibilityLabel={
+        typeof title === "string" ? [title, subtitle, detail].filter(Boolean).join(", ") : undefined
+      }
       android_ripple={{ color: themeVariables["--color-subtle-strong"] }}
       unstable_pressDelay={Platform.OS === "android" ? 50 : undefined}
       {...props}

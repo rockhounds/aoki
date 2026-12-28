@@ -519,61 +519,59 @@ const TEST_IDENTITY = {
 const gitOutput = (cwd: string, args: ReadonlyArray<string>) =>
   git(cwd, args).pipe(Effect.map((result) => result.stdout.trim()));
 
-it.effect("starts a named project as a committed repository, and suffixes a taken name", () =>
-  withScratch(({ baseDir }) =>
-    withGitEnv(
-      TEST_IDENTITY,
-      Effect.gen(function* () {
-        const folders = yield* ManagedProjectFolders.ManagedProjectFolders;
-        const projects = yield* ProjectService.ProjectService;
-        const fileSystem = yield* FileSystem.FileSystem;
-        const path = yield* Path.Path;
-        const root = path.resolve(baseDir, "projects");
-        assert.equal(folders.namedProjectsRoot, root);
-        const attributes = path.join(baseDir, "crlf.gitattributes");
-        const crlfConfig = path.join(baseDir, "crlf.gitconfig");
-        yield* fileSystem.writeFileString(attributes, "* text=auto eol=crlf\n");
-        yield* git(baseDir, ["config", "--file", crlfConfig, "core.safecrlf", "true"]);
-        yield* git(baseDir, ["config", "--file", crlfConfig, "core.attributesFile", attributes]);
-        (yield* HostProcess.Environment).GIT_CONFIG_GLOBAL = crlfConfig;
+it.effect(
+  "starts a named project where asked, empty or as a repository, and suffixes a taken name",
+  () =>
+    withScratch(({ baseDir }) =>
+      withGitEnv(
+        TEST_IDENTITY,
+        Effect.gen(function* () {
+          const folders = yield* ManagedProjectFolders.ManagedProjectFolders;
+          const projects = yield* ProjectService.ProjectService;
+          const fileSystem = yield* FileSystem.FileSystem;
+          const path = yield* Path.Path;
+          const root = path.resolve(baseDir, "projects");
+          assert.equal(folders.namedProjectsRoot, root);
+          const first = yield* folders.createNamedProject({ name: "Pinball Stats" });
+          const second = yield* folders.createNamedProject({
+            name: "pinball stats",
+            initializeGit: true,
+          });
 
-        const first = yield* folders.createNamedProject({ name: "Pinball Stats" });
-        const second = yield* folders.createNamedProject({ name: "pinball stats" });
+          assert.equal(first.workspaceRoot, path.join(root, "pinball-stats"));
+          assert.equal(second.workspaceRoot, path.join(root, "pinball-stats-2"));
+          assert.isUndefined(first.commitError);
+          const project = Option.getOrThrow(yield* projects.getById(first.projectId));
+          assert.equal(project.title, "Pinball Stats");
+          assert.equal(project.workspaceRoot, first.workspaceRoot);
 
-        assert.equal(first.workspaceRoot, path.join(root, "pinball-stats"));
-        assert.equal(second.workspaceRoot, path.join(root, "pinball-stats-2"));
-        assert.isUndefined(first.commitError);
-        const project = Option.getOrThrow(yield* projects.getById(first.projectId));
-        assert.equal(project.title, "Pinball Stats");
-        assert.equal(project.workspaceRoot, first.workspaceRoot);
+          assert.deepEqual(yield* fileSystem.readDirectory(first.workspaceRoot), []);
+          assert.deepEqual(yield* fileSystem.readDirectory(second.workspaceRoot), [".git"]);
+          assert.equal(
+            yield* gitOutput(second.workspaceRoot, ["log", "--format=%s"]),
+            "Initial commit",
+          );
+          const elsewhere = yield* folders.createNamedProject({
+            name: "Pinball Stats",
+            parentDirectory: `${path.join(baseDir, "own", "code")}/`,
+          });
+          assert.equal(elsewhere.workspaceRoot, path.join(baseDir, "own", "code", "pinball-stats"));
+          assert.isTrue(
+            Exit.isFailure(
+              yield* folders
+                .createNamedProject({ name: "Pinball Stats", parentDirectory: "code" })
+                .pipe(Effect.exit),
+            ),
+          );
 
-        const readme = yield* fileSystem.readFileString(
-          path.join(first.workspaceRoot, "README.md"),
-        );
-        assert.include(readme, "# Pinball Stats");
-        assert.include(readme, `src="assets/icon.svg"`);
-        const icon = yield* fileSystem.readFileString(
-          path.join(first.workspaceRoot, "assets", "icon.svg"),
-        );
-        assert.include(icon, ">PS</text>");
-        assert.equal(
-          yield* gitOutput(first.workspaceRoot, ["log", "--format=%s"]),
-          "Initial commit",
-        );
-        assert.equal(
-          yield* gitOutput(first.workspaceRoot, ["rev-parse", "--abbrev-ref", "HEAD"]),
-          "main",
-        );
-        assert.equal(yield* gitOutput(first.workspaceRoot, ["status", "--porcelain"]), "");
-
-        // The first project still owns its path after its folder is deleted from disk.
-        yield* fileSystem.remove(first.workspaceRoot, { recursive: true });
-        const third = yield* folders.createNamedProject({ name: "Pinball Stats" });
-        assert.equal(third.workspaceRoot, path.join(root, "pinball-stats-3"));
-        assert.isFalse(yield* fileSystem.exists(first.workspaceRoot));
-      }),
+          // The first project still owns its path after its folder is deleted from disk.
+          yield* fileSystem.remove(first.workspaceRoot, { recursive: true });
+          const third = yield* folders.createNamedProject({ name: "Pinball Stats" });
+          assert.equal(third.workspaceRoot, path.join(root, "pinball-stats-3"));
+          assert.isFalse(yield* fileSystem.exists(first.workspaceRoot));
+        }),
+      ),
     ),
-  ),
 );
 
 it.effect("starts named projects in the chosen projects folder only while it exists", () =>
@@ -624,11 +622,13 @@ it.effect("keeps a named project and reports why when Git cannot commit", () =>
           "no-identity.gitconfig",
         );
 
-        const result = yield* folders.createNamedProject({ name: "No Identity" });
+        const result = yield* folders.createNamedProject({
+          name: "No Identity",
+          initializeGit: true,
+        });
 
         assert.include(result.commitError ?? "", "no name or email");
         assert.isTrue(Option.isSome(yield* projects.getById(result.projectId)));
-        assert.isTrue(yield* fileSystem.exists(path.join(result.workspaceRoot, "README.md")));
         assert.isTrue(yield* fileSystem.exists(path.join(result.workspaceRoot, ".git")));
       }),
     ),

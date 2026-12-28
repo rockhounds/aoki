@@ -67,12 +67,15 @@ test(
     await screen.getByText("Start", { exact: true }).waitFor({ timeout: 30_000 });
     const palette = screen.getByRole("dialog", "Command palette");
     await browser.keyboard.press("Control+k");
-    await palette.getByRole("combobox").fill("> New project");
-    await palette.getByText("New project", { exact: true }).tap();
+    await palette.getByRole("combobox").fill("> new project");
+    await palette.getByText("Add project", { exact: true }).tap();
     await palette.getByRole("combobox").fill("new-scenario-project");
-    await palette.getByRole("button", /^Create \(/).tap();
+    await palette
+      .getByRole("option", /^Create new-scenario-project in /)
+      .first()
+      .tap();
     await browser.locator("html[data-scenario-create-reply=ready]").waitFor();
-    await browser.keyboard.press("Escape");
+    await browser.keyboard.press("Control+k");
     await palette.waitFor({ state: "hidden" });
     await browser.keyboard.press("Control+k");
     await palette.getByRole("combobox").fill("Current work");

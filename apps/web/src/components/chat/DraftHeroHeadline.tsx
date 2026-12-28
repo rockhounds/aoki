@@ -47,7 +47,7 @@ import { useSortedProjectGroups } from "../CommandPaletteLookups";
 import { useVirtualizedCombobox, VirtualizedComboboxList } from "../VirtualizedComboboxList";
 import {
   Combobox,
-  ComboboxEmpty,
+  ComboboxEmptyMessage,
   ComboboxItem,
   ComboboxPopup,
   ComboboxSearchInput,
@@ -339,20 +339,23 @@ function DraftHeroProjectPicker({
   // The active project always leads buildSidebarProjectPickerEntries, so seeding it while closed
   // lets Base UI resolve selectedIndex = 0 before open without building every picker entry.
   const baseKeys: readonly string[] = hasPopupContent
-    ? [...menuEntries.map(({ group }) => group.projectKey), ADD_PROJECT_VALUE]
+    ? menuEntries.map(({ group }) => group.projectKey)
     : activeProjectKey.length > 0
       ? [activeProjectKey]
       : EMPTY_STRING_LIST;
 
   // Pinning from a row keeps rows in place while the picker is open.
-  const orderedKeys = useOrderWhileOpen(baseKeys, identityKey, hasPopupContent);
+  const orderedProjectKeys = useOrderWhileOpen(baseKeys, identityKey, hasPopupContent);
+  const orderedKeys = hasPopupContent
+    ? [...orderedProjectKeys, ADD_PROJECT_VALUE]
+    : orderedProjectKeys;
 
   const pickerSearch = hasPopupContent ? pickerQuery.trim().normalize("NFC") : "";
   const filteredKeys =
     !hasPopupContent || pickerSearch.length === 0
       ? orderedKeys
       : orderedKeys.filter((key) => {
-          if (key === ADD_PROJECT_VALUE) return false;
+          if (key === ADD_PROJECT_VALUE) return true;
           const entry = projectEntryByKey.get(key);
           return (
             entry !== undefined &&
@@ -461,11 +464,14 @@ function DraftHeroProjectPicker({
             }
           }}
         />
-        <ComboboxEmpty>
-          <T>No matching projects.</T>
-        </ComboboxEmpty>
+        {pickerSearch.length > 0 && filteredKeys.length === 1 ? (
+          <ComboboxEmptyMessage>
+            <T>No matching projects.</T>
+          </ComboboxEmptyMessage>
+        ) : null}
         <VirtualizedComboboxList
           items={filteredKeys}
+          {...(hasPopupContent ? { footerItem: ADD_PROJECT_VALUE } : {})}
           controller={combobox}
           extraData={listExtraData}
           initialSelectedIndex={initialSelectedIndex}

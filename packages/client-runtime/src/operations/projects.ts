@@ -3,7 +3,7 @@ import type { CommandId, EnvironmentId, ProjectId } from "@aoki/contracts/baseSc
 import { FilesystemBrowseError } from "@aoki/contracts/filesystem";
 import type { ProjectMutation, ProjectTrackedFolder } from "@aoki/contracts/project";
 import type { ServerConfig } from "@aoki/contracts/server";
-import type { ServerSettings } from "@aoki/contracts/settings";
+import type { ProjectLocationKind, ServerSettings } from "@aoki/contracts/settings";
 import {
   type SourceControlDiscoveryResult,
   type SourceControlRepositoryInfo,
@@ -409,8 +409,94 @@ export function getCloneDestinationPath(
   return `${base}${base.endsWith("\\") ? name.replaceAll("/", "\\") : name}`;
 }
 
-export function getNewProjectPathPreview(newProjectsRoot: string, name: string): string {
-  return getCloneDestinationPath(newProjectsRoot, newProjectFolderName(name));
+/** One of the two folders new projects and clones go in. */
+export interface ProjectLocation {
+  readonly kind: ProjectLocationKind;
+  /** Ends with a separator. */
+  readonly directory: string;
+  /** `directory` with the home folder shortened to `~`. */
+  readonly label: string;
+}
+
+type ProjectLocationConfig = Pick<ServerConfig, "newProjectsRoot" | "homeDirectory"> & {
+  readonly settings: Pick<
+    ServerSettings,
+    "addProjectBaseDirectory" | "lastProjectLocation" | "ghqCloneLayout"
+  >;
+};
+
+function shortenHomePath(path: string, homeDirectory: string | undefined): string {
+  const home = homeDirectory?.replace(/[\\/]+$/, "");
+  return home && path.startsWith(home) && /^[\\/]/.test(path.slice(home.length))
+    ? `~${path.slice(home.length)}`
+    : path;
+}
+
+/** Where a machine puts new projects and clones, the last chosen location first. */
+export function resolveProjectLocations(
+  config: ProjectLocationConfig | null | undefined,
+): ReadonlyArray<ProjectLocation> {
+  if (!config) return [];
+  const { newProjectsRoot, homeDirectory, settings } = config;
+  const locate = (kind: ProjectLocationKind, path: string): ProjectLocation => {
+    const directory = ensureBrowseDirectoryPath(path);
+    return { kind, directory, label: shortenHomePath(directory, homeDirectory) };
+  };
+  const custom = locate("custom", getAddProjectInitialQuery(settings.addProjectBaseDirectory));
+  if (newProjectsRoot === undefined) return [custom];
+  const managed = locate("managed", newProjectsRoot);
+  if (managed.label === custom.label) return [managed];
+  return settings.lastProjectLocation === "custom" ? [custom, managed] : [managed, custom];
+}
+
+/** "Clone into host folders" applies only in the user's own folder. */
+export function getProjectLocationCloneDestination(
+  location: ProjectLocation,
+  config: Pick<ProjectLocationConfig, "settings"> | null | undefined,
+  remoteUrl: string,
+  repository?: string,
+): string {
+  return getCloneDestinationPath(
+    location.directory,
+    getCloneDirectoryPath(
+      remoteUrl,
+      location.kind === "custom" && config?.settings.ghqCloneLayout === true,
+      repository,
+    ),
+  );
+}
+
+/** The folder in the user's own folder that a typed project name refers to. */
+export function findNamedProjectFolder<T extends { readonly name: string }>(
+  entries: ReadonlyArray<T>,
+  name: string,
+): T | null {
+  const folderName = newProjectFolderName(name);
+  return (
+    entries.find((entry) => entry.name === name) ??
+    entries.find((entry) => entry.name.toLowerCase() === name.toLowerCase()) ??
+    entries.find((entry) => entry.name.toLowerCase() === folderName) ??
+    null
+  );
+}
+
+const SCHEMELESS_REPOSITORY = /^(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^/\s]+\/[^\s]+$/i;
+
+/** The clone URL that "Add project" input names, or null when the input is a project name. */
+export function parseAddProjectCloneUrl(
+  input: string,
+  known?: KnownSourceControlHosts,
+): string | null {
+  const trimmed = input.trim();
+  if (/\s/.test(trimmed)) return null;
+  const url = SCHEMELESS_REPOSITORY.test(trimmed) ? `https://${trimmed}` : trimmed;
+  const isRepository =
+    REPOSITORY_SHORTHAND.test(url) ||
+    /^(?:https?|ssh|git|file):\/\//i.test(url) ||
+    /^[^@:/]+@[^:/]+:./.test(url);
+  return isRepository && getCloneDirectoryName(url) !== ""
+    ? normalizePastedCloneUrl(url, known)
+    : null;
 }
 
 export interface NewProjectPublishTarget {

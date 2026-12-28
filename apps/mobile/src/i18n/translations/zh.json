@@ -7742,5 +7742,11 @@
   "c083d55ceb1f0047": ["Open question for ", ["title"]],
   "103f900027b2bc6c": "Sent to",
   "e45ae227726c10fc": ["Open background work, ", ["work"]],
-  "a918ad44090a50cd": "Opens this thread's background work"
+  "a918ad44090a50cd": "Opens this thread's background work",
+  "b786a0082456cf56": "项目名称、路径或 Git URL",
+  "d955db79eca07679": "选择其他文件夹…",
+  "f6faf5edddd2d81d": "创建 Git 仓库",
+  "c3a21d81eb299f1e": ["创建 ", { "i": 1, "v": "v" }, " ", { "t": "Text", "i": 2, "c": ["到 ", { "i": 3, "v": "v" }] }],
+  "72d18c7589b7972f": ["克隆 ", { "i": 1, "v": "v" }, " ", { "t": "Text", "i": 2, "c": ["到 ", { "i": 3, "v": "v" }] }],
+  "a99bb11fd9cb9363": ["导入 ", { "i": 1, "v": "v" }, " ", { "t": "Text", "i": 2, "c": ["自 ", { "i": 3, "v": "v" }] }]
 }

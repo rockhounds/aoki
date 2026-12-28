@@ -15,8 +15,10 @@ test(
     const projectPicker = browser.locator("[data-draft-project-trigger]");
     await projectPicker.tap();
     await screen.getByRole("option", "Add project").tap();
-    await screen.getByText("Local folder").tap();
-    await screen.getByRole("combobox").fill(`${workspace}/next`);
+    await screen
+      .getByRole("dialog", "Command palette")
+      .getByRole("combobox")
+      .fill(`${workspace}/next`);
     await browser.keyboard.press("Enter");
 
     await expect(projectPicker).toHaveText("next");

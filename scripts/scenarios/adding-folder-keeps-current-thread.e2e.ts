@@ -79,13 +79,12 @@ test(
     await browser.keyboard.press("Control+k");
     await palette.getByRole("combobox").fill("> Add project");
     await palette.getByText("Add project", { exact: true }).tap();
-    await palette.getByText("Local folder", { exact: true }).tap();
     await palette.getByRole("combobox").fill(`${project}/next`);
     await browser.keyboard.press("Enter");
     const reply = browser.locator("html[data-scenario-create-reply=ready]");
     await reply.waitFor();
     t3.trackProject((await reply.getAttribute("data-scenario-create-project-id"))!);
-    await browser.keyboard.press("Escape");
+    await browser.keyboard.press("Control+k");
     await palette.waitFor({ state: "hidden" });
     await browser.keyboard.press("Control+k");
     await palette.getByRole("combobox").fill("Other work");

@@ -760,7 +760,7 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                   />
                 </SettingsSection>
                 {projectSelected ? null : (
-                  <SettingsSection title={gt`Clones`}>
+                  <SettingsSection title={gt`New projects`}>
                     <SettingSwitch
                       page={settingsPage}
                       setting="ghqCloneLayout"

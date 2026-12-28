@@ -90,8 +90,10 @@ test(
     await composer.fill(draftText);
     await browser.locator("[data-draft-project-trigger]").tap();
     await screen.getByRole("option", "Add project").tap();
-    await screen.getByText("Local folder").tap();
-    await screen.getByRole("combobox").fill(`${workspace}/next`);
+    await screen
+      .getByRole("dialog", "Command palette")
+      .getByRole("combobox")
+      .fill(`${workspace}/next`);
     await browser.keyboard.press("Enter");
 
     const created = browser.locator("html[data-created-project]");

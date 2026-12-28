@@ -589,6 +589,10 @@ export const ProjectCreateNewInput = Schema.Struct({
   name: TrimmedNonEmptyString.check(Schema.isMaxLength(200)),
   /** The client previews `newProjectDestination`. Without it the project goes in `newProjectsRoot`. */
   useProjectsFolder: Schema.optionalKey(Schema.Boolean),
+  /** Absolute or `~/` folder the project's own folder goes in. Absent: `useProjectsFolder` decides. */
+  parentDirectory: Schema.optionalKey(TrimmedNonEmptyString),
+  /** Absent from older clients, which expect a repository. */
+  initializeGit: Schema.optionalKey(Schema.Boolean),
 });
 export type ProjectCreateNewInput = typeof ProjectCreateNewInput.Type;
 

@@ -26,6 +26,7 @@ import {
 import {
   PROJECT_TRACKED_FOLDERS_MAX,
   Project,
+  ProjectCreateNewInput,
   ProjectCreatePayload,
   ProjectUpdatePayload,
 } from "@aoki/contracts/project";
@@ -120,11 +121,13 @@ const ProjectReadTool = Tool.make("t3_project_read", {
 const ProjectCreateTool = Tool.make("t3_project_create", {
   ...shared,
   description:
-    "Register a folder (`createWorkspaceRootIfMissing` creates it), not a registered one. No `workspaceRoot`: pass only `title`; makes a git repo with README (`commitError`: project still exists); set scripts after with `t3_project_update`. Always set `defaultModelSelection` that way.",
+    "Register a folder (`createWorkspaceRootIfMissing` creates it), not a registered one. No `workspaceRoot`: makes an empty folder named from `title` in `parentDirectory` (default: the user's projects folder, else Aoki's); `initializeGit` makes it a git repo (`commitError`: project still exists); set scripts after with `t3_project_update`. Always set `defaultModelSelection` that way.",
   parameters: Schema.Struct({
     environmentId: OrchestratorMcpEnvironmentTarget,
     ...ProjectCreatePayload.fields,
     workspaceRoot: Schema.optional(ProjectCreatePayload.fields.workspaceRoot),
+    parentDirectory: ProjectCreateNewInput.fields.parentDirectory,
+    initializeGit: ProjectCreateNewInput.fields.initializeGit,
     defaultModelSelection: Schema.optional(Schema.NullOr(OrchestratorMcpModelSelection)),
   }),
   success: Schema.Struct({ ...Project.fields, commitError: Schema.optional(Schema.String) }),

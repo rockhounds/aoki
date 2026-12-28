@@ -15,7 +15,6 @@ import {
   getCloneDirectoryName,
   getCloneDirectoryPath,
   getDefaultCloneUrl,
-  getNewProjectPathPreview,
   getNewProjectPublishTarget,
   getNewProjectPublishTargets,
   getNewProjectRepository,
@@ -41,7 +40,7 @@ import { executeAtomQuery, runAtomCommand } from "@aoki/client-runtime/state/run
 import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@aoki/contracts/auth";
 import { CommandId, ProjectId, type EnvironmentId } from "@aoki/contracts/baseSchemas";
 import type { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
-import { resolvePastedPath } from "@aoki/shared/path";
+import { newProjectFolderName, resolvePastedPath } from "@aoki/shared/path";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -969,7 +968,7 @@ export function AddProjectNewScreen() {
   const trimmed = name.trim();
   const pathPreview =
     environment?.newProjectsRoot != null
-      ? getNewProjectPathPreview(environment.newProjectsRoot, trimmed)
+      ? getCloneDestinationPath(environment.newProjectsRoot, newProjectFolderName(trimmed))
       : null;
   const showMachines = environments.length > 1 || (environment === null && environments.length > 0);
   // State lags a render behind, so a double tap could start a second create.
@@ -984,7 +983,10 @@ export function AddProjectNewScreen() {
     const result = await runAtomCommand(
       appAtomRegistry,
       projectEnvironment.createNew,
-      { environmentId: environment.environmentId, input: { name: trimmed } },
+      {
+        environmentId: environment.environmentId,
+        input: { name: trimmed, useProjectsFolder: true },
+      },
       { reportFailure: false },
     );
     if (result._tag === "Failure") {

@@ -37,7 +37,10 @@ On web and desktop enable **Settings → Appearance → Thread details → Git a
 
 ## Start, clone, or publish a project
 
-Choose **Add Project** to select a host or paste a Git URL. **New project** initializes a repository in the existing folder set in **Settings → Threads → Projects folder**, or under `~/.aoki/projects` when that is empty. For a local repo without a remote, **Git actions → Publish Repository** adds `origin` and pushes your commits.
+- **Create or import**: Type a name or a path in **Add Project**. A new project starts as an empty folder, in Aoki's projects folder or yours. An existing folder is added as it is. Turn on **Create a Git repository** or **Create private repository** for more than a folder.
+- **Your folder**: Set **Projects folder** in **Settings → Threads** for each machine. It is your home folder until you change it.
+- **Clone**: Type `owner/repo` for GitHub, paste a Git URL or select a host.
+- **Publish**: For a local repo without a remote, **Git actions → Publish Repository** adds `origin` and pushes your commits.
 
 ## Review turn changes
 

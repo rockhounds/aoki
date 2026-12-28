@@ -4,14 +4,13 @@ import type { EnvironmentProject } from "@aoki/client-runtime/state/shell";
 import type { ProjectReadFileResult } from "@aoki/contracts/project";
 import { DEFAULT_SERVER_SETTINGS } from "@aoki/contracts/settings";
 import { AOKI_PROJECT_FILE_NAME } from "@aoki/contracts/aokiProjectFile";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@aoki/shared/projectSettings";
+import { resolveProjectSettings } from "@aoki/shared/projectSettings";
 import { parseAokiProjectFile } from "@aoki/shared/aokiProjectFile";
 
 import { useMessages } from "gt-react-native";
 
 import { useEnvironmentServerConfig } from "../../state/entities";
 import { useEnvironmentConnection } from "../../state/presentation";
-import { useProjectHasThreads } from "../../state/project-has-threads";
 import { projectEnvironment } from "../../state/projects";
 import { useEnvironmentQuery } from "../../state/query";
 import { environmentSession } from "../../state/session";
@@ -66,16 +65,7 @@ export function useNewTaskProjectDefaults(project: EnvironmentProject | null, lo
     project,
     aokiProjectFile,
   );
-  const projectHasThreads = useProjectHasThreads(project);
-  const defaultWorkspaceMode = isScratch
-    ? "local"
-    : resolveNewThreadEnvMode({
-        projectId: project?.id ?? null,
-        projectSettings,
-        workspaceRoot: project?.workspaceRoot ?? null,
-        newProjectsRoot: serverConfig?.newProjectsRoot,
-        projectHasThreads,
-      });
+  const defaultWorkspaceMode = isScratch ? "local" : projectSettings.settings.defaultThreadEnvMode;
   // While aoki.json loads, the environment default is provisional; aoki.json may replace it.
   const defaultWorkspaceModeSettled =
     projectSettings.sources.defaultThreadEnvMode !== "environment" ||

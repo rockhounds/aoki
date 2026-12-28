@@ -8624,5 +8624,11 @@
   "c083d55ceb1f0047": ["Open question for ", ["title"]],
   "103f900027b2bc6c": "Sent to",
   "e45ae227726c10fc": ["Open background work, ", ["work"]],
-  "a918ad44090a50cd": "Opens this thread's background work"
+  "a918ad44090a50cd": "Opens this thread's background work",
+  "b786a0082456cf56": "Nome do projeto, caminho ou URL do Git",
+  "d955db79eca07679": "Escolher outra pasta…",
+  "f6faf5edddd2d81d": "Criar um repositório Git",
+  "c3a21d81eb299f1e": ["Criar ", { "i": 1, "v": "v" }, " ", { "t": "Text", "i": 2, "c": ["em ", { "i": 3, "v": "v" }] }],
+  "72d18c7589b7972f": ["Clonar ", { "i": 1, "v": "v" }, " ", { "t": "Text", "i": 2, "c": ["em ", { "i": 3, "v": "v" }] }],
+  "a99bb11fd9cb9363": ["Importar ", { "i": 1, "v": "v" }, " ", { "t": "Text", "i": 2, "c": ["de ", { "i": 3, "v": "v" }] }]
 }

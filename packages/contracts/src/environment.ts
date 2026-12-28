@@ -189,6 +189,8 @@ export const ExecutionEnvironmentCapabilities = Schema.Struct({
   /** Honors `holdPhoneAlertsAtComputer`; older servers drop it, so hide its switch where absent. */
   phoneAlertHold: Schema.optionalKey(Schema.Boolean),
   projectCloneTracking: Schema.optionalKey(Schema.Boolean),
+  /** projects.createNew honors `parentDirectory` and `initializeGit`. Older servers ignore them. */
+  projectCreateLocation: Schema.optionalKey(Schema.Boolean),
   /** Server keeps `pinned` and `archived` from project.update. Older servers drop them. */
   projectOrganization: Schema.optionalKey(Schema.Boolean),
   threadWorkspaceMoves: Schema.optionalKey(Schema.Boolean),

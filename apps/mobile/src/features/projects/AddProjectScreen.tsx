@@ -18,10 +18,15 @@ import {
   getAddProjectInitialQuery,
   getCloneDestinationBrowsePath,
   getCloneDestinationPath,
-  getCloneDirectoryPath,
+  getCloneDirectoryLeafName,
+  findNamedProjectFolder,
+  getProjectLocationCloneDestination,
+  parseAddProjectCloneUrl,
+  resolveProjectLocations,
+  type NewProjectPublishTarget,
+  type ProjectLocation,
   getCloneDirectoryName,
   getDefaultCloneUrl,
-  getNewProjectPathPreview,
   getNewProjectPublishTarget,
   getNewProjectPublishTargets,
   getNewProjectRepository,
@@ -49,13 +54,15 @@ import {
 } from "@aoki/client-runtime/state/filesystem";
 import {
   appendBrowsePathSegment,
+  hasTrailingPathSeparator,
   inferProjectTitleFromPath,
   isExplicitRelativeProjectPath,
   isWindowsPlatform,
 } from "@aoki/client-runtime/state/projects";
-import { resolvePastedPath } from "@aoki/shared/path";
+import { newProjectFolderName, resolvePastedPath } from "@aoki/shared/path";
 import {
   AuthOrchestrationOperateScope,
+  AuthSettingsWriteScope,
   AuthSourceControlWriteScope,
   AuthFilesystemReadScope,
 } from "@aoki/contracts/auth";
@@ -66,7 +73,8 @@ import {
   type TurnItemId,
 } from "@aoki/contracts/baseSchemas";
 import type { EnvironmentMachineKind, ScopedThreadRef } from "@aoki/contracts/environment";
-import { resolveEnvironmentMachineKind } from "@aoki/contracts/server";
+import { resolveEnvironmentMachineKind, type ServerConfig } from "@aoki/contracts/server";
+import type { ProjectCreateNewInput } from "@aoki/contracts/project";
 import { SourceControlProviderKind } from "@aoki/contracts/sourceControl";
 import {
   StackActions,
@@ -76,7 +84,7 @@ import {
   type ParamListBase,
 } from "@react-navigation/native";
 import { SymbolView } from "../../components/ui/AppSymbol";
-import { type M, msg, useGT, useMessages } from "gt-react-native";
+import { type M, msg, T, useGT, useMessages, Var } from "gt-react-native";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Platform, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -92,6 +100,7 @@ import { threadHandoffEnvironment } from "../../state/threadHandoff";
 import { threadHasQueuedMessages } from "../../state/use-thread-outbox";
 import { scopedThreadKey } from "../../lib/scopedEntities";
 import { projectEnvironment } from "../../state/projects";
+import { serverEnvironment } from "../../state/server";
 import { useEnvironmentQuery } from "../../state/query";
 import { environmentSession, useEnvironmentScope, readEnvironmentScope } from "../../state/session";
 import { useEnvironmentConnection } from "../../state/presentation";
@@ -120,6 +129,7 @@ import {
   createNewTaskDraft,
   retargetSavedNewTaskDraft,
   setComposerDraftText,
+  updateComposerDraftSettings,
   waitForComposerDraftsLoaded,
 } from "../../state/use-composer-drafts";
 
@@ -128,13 +138,12 @@ interface EnvironmentOption {
   readonly label: string;
   readonly platform: string;
   readonly machine: EnvironmentMachineKind;
-  readonly baseDirectory: string | null;
-  readonly newProjectsRoot: string | null;
+  readonly serverConfig: ServerConfig | null;
+  readonly locations: ReadonlyArray<ProjectLocation>;
   readonly connectionState: EnvironmentConnectionPhase;
   readonly connectionError: string | null;
   readonly i18nConnectionError?: MarkedText;
   readonly connectionErrorTraceId: string | null;
-  readonly ghqCloneLayout: boolean;
   readonly offeredSourceControlProviders: OfferedSourceControlProviders | undefined;
   readonly isPinned: boolean;
 }
@@ -265,7 +274,7 @@ function EnvironmentOptionRow(
 }
 
 function ListRow(props: {
-  readonly title: string;
+  readonly title: ReactNode;
   readonly subtitle?: string | null;
   readonly icon: ReactNode;
   readonly disabled?: boolean;
@@ -364,19 +373,43 @@ function ProjectPathInput(props: {
   );
 }
 
+function useResolveHomePath(environment: EnvironmentOption | null) {
+  const environmentRuntime = useRemoteEnvironmentRuntime(environment?.environmentId ?? null);
+  const loadBrowsePath = useAtomQueryRunner(filesystemEnvironment.browse, {
+    reportFailure: false,
+    reportDefect: false,
+  });
+  // Registered roots are absolute and `~` expands on the host, so ask the host for its home.
+  return async (path: string): Promise<string> => {
+    if (
+      !/^~(?:[\\/]|$)/.test(path) ||
+      !environment ||
+      !readEnvironmentScope(environment.environmentId, AuthFilesystemReadScope) ||
+      !canPreloadBrowsePath(environmentRuntime?.connectionState)
+    ) {
+      return path;
+    }
+    const home = await loadBrowsePath({
+      environmentId: environment.environmentId,
+      input: { partialPath: "~" },
+    });
+    return AsyncResult.isSuccess(home) && home.value
+      ? `${home.value.parentPath.replace(/[\\/]+$/, "")}${path.slice(1)}`
+      : path;
+  };
+}
+
 function useBrowsePathInput(
   environment: EnvironmentOption | null,
   pinnedDirectoryName = "",
-  cloneDirectoryPath = pinnedDirectoryName,
+  cloneDestination?: string,
 ) {
   const environmentId = environment?.environmentId ?? null;
-  const environmentBaseDirectory = environment?.baseDirectory ?? null;
   const clonePathCaseSensitive = !isWindowsPlatform(environment?.platform ?? "");
-  const initialDirectory = getAddProjectInitialQuery(environmentBaseDirectory);
-  const seedPath = getCloneDestinationPath(
-    isExplicitRelativeProjectPath(initialDirectory) ? "~/" : initialDirectory,
-    cloneDirectoryPath,
-  );
+  const initialDirectory =
+    cloneDestination ??
+    getAddProjectInitialQuery(environment?.serverConfig?.settings.addProjectBaseDirectory);
+  const seedPath = isExplicitRelativeProjectPath(initialDirectory) ? "~/" : initialDirectory;
   // Each host keeps the path last typed or browsed for it, and shows its own default until then,
   // so switching hosts and back loses nothing. With no host selected (one dropping out briefly),
   // the field keeps the last path typed anywhere.
@@ -455,24 +488,7 @@ function useBrowsePathInput(
     [browseNavigation],
   );
 
-  // Registered roots are absolute and `~` expands on the host, so ask the host for its home.
-  const resolveHomePath = async (path: string): Promise<string> => {
-    if (
-      !/^~(?:[\\/]|$)/.test(path) ||
-      !environment ||
-      !readEnvironmentScope(environment.environmentId, AuthFilesystemReadScope) ||
-      !canPreloadBrowsePath(environmentRuntime?.connectionState)
-    ) {
-      return path;
-    }
-    const home = await loadBrowsePath({
-      environmentId: environment.environmentId,
-      input: { partialPath: "~" },
-    });
-    return AsyncResult.isSuccess(home) && home.value
-      ? `${home.value.parentPath.replace(/[\\/]+$/, "")}${path.slice(1)}`
-      : path;
-  };
+  const resolveHomePath = useResolveHomePath(environment);
 
   return { isBrowseNavigating, pathInput, setPathInput, navigateToBrowsePath, resolveHomePath };
 }
@@ -496,15 +512,14 @@ function useEnvironmentOptions(
         label: connection.environmentLabel,
         platform: platformFromOs(config?.environment.platform.os ?? null),
         machine: resolveEnvironmentMachineKind(config ?? null),
-        baseDirectory: config?.settings.addProjectBaseDirectory ?? null,
-        newProjectsRoot: config?.newProjectDestination ?? config?.newProjectsRoot ?? null,
+        serverConfig: config ?? null,
+        locations: resolveProjectLocations(config),
         connectionState: runtime?.connectionState ?? "available",
         connectionError: runtime?.connectionError ?? null,
         ...(runtime?.i18nConnectionError === undefined
           ? {}
           : { i18nConnectionError: runtime.i18nConnectionError }),
         connectionErrorTraceId: runtime?.connectionErrorTraceId ?? null,
-        ghqCloneLayout: config?.settings.ghqCloneLayout === true,
         offeredSourceControlProviders: config?.settings.offeredSourceControlProviders,
         isPinned: runtime?.isPinned ?? false,
       };
@@ -571,7 +586,7 @@ function EmptyEnvironmentState() {
 }
 
 function SourceControlRow(props: {
-  readonly source: AddProjectRemoteSource;
+  readonly source: SourceControlProviderKind;
   readonly selectedEnvironmentId: EnvironmentId;
   readonly ready: boolean;
   readonly hint: string;
@@ -580,29 +595,15 @@ function SourceControlRow(props: {
   const navigation = useNavigation();
   const gt = useGT();
   const messages = useMessages();
-  const title =
-    props.source === "url"
-      ? gt`Git URL`
-      : gt`${{ provider: addProjectRemoteSourceLabel(props.source, messages) }} repository`;
-  const subtitle =
-    props.source === "url"
-      ? gt`Clone from a remote URL`
-      : gt`Clone ${{ provider: addProjectRemoteSourceLabel(props.source, messages) }} ${{ hint: props.hint }}`;
-  const icon =
-    props.source === "url" ? (
-      <SymbolView
-        name="link"
-        size={Platform.OS === "android" ? 24 : 17}
-        tintColorClassName="accent-icon"
-        type="monochrome"
-      />
-    ) : (
-      <SourceControlIcon
-        icon={sourceControlClients.get(props.source).icon}
-        size={Platform.OS === "android" ? 24 : 18}
-        colorClassName="accent-icon"
-      />
-    );
+  const title = gt`${{ provider: addProjectRemoteSourceLabel(props.source, messages) }} repository`;
+  const subtitle = gt`Clone ${{ provider: addProjectRemoteSourceLabel(props.source, messages) }} ${{ hint: props.hint }}`;
+  const icon = (
+    <SourceControlIcon
+      icon={sourceControlClients.get(props.source).icon}
+      size={Platform.OS === "android" ? 24 : 18}
+      colorClassName="accent-icon"
+    />
+  );
 
   if (!props.ready) {
     return (
@@ -628,6 +629,140 @@ function SourceControlRow(props: {
   );
 }
 
+function RowSymbol(props: { readonly name: "folder" | "folder.badge.plus" | "checkmark" }) {
+  return (
+    <SymbolView
+      name={props.name}
+      size={
+        props.name === "checkmark"
+          ? Platform.OS === "android"
+            ? 20
+            : 14
+          : Platform.OS === "android"
+            ? 24
+            : 17
+      }
+      tintColorClassName="accent-icon"
+      type="monochrome"
+    />
+  );
+}
+
+function ProjectLocationRow(props: {
+  readonly action: "create" | "clone" | "import";
+  readonly name: string;
+  readonly location: string;
+  readonly disabled: boolean;
+  readonly isFirst: boolean;
+  readonly onPress: () => void;
+}) {
+  const { name, location } = props;
+  return (
+    <ListRow
+      title={
+        props.action === "create" ? (
+          <T>
+            Create <Var>{name}</Var>{" "}
+            <Text className="font-sans text-foreground-muted">
+              in <Var>{location}</Var>
+            </Text>
+          </T>
+        ) : props.action === "clone" ? (
+          <T>
+            Clone <Var>{name}</Var>{" "}
+            <Text className="font-sans text-foreground-muted">
+              in <Var>{location}</Var>
+            </Text>
+          </T>
+        ) : (
+          <T>
+            Import <Var>{name}</Var>{" "}
+            <Text className="font-sans text-foreground-muted">
+              from <Var>{location}</Var>
+            </Text>
+          </T>
+        )
+      }
+      icon={<RowSymbol name={props.action === "import" ? "folder" : "folder.badge.plus"} />}
+      disabled={props.disabled}
+      isFirst={props.isFirst}
+      onPress={props.onPress}
+    />
+  );
+}
+
+function OptionRow(props: {
+  readonly title: string;
+  readonly subtitle?: string;
+  readonly icon: ReactNode;
+  readonly value: boolean;
+  readonly disabled: boolean;
+  readonly isFirst: boolean;
+  readonly onValueChange: (value: boolean) => void;
+}) {
+  return (
+    <ListRow
+      title={props.title}
+      subtitle={props.subtitle}
+      icon={props.icon}
+      disabled={props.disabled}
+      isFirst={props.isFirst}
+      right={
+        <ThemedSwitch
+          accessibilityLabel={props.title}
+          value={props.value}
+          onValueChange={props.onValueChange}
+        />
+      }
+      onPress={() => props.onValueChange(!props.value)}
+    />
+  );
+}
+
+interface AddProjectRow {
+  readonly key: string;
+  readonly action: "create" | "clone" | "import";
+  readonly name: string;
+  readonly location: string;
+  readonly disabled: boolean;
+  readonly target:
+    | { readonly type: "folder"; readonly path: string }
+    | { readonly type: "create"; readonly location: ProjectLocation }
+    | { readonly type: "clone"; readonly location: ProjectLocation; readonly url: string };
+}
+
+/** Keeps the location last chosen for a new project or clone first in the list. */
+function useRememberProjectLocation(environment: EnvironmentOption | null) {
+  const updateSettings = useAtomCommand(serverEnvironment.updateSettings, {
+    reportFailure: false,
+  });
+  return (location: ProjectLocation) => {
+    const config = environment?.serverConfig;
+    if (
+      !environment ||
+      config?.environment.capabilities.projectCreateLocation !== true ||
+      config.settings.lastProjectLocation === location.kind ||
+      !readEnvironmentScope(environment.environmentId, AuthSettingsWriteScope)
+    ) {
+      return;
+    }
+    void updateSettings({
+      environmentId: environment.environmentId,
+      input: { patch: { lastProjectLocation: location.kind } },
+    });
+  };
+}
+
+function useFolderListing(environment: EnvironmentOption | null, directory: string | null) {
+  const environmentId = environment?.environmentId ?? null;
+  const canReadFiles = useEnvironmentScope(environmentId, AuthFilesystemReadScope);
+  return useEnvironmentQuery(
+    environmentId === null || directory === null || directory === "" || !canReadFiles
+      ? null
+      : filesystemEnvironment.browse({ environmentId, input: { partialPath: directory } }),
+  );
+}
+
 export function AddProjectSourceScreen(props: { readonly environmentId?: string | string[] }) {
   const navigation = useNavigation();
   const { environmentOptions, selectedEnvironment, setSelectedEnvironmentId } =
@@ -641,7 +776,8 @@ export function AddProjectSourceScreen(props: { readonly environmentId?: string 
     AuthOrchestrationOperateScope,
   );
   const isConnected = canCreateProjectInEnvironment(selectedEnvironment?.connectionState);
-  const canCloneProject = isConnected && canWriteSourceControl && canCreateProject;
+  const canAddProject = isConnected && canCreateProject;
+  const canCloneProject = canAddProject && canWriteSourceControl;
   const discoveryState = useEnvironmentQuery(
     selectedEnvironment === null || !isConnected
       ? null
@@ -653,12 +789,359 @@ export function AddProjectSourceScreen(props: { readonly environmentId?: string 
   const messages = useMessages();
   const readiness = buildAddProjectRemoteSourceReadiness(discoveryState.data, messages);
   const gt = useGT();
+  const projects = useProjects();
+  const createNamedProject = useCreateNamedProject(selectedEnvironment);
+  const cloneProject = useCloneProject(selectedEnvironment);
+  const createProject = useCreateProject(selectedEnvironment);
+  const resolveHomePath = useResolveHomePath(selectedEnvironment);
+  const rememberLocation = useRememberProjectLocation(selectedEnvironment);
+  const [input, setInput] = useState("");
+  const [usesGit, setUsesGit] = useState(false);
+  const [publishes, setPublishes] = useState(false);
+  const [publishKind, setPublishKind] = useState<SourceControlProviderKind | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  // State lags a render behind, so a double tap could start a second project.
+  const submittingRef = useRef(false);
+
+  const query = input.trim();
+  const config = selectedEnvironment?.serverConfig ?? null;
+  const locations = selectedEnvironment?.locations ?? [];
+  const customLocation = locations.find(({ kind }) => kind === "custom");
+  const supportsLocation = config?.environment.capabilities.projectCreateLocation === true;
+  const browsePath = getFilesystemBrowsePath(query, selectedEnvironment?.platform ?? "");
+  const isPath = query.length > 0 && browsePath.isBrowsing;
+  const remoteUrl = isPath
+    ? null
+    : parseAddProjectCloneUrl(query, {
+        discovery: discoveryState.data,
+        settings: config?.settings,
+        projects,
+      });
+  const incompleteOwnerMessage = githubIncompleteOwnerRepositoryMessage(
+    SourceControlProviderKind.make("github"),
+    query,
+    messages,
+  );
+  const listing = useFolderListing(
+    isConnected ? selectedEnvironment : null,
+    isPath ? browsePath.directoryPath : (customLocation?.directory ?? null),
+  );
+  const publishTargets = getNewProjectPublishTargets(
+    discoveryState.data,
+    selectedEnvironment?.offeredSourceControlProviders,
+  );
+  const publishTarget = getNewProjectPublishTarget(publishTargets, publishKind);
+  const folderName = newProjectFolderName(query);
+
+  const submit = async (run: () => Promise<string | null>) => {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    setError(null);
+    setIsSubmitting(true);
+    const failure = await run();
+    submittingRef.current = false;
+    setIsSubmitting(false);
+    setError(failure);
+  };
+  const addFolder = (rawPath: string) =>
+    submit(async () => {
+      if (!selectedEnvironment) return null;
+      const originRoute = getActiveRoute(navigation);
+      const resolved = resolveAddProjectPath(
+        { rawPath, currentProjectCwd: null, platform: selectedEnvironment.platform },
+        messages,
+      );
+      if (!resolved.ok) return resolved.error;
+      const result = await createProject(
+        resolved.path,
+        originRoute,
+        await resolveHomePath(resolved.path),
+      );
+      return result && AsyncResult.isFailure(result)
+        ? errorMessage(Cause.squash(result.cause), messages)
+        : null;
+    });
+  const createIn = (location: ProjectLocation) =>
+    submit(() => {
+      const publishTo = publishes ? publishTarget : null;
+      return createNamedProject(
+        {
+          name: query,
+          ...(location.kind === "custom" ? { parentDirectory: location.directory } : {}),
+          initializeGit: usesGit || publishTo !== null,
+        },
+        publishTo,
+        () => rememberLocation(location),
+      );
+    });
+  const cloneIn = (location: ProjectLocation, url: string) =>
+    submit(() =>
+      cloneProject({
+        remoteUrl: url,
+        destination: getProjectLocationCloneDestination(location, config, url),
+        onStarted: () => rememberLocation(location),
+      }),
+    );
+
+  const nameRows = (): ReadonlyArray<AddProjectRow> => {
+    const existing = findNamedProjectFolder(listing.data?.entries ?? [], query);
+    return locations.flatMap((location): AddProjectRow[] =>
+      location.kind === "custom" && existing
+        ? [
+            {
+              key: "import",
+              action: "import",
+              name: existing.name,
+              location: location.label,
+              disabled: false,
+              target: { type: "folder", path: existing.fullPath },
+            },
+          ]
+        : config?.newProjectsRoot === undefined || (location.kind === "custom" && !supportsLocation)
+          ? []
+          : [
+              {
+                key: location.kind,
+                action: "create",
+                name: folderName,
+                location: location.label,
+                // Until the listing arrives, this folder may turn out to exist.
+                disabled:
+                  location.kind === "custom" && listing.data === null && listing.isPending === true,
+                target: { type: "create", location },
+              },
+            ],
+    );
+  };
+  const pathRow = (): AddProjectRow => {
+    const trimmed = query.replace(/[\\/]+$/, "");
+    const name = inferProjectTitleFromPath(trimmed);
+    const parent = trimmed.slice(0, trimmed.length - name.length);
+    const exists = hasTrailingPathSeparator(query)
+      ? listing.data !== null
+      : filterFilesystemBrowseEntries(listing.data?.entries ?? [], browsePath.filterQuery)
+          .exactEntry !== null;
+    return {
+      key: "path",
+      action: exists ? "import" : "create",
+      name: name || query,
+      location: parent || query,
+      disabled: listing.isPending === true && listing.data === null,
+      target: { type: "folder", path: query },
+    };
+  };
+  const runRow = (target: AddProjectRow["target"]) => {
+    if (target.type === "folder") void addFolder(target.path);
+    else if (target.type === "create") void createIn(target.location);
+    else void cloneIn(target.location, target.url);
+  };
+  const rows: ReadonlyArray<AddProjectRow> =
+    query.length === 0 || incompleteOwnerMessage !== null
+      ? []
+      : isPath
+        ? [pathRow()]
+        : remoteUrl !== null
+          ? locations.map((location) => ({
+              key: location.kind,
+              action: "clone",
+              name: getCloneDirectoryName(remoteUrl),
+              location: location.label,
+              disabled: !canCloneProject,
+              target: { type: "clone", location, url: remoteUrl },
+            }))
+          : nameRows();
+  const firstRow = rows[0];
+  const createsNamedProject =
+    !isPath && remoteUrl === null && rows.some(({ action }) => action === "create");
+  const showEnvironments =
+    environmentOptions.length > 1 || (selectedEnvironment !== null && !isConnected);
 
   return (
     <AddProjectShell title={gt`Add project`}>
       {selectedEnvironment === null ? <EmptyEnvironmentState /> : null}
+      {error ? <ErrorBanner message={error} /> : null}
 
-      {environmentOptions.length > 1 || (selectedEnvironment !== null && !isConnected) ? (
+      {selectedEnvironment ? (
+        <>
+          <TextInput
+            className="h-12 min-h-12 rounded-[24px] px-4 py-0 text-base leading-snug"
+            value={input}
+            onChangeText={(text) => setInput(resolvePastedPath(input, text))}
+            autoCapitalize="none"
+            autoCorrect={false}
+            placeholder={gt`Project name, path, or Git URL`}
+            returnKeyType="done"
+            onSubmitEditing={() => {
+              if (firstRow && canAddProject && !firstRow.disabled) runRow(firstRow.target);
+            }}
+          />
+          {incompleteOwnerMessage !== null ? (
+            <Text className="px-1 text-sm text-foreground-muted">{incompleteOwnerMessage}</Text>
+          ) : null}
+          {isConnected && !canCreateProject ? (
+            <Text className="px-1 text-sm text-foreground-muted">
+              {gt`This connection cannot add projects.`}
+            </Text>
+          ) : remoteUrl !== null && isConnected && !canCloneProject ? (
+            <Text className="px-1 text-sm text-foreground-muted">
+              {gt`This connection cannot clone projects.`}
+            </Text>
+          ) : null}
+          {rows.length > 0 ? (
+            <ListSection>
+              {rows.map(({ key, target, ...row }, index) => (
+                <ProjectLocationRow
+                  key={key}
+                  {...row}
+                  disabled={row.disabled || !canAddProject || isSubmitting}
+                  isFirst={index === 0}
+                  onPress={() => runRow(target)}
+                />
+              ))}
+              {remoteUrl !== null ? (
+                <ListRow
+                  title={gt`Choose another folder…`}
+                  icon={<RowSymbol name="folder" />}
+                  disabled={!canCloneProject || isSubmitting}
+                  onPress={() =>
+                    navigation.dispatch(
+                      StackActions.push("AddProjectDestination", {
+                        environmentId: selectedEnvironment.environmentId,
+                        source: "url",
+                        remoteUrl,
+                        repositoryTitle: remoteUrl,
+                        repositoryName: getCloneDirectoryName(remoteUrl),
+                      }),
+                    )
+                  }
+                />
+              ) : null}
+            </ListSection>
+          ) : null}
+          {isSubmitting ? <AppActivityIndicator colorClassName="accent-icon-muted" /> : null}
+          {createsNamedProject && (supportsLocation || publishTarget !== null) ? (
+            <ListSection>
+              {supportsLocation ? (
+                <OptionRow
+                  title={gt`Create a Git repository`}
+                  icon={
+                    <SymbolView
+                      name="arrow.triangle.branch"
+                      size={Platform.OS === "android" ? 24 : 17}
+                      tintColorClassName="accent-icon"
+                      type="monochrome"
+                    />
+                  }
+                  value={usesGit || publishes}
+                  disabled={isSubmitting}
+                  isFirst
+                  onValueChange={(value) => {
+                    setUsesGit(value);
+                    if (!value) setPublishes(false);
+                  }}
+                />
+              ) : null}
+              {publishTarget !== null ? (
+                <OptionRow
+                  title={gt`Create private repository on ${{ provider: sourceControlProviderName(publishTarget.definition.kind) }}`}
+                  subtitle={getNewProjectRepository(publishTarget, folderName)}
+                  icon={
+                    <SourceControlIcon
+                      icon={publishTarget.definition.icon}
+                      size={Platform.OS === "android" ? 24 : 18}
+                      colorClassName="accent-icon"
+                    />
+                  }
+                  value={publishes}
+                  disabled={isSubmitting}
+                  isFirst={!supportsLocation}
+                  onValueChange={setPublishes}
+                />
+              ) : null}
+              {publishes && publishTarget !== null && publishTargets.length > 1
+                ? publishTargets.map((target) => {
+                    const selected = target.definition.kind === publishTarget.definition.kind;
+                    return (
+                      <ListRow
+                        key={target.definition.kind}
+                        title={sourceControlProviderName(target.definition.kind)}
+                        icon={
+                          <SourceControlIcon
+                            icon={target.definition.icon}
+                            size={Platform.OS === "android" ? 24 : 17}
+                            colorClassName="accent-icon"
+                          />
+                        }
+                        selected={selected}
+                        disabled={isSubmitting}
+                        right={selected ? <RowSymbol name="checkmark" /> : null}
+                        onPress={() => setPublishKind(target.definition.kind)}
+                      />
+                    );
+                  })
+                : null}
+            </ListSection>
+          ) : null}
+          {isPath && isConnected ? (
+            <FolderBrowser
+              environment={selectedEnvironment}
+              pathInput={query}
+              setPathInput={setInput}
+              navigateToBrowsePath={async ({ browseDirectoryPath, selectedDirectoryName }) => {
+                setInput(
+                  selectedDirectoryName
+                    ? appendBrowsePathSegment(browseDirectoryPath, selectedDirectoryName)
+                    : browseDirectoryPath,
+                );
+                return true;
+              }}
+            />
+          ) : null}
+          {query.length === 0 ? (
+            <ListSection>
+              <ListRow
+                title={gt`Browse folders`}
+                subtitle={gt`Browse a folder on disk`}
+                icon={<RowSymbol name="folder.badge.plus" />}
+                isFirst
+                disabled={!canAddProject}
+                onPress={() =>
+                  navigation.dispatch(
+                    StackActions.push("AddProjectLocal", {
+                      environmentId: selectedEnvironment.environmentId,
+                    }),
+                  )
+                }
+              />
+              {sortAddProjectProviderSources(
+                readiness,
+                selectedEnvironment.offeredSourceControlProviders,
+              ).map((candidate) => (
+                <SourceControlRow
+                  key={candidate}
+                  source={candidate}
+                  selectedEnvironmentId={selectedEnvironment.environmentId}
+                  ready={canCloneProject && readiness(candidate).ready}
+                  hint={
+                    !canCloneProject
+                      ? gt`This connection cannot clone projects.`
+                      : readiness(candidate).ready
+                        ? addProjectRemoteSourcePathHint(candidate, messages)
+                        : (readiness(candidate).hint ?? "")
+                  }
+                  isFirst={false}
+                />
+              ))}
+            </ListSection>
+          ) : null}
+          {query.length === 0 && discoveryState.isPending ? (
+            <AppActivityIndicator colorClassName="accent-icon-muted" />
+          ) : null}
+        </>
+      ) : null}
+
+      {showEnvironments ? (
         <>
           <SectionTitle>{gt`Environments`}</SectionTitle>
           <ListSection>
@@ -675,104 +1158,19 @@ export function AddProjectSourceScreen(props: { readonly environmentId?: string 
                   />
                 }
                 selected={environment.environmentId === selectedEnvironment?.environmentId}
-                disabled={!canCreateProjectInEnvironment(environment.connectionState)}
+                disabled={
+                  isSubmitting || !canCreateProjectInEnvironment(environment.connectionState)
+                }
                 isFirst={index === 0}
                 right={
                   environment.environmentId === selectedEnvironment?.environmentId ? (
-                    <SymbolView
-                      name="checkmark"
-                      size={Platform.OS === "android" ? 20 : 14}
-                      tintColorClassName="accent-icon"
-                      type="monochrome"
-                    />
+                    <RowSymbol name="checkmark" />
                   ) : null
                 }
                 onPress={() => setSelectedEnvironmentId(environment.environmentId)}
               />
             ))}
           </ListSection>
-        </>
-      ) : null}
-
-      {selectedEnvironment ? (
-        <>
-          <ListSection>
-            {selectedEnvironment.newProjectsRoot !== null ? (
-              <ListRow
-                title={gt`New project`}
-                subtitle={gt`Start a new Git repository from a name`}
-                disabled={!isConnected}
-                icon={
-                  <SymbolView
-                    name="plus"
-                    size={Platform.OS === "android" ? 24 : 17}
-                    tintColorClassName="accent-icon"
-                    type="monochrome"
-                  />
-                }
-                isFirst
-                onPress={() =>
-                  navigation.dispatch(
-                    StackActions.push("AddProjectNew", {
-                      environmentId: selectedEnvironment.environmentId,
-                    }),
-                  )
-                }
-              />
-            ) : null}
-            <ListRow
-              title={gt`Local folder`}
-              subtitle={
-                canCreateProject
-                  ? gt`Browse a folder on disk`
-                  : gt`This connection cannot add projects.`
-              }
-              icon={
-                <SymbolView
-                  name="folder.badge.plus"
-                  size={Platform.OS === "android" ? 24 : 17}
-                  tintColorClassName="accent-icon"
-                  type="monochrome"
-                />
-              }
-              isFirst={selectedEnvironment.newProjectsRoot === null}
-              disabled={!isConnected || !canCreateProject}
-              onPress={() =>
-                navigation.dispatch(
-                  StackActions.push("AddProjectLocal", {
-                    environmentId: selectedEnvironment.environmentId,
-                  }),
-                )
-              }
-            />
-            {(
-              [
-                "url",
-                ...sortAddProjectProviderSources(
-                  readiness,
-                  selectedEnvironment.offeredSourceControlProviders,
-                ),
-              ] as AddProjectRemoteSource[]
-            ).map((candidate) => (
-              <SourceControlRow
-                key={candidate}
-                source={candidate}
-                selectedEnvironmentId={selectedEnvironment.environmentId}
-                ready={canCloneProject && readiness(candidate).ready}
-                hint={
-                  !canCloneProject
-                    ? gt`This connection cannot clone projects.`
-                    : readiness(candidate).ready
-                      ? addProjectRemoteSourcePathHint(candidate, messages)
-                      : (readiness(candidate).hint ?? "")
-                }
-                isFirst={false}
-              />
-            ))}
-          </ListSection>
-          {discoveryState.isPending ? (
-            <AppActivityIndicator colorClassName="accent-icon-muted" />
-          ) : null}
         </>
       ) : null}
     </AddProjectShell>
@@ -812,6 +1210,7 @@ function useOpenNewTaskDraft() {
       draftId?: string;
     },
     originRoute: NavigationState<ParamListBase>["routes"][number] | undefined,
+    workspaceMode?: "local",
   ) => {
     if (!isActiveRoute(navigation, originRoute)) return;
     const chooserDraft =
@@ -828,9 +1227,22 @@ function useOpenNewTaskDraft() {
         projectId: params.projectId,
       }).catch(() => false));
     if (!isActiveRoute(navigation, originRoute)) return;
+    const draftId = carried
+      ? chooserDraft
+      : (params.draftId ?? (workspaceMode === undefined ? null : createNewTaskDraft(params)));
+    if (draftId !== null && workspaceMode !== undefined) {
+      updateComposerDraftSettings(draftId, {
+        workspaceSelection: {
+          mode: workspaceMode,
+          branch: null,
+          worktreePath: null,
+          followsCurrentCheckout: true,
+        },
+      });
+    }
     selectDetail({
       name: "Thread",
-      params: { draft: carried ? { ...params, draftId: chooserDraft } : params },
+      params: { draft: draftId === null ? params : { ...params, draftId } },
     });
   };
 }
@@ -977,6 +1389,164 @@ function useCreateProject(environment: EnvironmentOption | null) {
       originRoute,
     );
     return result;
+  };
+}
+
+const PROJECT_NOT_SYNCED = msg(
+  "The project was created but has not reached this device yet. It will appear in the project list once the connection catches up.",
+);
+
+/** Creates a project from a name and opens its first draft. Resolves to the failure to show. */
+function useCreateNamedProject(environment: EnvironmentOption | null) {
+  const m = useMessages();
+  const navigation = useNavigation();
+  const openNewTaskDraft = useOpenNewTaskDraft();
+  const createNew = useAtomCommand(projectEnvironment.createNew, { reportFailure: false });
+  const checkPublishedAppAccess = useAtomCommand(sourceControlEnvironment.checkAppAccess, {
+    reportFailure: false,
+    reportDefect: false,
+  });
+  const publishRepository = useAtomCommand(sourceControlEnvironment.publishRepository, {
+    reportFailure: false,
+  });
+
+  return async (
+    input: ProjectCreateNewInput,
+    publishTo: NewProjectPublishTarget | null,
+    onCreated: () => void,
+  ): Promise<string | null> => {
+    if (!environment) return null;
+    const { environmentId } = environment;
+    const originRoute = getActiveRoute(navigation);
+    const result = await createNew({ environmentId, input });
+    if (AsyncResult.isFailure(result)) return errorMessage(Cause.squash(result.cause), m);
+    onCreated();
+    const { projectId, workspaceRoot, commitError } = result.value;
+    if (commitError !== undefined) {
+      Dialog.alert(m(msg("Created without a first commit")), commitError);
+    }
+    if (publishTo !== null) {
+      void publishRepository({
+        environmentId,
+        input: {
+          cwd: workspaceRoot,
+          provider: publishTo.definition.kind,
+          repository: getNewProjectRepository(publishTo, workspaceRoot),
+          visibility: "private",
+        },
+      }).then((publishResult) => {
+        if (AsyncResult.isFailure(publishResult)) {
+          Dialog.alert(
+            m(
+              msg`Could not create the ${{ provider: sourceControlProviderName(publishTo.definition.kind) }} repository`,
+            ),
+            errorMessage(Cause.squash(publishResult.cause), m),
+          );
+        } else {
+          void suggestAppAccessForRemote(
+            checkPublishedAppAccess,
+            environmentId,
+            publishResult.value.remoteUrl,
+          );
+        }
+      });
+    }
+    // The draft screen resolves its project from the client store, so it
+    // must not open before the create event has arrived.
+    const project = await waitForProject({ environmentId, projectId }, 15_000);
+    if (project === null) return m(PROJECT_NOT_SYNCED);
+    void openNewTaskDraft(
+      { environmentId, projectId, title: input.name },
+      originRoute,
+      // Worktrees are for work beside existing code; a new repository has none yet.
+      input.initializeGit === true ? "local" : undefined,
+    );
+    return null;
+  };
+}
+
+/** Clones into a new project and opens its first draft. Resolves to the failure to show. */
+function useCloneProject(environment: EnvironmentOption | null) {
+  const m = useMessages();
+  const navigation = useNavigation();
+  const openNewTaskDraft = useOpenNewTaskDraft();
+  const openExistingProject = useOpenExistingProject(environment);
+  const resolveHomePath = useResolveHomePath(environment);
+  const startProjectClone = useAtomCommand(sourceControlEnvironment.startProjectClone, {
+    reportFailure: false,
+  });
+  const checkAppAccess = useAtomCommand(sourceControlEnvironment.checkAppAccess, {
+    reportFailure: false,
+    reportDefect: false,
+  });
+
+  return async (input: {
+    readonly remoteUrl: string;
+    readonly destination: string;
+    readonly prompt?: string | null;
+    readonly subdirectory?: string | undefined;
+    readonly onStarted?: () => void;
+  }): Promise<string | null> => {
+    if (
+      !environment ||
+      !readEnvironmentScope(environment.environmentId, AuthSourceControlWriteScope) ||
+      !readEnvironmentScope(environment.environmentId, AuthOrchestrationOperateScope)
+    ) {
+      return null;
+    }
+    const { environmentId } = environment;
+    const { remoteUrl, prompt } = input;
+    const resolved = resolveAddProjectPath(
+      { rawPath: input.destination, currentProjectCwd: null, platform: environment.platform },
+      m,
+    );
+    if (!resolved.ok) return resolved.error;
+    const originRoute = getActiveRoute(navigation);
+    if (
+      await openExistingProject(await resolveHomePath(resolved.path), originRoute, {
+        remoteUrl,
+        prompt: prompt ?? null,
+      })
+    ) {
+      return null;
+    }
+    const title = inferProjectTitleFromPath(resolved.path);
+    const startResult = await startProjectClone({
+      environmentId,
+      input: {
+        projectId: ProjectId.make(uuidv4()),
+        title,
+        createdAt: new Date().toISOString(),
+        remoteUrl,
+        destinationPath: resolved.path,
+        ...(input.subdirectory ? { subdirectory: input.subdirectory } : {}),
+      },
+    });
+    if (AsyncResult.isFailure(startResult)) {
+      return errorMessage(Cause.squash(startResult.cause), m);
+    }
+    input.onStarted?.();
+    void suggestAppAccessForRemote(checkAppAccess, environmentId, remoteUrl);
+    const { projectId } = startResult.value;
+    // Wait for the create event; the client store otherwise falls back to the project picker and loses clone controls.
+    const project = await waitForProject({ environmentId, projectId }, 15_000);
+    if (project === null) return m(PROJECT_NOT_SYNCED);
+    void openNewTaskDraft(
+      {
+        environmentId,
+        projectId,
+        title,
+        cloning: "1",
+        ...(prompt
+          ? await draftWithPrompt(environmentId, projectId, prompt).then(
+              (draftId) => ({ draftId }),
+              () => ({}),
+            )
+          : {}),
+      },
+      originRoute,
+    );
+    return null;
   };
 }
 
@@ -1253,286 +1823,6 @@ function FolderBrowser(props: {
   );
 }
 
-export function AddProjectNewScreen(props: { readonly environmentId?: string | string[] }) {
-  const openNewTaskDraft = useOpenNewTaskDraft();
-  const navigation = useNavigation();
-  const environmentOptions = useEnvironmentOptions().filter(
-    (option) => option.newProjectsRoot !== null,
-  );
-  const [selectedEnvironmentId, setSelectedEnvironmentId] = useState(
-    () => stringParam(props.environmentId) as EnvironmentId | null,
-  );
-  const environment = resolveAddProjectEnvironment(environmentOptions, selectedEnvironmentId);
-  const createNew = useAtomCommand(projectEnvironment.createNew, { reportFailure: false });
-  const checkPublishedAppAccess = useAtomCommand(sourceControlEnvironment.checkAppAccess, {
-    reportFailure: false,
-    reportDefect: false,
-  });
-  const publishRepository = useAtomCommand(sourceControlEnvironment.publishRepository, {
-    reportFailure: false,
-  });
-  const discoveryState = useEnvironmentQuery(
-    environment === null
-      ? null
-      : sourceControlEnvironment.discovery({
-          environmentId: environment.environmentId,
-          input: {},
-        }),
-  );
-  const publishTargets = getNewProjectPublishTargets(
-    discoveryState.data,
-    environment?.offeredSourceControlProviders,
-  );
-  const [name, setName] = useState("");
-  const [publishes, setPublishes] = useState(false);
-  const [publishKind, setPublishKind] = useState<SourceControlProviderKind | null>(null);
-  const publishTarget = getNewProjectPublishTarget(publishTargets, publishKind);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const trimmedName = name.trim();
-  const gt = useGT();
-  const m = useMessages();
-  const pathPreview =
-    environment?.newProjectsRoot != null
-      ? getNewProjectPathPreview(environment.newProjectsRoot, trimmedName)
-      : null;
-
-  const showMachines =
-    environmentOptions.length > 1 || (environment === null && environmentOptions.length > 0);
-  const machineRows = showMachines ? (
-    <ListSection>
-      {environmentOptions.map((option, index) => {
-        const selected = option.environmentId === environment?.environmentId;
-        return (
-          <ListRow
-            key={option.environmentId}
-            title={option.label}
-            icon={
-              <EnvironmentMachineSymbol
-                kind={option.machine}
-                size={Platform.OS === "android" ? 24 : 17}
-                tintColorClassName="accent-icon"
-              />
-            }
-            selected={selected}
-            disabled={isSubmitting}
-            isFirst={index === 0}
-            right={
-              selected ? (
-                <SymbolView
-                  name="checkmark"
-                  size={Platform.OS === "android" ? 20 : 14}
-                  tintColorClassName="accent-icon"
-                  type="monochrome"
-                />
-              ) : null
-            }
-            onPress={() => setSelectedEnvironmentId(option.environmentId)}
-          />
-        );
-      })}
-    </ListSection>
-  ) : null;
-
-  // State lags a render behind, so a double tap could start a second create.
-  const submittingRef = useRef(false);
-  const submit = async () => {
-    if (!environment || trimmedName.length === 0 || submittingRef.current) return;
-    const originRoute = getActiveRoute(navigation);
-    submittingRef.current = true;
-    setError(null);
-    setIsSubmitting(true);
-    const result = await createNew({
-      environmentId: environment.environmentId,
-      input: { name: trimmedName },
-    });
-    if (AsyncResult.isFailure(result)) {
-      submittingRef.current = false;
-      setIsSubmitting(false);
-      setError(errorMessage(Cause.squash(result.cause), m));
-      return;
-    }
-    const { projectId, workspaceRoot, commitError } = result.value;
-    if (commitError !== undefined) {
-      Dialog.alert(m(msg("Created without a first commit")), commitError);
-    }
-    if (publishes && publishTarget !== null) {
-      void publishRepository({
-        environmentId: environment.environmentId,
-        input: {
-          cwd: workspaceRoot,
-          provider: publishTarget.definition.kind,
-          repository: getNewProjectRepository(publishTarget, workspaceRoot),
-          visibility: "private",
-        },
-      }).then((publishResult) => {
-        if (AsyncResult.isFailure(publishResult)) {
-          Dialog.alert(
-            m(
-              msg`Could not create the ${{ provider: sourceControlProviderName(publishTarget.definition.kind) }} repository`,
-            ),
-            errorMessage(Cause.squash(publishResult.cause), m),
-          );
-        } else {
-          void suggestAppAccessForRemote(
-            checkPublishedAppAccess,
-            environment.environmentId,
-            publishResult.value.remoteUrl,
-          );
-        }
-      });
-    }
-    // The draft screen resolves its project from the client store, so it
-    // must not open before the create event has arrived.
-    const project = await waitForProject(
-      { environmentId: environment.environmentId, projectId },
-      15_000,
-    );
-    submittingRef.current = false;
-    setIsSubmitting(false);
-    if (project === null) {
-      setName("");
-      setError(
-        m(
-          msg(
-            "The project was created but has not reached this device yet. It will appear in the project list once the connection catches up.",
-          ),
-        ),
-      );
-      return;
-    }
-    void openNewTaskDraft(
-      {
-        environmentId: environment.environmentId,
-        projectId,
-        title: trimmedName,
-      },
-      originRoute,
-    );
-  };
-
-  return (
-    <AddProjectShell title={gt`New project`}>
-      {error ? <ErrorBanner message={error} /> : null}
-      {environment ? (
-        <>
-          <TextInput
-            className="h-12 min-h-12 rounded-[24px] px-4 py-0 text-base leading-snug"
-            value={name}
-            onChangeText={setName}
-            autoCorrect={false}
-            autoFocus
-            placeholder={gt`Project name`}
-            returnKeyType="done"
-            onSubmitEditing={() => void submit()}
-          />
-          {pathPreview !== null ? (
-            <Text className="px-1 text-sm leading-snug text-foreground-muted" numberOfLines={2}>
-              {trimmedName.length > 0
-                ? showMachines
-                  ? gt`Creates ${{ path: pathPreview }} on ${{ environment: environment.label }}`
-                  : gt`Creates ${{ path: pathPreview }}`
-                : showMachines
-                  ? gt`Goes in ${{ path: environment.newProjectsRoot }} on ${{ environment: environment.label }}`
-                  : gt`Goes in ${{ path: environment.newProjectsRoot }}`}
-            </Text>
-          ) : null}
-          {machineRows}
-          {publishTarget !== null ? (
-            <ListSection>
-              <ListRow
-                title={gt`Create private repository on ${{ provider: sourceControlProviderName(publishTarget.definition.kind) }}`}
-                subtitle={
-                  trimmedName.length > 0 && pathPreview !== null
-                    ? getNewProjectRepository(publishTarget, pathPreview)
-                    : publishTarget.owner
-                }
-                icon={
-                  <SourceControlIcon
-                    icon={publishTarget.definition.icon}
-                    size={Platform.OS === "android" ? 24 : 18}
-                    colorClassName="accent-icon"
-                  />
-                }
-                isFirst
-                right={
-                  <ThemedSwitch
-                    accessibilityLabel={gt`Create private repository on ${{ provider: sourceControlProviderName(publishTarget.definition.kind) }}`}
-                    value={publishes}
-                    onValueChange={setPublishes}
-                  />
-                }
-                onPress={() => setPublishes((current) => !current)}
-              />
-              {publishes && publishTargets.length > 1
-                ? publishTargets.map((target) => {
-                    const selected = target.definition.kind === publishTarget.definition.kind;
-                    return (
-                      <ListRow
-                        key={target.definition.kind}
-                        title={sourceControlProviderName(target.definition.kind)}
-                        icon={
-                          <SourceControlIcon
-                            icon={target.definition.icon}
-                            size={Platform.OS === "android" ? 24 : 17}
-                            colorClassName="accent-icon"
-                          />
-                        }
-                        selected={selected}
-                        disabled={isSubmitting}
-                        right={
-                          selected ? (
-                            <SymbolView
-                              name="checkmark"
-                              size={Platform.OS === "android" ? 20 : 14}
-                              tintColorClassName="accent-icon"
-                              type="monochrome"
-                            />
-                          ) : null
-                        }
-                        onPress={() => setPublishKind(target.definition.kind)}
-                      />
-                    );
-                  })
-                : null}
-            </ListSection>
-          ) : null}
-          <PrimaryActionButton
-            label={gt`Create project`}
-            disabled={isSubmitting || trimmedName.length === 0}
-            onPress={() => void submit()}
-            loading={isSubmitting}
-          />
-          <ListSection>
-            <ListRow
-              title={gt`Add existing project`}
-              subtitle={gt`Open a folder or clone a repository`}
-              icon={
-                <SymbolView
-                  name="folder.badge.plus"
-                  size={Platform.OS === "android" ? 24 : 17}
-                  tintColorClassName="accent-icon"
-                  type="monochrome"
-                />
-              }
-              isFirst
-              onPress={() =>
-                navigation.canGoBack()
-                  ? navigation.goBack()
-                  : navigation.dispatch(StackActions.replace("AddProject"))
-              }
-            />
-          </ListSection>
-        </>
-      ) : environmentOptions.length > 0 ? (
-        machineRows
-      ) : (
-        <EmptyEnvironmentState />
-      )}
-    </AddProjectShell>
-  );
-}
-
 export type WorkspaceFolderTarget = ScopedThreadRef & {
   readonly mode: "directory" | "project-directory";
 };
@@ -1611,7 +1901,7 @@ export function AddProjectLocalFolderScreen(props: {
           ? gt`Change project folder`
           : workspace?.mode === "directory"
             ? gt`Choose a workspace folder`
-            : gt`Local folder`
+            : gt`Browse folders`
       }
     >
       {error ? <ErrorBanner message={error} /> : null}
@@ -1666,7 +1956,9 @@ export function AddProjectDestinationScreen(props: {
   /** Folder below the repository root the cloned project opens at. */
   readonly subdirectory?: string;
 }) {
-  const openNewTaskDraft = useOpenNewTaskDraft();
+  const environment = useEnvironmentFromParam(props.environmentId);
+  const cloneProject = useCloneProject(environment);
+  const rememberLocation = useRememberProjectLocation(environment);
   const startHandoff = useAtomCommand(threadHandoffEnvironment.start, { reportFailure: false });
   const [clonedProject, setClonedProject] = useState<ProjectId | null>(null);
   const startProjectClone = useAtomCommand(sourceControlEnvironment.startProjectClone, {
@@ -1677,7 +1969,6 @@ export function AddProjectDestinationScreen(props: {
     reportDefect: false,
   });
   const navigation = useNavigation();
-  const environment = useEnvironmentFromParam(props.environmentId);
   const canWriteSourceControl = useEnvironmentScope(
     environment?.environmentId ?? null,
     AuthSourceControlWriteScope,
@@ -1691,20 +1982,24 @@ export function AddProjectDestinationScreen(props: {
   const repositoryTitle = stringParam(props.repositoryTitle);
   const prompt = stringParam(props.prompt);
   const repositoryName = stringParam(props.repositoryName)?.trim() ?? "";
-  const ghqDirectoryPath =
-    remoteUrl && environment?.ghqCloneLayout
-      ? getCloneDirectoryPath(remoteUrl, true, repositoryName)
-      : null;
-  const cloneDirectoryName = ghqDirectoryPath?.split("/").at(-1) ?? repositoryName;
-  const { isBrowseNavigating, navigateToBrowsePath, pathInput, setPathInput, resolveHomePath } =
-    useBrowsePathInput(environment, cloneDirectoryName, ghqDirectoryPath ?? repositoryName);
-  const openExistingProject = useOpenExistingProject(environment);
+  const config = environment?.serverConfig ?? null;
+  const locations = environment?.locations ?? [];
+  const destinationIn = (location: ProjectLocation) =>
+    getProjectLocationCloneDestination(location, config, remoteUrl ?? "", repositoryName);
+  const cloneDirectoryName = remoteUrl
+    ? getCloneDirectoryLeafName(remoteUrl, config?.settings.ghqCloneLayout === true, repositoryName)
+    : repositoryName;
+  const { isBrowseNavigating, navigateToBrowsePath, pathInput, setPathInput } = useBrowsePathInput(
+    environment,
+    cloneDirectoryName,
+    locations[0] && destinationIn(locations[0]),
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const gt = useGT();
   const m = useMessages();
 
-  const submitPath = async () => {
+  const submitPath = async (destination = pathInput, location?: ProjectLocation) => {
     if (
       !environment ||
       !readEnvironmentScope(environment.environmentId, AuthSourceControlWriteScope) ||
@@ -1746,9 +2041,24 @@ export function AddProjectDestinationScreen(props: {
       setIsSubmitting(false);
       return;
     }
+    if (!handoff) {
+      setIsSubmitting(true);
+      const failure = await cloneProject({
+        remoteUrl,
+        destination,
+        prompt,
+        subdirectory: props.subdirectory,
+        onStarted: () => {
+          if (location) rememberLocation(location);
+        },
+      });
+      setIsSubmitting(false);
+      setError(failure);
+      return;
+    }
     const resolved = resolveAddProjectPath(
       {
-        rawPath: pathInput,
+        rawPath: destination,
         currentProjectCwd: null,
         platform: environment.platform,
       },
@@ -1759,18 +2069,7 @@ export function AddProjectDestinationScreen(props: {
       return;
     }
 
-    const originRoute = getActiveRoute(navigation);
     setIsSubmitting(true);
-    if (
-      !handoff &&
-      (await openExistingProject(await resolveHomePath(resolved.path), originRoute, {
-        remoteUrl,
-        prompt: prompt ?? null,
-      }))
-    ) {
-      setIsSubmitting(false);
-      return;
-    }
     const title = inferProjectTitleFromPath(resolved.path);
     const startResult = await startProjectClone({
       environmentId: environment.environmentId,
@@ -1788,46 +2087,13 @@ export function AddProjectDestinationScreen(props: {
     } else {
       void suggestAppAccessForRemote(checkAppAccess, environment.environmentId, remoteUrl);
       const { projectId } = startResult.value;
-      if (handoff) {
-        const clone = await waitForHandoffClone(environment.environmentId, projectId);
-        if (clone?.phase === "done") {
-          setClonedProject(projectId);
-          await move(projectId);
-        } else {
-          setError(clone?.error ?? gt`Could not start the clone.`);
-        }
-        setIsSubmitting(false);
-        return;
-      }
-      // Wait for the create event; the client store otherwise falls back to the project picker and loses clone controls.
-      const project = await waitForProject(
-        { environmentId: environment.environmentId, projectId },
-        15_000,
-      );
-      if (project === null) {
-        setError(
-          m(
-            msg(
-              "The project was created but has not reached this device yet. It will appear in the project list once the connection catches up.",
-            ),
-          ),
-        );
+      if (location) rememberLocation(location);
+      const clone = await waitForHandoffClone(environment.environmentId, projectId);
+      if (clone?.phase === "done") {
+        setClonedProject(projectId);
+        await move(projectId);
       } else {
-        void openNewTaskDraft(
-          {
-            environmentId: environment.environmentId,
-            projectId,
-            title,
-            cloning: "1",
-            ...(prompt
-              ? await draftWithPrompt(environment.environmentId, projectId, prompt).then(
-                  (draftId) => ({ draftId }),
-                  () => ({}),
-                )
-              : {}),
-          },
-          originRoute,
-        );
+        setError(clone?.error ?? gt`Could not start the clone.`);
       }
     }
     setIsSubmitting(false);
@@ -1846,11 +2112,26 @@ export function AddProjectDestinationScreen(props: {
       ) : null}
       {environment ? (
         <>
+          {clonedProject === null && remoteUrl ? (
+            <ListSection>
+              {locations.map((location, index) => (
+                <ProjectLocationRow
+                  key={location.kind}
+                  action="clone"
+                  name={cloneDirectoryName}
+                  location={location.label}
+                  disabled={!canCloneProject || isSubmitting}
+                  isFirst={index === 0}
+                  onPress={() => void submitPath(destinationIn(location), location)}
+                />
+              ))}
+            </ListSection>
+          ) : null}
           <ProjectPathInput
             value={pathInput}
             disabled={isSubmitting}
             onChangeText={setPathInput}
-            onSubmit={submitPath}
+            onSubmit={() => void submitPath()}
           />
           <PrimaryActionButton
             label={
@@ -1861,7 +2142,7 @@ export function AddProjectDestinationScreen(props: {
                   : gt`Clone project`
             }
             disabled={!canCloneProject || isBrowseNavigating || isSubmitting || !remoteUrl}
-            onPress={submitPath}
+            onPress={() => void submitPath()}
             loading={isSubmitting}
           />
           {!canCloneProject ? (
