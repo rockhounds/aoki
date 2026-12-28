@@ -1,0 +1,77 @@
+From 7fc5760901e5d5f80cbea86ed1cb80aeb9a050ef Mon Sep 17 00:00:00 2001
+Date: Fri, 1 Jan 2027 03:11:45 +0000
+Subject: [PATCH] fix(iOS, Sheet v5): a sheet opened while another closes is
+ presented
+
+UIKit drops a presentation from a controller that is being dismissed, without
+calling its completion. The sheet then stayed in the presenting state for good
+and could not be opened again. It now waits for the other sheet to be gone.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ .../sheet/RNSSheetPresentationManager.mm      | 20 +++++++++++++++++++
+ package.json                                  |  2 +-
+ scripts/pack-t3.mjs                           |  4 ++--
+ 3 files changed, 23 insertions(+), 3 deletions(-)
+
+diff --git a/ios/core/modals/sheet/RNSSheetPresentationManager.mm b/ios/core/modals/sheet/RNSSheetPresentationManager.mm
+index 9f232b0..73e2439 100644
+--- a/ios/core/modals/sheet/RNSSheetPresentationManager.mm
++++ b/ios/core/modals/sheet/RNSSheetPresentationManager.mm
+@@ -48,6 +48,26 @@
+     return;
+   }
+ 
++  // UIKit drops a presentation from a controller on its way out without calling the completion below,
++  // which would leave this sheet presenting forever. This happens to a sheet opened while another closes.
++  if (presentationSourceViewController.isBeingDismissed) {
++    __weak auto weakSelf = self;
++    dispatch_block_t retry = ^{
++      dispatch_async(dispatch_get_main_queue(), ^{
++        [weakSelf updatePresentationIfNeededWithProvider:provider controller:controller];
++      });
++    };
++    id<UIViewControllerTransitionCoordinator> coordinator = presentationSourceViewController.transitionCoordinator;
++    if (coordinator == nil ||
++        ![coordinator animateAlongsideTransition:nil
++                                      completion:^(id<UIViewControllerTransitionCoordinatorContext> context) {
++                                        retry();
++                                      }]) {
++      retry();
++    }
++    return;
++  }
++
+   if (![controller isPresentationStyleAvailable]) {
+     RNSLogW(@"[RNScreens] Presentation style '%@' is not available on this platform; the sheet will not be presented.",
+             RNSSheetPresentationStyleName(controller.presentationStyle));
+diff --git a/package.json b/package.json
+index 8df52a2..96bb272 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "react-native-screens",
+-  "version": "5.0.0-t3.65",
++  "version": "5.0.0-t3.65-aoki.1",
+   "description": "Native navigation primitives for your React Native app.",
+   "scripts": {
+     "submodules": "git submodule update --init --recursive && (cd react-navigation && yarn && yarn build && cd ../)",
+diff --git a/scripts/pack-t3.mjs b/scripts/pack-t3.mjs
+index 778d5fb..d06160a 100644
+--- a/scripts/pack-t3.mjs
++++ b/scripts/pack-t3.mjs
+@@ -12,8 +12,8 @@ const destination = resolve(output);
+ const run = (program, args, options = {}) =>
+   execFileSync(program, args, { cwd: root, encoding: 'utf8', ...options });
+ const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+-if (!/^5\.0\.0-t3\.\d+$/.test(pkg.version)) {
+-  throw new Error('Set a unique 5.0.0-t3.N package version before packaging.');
++if (!/^5\.0\.0-t3\.\d+(-aoki\.\d+)?$/.test(pkg.version)) {
++  throw new Error('Set a unique 5.0.0-t3.N or 5.0.0-t3.N-aoki.N package version before packaging.');
+ }
+ if (run('git', ['status', '--porcelain']).trim()) {
+   throw new Error('Commit source changes before packaging.');
+-- 
+2.43.0
+
