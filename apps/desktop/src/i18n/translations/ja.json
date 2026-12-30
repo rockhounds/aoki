@@ -156,9 +156,9 @@
   "790aba1a2f883dc1": "Aoki を開けるように Windows バックエンドに切り替えます。WSL ディストリビューションを修正したら、設定 > 共有とアクセスで WSL バックエンドを再度有効にしてください。",
   "a1e934ef951a9061": "Another Aoki server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `aoki update`. If the older launcher cannot update, run `aoki service uninstall` and optionally reinstall with `aoki service install` from a current CLI. Use `npx @rockhounds/aoki@latest` if `aoki` is missing or outdated, and pass `--base-dir` with the service's Aoki home to each command. Then reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server.",
   "2c9fff86dff731a0": [
-    "Another Aoki server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `aoki update`. If the older launcher cannot update, run `aoki service uninstall` and optionally reinstall with `aoki service install` from a current CLI. Use `npx @rockhounds/aoki@latest` if `aoki` is missing or outdated, and pass `",
+    "バックグラウンドサービスなどの別の Aoki サーバーがこのデータディレクトリを使用しているか、古いバックグラウンドサービスがこのディレクトリ用に設定されています。そのサーバーを停止するか、`aoki update` を試してください。古いランチャーが更新できない場合は、`aoki service uninstall` を実行し、必要に応じて最新の CLI から `aoki service install` で再インストールしてください。`aoki` がない、または古い場合は `npx @rockhounds/aoki@latest` を使い、各コマンドに `",
     ["flag"],
-    "` to each command. Then reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server."
+    "` を渡してください。その後、Aoki を開き直してください。別の AOKI_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
   ],
   "8dc1804e01b1a04c": ["Aoki のバックグラウンドサービスがこの Aoki ホームを使用しています (PID ", ["pid"], "、ポート ", ["port"], "、バージョン ", ["version"], ")。`", ["command"], "` で停止し、Aoki を開き直してください。別の AOKI_HOME を設定して、実行中のサーバーとペアリングすることもできます。"],
   "876bfb4477d216f0": ["Aoki のバックグラウンドサービスがこの Aoki ホームを使用しています (PID ", ["pid"], "、ポート ", ["port"], ")。`", ["command"], "` で停止し、Aoki を開き直してください。別の AOKI_HOME を設定して、実行中のサーバーとペアリングすることもできます。"],
