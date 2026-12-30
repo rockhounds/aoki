@@ -123,7 +123,7 @@
   "e70c04e71faf3b55": "Zoom",
   "212f81a832f97856": "Tout ramener au premier plan",
   "b6cdad5a66a21f36": "Aide",
-  "cfbdf75fdb0c8102": "Interface personnalisée",
+  "cfbdf75fdb0c8102": "Frontend personnalisé",
   "8186594f19285dea": "URL du serveur de développement ou dossier de compilation",
   "d0e24bc088b596e9": "Parcourir…",
   "823f1de841139edb": "N’utilisez que du code de confiance.",
@@ -154,7 +154,7 @@
   "9ecee636ed93659e": "Cette version de Aoki ne prend pas en charge l’historique des migrations de la base de données. Utilisez la version qui a écrit en dernier dans la base ou installez une mise à jour compatible.",
   "4fa75759485ecf2b": "Aoki utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
   "790aba1a2f883dc1": "Retour au backend Windows pour que Aoki puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
-  "a1e934ef951a9061": "Another Aoki server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `aoki update`. If the older launcher cannot update, run `aoki service uninstall` and optionally reinstall with `aoki service install` from a current CLI. Use `npx @rockhounds/aoki@latest` if `aoki` is missing or outdated, and pass `--base-dir` with the service's Aoki home to each command. Then reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server.",
+  "a1e934ef951a9061": "Un autre serveur Aoki, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `aoki update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `aoki service uninstall` puis, si besoin, réinstallez avec `aoki service install` depuis une CLI à jour. Utilisez `npx @rockhounds/aoki@latest` si `aoki` est absent ou obsolète, et passez `--base-dir` avec le home Aoki du service à chaque commande. Rouvrez ensuite Aoki. Vous pouvez aussi définir un AOKI_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
   "2c9fff86dff731a0": [
     "Un autre serveur Aoki, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `aoki update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `aoki service uninstall` puis, si besoin, réinstallez avec `aoki service install` depuis une CLI à jour. Utilisez `npx @rockhounds/aoki@latest` si `aoki` est absent ou obsolète, et passez `",
     ["flag"],

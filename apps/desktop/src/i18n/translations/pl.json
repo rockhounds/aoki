@@ -66,7 +66,7 @@
   "8cfcc2b2943aae3e": "Wybierz klucz dostępu",
   "1cf3eda3c00343a1": "Jeśli plik AppImage został rozpakowany, zmień cel skrótu na oryginalny plik AppImage lub zainstaluj pakiet .deb w Ubuntu lub Debianie. Jeśli do instalacji użyto menedżera pakietów, użyj go też do aktualizacji.",
   "936b24e87270b744": "Nightly",
-  "e0b83984bb26f730": "Stable",
+  "e0b83984bb26f730": "Stabilna",
   "401d077e95c45668": "Masz najnowszą wersję!",
   "bc180ba81f137d59": "Dostępna aktualizacja",
   "716c7a6c7bba40ad": "Pobierz",
@@ -154,7 +154,7 @@
   "9ecee636ed93659e": "Ta wersja Aoki nie obsługuje historii migracji bazy danych. Użyj wersji, która ostatnio zapisała dane w tej bazie, lub zainstaluj zgodną aktualizację.",
   "4fa75759485ecf2b": "Przy tym uruchomieniu Aoki użyje backendu Windows i spróbuje ponownie z WSL przy następnym starcie aplikacji.",
   "790aba1a2f883dc1": "Przechodzimy na backend Windows, aby Aoki mógł się otworzyć. Po naprawieniu dystrybucji WSL włącz ponownie backend WSL w Ustawienia > Udostępnianie i dostęp.",
-  "a1e934ef951a9061": "Another Aoki server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `aoki update`. If the older launcher cannot update, run `aoki service uninstall` and optionally reinstall with `aoki service install` from a current CLI. Use `npx @rockhounds/aoki@latest` if `aoki` is missing or outdated, and pass `--base-dir` with the service's Aoki home to each command. Then reopen Aoki. You can also set a separate AOKI_HOME and pair with the running server.",
+  "a1e934ef951a9061": "Inny serwer Aoki, na przykład usługa w tle, korzysta z tego katalogu danych albo jest dla niego skonfigurowana starsza usługa w tle. Zatrzymaj ten serwer lub wykonaj `aoki update`. Jeśli starszy program uruchamiający nie może się zaktualizować, wykonaj `aoki service uninstall`, a opcjonalnie zainstaluj ponownie poleceniem `aoki service install` z aktualnego interfejsu CLI. Użyj `npx @rockhounds/aoki@latest`, jeśli polecenie `aoki` nie istnieje lub jest nieaktualne, i do każdego polecenia przekaż `--base-dir` z katalogiem domowym Aoki usługi. Następnie otwórz Aoki ponownie. Możesz też ustawić oddzielne AOKI_HOME i sparować się z uruchomionym serwerem.",
   "2c9fff86dff731a0": [
     "Inny serwer Aoki, na przykład usługa w tle, używa tego katalogu danych albo skonfigurowano dla niego starszą usługę w tle. Zatrzymaj ten serwer lub spróbuj `aoki update`. Jeśli starszego programu uruchamiającego nie można zaktualizować, uruchom `aoki service uninstall`, a następnie opcjonalnie zainstaluj usługę ponownie za pomocą `aoki service install` z aktualnego CLI. Użyj `npx @rockhounds/aoki@latest`, jeśli brakuje `aoki` lub jest nieaktualny, i przekaż `",
     ["flag"],
