@@ -99,6 +99,61 @@ export function droppedTranslations(
   return found;
 }
 
+/**
+ * The one translation of a message that apps translate differently: what Aoki showed before, else
+ * that of the first app, and English only if no app translates it. `texts` are in the order of
+ * `SURFACES`. Undefined for a message with elements, whose tags belong to an app.
+ */
+export function sharedTranslation(
+  english: unknown,
+  texts: readonly unknown[],
+  before: readonly unknown[],
+): unknown {
+  if (texts.some((text) => JSON.stringify(text).includes('"t":'))) return undefined;
+  const translated = texts.filter((text) => !same(text, english));
+  return translated.find((text) => before.some((old) => same(old, text))) ?? translated[0];
+}
+
+/** Gives every message one translation in all apps, except those listed as different. */
+function alignSurfaces(root: string, before: (path: string) => Catalog | undefined) {
+  const read = (path: string): Catalog => JSON.parse(NodeFS.readFileSync(path, "utf8"));
+  const known = read(NodePath.join(root, "scripts/i18n-differences.json"));
+  const directories = SURFACES.map((surface) => `apps/${surface}/src/i18n/translations`);
+  const english = directories.map((directory) => read(NodePath.join(root, directory, "en.json")));
+  const keys = new Set(english.flatMap((catalog) => Object.keys(catalog)));
+  for (const file of NodeFS.readdirSync(NodePath.join(root, directories[0]!))) {
+    if (file === "en.json" || !file.endsWith(".json")) continue;
+    const language = NodePath.basename(file, ".json");
+    const catalogs = directories.map((directory) => read(NodePath.join(root, directory, file)));
+    const old = directories.map((directory) => before(`${directory}/${file}`) ?? {});
+    const changed = new Set<Catalog>();
+    for (const key of keys) {
+      const having = catalogs.filter((catalog) => key in catalog);
+      const texts = having.map((catalog) => catalog[key]);
+      if (texts.every((text) => same(text, texts[0]))) continue;
+      if ((known[key] as readonly string[] | undefined)?.includes(language)) continue;
+      const source = english.find((catalog) => key in catalog)![key];
+      const shared = sharedTranslation(
+        source,
+        texts,
+        old.flatMap((catalog) => (key in catalog ? [catalog[key]] : [])),
+      );
+      if (shared === undefined) continue;
+      for (const catalog of having) {
+        if (same(catalog[key], shared)) continue;
+        catalog[key] = shared;
+        changed.add(catalog);
+      }
+      console.log(`${key} ${language}: ${JSON.stringify(shared)} in all apps`);
+    }
+    catalogs.forEach((catalog, index) => {
+      if (!changed.has(catalog)) return;
+      const path = NodePath.join(root, directories[index]!, file);
+      NodeFS.writeFileSync(path, `${JSON.stringify(catalog, null, 2)}\n`);
+    });
+  }
+}
+
 function main(args: string[]) {
   const fill = args.includes("--fill");
   const [root, gitDir, ...revisions] = args.filter((arg) => arg !== "--fill");
@@ -147,6 +202,7 @@ function main(args: string[]) {
       console.error(`${directory}/${file}: ${count} strings with a translation are in English`);
     }
   }
+  if (fill) alignSurfaces(root, (path) => readAt(revisions[0]!, path));
   if (dropped > 0) {
     console.error("Run this again with --fill, then format the catalogs.");
     process.exit(1);

@@ -1,7 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Aoki contributors
 // SPDX-License-Identifier: MIT
 import { describe, expect, it } from "vite-plus/test";
-import { droppedTranslations, renameTranslation } from "./check-catalog-translations.ts";
+import {
+  droppedTranslations,
+  renameTranslation,
+  sharedTranslation,
+} from "./check-catalog-translations.ts";
 
 describe("renameTranslation", () => {
   it("puts upstream's translation in the names Aoki's English uses", () => {
@@ -92,5 +96,20 @@ describe("droppedTranslations", () => {
         { english: { kept: "Close" }, translated: { kept: "Schließen" } },
       ]),
     ).toEqual({ kept: "Zumachen" });
+  });
+});
+
+describe("sharedTranslation", () => {
+  it("keeps what Aoki showed, else takes the first app that translates the message", () => {
+    expect(sharedTranslation("Linked", ["Połączono", "Powiązano"], ["Powiązano"])).toBe(
+      "Powiązano",
+    );
+    expect(sharedTranslation("Linked", ["Połączono", "Powiązano"], [])).toBe("Połączono");
+    expect(sharedTranslation("Linked", ["Linked", "Powiązano"], ["Linked"])).toBe("Powiązano");
+  });
+
+  it("leaves elements to a person, since each app has its own tags", () => {
+    const element = (t: string) => [{ t, i: 1, c: "Neu" }];
+    expect(sharedTranslation("New", [element("span"), element("Text")], [])).toBeUndefined();
   });
 });
