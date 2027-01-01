@@ -12,6 +12,7 @@ import {
   hasAnyThreadSubagents,
   resolveSubagentStopTarget,
 } from "./threadSubagents.ts";
+import { countFinishedTurnAgents, resolveSubagentPillSegment } from "./threadSubagentsPill.ts";
 
 const at = (iso: string) => DateTime.makeUnsafe(iso);
 
@@ -404,5 +405,84 @@ describe("deriveThreadSubagentsOverview", () => {
     });
     expect(overview.totalCount).toBe(5);
     expect(overview.settledCount).toBe(4);
+  });
+});
+
+describe("the mobile Agents pill", () => {
+  const pill = (
+    runs: ReadonlyArray<never>,
+    subagents: ReadonlyArray<OrchestrationV2Subagent>,
+    shells: ReadonlyArray<OrchestrationV2ThreadShell> = [],
+  ) => {
+    const input = {
+      currentThreadId: ThreadId.make("thread-1"),
+      projection: { runs, subagents },
+      shells,
+    };
+    return (
+      resolveSubagentPillSegment(
+        deriveThreadSubagentsOverview(input).liveCount,
+        countFinishedTurnAgents(input),
+      )?.label ?? null
+    );
+  };
+  const earlier = { runId: RunId.make("run-0"), status: "completed" } as const;
+
+  it("counts this turn's agents and ones an earlier turn left running", () => {
+    expect(
+      pill(
+        [run("run-0", "completed"), run("run-1", "running")],
+        [
+          subagent({ id: "background", runId: RunId.make("run-0") }),
+          subagent({ id: "earlier-done", ...earlier }),
+          subagent({ id: "working" }),
+          subagent({ id: "done", status: "completed" }),
+        ],
+      ),
+    ).toBe("2/3");
+  });
+
+  it("keeps finished agents until a later turn runs", () => {
+    const agents = [subagent({ id: "a", ...earlier }), subagent({ id: "b", ...earlier })];
+    expect(pill([run("run-0", "completed")], agents)).toBe("2 done");
+    expect(pill([run("run-0", "completed"), run("run-1", "completed")], agents)).toBeNull();
+  });
+
+  it("counts an agent that works again once", () => {
+    const childThreadId = ThreadId.make("reviewer");
+    const shell = {
+      id: childThreadId,
+      status: "running",
+      activityRunStatus: "running",
+      lineage: {
+        rootThreadId: ThreadId.make("thread-1"),
+        parentThreadId: ThreadId.make("thread-1"),
+        relationshipToParent: "subagent",
+      },
+      updatedAt: at("2026-06-20T00:00:10.000Z"),
+      createdAt: at("2026-06-20T00:00:00.000Z"),
+    } as unknown as OrchestrationV2ThreadShell;
+    expect(
+      pill(
+        [run("run-1", "completed")],
+        [subagent({ id: "review", childThreadId, status: "completed" })],
+        [shell],
+      ),
+    ).toBe("1/1");
+  });
+
+  it("counts a workflow as its agents", () => {
+    const agents = ["completed", "running", "running"].map((state, index) => ({
+      id: `member-${index}`,
+      title: "Worker",
+      state,
+      status: state,
+    }));
+    expect(
+      pill(
+        [run("run-1", "running")],
+        [subagent({ id: "workflow", workflow: { phases: [], agents } as never })],
+      ),
+    ).toBe("2/3");
   });
 });

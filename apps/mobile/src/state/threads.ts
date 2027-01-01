@@ -20,6 +20,7 @@ import {
   createShownConnectionPhaseAtom,
   createSteadyShellAtoms,
 } from "@aoki/client-runtime/state/shell";
+import { createThreadFinishedAgentCountAtom } from "@aoki/client-runtime/state/thread-subagents-pill";
 import type { EnvironmentId, ThreadId } from "@aoki/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@aoki/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
@@ -178,6 +179,13 @@ export const childThreadApprovalsAtom = createChildThreadApprovalsAtom({
   childThreadInputsAtom: environmentThreadShells.childThreadInputsAtom,
   pendingRequestsAtom: environmentThreadDetails.pendingRequestsAtom,
 });
+/** Finished agents of the current or last turn, for the Agents pill above the message box. */
+export const threadFinishedAgentCountAtom = createThreadFinishedAgentCountAtom({
+  subagentsSourceAtom: environmentThreadDetails.subagentsSourceAtom,
+  descendantSubagentsAtom: environmentThreadShells.descendantSubagentsAtom,
+  excludedSubagentIdsAtom: environmentThreadShells.excludedSubagentIdsAtom,
+});
+
 export const threadActiveAgentCountAtom = createThreadActiveAgentCountAtom({
   subagentsSourceAtom: environmentThreadDetails.subagentsSourceAtom,
   descendantSubagentsAtom: environmentThreadShells.descendantSubagentsAtom,

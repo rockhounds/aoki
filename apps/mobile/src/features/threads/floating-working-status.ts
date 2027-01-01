@@ -1,5 +1,6 @@
 import type { EnvironmentConnectionPhase } from "@aoki/client-runtime/connection";
 import type { BackgroundWorkSignal } from "@aoki/client-runtime/state/thread-execution";
+import type { SubagentPillSegment } from "@aoki/client-runtime/state/thread-subagents-pill";
 import { mSource, msg } from "gt-react-native";
 
 import type { MessageResolver } from "../../i18n/messages";
@@ -47,12 +48,17 @@ export type FloatingWorkingStatus =
  */
 export function floatingCapsuleVisible(input: {
   readonly status: FloatingWorkingStatus | null;
+  readonly agents: SubagentPillSegment | null;
   readonly backgroundWork: BackgroundWorkSignal | null;
   readonly queuedCount: number;
   readonly preview: boolean;
 }): boolean {
   return (
-    input.status !== null || input.backgroundWork !== null || input.queuedCount > 0 || input.preview
+    input.status !== null ||
+    input.agents !== null ||
+    input.backgroundWork !== null ||
+    input.queuedCount > 0 ||
+    input.preview
   );
 }
 

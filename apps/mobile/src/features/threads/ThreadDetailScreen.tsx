@@ -116,6 +116,7 @@ import {
   presentProviderGoal,
   providerGoalControls,
 } from "@aoki/client-runtime/state/thread-execution";
+import { resolveSubagentPillSegment } from "@aoki/client-runtime/state/thread-subagents-pill";
 import {
   formatModelSelectionEffort,
   type ProviderSubagentStatus,
@@ -218,6 +219,7 @@ import {
   runningCaptainAtom,
   threadActiveAgentCountAtom,
   threadEnvironment,
+  threadFinishedAgentCountAtom,
 } from "../../state/threads";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { threadStreamHaptics } from "./threadStreamHaptics";
@@ -788,6 +790,12 @@ function ThreadDetailBody(
   const queuedCount = useThreadQueuedCount(props.selectedThreadDetailRef);
   const hasSubagents = useThreadHasSubagents(props.selectedThreadDetailRef);
   const activeAgentCount = useAtomValue(threadActiveAgentCountAtom(props.selectedThreadDetailRef));
+  const finishedAgentCount = useAtomValue(
+    threadFinishedAgentCountAtom(props.selectedThreadDetailRef),
+  );
+  const agentsSegment = hasSubagents
+    ? resolveSubagentPillSegment(activeAgentCount, finishedAgentCount, messages)
+    : null;
   const workflowAgents = useAtomValue(
     props.selectedThreadDetailRef === null
       ? NO_WORKFLOW_AGENTS_ATOM
@@ -1276,6 +1284,7 @@ function ThreadDetailBody(
   })();
   const showFloatingStatus = floatingCapsuleVisible({
     status: floatingStatus,
+    agents: agentsSegment,
     backgroundWork: backgroundWorkSegment,
     queuedCount,
     preview: devicePreviewCount > 0 || browserTabCount > 0,
@@ -2014,6 +2023,18 @@ function ThreadDetailBody(
     feedTouchStartRef.current = null;
   };
 
+  const openAgents = () => {
+    Keyboard.dismiss();
+    if (props.onOpenAgentsInspector) {
+      props.onOpenAgentsInspector();
+      return;
+    }
+    navigation.navigate("ThreadAgents", {
+      environmentId: props.environmentId,
+      threadId: props.selectedThread.id,
+    });
+  };
+
   const feedProps = {
     toolCallVisibility,
     foldBackgroundUpdates,
@@ -2025,19 +2046,7 @@ function ThreadDetailBody(
     childThreadInputs,
     activeAgentCount,
     workflowAgents,
-    onOpenAgents: hasSubagents
-      ? () => {
-          Keyboard.dismiss();
-          if (props.onOpenAgentsInspector) {
-            props.onOpenAgentsInspector();
-            return;
-          }
-          navigation.navigate("ThreadAgents", {
-            environmentId: props.environmentId,
-            threadId: props.selectedThread.id,
-          });
-        }
-      : undefined,
+    onOpenAgents: hasSubagents ? openAgents : undefined,
     statusLines,
     footer: props.missingWorkspace ? (
       <MissingWorkspaceCard thread={props.selectedThread} workspace={props.missingWorkspace} />
@@ -2257,6 +2266,8 @@ function ThreadDetailBody(
                     }
                     showScrollToEnd={showScrollToEndButton}
                     onScrollToEnd={handleScrollToEnd}
+                    agents={agentsSegment}
+                    onOpenAgents={openAgents}
                     backgroundWork={backgroundWorkSegment}
                     onOpenBackgroundWork={() => {
                       Keyboard.dismiss();
